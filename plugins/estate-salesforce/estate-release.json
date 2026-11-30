@@ -24,7 +24,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "8c6bfb3cbc309677a846339f2b43d324559c8e0bfc1a4111e82274210f578378",
+      "required_sha256": "0fe828c1ea3983acafe25b0bfce03a1aaa67b749b3c4436765302f4833e31cb4",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -359,7 +359,7 @@
       "subject": "plan-sprint"
     },
     {
-      "required_sha256": "da8b49bba44a12f33d185042973ad180920cedef364fc887b23c7aa59469b3bf",
+      "required_sha256": "dd664a6712ed906ad148c62fbbd5a3c9ffee15396175f35488baa06a7ea1f263",
       "status": "review required",
       "subject": "plan-team-onboarding"
     },
@@ -539,6 +539,6 @@
       "subject": "writing-diagnostics"
     }
   ],
-  "source_sha256": "828c3f920d2747ee9d226c698fb418c413f40b0b0d66ef7401e38ce1ebb13154",
+  "source_sha256": "1b6fa32b8e01386b367da279805421a024860daeed66bd7e63a747ee5855f543",
   "status": "owner-published"
 }

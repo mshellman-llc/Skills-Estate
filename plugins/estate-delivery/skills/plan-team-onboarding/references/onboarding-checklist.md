@@ -27,12 +27,12 @@ Morning:
 Afternoon:
 
 - [ ] Read the welcome doc or onboarding hub.
-- [ ] Set up local environment. Buddy or buddy-channel available for help.
+- [ ] Set up the local environment with the buddy or buddy channel on hand for help.
 - [ ] First commit, design upload, doc edit, or equivalent. Trivial. Just to validate the workflow.
 
 End of day:
 
-- [ ] 15-minute check-in with manager. How did it go.
+- [ ] Manager asks how the day went (15 minutes).
 
 ## Week 1
 
@@ -56,14 +56,14 @@ End of week 1:
 Goals: contributing to real work, even in a small way.
 
 - [ ] Pair with a teammate on a real task. Half day to a full day.
-- [ ] Take ownership of the first small task. Should be shippable in 3-5 days.
+- [ ] Take ownership of a first task that can ship in 3-5 days.
 - [ ] Attend customer call, support sync, or equivalent customer touchpoint.
 - [ ] Read the recent decision log or major PRDs from the last 3 months.
 - [ ] First contribution to standups: what they are working on.
 
 End of week 2:
 
-- [ ] Manager check-in: how is the first task going. What is blocking. What feels overwhelming.
+- [ ] Manager check-in on the first task: progress, blockers and anything that feels overwhelming.
 
 ## Week 3
 
@@ -77,7 +77,7 @@ Goals: independent ownership starts.
 
 End of week 3:
 
-- [ ] Buddy check-in: how is the experience. What is the new hire stuck on that they will not raise to the manager.
+- [ ] Buddy check-in on the experience, including anything they are stuck on but will not raise with the manager.
 
 ## Week 4 / 30-day mark
 
@@ -90,13 +90,13 @@ Goals: validate the ramp is on track.
 
 ## 30-day review
 
-Manager runs this with the new hire, in 1:1, around day 30.
+The manager runs this 1:1 around day 30.
 
 ```
 30-day review for [name]
 
 What is going well:
-- [Two or three things]
+- [Two or three items]
 
 What is unclear or hard:
 - [Two or three things]
@@ -117,7 +117,7 @@ Action items:
 - [Specific things to address before 60-day mark]
 ```
 
-The output of the 30-day review is honest signal. If the new hire is behind, the manager addresses the cause, not the symptom. If they are ahead, accelerate.
+The output of the 30-day review is honest signal. If the person is behind, the manager addresses the cause, not the symptom. If they are ahead, accelerate.
 
 ## 60-day milestones
 
@@ -143,7 +143,7 @@ By day 90:
 
 ## 90-day onboarding retrospective
 
-Run this with the new hire at the end of 90 days. Capture the answers. Update the plan.
+Run this with the person at the end of 90 days. Capture the answers. Update the plan.
 
 ```
 What was great about your onboarding:
@@ -173,7 +173,7 @@ Examples of good first tasks (shippable in week 1-2):
 
 ### Engineering
 
-- Fix a small bug from the bug tracker (not customer-blocking, but real).
+- Fix a small real bug from the bug tracker that does not block a customer.
 - Add a missing test or improve a flaky one.
 - Update a deprecated API call in one place.
 - Improve a developer doc that has been out of date.
@@ -199,7 +199,50 @@ Examples of good first tasks (shippable in week 1-2):
 - Repurpose an existing piece of content into a new format.
 - Write a short customer quote roundup or testimonial summary.
 
+### Administrator (records, legal or operations)
+
+- File one record through the full routine, with the trainer checking the result.
+- Grant or remove one person's access and confirm it took effect.
+- Answer one routine request from a colleague using the written procedure.
+- Find one gap in the written procedure and fix it.
+
 The pattern: real, scoped, ships in days, low risk, builds context.
+
+## Customer staff checklist
+
+Use this list in place of the day and week sections when the learners are a customer's staff learning a product the provider delivers. Each checkpoint is a rollout event.
+
+Before access is granted:
+
+- [ ] Name each learner, their role in the product and their customer-side buddy.
+- [ ] Confirm the customer's time commitment for learners and buddy from the agreement, or list it as an open question.
+- [ ] Record the provider's training hours on their own line of the time budget, citing the agreement line that prices them.
+- [ ] Pre-stage each learner's sign-in and any keys, licences or roles the product needs.
+
+Access granted:
+
+- [ ] Each learner signs in once and confirms the right role and view.
+- [ ] Short walkthrough of the tasks they will do first.
+
+First live use:
+
+- [ ] Each learner completes one real task with the provider watching.
+- [ ] The evidence of that task is saved, such as a sent record or a run report.
+
+Go-live:
+
+- [ ] Each learner completes their routine tasks alone.
+- [ ] The customer-side buddy answers first-line questions. The provider answers product questions.
+
+End of the first full cycle of use:
+
+- [ ] Each learner has done every routine task for one full cycle, with evidence.
+- [ ] Open questions and procedure gaps are listed with an owner.
+
+End of hypercare:
+
+- [ ] Run the onboarding retrospective with the learners and their buddy.
+- [ ] Hand support to its owner through `manage-cutover-closeout`.
 
 ## What "fully ramped" looks like
 
@@ -211,4 +254,4 @@ A new hire is fully ramped when:
 - They mentor or assist the next new hire.
 - They push back on things that do not make sense.
 
-This usually lands somewhere between 90 and 180 days, depending on the role and the system's complexity. Track it. If 180 days passes and the person is still not at this bar, dig into why.
+This usually lands somewhere between 90 and 180 days, depending on the role and the system's complexity. Track it. If 180 days passes and the person is still not at this bar, find the cause.
