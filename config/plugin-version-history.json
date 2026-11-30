@@ -296,6 +296,10 @@
     "0.4.74": {
       "content_sha256": "9fba0f454ea8b361c87486a29d4ff3e9bfd770951187d974eebb91bdc4e592cc",
       "note": "Trigger client MD upkeep during normal work and align the source-bound selection guide with the revised descriptions."
+    },
+    "0.4.75": {
+      "content_sha256": "9ae45cbf67664ebf2ba926ec0415a357a5b7335e06715d3e739c0b834ab8c68d",
+      "note": "Allow reads and scanned JSON asset refreshes for configured internal artifacts."
     }
   },
   "source_conflicts": [

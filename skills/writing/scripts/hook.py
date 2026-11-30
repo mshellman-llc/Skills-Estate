@@ -37,6 +37,13 @@ with the error as the reason, and the hook prints one decision. On an error, a
 call counts as a publish call when the built-in publish_tools list or the
 configured one names it; the built-in list is checked first and cannot fail.
 
+Artifact read, get, list, search, inspect and delete calls carry no authored copy
+and skip this check. "internal_data_urls" lists exact owner-internal artifact
+URLs. At those destinations, publish calls with asset=true and a JSON object or
+array use the scanner and an in-line review. External audience, public or shared
+visibility, and an external file review policy keep the full-review requirement.
+Other destinations and non-JSON publications keep their existing checks.
+
 Each gate.json setting is checked when it loads. A value of the wrong type or
 shape (publish_tools as a string, a number, a list holding non-strings, null or
 an empty list; publish_requires other than "full" or "scan"; include, exclude
@@ -82,6 +89,7 @@ DEFAULT_GATE = {
     'extensions': ['.md', '.html', '.htm', '.docx', '.pptx', '.xlsx', '.txt'],
     'max_blocks_per_file': 2,
     'external': [],
+    'internal_data_urls': [],
     'publish_tools': ['Artifact', 'mcp__*publish*', 'mcp__*Publish*'],
     'publish_requires': 'full',
 }
@@ -95,6 +103,7 @@ def _strings(value, empty_ok=True):
 
 # gate.json settings: (test, what a valid value is). A value that fails its test is replaced by the default.
 GATE_SETTINGS = {
+    'internal_data_urls': (_strings, 'exact owner-internal data artifact URLs'),
     'external': (_strings, 'explicit external-copy path patterns'),
     'include': (_strings, 'a list of fnmatch patterns (strings)'),
     'exclude': (_strings, 'a list of fnmatch patterns (strings)'),
@@ -532,6 +541,31 @@ def external_publish(event):
     return False   # creating an owner-only Artifact is internal work
 
 
+def artifact_action(event):
+    data = event.get('tool_input')
+    if tool_name(event) != 'Artifact' or not isinstance(data, dict):
+        return ''
+    return str(data.get('action') or data.get('command') or data.get('operation') or '').lower()
+
+
+def internal_data_asset(event, cfg, payload):
+    """Only configured owner-internal destinations can upload JSON with an in-line review."""
+    data = event.get('tool_input') or {}
+    if (artifact_action(event) != 'publish' or data.get('asset') is not True
+            or data.get('url') not in cfg['internal_data_urls']
+            or data.get('audience') == 'external'
+            or data.get('visibility') in ('public', 'organization', 'shared')):
+        return False
+    for field in PUBLISH_PATH_KEYS:
+        if isinstance(data.get(field), str) and review_policy.read(data[field]).get('audience') == 'external':
+            return False
+    try:
+        value = json.loads(payload)
+    except (ValueError, UnicodeError):
+        return False
+    return isinstance(value, (dict, list))
+
+
 def on_pre_tool(event, args, state):
     """The denial reason for a publish call, or None when it may go out. main() denies on any exception."""
     cfg = gate_config()
@@ -545,6 +579,9 @@ def on_pre_tool(event, args, state):
         return None
     if not is_publish_tool(event, cfg):
         return None
+    # These Artifact operations send no authored copy. Unknown actions stay gated.
+    if artifact_action(event) in ('read', 'get', 'list', 'search', 'inspect', 'delete'):
+        return None
     name = event.get('tool_name') or ''
     tool_input = event.get('tool_input')
     data, where = published_bytes(tool_input if isinstance(tool_input, dict) else {})
@@ -553,9 +590,10 @@ def on_pre_tool(event, args, state):
         return (f'Not published: the writing check could not read what {name} sends. It could not read {where}. '
                 'Save the content to a file, review it, and pass that file path or the content itself in the call.')
     sha = hashlib.sha256(data).hexdigest()
-    if cfg['publish_requires'] == 'scan' or not external_publish(event):
+    internal_data = internal_data_asset(event, cfg, data)
+    if cfg['publish_requires'] == 'scan' or internal_data or not external_publish(event):
         try:
-            suffix = Path(where).suffix if Path(where).suffix else '.html'
+            suffix = '.json' if internal_data else (Path(where).suffix or '.html')
             with tempfile.TemporaryDirectory() as tmp:
                 piece = Path(tmp) / f'publish{suffix}'
                 piece.write_bytes(data)

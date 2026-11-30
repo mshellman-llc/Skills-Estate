@@ -144,6 +144,50 @@ class HookTest(unittest.TestCase):
         return self.run_hook({'hook_event_name': 'PreToolUse', 'session_id': 's4', 'tool_name': tool,
                               'tool_input': dict(tool_input, audience='external')})
 
+    def test_artifact_reads_and_deletes_do_not_require_copy(self):
+        for action in ('read', 'get', 'list', 'search', 'inspect', 'delete'):
+            with self.subTest(action=action):
+                self.assertIsNone(self.run_hook({'hook_event_name': 'PreToolUse', 'tool_name': 'Artifact',
+                                                'tool_input': {'action': action, 'url': 'https://example.test/private'}}))
+
+    def test_internal_json_asset_uses_scan_with_external_boundaries(self):
+        url = 'https://example.test/private'
+        cfg_path = self.home / 'gate.json'
+        cfg = json.loads(cfg_path.read_text())
+        cfg['internal_data_urls'] = [url]
+        cfg_path.write_text(json.dumps(cfg))
+        path = self.work / 'data.json'
+        path.write_text(json.dumps({'rows': [], 'meta': [{'label': 'Updated', 'value': 'Nov 30'}]}))
+        payload = {'action': 'publish', 'asset': True, 'url': url, 'file_path': str(path)}
+
+        def run(data):
+            return self.run_hook({'hook_event_name': 'PreToolUse', 'tool_name': 'Artifact', 'tool_input': data})
+
+        self.assertIsNone(run(payload))
+        with mock.patch.object(hook.review_policy, 'read', return_value={'audience': 'external'}):
+            self.assertFalse(hook.internal_data_asset({'tool_name': 'Artifact', 'tool_input': payload},
+                                                     dict(hook.DEFAULT_GATE, internal_data_urls=[url]),
+                                                     path.read_bytes()))
+        for change in ({'url': url + '/other'}, {'audience': 'external'}, {'visibility': 'public'},
+                       {'visibility': 'shared'}, {'visibility': 'organization'}, {'asset': False},
+                       {'action': 'share'}):
+            with self.subTest(change=change):
+                self.assertIsNotNone(run(dict(payload, **change)))
+        path.write_text(json.dumps({'description': BAD}))
+        self.assertIn('delve', run(payload)['hookSpecificOutput']['permissionDecisionReason'])
+        path.write_text('<p>' + CLEAN + '</p>')
+        self.assertIn('no passing full review', run(payload)['hookSpecificOutput']['permissionDecisionReason'])
+        for value in ('{"broken":', '"plain string"', 'null', '12'):
+            path.write_text(value)
+            self.assertIn('no passing full review', run(payload)['hookSpecificOutput']['permissionDecisionReason'])
+
+    def test_internal_data_urls_rejects_malformed_configuration(self):
+        with mock.patch.object(hook, 'GATE_CONFIG', self.home / 'gate.json'):
+            hook.GATE_CONFIG.write_text(json.dumps({'internal_data_urls': '*'}))
+            cfg, notes = hook.load_gate()
+        self.assertEqual(cfg['internal_data_urls'], [])
+        self.assertTrue(notes)
+
     def test_publish_is_denied_until_the_exact_bytes_have_a_full_review(self):
         page = self.work / 'page.html'
         page.write_text('<p>' + CLEAN + '</p>')
