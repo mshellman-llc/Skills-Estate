@@ -9,4 +9,6 @@
 
 **Related.** Uses the bundled [`writing`](../writing/README.md) check. Contractual scope also requires the contract scope and obligation review mode in `write-statement-of-work`, which is not bundled here; existing receipts retain the `review-contract-scope` control identifier. Record the contract check as blocked when that workflow or its evidence is unavailable.
 
+**Writing record status.** A final narrative artifact passes when its writing record has the status `pass` or `scan-pass`. Accepting `scan-pass` is temporary. A scan catches 6 of the 90 rejected lines in the owner's corrections regression set, so it shows little about client prose. When the writing skill's judgment read ships, the gate will require `pass`.
+
 **Full trigger logic and boundaries:** [SKILL.md](SKILL.md) · tier `core`

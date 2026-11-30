@@ -265,6 +265,10 @@ def validate(record: Any, base_dir: Optional[Path] = None) -> GateVerdict:
                             raise ValueError("check.py record file path is relative")
                         if not Path(covered).samefile(base_dir / artifact_path):
                             raise ValueError("check.py record covers a different artifact")
+                        # Temporary: scan-pass is accepted for final client prose only until the
+                        # writing skill's judgment read ships. A scan catches 6 of the 90 rejected
+                        # lines in the corrections regression set (2026-11-30). When the judgment
+                        # read ships, this check requires "pass". Behavior is unchanged for now.
                         if receipt_data.get("status") not in ("pass", "scan-pass"):
                             raise ValueError("check.py record status is {!r}, not pass or scan-pass".format(
                                 receipt_data.get("status")))
