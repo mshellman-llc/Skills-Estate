@@ -131,6 +131,35 @@ class HookTest(unittest.TestCase):
                              'tool_input': {'file_path': str(path)}})
         self.assertEqual(out['decision'], 'block')
 
+    def voice_rule(self):
+        """Add a rule scoped to the owner's voice, as her ledger scopes m-disclaimer."""
+        data = json.loads((self.rules / 'patterns.json').read_text())
+        data['rules'].append({'id': 'voice-caveat', 'class': 'megan', 'scope': 'megan', 'status': 'active',
+                              'weight': 3, 'terms': ['not verified'], 'repair': 'Cut the caveat.'})
+        (self.rules / 'patterns.json').write_text(json.dumps(data))
+        return CLEAN + ' The forecast is not verified.'
+
+    def test_voice_rules_skip_replies(self):
+        self.assertIsNone(self.stop(self.voice_rule(), session='voice-reply'))
+
+    def test_voice_rules_run_on_files_but_not_on_excluded_internal_records(self):
+        text = self.voice_rule()
+        (self.home / 'gate.json').write_text(json.dumps({'external': [], 'exclude': ['*/sessions/*', '*/PROGRESS.md']}))
+        page = self.work / 'article.md'
+        page.write_text(text)
+        out = self.run_hook({'hook_event_name': 'PostToolUse', 'session_id': 'voice-file', 'tool_name': 'Write',
+                             'tool_input': {'file_path': str(page)}})
+        self.assertEqual(out['decision'], 'block')
+        self.assertIn('voice-caveat', out['reason'])
+        for name in ('sessions/note.md', 'PROGRESS.md'):
+            with self.subTest(name=name):
+                record = self.work / name
+                record.parent.mkdir(exist_ok=True)
+                record.write_text(text)
+                out = self.run_hook({'hook_event_name': 'PostToolUse', 'session_id': 'voice-' + name,
+                                     'tool_name': 'Write', 'tool_input': {'file_path': str(record)}})
+                self.assertFalse(out and 'voice-caveat' in json.dumps(out), out)
+
     def test_each_written_file_is_logged_with_its_session(self):
         path = self.work / 'verdicts.json'
         path.write_text('{}')

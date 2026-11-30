@@ -3,6 +3,11 @@
 
     hook.py --tool claude-code|codex [--register NAME]     # reads the hook event JSON on stdin
 
+--register (default megan) names the register for files the hook scans and for publish calls. A reply
+is scanned with no register: it is a report to the owner, not copy in her voice. A file that matches the
+gate's "exclude" patterns, such as a session note or PROGRESS.md, is an internal record and is scanned
+with no register too.
+
 Events:
 
     SessionStart       adds the habits that reached the owner most often in the last 14 days
@@ -88,7 +93,8 @@ FILE_NAG_LIMIT = 2
 DEFAULT_GATE = {
     'include': ['/Volumes/BeastMode/*/artifacts/*', '/Volumes/BeastMode/Claude outputs/*',
                 '/Volumes/BeastMode/Portfolio Site/site/*'],
-    'exclude': ['*/archive/*', '*/99-archive/*', '*/sessions/*', '*.text.md', '*/.writing-receipts/*'],
+    'exclude': ['*/archive/*', '*/99-archive/*', '*/sessions/*', '*.text.md', '*/.writing-receipts/*',
+                '*/PROGRESS.md', '*/work-status.html'],
     'extensions': ['.md', '.html', '.htm', '.docx', '.pptx', '.xlsx', '.txt'],
     'max_blocks_per_file': 2,
     'external': [],
@@ -284,6 +290,13 @@ def settings_text(notes):
     return 'Writing hook settings ignored:\n' + '\n'.join(f'- {n}' for n in notes)
 
 
+def file_register(path, cfg, register):
+    """The register for a written file: none for an internal record the gate excludes, else REGISTER."""
+    if any(fnmatch.fnmatch(str(path), pat) for pat in cfg['exclude']):
+        return None
+    return register
+
+
 def is_deliverable(path, cfg):
     text = str(path)
     if path.suffix.lower() not in cfg['extensions']:
@@ -331,7 +344,7 @@ def on_stop(event, args, state):
         return True
     message = event.get('last_assistant_message') or ''
     if WORD.search(message):
-        status, findings = scan_text(message, args.register)
+        status, findings = scan_text(message, None)   # a reply is a report to the owner, not her voice
         note_hits(tool, 'reply', 'chat', findings)
         if status == 'fail' and findings:
             state['reply_blocks'] = state.get('reply_blocks', 0) + 1
@@ -424,7 +437,7 @@ def on_post_tool(event, args, state):
             state['deliverables'].append(str(path))
         if not is_prose(path) or not path.is_file():
             continue
-        status, findings = scan_file(path, args.register)
+        status, findings = scan_file(path, file_register(path, cfg, args.register))
         log_hits(args.tool, 'file', path.name, findings)
         if status == 'fail' and findings:
             count = nags.get(str(path), 0) + 1
