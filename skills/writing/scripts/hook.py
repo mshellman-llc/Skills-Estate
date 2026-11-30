@@ -527,7 +527,9 @@ def delegation_request(event):
     if not calls:
         return None
     resumed = re.search(r'--resume\s+["\']?([a-zA-Z0-9_-]+)', command)
-    batch = len(calls) != 1 or bool(re.search(r'\b(for|while|parallel|xargs)\b|(?<![&>])&(?!&)', command))
+    # Loops and background jobs are shell syntax, so words inside the quoted prompt never count.
+    shell = re.sub(r'"(?:\\.|[^"\\])*"|\'[^\']*\'', '""', command)
+    batch = len(calls) != 1 or bool(re.search(r'\b(for|while|parallel|xargs)\b|(?<![&>])&(?!&)', shell))
     return command, resumed.group(1) if resumed else None, batch
 
 
@@ -537,7 +539,8 @@ def external_publish(event):
     if not isinstance(data, dict):
         data = {}
     action = str(data.get('command') or data.get('action') or data.get('operation') or '').lower()
-    if 'publish' in name.lower() or action in ('publish', 'share', 'send'):
+    # An Artifact publish makes or updates a private page, so its publish action alone is not external.
+    if 'publish' in name.lower() or action in ('share', 'send') or (action == 'publish' and name != 'Artifact'):
         return True
     if name == 'Artifact' and action in ('update', 'edit', 'rewrite', 'replace') and data.get('audience') != 'internal':
         return True
