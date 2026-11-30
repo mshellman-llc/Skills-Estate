@@ -85,7 +85,43 @@ class PolicyTest(unittest.TestCase):
             reason = hook.on_pre_tool(event, mock.Mock(tool='codex'), {})
             self.assertIn('Internal work stays', reason)
 
+    def test_a_launch_that_never_started_may_be_retried_with_the_same_reviewer(self):
+        plan = self.prepare()
+        request = str(self.file)
+        with mock.patch.object(policy, 'session_started', return_value=False):
+            for _ in range(1 + policy.MAX_FAILED_STARTS):
+                self.assertEqual(policy.authorize_launch('writer', request), plan['reviewer_session'])
+            with self.assertRaisesRegex(policy.PolicyError, 'already has'):
+                policy.authorize_launch('writer', request)
+        self.assertEqual(policy.read(self.file)['launches'], 1)
+
+    def test_session_started_finds_a_transcript_under_the_reserved_id(self):
+        claude = self.root / 'claude'
+        with mock.patch.dict(os.environ, {'CLAUDE_CONFIG_DIR': str(claude), 'CODEX_HOME': str(self.root / 'codex')}):
+            self.assertFalse(policy.session_started('abc-123'))
+            (claude / 'projects' / 'p').mkdir(parents=True)
+            (claude / 'projects' / 'p' / 'abc-123.jsonl').write_text('{}')
+            self.assertTrue(policy.session_started('abc-123'))
+
+    def test_prompt_words_do_not_make_a_single_launch_a_batch(self):
+        text = f'claude -p --session-id s -- "Review {self.file} for the owner while checking every line & claim"'
+        self.assertFalse(hook.delegation_request({'tool_name': 'Bash', 'tool_input': {'command': text}})[2])
+        self.assertTrue(hook.delegation_request({'tool_name': 'Bash', 'tool_input': {
+            'command': f'claude -p "Review {self.file}" &'}})[2])
+
+    def test_artifact_publish_action_is_private_unless_marked_external(self):
+        with mock.patch.object(hook, 'scan_file', return_value=('scan-pass', [])), \
+                mock.patch.object(hook, 'reviewed', return_value=False):
+            private = {'tool_name': 'Artifact', 'tool_input': {'action': 'publish', 'content': 'A private page.'}}
+            self.assertIsNone(hook.on_pre_tool(private, mock.Mock(tool='claude-code', register='megan'), {}))
+            shared = {'tool_name': 'Artifact', 'tool_input': {'action': 'publish', 'content': 'A page.',
+                                                              'visibility': 'shared'}}
+            self.assertIn('no passing full review', hook.on_pre_tool(shared, mock.Mock(tool='claude-code'), {}))
+
     def test_only_one_launch_and_one_resume_for_the_external_file(self):
+        self.started = mock.patch.object(policy, 'session_started', return_value=True)
+        self.started.start()
+        self.addCleanup(self.started.stop)
         plan = self.prepare()
         request = str(self.file)
         self.assertEqual(policy.authorize_launch('writer', request), plan['reviewer_session'])

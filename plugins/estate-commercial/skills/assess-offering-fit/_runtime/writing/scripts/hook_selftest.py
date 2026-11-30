@@ -168,18 +168,20 @@ class HookTest(unittest.TestCase):
             self.assertFalse(hook.internal_data_asset({'tool_name': 'Artifact', 'tool_input': payload},
                                                      dict(hook.DEFAULT_GATE, internal_data_urls=[url]),
                                                      path.read_bytes()))
-        for change in ({'url': url + '/other'}, {'audience': 'external'}, {'visibility': 'public'},
-                       {'visibility': 'shared'}, {'visibility': 'organization'}, {'asset': False},
-                       {'action': 'share'}):
+        for change in ({'audience': 'external'}, {'visibility': 'public'}, {'visibility': 'shared'},
+                       {'visibility': 'organization'}, {'action': 'share'}):
             with self.subTest(change=change):
-                self.assertIsNotNone(run(dict(payload, **change)))
+                self.assertIn('no passing full review',
+                              run(dict(payload, **change))['hookSpecificOutput']['permissionDecisionReason'])
+        # Any other private Artifact publish gets the scan, not the independent review.
+        for change in ({'url': url + '/other'}, {'asset': False}):
+            with self.subTest(change=change):
+                self.assertIsNone(run(dict(payload, **change)))
         path.write_text(json.dumps({'description': BAD}))
         self.assertIn('delve', run(payload)['hookSpecificOutput']['permissionDecisionReason'])
-        path.write_text('<p>' + CLEAN + '</p>')
-        self.assertIn('no passing full review', run(payload)['hookSpecificOutput']['permissionDecisionReason'])
         for value in ('{"broken":', '"plain string"', 'null', '12'):
             path.write_text(value)
-            self.assertIn('no passing full review', run(payload)['hookSpecificOutput']['permissionDecisionReason'])
+            self.assertNotIn('no passing full review', str(run(payload)))
 
     def test_internal_data_urls_rejects_malformed_configuration(self):
         with mock.patch.object(hook, 'GATE_CONFIG', self.home / 'gate.json'):

@@ -8,6 +8,22 @@ import uuid
 from pathlib import Path
 
 MAX_ROUNDS = 2
+MAX_FAILED_STARTS = 2
+
+
+def session_started(session):
+    """True when a Claude Code or Codex transcript exists under the reserved reviewer session ID."""
+    if not session:
+        return False
+    roots = [Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'projects',
+             Path(os.environ.get('CODEX_HOME') or Path.home() / '.codex') / 'sessions']
+    for root in roots:
+        try:
+            if any(root.rglob(f'*{session}*.jsonl')):
+                return True
+        except OSError:
+            return True   # an unreadable transcript folder counts as started
+    return False
 
 
 class PolicyError(ValueError):
@@ -123,8 +139,13 @@ def authorize_launch(session, text, resume=None, batch=False):
             if resume != entry['reviewer_session'] or not entry['launches'] or entry['resumes'] >= 1:
                 raise PolicyError('Only one follow-up in the original reviewer session is allowed.')
             entry['resumes'] += 1
-        elif entry['launches']:
+        elif entry['launches'] and (session_started(entry['reviewer_session'])
+                                    or entry.get('failed_starts', 0) >= MAX_FAILED_STARTS):
             raise PolicyError('This file already has its independent reviewer. Do not launch another.')
+        elif entry['launches']:
+            # The reserved session never started (a command that failed before the model ran), so the same
+            # reviewer may be launched again. It is still one reviewer, under its reserved session ID.
+            entry['failed_starts'] = entry.get('failed_starts', 0) + 1
         else:
             entry['launches'] = 1
         return entry['reviewer_session']
