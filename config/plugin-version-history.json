@@ -328,6 +328,10 @@
     "0.4.82": {
       "content_sha256": "469b0e023130e570f4848607ea1af4a53b9b8b38b20006274fe7470ed434b2a6",
       "note": "Hub decision 446: replies are logged, not held; review rule out of hook prompts"
+    },
+    "0.4.83": {
+      "content_sha256": "75e6226c9c8f04937991389040ed815cbb19f5a6b9972f1f0565c390a76b27f8",
+      "note": "Hub decision 446 with the hook register change: replies logged, not held; review rule out of hook prompts"
     }
   },
   "source_conflicts": [
