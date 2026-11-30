@@ -1654,11 +1654,11 @@
     },
     "plan-team-onboarding": {
       "what": "Plan a role’s first 30, 60, and 90 days.",
-      "when": "A new starter or team transition needs a structured ramp.",
+      "when": "A new starter, team transition or customer staff rollout needs a structured ramp.",
       "inputs": "The role, success criteria, mentors, existing materials, access, and time budget.",
       "outputs": "A role-specific onboarding plan with learning, contribution, and feedback milestones.",
       "example": "Create a 30/60/90-day plan for this role using the team’s mentoring and access constraints.",
-      "reviewedEntrypointSha256": "0a289d5a65fc13097458b16b760eb1a6f4fca799bf3673bc8466d97fe3acfeea",
+      "reviewedEntrypointSha256": "b73d1f4928571601cee0296007b0184fe2c7c2dd2f132be301dacd641150b0ba",
       "expect": "It asks for the role, existing docs, who will mentor, the access needed and how much team time is available, then produces a pre-day-1 checklist, day-1 schedule, reading list, 30/60/90 milestones, buddy guide and retrospective template. It delivers in chat unless you ask for a file.",
       "overview": "It asks for the role, existing docs, who will mentor, the access needed and how much team time is available, then produces a pre-day-1 checklist, day-1 schedule, reading list, 30/60/90 milestones, buddy guide and retrospective template. It delivers in chat unless you ask for a file.",
       "value": "Make the first weeks in a role concrete: access, reading, mentoring, early contributions and feedback. It balances the new starter's learning with the time the existing team can actually provide.",
@@ -1974,14 +1974,14 @@
       "inputs": "The skill's identifier and its checkout. A real run, a link where readers get the skill and a brand profile are optional.",
       "outputs": "A nine-line section plan, the guide page with its content file under guides/, and a new showcase file when a real run was added.",
       "example": "Write the guide page for start-delivery and use my approved run for the case study.",
-      "reviewedEntrypointSha256": "4d25d6f496af18d19b26bec3974593cce1cb8cb8e7bb7be2b1b96957f68fccf6",
+      "reviewedEntrypointSha256": "755c0608a9ab27092f785ec12dc51ea3ca0b2ad0ea72874a53695eade87b2090",
       "expect": "It collects the guide record and the recorded runs, then sends one section plan and waits for the reply. Every section starts as included, and missing content becomes a question in the plan. It builds the page in the selected brand profile and never publishes or shares it.",
       "connectors": {
         "required": [],
         "optional": []
       },
       "requires": "Python 3 for guide_plan.py and a checkout that holds the skill, its guide record and its recorded runs.",
-      "overview": "It reads the skill's guide record, its skill file and one recorded run. The page has up to nine fixed sections: what the skill does, how it works, setup, inputs, the request to type, what comes back, a case study, common mistakes and related skills. A part that shows the content replaces the prose, and a page with six or more sections is grouped into three views.",
+      "overview": "It reads the skill's guide record, its skill file and one recorded run. The page has up to nine fixed sections: what the skill does, how it works, setup, inputs, the request to type, what comes back, a case study, common mistakes and related skills. A part that shows the content replaces the prose, and every section sits on one full page with a contents list.",
       "value": "Give every skill a page a new reader can follow, built from sources that were already reviewed. A section with nothing to say is left out, and the case study comes from a recorded run.",
       "preparation": {
         "where": "Name the skill and point to the checkout. To use real work in the case study, name the run and approve it for the showcase.",

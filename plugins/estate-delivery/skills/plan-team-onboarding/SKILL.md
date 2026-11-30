@@ -1,6 +1,6 @@
 ---
 name: plan-team-onboarding
-description: 'Design a structured first-three-month ramp for employees, contractors, and agency partners. Use for a new starter, team restructure, inconsistent onboarding process, or knowledge transfer from one critical person. Covers engineering, design, product, marketing, and operations roles. Do not use for performance management, technology-specific training, hiring, or commercial offering design.'
+description: 'Design a structured first-three-month ramp for employees, contractors, and agency partners, or a rollout-paced plan for customer staff learning a product the provider delivers. Use for a new starter, customer staff onboarding, team restructure, inconsistent onboarding process, or knowledge transfer from one critical person. Covers engineering, design, product, marketing, operations and administrator roles. Do not use for performance management, technology-specific training, hiring, or commercial offering design.'
 ---
 
 
@@ -17,6 +17,7 @@ A repeatable framework for building an onboarding plan that ramps new team membe
 - An external team member needs to ramp quickly.
 - A team member is leaving and their knowledge needs capturing.
 - Onboarding currently takes too long and you want to reduce it.
+- A customer's staff need to learn a delivered product. Use the customer staff variant below.
 
 ## When NOT to use
 
@@ -27,13 +28,16 @@ A repeatable framework for building an onboarding plan that ramps new team membe
 
 ## Required inputs
 
-- The role: what the person will do, what success looks like at 90 days.
+- Role: what the person will do, what success looks like at 90 days.
 - Existing artifacts: docs, runbooks, codebases, design files.
-- The team: who will mentor, who will pair, who answers what kind of question.
+- Team: who will mentor, who will pair, who answers what kind of question.
 - Tools and access: what accounts and systems the new person needs.
-- Time budget: how much time team members can invest in onboarding.
+- Time budget: whose time it is depends on who trains whom.
+  - For an internal hire, it is the hours the manager, buddy and pairing partners can give.
+  - For customer staff, it is two budgets. The provider's training hours come from the agreement or the provider's capacity. The customer's hours for learners and their buddy are a client commitment. Quote that commitment from the agreement, or list it as an open question for the customer to confirm.
+  - A one-person provider is the only trainer. When the agreement prices training hours separately, record those hours on their own line of the plan's time budget, citing the agreement line that prices them. Never fold them into the customer's commitment.
 
-## The framework
+## Four-layer framework
 
 A good onboarding plan operates on 4 layers. Build all four.
 
@@ -53,9 +57,9 @@ The first week establishes belonging. Productivity follows once the person has a
 The next phase is context. The new person needs to understand the system before they can change it.
 
 - The product or business: what we do, who we serve, why we exist.
-- The team: who owns what, how decisions get made.
+- Team ownership: who owns what, how decisions get made.
 - The technical or operational landscape: the architecture diagram, the main tools, the key files.
-- The recent past: major decisions, recent launches, current priorities.
+- Recent history: major decisions, recent launches, current priorities.
 - Active projects: what is in flight and how it fits.
 
 A reading list is part of this. Keep it short. Annotated. Curated.
@@ -110,7 +114,17 @@ Every onboarding plan needs explicit milestones after the first, second, and thi
 
 If someone is significantly behind at these three checkpoints, address it directly. Either the plan is wrong, the support is wrong, or the role fit is wrong. Hoping it resolves itself does not work.
 
-## The role-specific overlay
+## Customer staff variant
+
+Use this form when the learners work for the customer and are learning the delivered product. The four layers still apply with three changes.
+
+- Checkpoints follow rollout events. Replace day 30, 60 and 90 with the rollout's own events: access granted, first live use, go-live, the end of the first full cycle of use and the end of hypercare. Each checkpoint names the proof that the learner is ready, such as a first record sent or a report run alone.
+- The buddy sits on the customer's side. Name a customer-side buddy, usually the first learner to reach readiness or the customer's product owner. The provider trains and answers product questions. The customer's manager still owns the learners' time and performance.
+- Access is one sign-in plus any keys. Pre-stage each learner's sign-in to the product and any keys, licences or roles the product needs. Drop the hardware and the internal accounts list. Confirm each sign-in works before the first session.
+
+Run the retrospective when hypercare closes. Route the support transition to `manage-cutover-closeout`.
+
+## Role-specific overlay
 
 The four layers apply to every role, with different evidence of progress:
 
@@ -120,13 +134,16 @@ The four layers apply to every role, with different evidence of progress:
 | Design | Own a bounded surface such as a setting page | Lead a feature design and its review |
 | Product | Write a discovery record or competitive analysis | Own a feature specification and roadmap area |
 | Marketing or content | Ship a small content change | Own a campaign, channel, or complete content asset |
+| Administrator (records, legal or operations) | Complete one routine task end to end, such as filing a record or granting access, with the result checked by the trainer | Run the role's routine tasks for a full cycle and handle one exception alone, with the record of each task as evidence |
+
+For a role with no row, derive one. List the role's routine tasks. For each, name the evidence that shows it done, such as a saved record, a granted access entry or a sent notice. The first contribution is one task done with its evidence checked. Independent ownership is a whole cycle of routine tasks done without help.
 
 Use `references/onboarding-checklist.md` for the detailed role-specific sequence.
 
 ## Workflow
 
 1. Start the plan before the new person arrives. Do not write it on day 1.
-2. Pre-stage accounts, hardware, and access. This is the most common day-1 failure point.
+2. Pre-stage accounts, hardware, and access. This is the most common day-1 failure point. For customer staff, pre-stage the sign-in and keys only.
 3. Assign a buddy with written responsibilities.
 4. Send the welcome message and the day-1 schedule before they start.
 5. Use the first week to establish belonging and context.
@@ -159,6 +176,9 @@ Deliverables:
 5. **Buddy guide**: responsibilities for the onboarding partner.
 6. **Manager check-in cadence**: scheduled 1:1s and milestone reviews.
 7. **Retrospective template**: to fill out at 90 days for next-time improvement.
+8. **Time budget**: hours by person, with priced provider hours listed separately.
+
+For customer staff, replace the milestones with rollout checkpoints and the manager cadence with a check-in at each checkpoint.
 
 Deliver as chat output by default. Write files only if the user asks and a writable workspace exists; on an ephemeral or hosted filesystem, keep everything in the reply.
 
@@ -168,14 +188,18 @@ Deliver as chat output by default. Write files only if the user asks and a writa
 
 ## Release gate (required)
 
-Before you deliver, run the required gate. Full
+The full gate applies to written files. A plan delivered only in chat is not a written file. Full
 spec in [`release-gate.md`](_shared/release-gate.md).
+
+For written files:
 
 1. Apply `writing` to the prose. Use the bundled diagnostic tools to check saved writing. For
    a final artifact it emits a receipt the quality gate requires.
 2. Run review-deliverable before you call it final.
 
-Do not present the artifact as finished until both checks have passed.
+Do not present a written file as finished until both checks have passed.
+
+For a chat delivery, review the reply with `writing` before sending it. Check every name, date and figure against its source, and mark unconfirmed items as open questions. No receipt or quality record is required. If the user later asks for the plan as a file, run the full gate on that file.
 
 ## Shared standards
 

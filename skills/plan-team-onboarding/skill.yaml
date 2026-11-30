@@ -21,7 +21,8 @@ triggers:
   onboarding is slow and inconsistent. Also triggers when one person holds all the
   tribal knowledge and it needs capturing, when people keep leaving in their first
   90 days, or when many people join a project at once. Covers engineering, design,
-  product, marketing and operations roles. Do NOT use for performance management,
+  product, marketing, operations and administrator roles, and customer staff
+  learning a product the provider delivers. Do NOT use for performance management,
   technology-specific training, hiring, or commercial offering design.
 exclusions: []
 inputs:

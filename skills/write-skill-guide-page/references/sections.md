@@ -1,6 +1,6 @@
 # Guide page sections
 
-The sections keep these names and this order. In a page with three views, the first view holds sections 1 and 2, the second holds 3 to 6 and the third holds 7 to 9.
+The sections keep these names and this order, on one full page.
 
 Each entry gives the question a reader brings, where the content comes from and the part that fits each shape of content. A name in code font, such as `inputs`, is a field of the skill's guide record in `config/skill-guide.json`. "The run" is the chosen recorded run.
 
@@ -44,7 +44,7 @@ Each entry gives the question a reader brings, where the content comes from and 
 
 - Question: how did this go on real work?
 - Sources: the run, with its request, inputs and output.
-- Parts: a before and after comparison when the run changed one thing. A walkthrough when the output is a screen or diagram explained area by area. Excerpts of the output otherwise.
+- Parts: up to four headline figures. The before and the after drawn side by side when the run changed or proposed a change to something a person sees. A walkthrough when the output is a screen or diagram explained area by area. Excerpts of the output otherwise.
 - The heading names the event. The page states whether the run is real work or a sample.
 
 ## 8. Common mistakes

@@ -73,12 +73,16 @@ Read [the section definitions](references/sections.md) and write each included s
 - How it works marks each point where the skill stops for the reader. Using the skill says what the reader does at that point.
 - The case study's heading names what happened in the run.
 - Draw any architecture, schema, system design or sequence the skill relies on. A technical diagram is an expected part of a guide page.
+- Explain each term of the trade where it first appears, and spell out an abbreviation the request uses.
+- Before the case study shows any output, say in two sentences who and what it involves.
+- Show the result in the case study. Where the run changed something a person sees, or proposed to, draw the before and the after side by side from the words the run recorded. Add up to four headline figures from the run. Never invent the text of a screen.
+- Keep every diagram, table and tab label readable at phone width.
 
 ### 5. Build the page
 
 Build with the brand profile that `manage-brand-profile` resolves. Start from the profile's guide page recipe when it has one and use its components for each part. With the neutral profile, use plain tables, ordered lists, figures and disclosure elements.
 
-A page with six or more sections groups them into three views: what it is, how to use it and the example. A shorter page is one column. Save the content and the page under `guides/SKILL_ID/` in the checkout.
+The page is one full page. Every section sits in one column, in order, with a contents list beside it. Do not split the sections into tabs or views. Save the content and the page under `guides/SKILL_ID/` in the checkout.
 
 ### 6. Review and hand over
 

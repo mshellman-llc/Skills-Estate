@@ -306,8 +306,12 @@
       "note": "Preserve configured verbatim source fields during internal data scans."
     },
     "0.4.77": {
-      "content_sha256": "e124f3b86b0a4600c1f83e406d68494983f77b7e83fe4b05a19c8a8c0ce8e376",
-      "note": "Add write-skill-guide-page, a draft skill that writes one skill's guide page from its guide record and a recorded run."
+      "content_sha256": "ed1ddf2c43a13421b5a0f845ac0725b7f571e22886aabb2bb79f3159c26f9c8d",
+      "note": "plan-team-onboarding: customer staff variant, time budget owner, administrator overlay row and chat delivery gate (issues 204 to 207)"
+    },
+    "0.4.78": {
+      "content_sha256": "6a749ef95c98771c0866ec2baf23561497c5451e2888ab0762ef12b8d9fa81ec",
+      "note": "Add write-skill-guide-page, a draft skill that writes one skill's guide page, as one full page, from its guide record and a recorded run."
     }
   },
   "source_conflicts": [
