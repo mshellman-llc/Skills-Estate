@@ -101,6 +101,38 @@ expect("keeps the four layers in order",
 has("keeps the role overlay", r"engineering.{0,600}design.{0,600}product")
 has("warns about the unprotected buddy", r"buddy.{0,80}(time|drowning)")
 
+# --- proof-run fixes (issues 204 to 207) -----------------------------------------
+section = re.search(r"^## Customer staff variant\n(.*?)^## ", prose, re.M | re.S)
+expect("has the customer staff variant (204)", bool(section), True)
+variant = section.group(1) if section else ""
+expect("variant ties checkpoints to rollout events (204)",
+       bool(re.search(r"rollout.{0,200}go-live.{0,200}hypercare", variant, re.I | re.S)), True)
+expect("variant puts the buddy on the customer's side (204)",
+       bool(re.search(r"customer-side buddy", variant, re.I)), True)
+expect("variant limits access to a sign-in plus keys (204)",
+       bool(re.search(r"one sign-in plus any keys", variant, re.I)), True)
+has("description names customer staff (204)", r"(?m)^description:.{0,400}customer staff learning", in_prose=False)
+budget = re.search(r"^- Time budget:(.*?)^\n", prose, re.M | re.S)
+budget = budget.group(1) if budget else ""
+expect("time budget says whose time for each case (205)",
+       all(re.search(p, budget, re.I) for p in (r"internal hire", r"customer staff", r"client commitment")), True)
+expect("one-person provider records priced hours on its own line (205)",
+       bool(re.search(r"one-person provider.{0,200}prices training hours separately.{0,120}own line",
+                      budget, re.I | re.S)), True)
+has("overlay has an administrator row (206)", r"(?m)^\| Administrator \(records, legal or operations\) \|")
+has("overlay says how to derive a missing row (206)",
+    r"role with no row, derive one.{0,120}routine tasks.{0,160}evidence")
+gate = prose.split("## Release gate", 1)[-1]
+expect("release gate scopes the full gate to written files (207)",
+       bool(re.search(r"full gate applies to written files", gate, re.I)), True)
+expect("release gate states the chat delivery check (207)",
+       bool(re.search(r"for a chat delivery, review the reply with `writing`.{0,300}no receipt", gate, re.I | re.S)), True)
+checklist = (SKILL / "references" / "onboarding-checklist.md").read_text(encoding="utf-8")
+expect("checklist has the customer staff checklist (204)",
+       "## Customer staff checklist" in checklist, True)
+expect("checklist has administrator first tasks (206)",
+       "### Administrator (records, legal or operations)" in checklist, True)
+
 if fail:
     print("\nSELFTEST FAILED")
     for f in fail:

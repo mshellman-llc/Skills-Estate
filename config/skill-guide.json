@@ -1654,11 +1654,11 @@
     },
     "plan-team-onboarding": {
       "what": "Plan a role’s first 30, 60, and 90 days.",
-      "when": "A new starter or team transition needs a structured ramp.",
+      "when": "A new starter, team transition or customer staff rollout needs a structured ramp.",
       "inputs": "The role, success criteria, mentors, existing materials, access, and time budget.",
       "outputs": "A role-specific onboarding plan with learning, contribution, and feedback milestones.",
       "example": "Create a 30/60/90-day plan for this role using the team’s mentoring and access constraints.",
-      "reviewedEntrypointSha256": "0a289d5a65fc13097458b16b760eb1a6f4fca799bf3673bc8466d97fe3acfeea",
+      "reviewedEntrypointSha256": "b73d1f4928571601cee0296007b0184fe2c7c2dd2f132be301dacd641150b0ba",
       "expect": "It asks for the role, existing docs, who will mentor, the access needed and how much team time is available, then produces a pre-day-1 checklist, day-1 schedule, reading list, 30/60/90 milestones, buddy guide and retrospective template. It delivers in chat unless you ask for a file.",
       "overview": "It asks for the role, existing docs, who will mentor, the access needed and how much team time is available, then produces a pre-day-1 checklist, day-1 schedule, reading list, 30/60/90 milestones, buddy guide and retrospective template. It delivers in chat unless you ask for a file.",
       "value": "Make the first weeks in a role concrete: access, reading, mentoring, early contributions and feedback. It balances the new starter's learning with the time the existing team can actually provide.",

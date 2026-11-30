@@ -304,6 +304,10 @@
     "0.4.76": {
       "content_sha256": "30ed066722efc5f09ef17461cdfa11732c60e82f0008a41717c12794e6b7f9be",
       "note": "Preserve configured verbatim source fields during internal data scans."
+    },
+    "0.4.77": {
+      "content_sha256": "ed1ddf2c43a13421b5a0f845ac0725b7f571e22886aabb2bb79f3159c26f9c8d",
+      "note": "plan-team-onboarding: customer staff variant, time budget owner, administrator overlay row and chat delivery gate (issues 204 to 207)"
     }
   },
   "source_conflicts": [
