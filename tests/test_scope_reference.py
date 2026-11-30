@@ -118,7 +118,7 @@ class HoursOnlyTests(unittest.TestCase):
    if kind=='unestimated':self.assertIn('only an unpriced comparison',result.stderr)
  def test_rendered_prose_gate_reads_the_matrix_as_cells(self):
   p,out=self.build();self.assertEqual(p.returncode,0,p.stderr)
-  checker=self.pkg/'_runtime/writing-diagnostics/scripts/writing_check.py'
+  checker=ROOT/'tools/house-writing/scripts/writing_check.py'
   result=subprocess.run([sys.executable,str(checker),'--rendered','--json',str(out)],capture_output=True,text=True)
   self.assertEqual(result.returncode,0,result.stdout+result.stderr)
  @integration('browser')
