@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T15:10:28.098574+00:00",
+  "generatedAt": "2026-11-30T15:15:08.104480+00:00",
   "baseCommit": "222bb2d84ebb66951f5ff47a8b16056e030fa940",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
@@ -14227,14 +14227,14 @@
           },
           {
             "path": "skills/writing/scripts/hook.py",
-            "line": 86,
+            "line": 89,
             "text": "'include': ['/Volumes/BeastMode/*/artifacts/*', '/Volumes/BeastMode/Claude outputs/*',",
             "kind": "workflow-or-reference",
             "via": "writing"
           },
           {
             "path": "skills/writing/scripts/hook.py",
-            "line": 87,
+            "line": 90,
             "text": "'/Volumes/BeastMode/Portfolio Site/site/*'],",
             "kind": "workflow-or-reference",
             "via": "writing"
@@ -19687,13 +19687,13 @@
           },
           {
             "path": "skills/writing/scripts/hook.py",
-            "line": 86,
+            "line": 89,
             "text": "'include': ['/Volumes/BeastMode/*/artifacts/*', '/Volumes/BeastMode/Claude outputs/*',",
             "kind": "workflow-or-reference"
           },
           {
             "path": "skills/writing/scripts/hook.py",
-            "line": 87,
+            "line": 90,
             "text": "'/Volumes/BeastMode/Portfolio Site/site/*'],",
             "kind": "workflow-or-reference"
           },
@@ -19707,7 +19707,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 25,
-        "packageFingerprint": "7532e1bd2c613e16f7bdcdc013495ca59b6f4b32d877a79564795c3e984182eb",
+        "packageFingerprint": "4e3bf5a4d0a1fca9eaa820e2a8e43083ac4aae498a755fdacfb324a3379519a5",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -19878,15 +19878,15 @@
         },
         {
           "path": "scripts/hook.py",
-          "sha256": "64af7824c8aadf8fc212d87ddb93c4ee5617ea12678c2c03f3a3e3834158650c",
-          "bytes": 33962,
-          "gitBlob": "0c67f2c9c7ad634db25515e2bc7d4e6bae0e3352"
+          "sha256": "c8efcb6acc5f02cac9293df4a861e31f09573f91ede91135d1e2b77bef61540b",
+          "bytes": 35465,
+          "gitBlob": "586b61b72448c9877c0f24e3205442d6a99c100f"
         },
         {
           "path": "scripts/hook_selftest.py",
-          "sha256": "ac3ab86ce4b68480aa1dec9a8cf6deb4ca04a35afc6ec82c10940ad2278b69e6",
-          "bytes": 31541,
-          "gitBlob": "44a5d84f26ed1e05f5883fe67ccf44a49fa3223c"
+          "sha256": "57c6f8a6cbaeb71dc9b95b45c78d6d639d2098cb749a0e68b9b1cc8431bc7ee7",
+          "bytes": 33029,
+          "gitBlob": "9dfaa6406014a70f60d45cf20916d618ace849b6"
         },
         {
           "path": "scripts/install_local.py",

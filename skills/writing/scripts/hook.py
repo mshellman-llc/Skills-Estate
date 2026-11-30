@@ -43,6 +43,9 @@ URLs. At those destinations, publish calls with asset=true and a JSON object or
 array use the scanner and an in-line review. External audience, public or shared
 visibility, and an external file review policy keep the full-review requirement.
 Other destinations and non-JSON publications keep their existing checks.
+"internal_data_quotes" maps each configured URL to quoted string field paths,
+such as rows.*.text. These strings are omitted only from the temporary scan
+copy; the uploaded bytes stay unchanged. Labels and other authored fields are scanned.
 
 Each gate.json setting is checked when it loads. A value of the wrong type or
 shape (publish_tools as a string, a number, a list holding non-strings, null or
@@ -90,6 +93,7 @@ DEFAULT_GATE = {
     'max_blocks_per_file': 2,
     'external': [],
     'internal_data_urls': [],
+    'internal_data_quotes': {},
     'publish_tools': ['Artifact', 'mcp__*publish*', 'mcp__*Publish*'],
     'publish_requires': 'full',
 }
@@ -104,6 +108,10 @@ def _strings(value, empty_ok=True):
 # gate.json settings: (test, what a valid value is). A value that fails its test is replaced by the default.
 GATE_SETTINGS = {
     'internal_data_urls': (_strings, 'exact owner-internal data artifact URLs'),
+    'internal_data_quotes': (lambda v: isinstance(v, dict) and all(
+        isinstance(url, str) and url and _strings(paths) and all(
+            all(part for part in path.split('.')) for path in paths) for url, paths in v.items()),
+        'an object mapping exact artifact URLs to quoted string field paths'),
     'external': (_strings, 'explicit external-copy path patterns'),
     'include': (_strings, 'a list of fnmatch patterns (strings)'),
     'exclude': (_strings, 'a list of fnmatch patterns (strings)'),
@@ -566,6 +574,24 @@ def internal_data_asset(event, cfg, payload):
     return isinstance(value, (dict, list))
 
 
+def internal_scan_bytes(event, cfg, payload):
+    """Remove explicitly configured verbatim source strings from the scan copy only."""
+    paths = cfg['internal_data_quotes'].get(event['tool_input'].get('url'), [])
+    quoted = [tuple(path.split('.')) for path in paths]
+
+    def walk(value, path=()):
+        if isinstance(value, str) and any(len(pattern) == len(path) and all(
+                part == '*' or part == key for part, key in zip(pattern, path)) for pattern in quoted):
+            return ''
+        if isinstance(value, dict):
+            return {key: walk(item, path + (key,)) for key, item in value.items()}
+        if isinstance(value, list):
+            return [walk(item, path + (str(index),)) for index, item in enumerate(value)]
+        return value
+
+    return json.dumps(walk(json.loads(payload)), ensure_ascii=False).encode('utf-8')
+
+
 def on_pre_tool(event, args, state):
     """The denial reason for a publish call, or None when it may go out. main() denies on any exception."""
     cfg = gate_config()
@@ -596,7 +622,7 @@ def on_pre_tool(event, args, state):
             suffix = '.json' if internal_data else (Path(where).suffix or '.html')
             with tempfile.TemporaryDirectory() as tmp:
                 piece = Path(tmp) / f'publish{suffix}'
-                piece.write_bytes(data)
+                piece.write_bytes(internal_scan_bytes(event, cfg, data) if internal_data else data)
                 status, findings = scan_file(piece, args.register, receipt_dir=tmp)
         except (OSError, ValueError) as exc:
             note_hits(args.tool, 'publish-unresolved', name, [{'rule': 'publish-unresolved', 'text': where}])

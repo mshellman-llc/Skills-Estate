@@ -300,6 +300,10 @@
     "0.4.75": {
       "content_sha256": "9ae45cbf67664ebf2ba926ec0415a357a5b7335e06715d3e739c0b834ab8c68d",
       "note": "Allow reads and scanned JSON asset refreshes for configured internal artifacts."
+    },
+    "0.4.76": {
+      "content_sha256": "30ed066722efc5f09ef17461cdfa11732c60e82f0008a41717c12794e6b7f9be",
+      "note": "Preserve configured verbatim source fields during internal data scans."
     }
   },
   "source_conflicts": [

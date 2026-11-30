@@ -188,6 +188,31 @@ class HookTest(unittest.TestCase):
         self.assertEqual(cfg['internal_data_urls'], [])
         self.assertTrue(notes)
 
+    def test_copied_data_strings_are_exempt_and_uploaded_bytes_stay_unchanged(self):
+        url = 'https://example.test/private'
+        cfg_path = self.home / 'gate.json'
+        cfg_path.write_text(json.dumps({'internal_data_urls': [url],
+                                      'internal_data_quotes': {url: ['rows.*.text']}}))
+        path = self.work / 'data.json'
+        data = {'rows': [{'text': BAD}], 'meta': [{'label': 'Updated', 'value': 'Nov 30'}]}
+        path.write_text(json.dumps(data))
+        original = path.read_bytes()
+        event = {'hook_event_name': 'PreToolUse', 'tool_name': 'Artifact',
+                 'tool_input': {'action': 'publish', 'asset': True, 'url': url, 'file_path': str(path)}}
+        self.assertIsNone(self.run_hook(event))
+        self.assertEqual(path.read_bytes(), original)
+        data['meta'][0]['value'] = BAD
+        path.write_text(json.dumps(data))
+        self.assertIn('delve', self.run_hook(event)['hookSpecificOutput']['permissionDecisionReason'])
+
+    def test_internal_data_quotes_rejects_malformed_configuration(self):
+        for value in ([], {'url': 'rows.*.text'}, {'url': ['rows..text']}, {'url': [None]}):
+            with mock.patch.object(hook, 'GATE_CONFIG', self.home / 'gate.json'):
+                hook.GATE_CONFIG.write_text(json.dumps({'internal_data_quotes': value}))
+                cfg, notes = hook.load_gate()
+            self.assertEqual(cfg['internal_data_quotes'], {})
+            self.assertTrue(notes)
+
     def test_publish_is_denied_until_the_exact_bytes_have_a_full_review(self):
         page = self.work / 'page.html'
         page.write_text('<p>' + CLEAN + '</p>')
