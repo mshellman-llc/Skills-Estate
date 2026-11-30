@@ -11,14 +11,13 @@ with no register too.
 Events:
 
     SessionStart       adds the habits that reached the owner most often in the last 14 days
-    UserPromptSubmit   carries findings a reply was allowed through with, and asks for a logged
-                       correction when the owner corrects wording
+    UserPromptSubmit   asks for a logged correction when the owner corrects wording
     PreToolUse         holds a publish call (an artifact or a page going out) until the exact
                        bytes it publishes have a passing full review
     PostToolUse        scans each prose file a tool wrote, records deliverables for the gate and
                        logs which session wrote each file to writers.jsonl
-    Stop               scans every nonempty reply and allows at most two correction attempts per reply; holds
-                       the session while a deliverable it changed has no passing full review
+    Stop               scans every nonempty reply and logs its hits without holding it; holds the session
+                       while a deliverable it changed has no passing full review
 
 The scan is check.py on the rules folder (--rules-dir, then WRITING_HOME, then
 ~/.agents/writing/home). A scan that cannot run never blocks. Hits go to
@@ -344,23 +343,9 @@ def on_stop(event, args, state):
         return True
     message = event.get('last_assistant_message') or ''
     if WORD.search(message):
+        # Hub decision 446: a reply is never held for a rewrite. Its hits are logged as the measure.
         status, findings = scan_text(message, None)   # a reply is a report to the owner, not her voice
         note_hits(tool, 'reply', 'chat', findings)
-        if status == 'fail' and findings:
-            state['reply_blocks'] = state.get('reply_blocks', 0) + 1
-            if state['reply_blocks'] > 2:
-                state['carry'] = findings
-                emit({'systemMessage': 'The two in-line correction attempts are used. Keep remaining findings open; '
-                      'do not launch a reviewer or keep retrying.\n' + describe(findings)})
-                return
-            reason = ('Your reply breaks the owner\'s writing rules. Rewrite these sentences, then give '
-                      'the whole reply again without mentioning this check:\n' + describe(findings))
-            try:
-                notes = untold(state)
-            except Exception:
-                notes = SCAN_NOTES
-            emit({'decision': 'block', 'reason': reason + ('\n\n' + settings_text(notes) if notes else '')})
-            return True
     cfg = gate_config()
     pending, blocked = [], state.setdefault('gate_blocks', {})
     for p in state.get('deliverables', []):
@@ -380,9 +365,7 @@ def on_stop(event, args, state):
     if pending:
         reasons.append('These deliverables changed without a passing full writing review of their current bytes:\n'
                        + '\n'.join(f'- {p}' for p in pending)
-                       + '\nUse one independent reviewer for all passes, with at most two review rounds. '
-                         'Continue with that same reviewer and retain accepted verdicts. Internal work stays '
-                         'in this session. After the limit, report remaining errors and stop; do not start more reviewers.')
+                       + '\nReview them under the owner\'s review rule for copy leaving her hands.')
     notes = untold(state)
     if reasons:
         emit({'decision': 'block', 'reason': '\n\n'.join(reasons + ([settings_text(notes)] if notes else []))})
@@ -516,12 +499,6 @@ def may_publish(event):
         return is_publish_tool(event, gate_config())
     except Exception:
         return False   # the built-in list already said no
-
-
-REVIEW_POLICY = ('Keep internal work, chat and drafts in the main session, with an in-line writing review. '
-                 'Only copy leaving the owner gets one independent reviewer for all passes. No reviewer groups, '
-                 'cross-model requirement or nested agents. Use at most two rounds with that same reviewer; '
-                 'retain accepted verdicts. After the limit, report remaining errors and stop.')
 
 
 def delegation_request(event):
@@ -662,11 +639,7 @@ def on_pre_tool(event, args, state):
 
 
 def on_prompt(event, args, state):
-    state['reply_blocks'] = 0
-    notes = [REVIEW_POLICY]
-    carry = state.pop('carry', None)
-    if carry:
-        notes.append('Your last reply went out with these rule breaks; keep them out of this one:\n' + describe(carry))
+    notes = []   # the review rule lives in the owner's preferences file, not in each prompt (Hub decision 446)
     if CORRECTION.search(event.get('prompt') or ''):
         notes.append('The owner may be correcting wording. Fix every instance in the piece. Then add a row to '
                      'corrections.md in the rules folder: the date, the words before and after, the channel and '
@@ -696,7 +669,7 @@ def recurring(days=14, top=3):
 
 def on_session_start(event, args, state):
     top = recurring()
-    parts = [REVIEW_POLICY]
+    parts = []
     if top:
         parts.append('Writing habits that reached the owner most often in the last 14 days. Keep them out: '
                      + '; '.join(f'{rule} ({n} times)' for rule, n in top) + '.')
