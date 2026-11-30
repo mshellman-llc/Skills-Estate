@@ -1,6 +1,6 @@
 # Skill reuse review
 
-93 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
+94 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
 
 Audience describes the intended user. It does not certify execution in every environment. This review combines workflow classification with an automated scan of UTF-8 source files, supporting resources, declared runtime dependencies, and shared policies. Binary assets and private sources outside this repository were not inspected.
 
@@ -102,6 +102,7 @@ Functional workflows accept explicit task context. Private originals remain outs
 | `write-business-case` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `write-feature-spec` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `write-portfolio-case-study` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `write-skill-guide-page` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `write-statement-of-work` | General use | Requires a confirmed quote model, the project’s approved contract profile, and the document runtime. | No local path or configured private term detected in workflow text. |
 | `writing` | General use | Supply the task inputs and its supported runtime. | [skills/writing/scripts/gate_watch.py:130](../skills/writing/scripts/gate_watch.py#L130); [skills/writing/scripts/gate_watch.py:56](../skills/writing/scripts/gate_watch.py#L56); [skills/writing/scripts/gate_watch.py:58](../skills/writing/scripts/gate_watch.py#L58); [skills/writing/scripts/hook.py:89](../skills/writing/scripts/hook.py#L89); [skills/writing/scripts/hook.py:90](../skills/writing/scripts/hook.py#L90); [skills/writing/scripts/writing_system.py:477](../skills/writing/scripts/writing_system.py#L477) |
 | `writing-diagnostics` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |

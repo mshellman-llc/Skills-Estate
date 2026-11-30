@@ -304,6 +304,10 @@
     "0.4.76": {
       "content_sha256": "30ed066722efc5f09ef17461cdfa11732c60e82f0008a41717c12794e6b7f9be",
       "note": "Preserve configured verbatim source fields during internal data scans."
+    },
+    "0.4.77": {
+      "content_sha256": "e124f3b86b0a4600c1f83e406d68494983f77b7e83fe4b05a19c8a8c0ce8e376",
+      "note": "Add write-skill-guide-page, a draft skill that writes one skill's guide page from its guide record and a recorded run."
     }
   },
   "source_conflicts": [

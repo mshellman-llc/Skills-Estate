@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "name": "write-skill-guide-page",
+  "display_name": "Write skill guide page",
+  "summary": "Write the public guide page for one skill from its reviewed guide record and a recorded run: what it does, how it works, setup, inputs, the request to type, what comes back, a case study, common mistakes and related skills. Sends a nine-line section plan first and builds the page in the selected brand profile. Use when a skill needs its guide page or the page needs a refresh after the skill changed. Not for changing a guide record or recording a showcase run (maintain-skills-estate), articles and case studies for publication (publish-content) or a site covering a group of skills (build-interactive-explorer). Does not publish or share anything.",
+  "status": "draft",
+  "version": "0.1.0",
+  "owner": "Estate",
+  "category": "writing",
+  "tier": "situational",
+  "runtimes": [
+    "claude-code",
+    "codex"
+  ],
+  "triggers": [
+    "Write the public guide page for one skill from its reviewed guide record and a recorded run: what it does, how it works, setup, inputs, the request to type, what comes back, a case study, common mistakes and related skills. Sends a nine-line section plan first and builds the page in the selected brand profile. Use when a skill needs its guide page or the page needs a refresh after the skill changed. Not for changing a guide record or recording a showcase run (maintain-skills-estate), articles and case studies for publication (publish-content) or a site covering a group of skills (build-interactive-explorer). Does not publish or share anything."
+  ],
+  "exclusions": [],
+  "inputs": [
+    {
+      "name": "skill",
+      "required": true,
+      "description": "The identifier of the skill the page is for, and the checkout that holds it."
+    },
+    {
+      "name": "recorded_run",
+      "required": false,
+      "description": "A real run to use for the case study; a recorded showcase run is used when absent."
+    },
+    {
+      "name": "install_link",
+      "required": false,
+      "description": "Where readers can get the skill; the line is left out when absent."
+    },
+    {
+      "name": "brand_profile",
+      "required": false,
+      "description": "A named or project brand profile; the neutral profile when absent."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "section_plan",
+      "format": "text",
+      "audience": "owner",
+      "durable": false,
+      "hub_target": null
+    },
+    {
+      "name": "guide_page",
+      "format": "html",
+      "audience": "public-after-owner-approval",
+      "durable": true,
+      "hub_target": null
+    }
+  ],
+  "connectors": {
+    "required": [],
+    "optional": []
+  },
+  "depends_on": [],
+  "calls": [],
+  "knowledge_hub": {
+    "requirement": "not-applicable",
+    "reads": [],
+    "writes": []
+  },
+  "evidence": {
+    "required": false,
+    "control": null
+  },
+  "quality": {
+    "required": false,
+    "control": null
+  }
+}

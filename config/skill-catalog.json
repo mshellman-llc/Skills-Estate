@@ -373,6 +373,11 @@
       "source": "manage-color-system",
       "pack": "core",
       "modes": {}
+    },
+    "write-skill-guide-page": {
+      "source": "write-skill-guide-page",
+      "pack": "core",
+      "modes": {}
     }
   },
   "internal": [
