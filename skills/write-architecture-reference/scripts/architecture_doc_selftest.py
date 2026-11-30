@@ -123,7 +123,7 @@ else:
 print()
 GATES = {
     "brand-renderer": "scripts/brand_check.py",
-    "writing-diagnostics": "scripts/prose_check.py",
+    "writing": "scripts/check.py",
 }
 for skill_name, rel in GATES.items():
     cited = skill_name in text

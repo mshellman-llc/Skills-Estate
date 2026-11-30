@@ -7,7 +7,7 @@ description: 'Authors, gates, and builds the DDOC, the client-facing Deal Decisi
 # Build deal decision deck
 
 > **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`deck.md`](../writing-diagnostics/references/registers/deck.md). Read both before drafting.**
+> [`deck.md`](../writing/references/registers/deck.md). Read both before drafting.**
 
 The DDOC is the Deal Decision deck: a client-facing PPTX that runs immediately before the proposal. Its job is getting the client on record accepting a boundary before the provider contracts to it.
 
@@ -50,13 +50,13 @@ This catches structural problems (missing slides, option count, evidence classes
 
 ## Phase 2: diagnostic scan
 
-Run the prose gate over the manifest's authored text. `writing` owns this review. Its bundled internal `writing-diagnostics` runtime provides `prose_check.py`; resolve that runtime and run its script:
+Run the prose gate over the manifest's authored text. `writing` owns this review. Its bundled runtime provides `check.py`; resolve that runtime and run its script:
 
 ```bash
-python3 ../writing-diagnostics/scripts/prose_check.py extracted.txt --config ../writing-diagnostics/house.json
+python3 ../writing/scripts/check.py --file extracted.txt --json
 ```
 
-Exit code 0 is a pass, 1 is a fail. Report the counts the scanner prints, never an adjective. "Clean" is not a finding; "0 fail, 2 warn" is.
+Report the status and finding count the check prints, never an adjective. "Clean" is not a finding; "0 fail, 2 warn" is.
 
 Then run a figure tie-out against the quote. A figure mismatch and a section symbol are blockers; clear them before Phase 4.
 
@@ -140,7 +140,7 @@ The **gate** needs Node only. `build_ddoc.js --check` runs with no third-party p
 
 The **renderer** needs `pptxgenjs` (`npm install pptxgenjs`). Where the npm registry is unreachable (for example an install that returns 403), the renderer cannot run and `--check` is the only usable path; build the PPTX in an environment with registry access.
 
-The diagnostic commands (`prose_check.py`, `house.json`) remain in the bundled internal `writing-diagnostics` runtime. Use Writing Integrity for review; do not install a separate Prose Pass skill.
+The writing check is `check.py` in the bundled `writing` runtime. `writing-diagnostics` and Prose Pass are retired; do not install them.
 
 PPTX validation for the visual gate reads the file itself. Use `extract_slide_text.py --layout` and the host's presentation skill for structural validation (for example, the Claude `pptx` skill or the Codex `presentations` skill), and skip any thumbnail or rasterize step those skills offer. The layout check estimates text fit from font size and frame geometry; record a likely overflow as a finding to fix or dispose. Do not claim the visual gate passed without naming the checks that ran.
 

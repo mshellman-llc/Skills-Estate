@@ -6,7 +6,7 @@ description: 'Render a defined offering into a two-page internal sales brief and
 # Render offering brief
 
 > **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`readout-brief.md`](../writing-diagnostics/references/registers/readout-brief.md). Read both before drafting.**
+> [`readout-brief.md`](../writing/references/registers/readout-brief.md). Read both before drafting.**
 
 Turns one playbook into two branded PDFs, using the same visual system every time:
 

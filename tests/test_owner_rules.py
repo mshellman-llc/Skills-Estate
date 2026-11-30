@@ -11,11 +11,10 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / 'skills/writing-diagnostics/scripts'
+SCRIPTS = ROOT / 'tools/house-writing/scripts'
 BRAND_CHECK = ROOT / 'skills/brand-renderer/scripts/brand_check.py'
 sys.path.insert(0, str(SCRIPTS))
 from prose_check import check  # noqa: E402
-from prose_receipt import validate_receipt  # noqa: E402
 from record_ids import RULE as RECORD_ID_RULE  # noqa: E402
 from writing_check import authored_text  # noqa: E402
 
@@ -72,34 +71,6 @@ class WritingCheckerOwnerRules(unittest.TestCase):
         self.assertIn('house-banned-term', {f.rule for f in check(
             'The team said "we leverage the pickup data" in the review.',
             {**__import__('prose_check').DEFAULT_CONFIG, 'banned_terms': ['leverage']})[0]})
-
-    def emit(self, path, *extra):
-        receipt = self.base / (path.stem + '-receipt.json')
-        command = [sys.executable, str(SCRIPTS / 'prose_receipt.py'), 'emit', str(path), '--out', str(receipt),
-                   '--no-change-justification', 'The repeated wording names one thing with one term.', *extra]
-        return subprocess.run(command, capture_output=True, text=True), receipt
-
-    def test_repeated_phrase_and_all_caps_accept_a_recorded_reason(self):
-        # Issue 129: a heading restated once in a sentence keeps one term for one thing.
-        page = self.write('decisions.md', '# Decisions and the measure for each\n\n'
-                          'This page lists the decisions and the measure for each one we agreed.\n')
-        self.assertIn(REPEAT, rules_of(page))
-        refused, _ = self.emit(page)
-        self.assertEqual(refused.returncode, 1, refused.stdout)
-        accepted, receipt = self.emit(page, '--retain-candidate', REPEAT + '=The heading names the table it introduces.',
-                                      '--retention-source', 'Synthetic bakery plan, decisions section.')
-        self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
-        data = json.loads(receipt.read_text())
-        self.assertEqual(validate_receipt(data), [])
-        data['candidate_reviews'][0]['rule'] = 'C2-antithesis'
-        self.assertTrue(validate_receipt(data))
-
-        sign = self.write('sign.md', 'The shop door shows the sign:\n\nOPEN DAILY FROM NINE\n')
-        self.assertIn(CAPS, rules_of(sign))
-        accepted, _ = self.emit(sign, '--retain-candidate', CAPS + '=The sign text is the shop\'s required wording.',
-                                '--retention-source', 'Synthetic shop signage brief.')
-        self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
-
 
 def brand_check(path):
     # Run outside the checkout so the packaged neutral profile applies.

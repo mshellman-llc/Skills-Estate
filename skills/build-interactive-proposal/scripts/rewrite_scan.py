@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rewrite_scan.py - deterministic AI-tell scanner for writing-diagnostics.
+"""rewrite_scan.py - deterministic AI-tell scanner and figure tie-out for proposal pages.
 
 This file is the SINGLE AUTHORITATIVE HOME for all word and phrase lists
 in the house writing system. Lexical tells decay once publicized (the "delve"

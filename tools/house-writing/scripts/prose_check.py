@@ -4,8 +4,8 @@
 Word-level style filters catch banned vocabulary and characters. This catches
 banned *shapes*, and the density of shapes that are individually legal.
 
-Rules are specified in ../references/construction-rules.md. House-specific
-budgets and vocabulary go in a JSON config; see ../references/house-overlay.md.
+Rules are specified in ../construction-rules.md. House-specific
+budgets and vocabulary go in a JSON config, ../house.json.
 
 Usage:
     python3 prose_check.py FILE [FILE ...]

@@ -121,18 +121,15 @@ with tempfile.TemporaryDirectory() as tmp:
         fail.append(f"transitive shared files not vendored: {sorted(payload_names)}")
 
     # Runtime deps: brand-renderer is the cross-surface entry point, so it has to
-    # carry the voice engine and the release validator it calls. Cloud mounts do
+    # carry the release validator it calls. Cloud mounts do
     # not promise sibling skill paths. Metadata is omitted so a nested copy cannot
     # be routed as a second skill.
-    prose = mkskill(src, "writing-diagnostics", with_scripts=True)
-    (prose / "house.json").write_text("{}\n")
     qgate = mkskill(src, "review-deliverable", with_scripts=True)
     (qgate / "skill.yaml").write_text("name: review-deliverable\n")
     renderer = mkskill(src, "brand-renderer", with_scripts=True)
     runtime = bb.runtime_payload(renderer, src)
     runtime_names = {str(rel) for _, rel in runtime}
-    for want in ("_runtime/writing-diagnostics/scripts/run.py",
-                 "_runtime/review-deliverable/scripts/run.py"):
+    for want in ("_runtime/review-deliverable/scripts/run.py",):
         print(f"  brand-renderer carries {want} = {want in runtime_names}")
         if want not in runtime_names:
             fail.append(f"runtime not vendored: {want} in {sorted(runtime_names)}")
@@ -153,13 +150,13 @@ with tempfile.TemporaryDirectory() as tmp:
     # targets the same path as the governed dependency. A zip takes both names and
     # most readers surface the first, so the stale copy used to shadow the fresh
     # one. One entry per path now, and the governed dependency wins.
-    stale = renderer / "_runtime" / "writing-diagnostics" / "scripts"
+    stale = renderer / "_runtime" / "review-deliverable" / "scripts"
     stale.mkdir(parents=True)
     (stale / "run.py").write_text("print('stale 2026-01 copy')\n")
-    (stale.parent / "SKILL.md").write_text("# writing-diagnostics\n")
+    (stale.parent / "SKILL.md").write_text("# review-deliverable\n")
     (stale.parent / "icon.png").write_bytes(b"png")
     mapped = bb.archive_map(renderer, src)
-    collided = "_runtime/writing-diagnostics/scripts/run.py"
+    collided = "_runtime/review-deliverable/scripts/run.py"
     resolved = mapped[collided].read_text()
     print(f"  colliding path resolves to the governed copy = "
           f"{'stale' not in resolved}")

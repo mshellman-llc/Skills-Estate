@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Resolve brand assets, writing diagnostics and the release validator.
+"""Resolve brand assets, the writing check and the release validator.
 
 brand-renderer is the entry point for every branded surface, so it is the skill
-that has to prove the runtime before anything is drafted. It resolves writing-diagnostics
-for diagnostics under Writing Integrity and review-deliverable for the release decision. The direction is one way:
+that has to prove the runtime before anything is drafted. It resolves the writing skill's
+check.py for prose and review-deliverable for the release decision. The direction is one way:
 neither of those resolves brand-renderer, which is what keeps a bundle from
 carrying a second copy of the skill that carried it.
 """
@@ -34,9 +34,9 @@ def first_file(candidates: list[Path]) -> Path | None:
 def resolve() -> dict:
     asset_resolver = first_file([ROOT / "scripts" / "resolve_assets.py"])
     prose_root_candidates = [
-        ROOT / "_runtime" / "writing-diagnostics",
-        ROOT.parent / "writing-diagnostics",
-        ROOT.parent / "_runtime" / "writing-diagnostics",
+        ROOT / "_runtime" / "writing",
+        ROOT.parent / "writing",
+        ROOT.parent / "_runtime" / "writing",
     ]
     quality_root_candidates = [
         ROOT / "_runtime" / "review-deliverable",
@@ -50,10 +50,10 @@ def resolve() -> dict:
             if not path.is_absolute():
                 raise ValueError(key + " must name an explicitly selected absolute runtime directory")
             candidates[:] = [path]
-    prose_check = first_file([p / "scripts" / "writing_check.py"
+    # check.py both scans the prose and, with --verify-receipt, rechecks the record it wrote.
+    prose_check = first_file([p / "scripts" / "check.py"
                               for p in prose_root_candidates])
-    prose_receipt = first_file([p / "scripts" / "prose_receipt.py"
-                                for p in prose_root_candidates])
+    prose_receipt = prose_check
     quality_gate = first_file([p / "scripts" / "quality_gate.py"
                                for p in quality_root_candidates])
     brand_check = first_file([ROOT / "scripts" / "brand_check.py"])

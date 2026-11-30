@@ -4,28 +4,28 @@
   "protected": [
     {
       "kind": "identifier",
-      "reason": "Path to the bundled prose checker.",
-      "text": "`../writing-diagnostics/scripts/prose_check.py`"
+      "reason": "Path to the bundled writing check.",
+      "text": "`../writing/scripts/check.py`"
     },
     {
       "kind": "identifier",
-      "reason": "Path and flag of the bundled figure tie-out scanner.",
-      "text": "`../writing-diagnostics/scripts/rewrite_scan.py --tie-out`"
+      "reason": "Path and flag of the figure tie-out scanner.",
+      "text": "`scripts/rewrite_scan.py --tie-out`"
     },
     {
       "kind": "syntax",
       "reason": "The proposal-mode figure tie-out command.",
-      "text": "python3 ../writing-diagnostics/scripts/rewrite_scan.py --tie-out quote_export.json page.html"
+      "text": "python3 scripts/rewrite_scan.py --tie-out quote_export.json page.html"
     },
     {
       "kind": "syntax",
       "reason": "The prose gate command.",
-      "text": "python3 ../writing-diagnostics/scripts/writing_check.py --rendered page.html --config ../writing-diagnostics/house.json"
+      "text": "python3 ../writing/scripts/check.py --file page.html --json --receipt-dir receipts"
     },
     {
       "kind": "syntax",
       "reason": "The rewrite scan command.",
-      "text": "python3 ../writing-diagnostics/scripts/rewrite_scan.py page.html --quiet"
+      "text": "python3 scripts/rewrite_scan.py page.html --quiet"
     },
     {
       "kind": "syntax",

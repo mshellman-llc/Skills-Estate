@@ -385,7 +385,6 @@
     "apply-author-style",
     "verify-salesforce-org",
     "author-style-runtime",
-    "writing-diagnostics",
     "capture-salesforce-screens",
     "ingest-transcript",
     "review-site-runtime"

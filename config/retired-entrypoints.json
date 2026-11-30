@@ -1,11 +1,6 @@
 {
   "format": 1,
   "entries": {
-    "writing-diagnostics": {
-      "successor": "writing",
-      "retained_runtime": "writing-diagnostics",
-      "reason": "Standalone writing selection is retired. The writing skill retains the diagnostic scripts, format registers, figure checks and receipt compatibility as an internal runtime."
-    },
     "author-estate-skill": {
       "successor": "maintain-skills-estate",
       "retained_runtime": "author-estate-skill",

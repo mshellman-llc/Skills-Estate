@@ -22,7 +22,8 @@ class UniversalWritingTests(unittest.TestCase):
         self.base = Path(self.tmp.name)
         self.package = self.base / 'isolated/verify-salesforce-org'
         assemble(ROOT, 'verify-salesforce-org', self.package, [])
-        self.checker = self.package / '_runtime/writing-diagnostics/scripts/writing_check.py'
+        # The house checker is repository tooling for the estate's own Markdown; packages carry check.py.
+        self.checker = ROOT / 'tools/house-writing/scripts/writing_check.py'
         self.count = 0
 
     def scan(self, filename, body, expected):
@@ -44,11 +45,13 @@ class UniversalWritingTests(unittest.TestCase):
         for entry in entries:
             name = entry.parent.name
             deps = runtime_closure(ROOT, name)
-            for required in ('writing', 'writing-diagnostics'):
-                self.assertIn(required, [name, *deps], name)
+            self.assertIn('writing', [name, *deps], name)
+            self.assertNotIn('writing-diagnostics', deps, name)
             self.assertNotIn('<!-- ESTATE-WRITING:BEGIN -->', entry.read_text(), name)
         self.assertTrue((self.package / 'references/estate/writing.md').is_file())
         self.assertTrue((self.package / '_runtime/writing/WORKFLOW.md').is_file())
+        self.assertTrue((self.package / '_runtime/writing/scripts/check.py').is_file())
+        self.assertFalse((self.package / '_runtime/writing-diagnostics').exists())
         self.assertEqual(len(list(self.package.rglob('SKILL.md'))), 1)
         standards = 'Apply the [shared workflow](references/estate/workflow.md)'
         self.assertEqual((self.package/'SKILL.md').read_text().count(standards), 1)
@@ -78,9 +81,7 @@ class UniversalWritingTests(unittest.TestCase):
         path = self.base / 'internal.json'
         path.write_text(json.dumps({'note': '> '+BAD}))
         scripts = self.checker.parent
-        for command in ([str(scripts/'prose_check.py'), str(path)],
-                        [str(scripts/'scan.py'), 'audit', str(path)],
-                        [str(scripts/'scan.py'), '--input', str(path)]):
+        for command in ([str(scripts/'prose_check.py'), str(path)],):
             result = subprocess.run([sys.executable, *command], capture_output=True, text=True)
             print(result.stdout, result.stderr)
             self.assertEqual(result.returncode, 1)
@@ -97,17 +98,6 @@ class UniversalWritingTests(unittest.TestCase):
                                     capture_output=True, text=True)
             print(result.stdout, result.stderr)
             self.assertNotEqual(result.returncode, 0)
-
-    def test_receipt_cannot_excuse_internal_or_quoted_prose(self):
-        path = self.base / 'internal.md'
-        path.write_text('> '+BAD)
-        result = subprocess.run([sys.executable, str(self.checker.parent/'prose_receipt.py'),
-            'emit', str(path), '--out', str(self.base/'receipt.json'),
-            '--no-change-justification', 'Internal AI instructions; quoted text does not need review.'],
-            capture_output=True, text=True)
-        print(result.stdout, result.stderr)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn('hollow-justification', result.stdout)
 
     def test_css_syntax_is_separate_from_authored_css_text(self):
         syntax = '.x{border:1px solid var(--border);font-family:Arial,sans-serif;}' * 8

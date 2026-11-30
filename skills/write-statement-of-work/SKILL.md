@@ -7,7 +7,7 @@ description: 'Generate Statements of Work (.docx) from a confirmed quote JSON an
 # Write statement of work
 
 > **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`sow-proposal.md`](../writing-diagnostics/references/registers/sow-proposal.md). Read both before drafting.**
+> [`sow-proposal.md`](../writing/references/registers/sow-proposal.md). Read both before drafting.**
 
 Draft or generate the requested editable statement of work from the current quote,
 confirmed scope baseline, contracting entities, approved template and applicable
