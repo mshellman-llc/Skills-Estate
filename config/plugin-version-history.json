@@ -310,8 +310,8 @@
       "note": "plan-team-onboarding: customer staff variant, time budget owner, administrator overlay row and chat delivery gate (issues 204 to 207)"
     },
     "0.4.78": {
-      "content_sha256": "6a749ef95c98771c0866ec2baf23561497c5451e2888ab0762ef12b8d9fa81ec",
-      "note": "Add write-skill-guide-page, a draft skill that writes one skill's guide page, as one full page, from its guide record and a recorded run."
+      "content_sha256": "a3156d53cba94dfb4db9372cca00be26c126a6095a8dd6ff474bc93f021d0906",
+      "note": "Add write-skill-guide-page, a draft skill that writes one skill's guide page as one full page that shows the real deliverable running live."
     }
   },
   "source_conflicts": [

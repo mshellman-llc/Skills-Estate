@@ -38,13 +38,13 @@ Each entry gives the question a reader brings, where the content comes from and 
 
 - Question: what will I have at the end?
 - Sources: `outputs` and the run's Output section.
-- Parts: a figure of one deliverable. Numbered pins when the parts of one deliverable need explaining. A carousel for three to seven deliverables read one at a time.
+- Parts: the real deliverable, running live, with no picture standing in for it. Numbered pins when the parts of one deliverable need explaining. A carousel for three to seven deliverables read one at a time.
 
 ## 7. The case study
 
 - Question: how did this go on real work?
 - Sources: the run, with its request, inputs and output.
-- Parts: up to four headline figures. The before and the after drawn side by side when the run changed or proposed a change to something a person sees. A walkthrough when the output is a screen or diagram explained area by area. Excerpts of the output otherwise.
+- Parts: up to four headline figures. The deliverable itself, running live as the run produced it, with the real before beside it when one exists. A screenshot is never used. A walkthrough when the output is a screen or diagram explained area by area. Excerpts of the output otherwise. A redrawn stand-in is never used.
 - The heading names the event. The page states whether the run is real work or a sample.
 
 ## 8. Common mistakes

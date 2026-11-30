@@ -1974,7 +1974,7 @@
       "inputs": "The skill's identifier and its checkout. A real run, a link where readers get the skill and a brand profile are optional.",
       "outputs": "A nine-line section plan, the guide page with its content file under guides/, and a new showcase file when a real run was added.",
       "example": "Write the guide page for start-delivery and use my approved run for the case study.",
-      "reviewedEntrypointSha256": "755c0608a9ab27092f785ec12dc51ea3ca0b2ad0ea72874a53695eade87b2090",
+      "reviewedEntrypointSha256": "03ecb8349b4a37293af422b685a1ae515426738a49d4a0123eda6f274a982dfc",
       "expect": "It collects the guide record and the recorded runs, then sends one section plan and waits for the reply. Every section starts as included, and missing content becomes a question in the plan. It builds the page in the selected brand profile and never publishes or shares it.",
       "connectors": {
         "required": [],
@@ -1982,7 +1982,7 @@
       },
       "requires": "Python 3 for guide_plan.py and a checkout that holds the skill, its guide record and its recorded runs.",
       "overview": "It reads the skill's guide record, its skill file and one recorded run. The page has up to nine fixed sections: what the skill does, how it works, setup, inputs, the request to type, what comes back, a case study, common mistakes and related skills. A part that shows the content replaces the prose, and every section sits on one full page with a contents list.",
-      "value": "Give every skill a page a new reader can follow, built from sources that were already reviewed. A section with nothing to say is left out, and the case study comes from a recorded run.",
+      "value": "Give every skill a page a new reader can follow, built from sources that were already reviewed. A section with nothing to say is left out, and the case study shows the real deliverable from a recorded run.",
       "preparation": {
         "where": "Name the skill and point to the checkout. To use real work in the case study, name the run and approve it for the showcase.",
         "missing": "Without a guide record the plan is built from the skill file alone and says so. Without a recorded run the plan asks for one on the case study line."

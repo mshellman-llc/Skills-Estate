@@ -40,7 +40,9 @@ It prints four things: the guide record, the recorded runs with their source kin
 
 ### 2. Choose the run
 
-Use the first source that exists.
+Before choosing, look in the owner's project records for the work the skill was made for. A skill usually began as real work, and that work is the strongest example. Client work needs the owner's approval and has the client's name and details removed.
+
+Then use the first source that exists.
 
 1. A recorded run marked `real-owned` or `real-redacted` in `showcase/`.
 2. A real run the owner names. Add it to `showcase/` under the rules in `showcase/README.md`: the owner approves it and `approvedBy` records the name.
@@ -75,7 +77,9 @@ Read [the section definitions](references/sections.md) and write each included s
 - Draw any architecture, schema, system design or sequence the skill relies on. A technical diagram is an expected part of a guide page.
 - Explain each term of the trade where it first appears, and spell out an abbreviation the request uses.
 - Before the case study shows any output, say in two sentences who and what it involves.
-- Show the result in the case study. Where the run changed something a person sees, or proposed to, draw the before and the after side by side from the words the run recorded. Add up to four headline figures from the run. Never invent the text of a screen.
+- Show the real deliverable. What you receive and the case study show the page, file or screen the run produced, running live on the guide page as it is. Never use a screenshot or any other picture of it. Never redraw it, restyle it or build a stand-in for it. Put the real before beside it when one exists. Add up to four headline figures from the run.
+- When the real deliverable cannot be shown, say so on its line of the plan and ask.
+- Write for the person who will use the result. Say what they see and what they can do with it. Leave out file names, script names and record codes unless the reader has to type them.
 - Keep every diagram, table and tab label readable at phone width.
 
 ### 5. Build the page
