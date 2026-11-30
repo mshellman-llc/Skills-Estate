@@ -308,6 +308,10 @@
     "0.4.77": {
       "content_sha256": "ed1ddf2c43a13421b5a0f845ac0725b7f571e22886aabb2bb79f3159c26f9c8d",
       "note": "plan-team-onboarding: customer staff variant, time budget owner, administrator overlay row and chat delivery gate (issues 204 to 207)"
+    },
+    "0.4.78": {
+      "content_sha256": "5f7075c7c78d7ff0085419de2ff7d1919998d69d4c6d788758fe485a2a2aab29",
+      "note": "Loosen the writing review hook: private Artifact publishes get the scan, prompt words no longer count as a reviewer batch, and a reviewer launch that never started can be retried under the same reserved session"
     }
   },
   "source_conflicts": [
