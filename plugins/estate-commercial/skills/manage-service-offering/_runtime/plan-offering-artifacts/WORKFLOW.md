@@ -10,7 +10,7 @@ Run this module's relative commands from the directory containing this WORKFLOW.
 # Plan offering artifacts
 
 > **Before writing: [`build-card.md`](../../_shared/build-card.md) plus
-> [`readout-brief.md`](../writing-diagnostics/references/registers/readout-brief.md). Inputs, not a final pass.**
+> [`readout-brief.md`](../writing/references/registers/readout-brief.md). Inputs, not a final pass.**
 
 The coordinator for the playbook artifact suite. It decides what must exist, in what order, who builds it, and what blocks the next step. Content decisions stay with the skill that owns each artifact.
 

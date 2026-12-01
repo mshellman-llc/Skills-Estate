@@ -10,7 +10,7 @@ Run this module's relative commands from the directory containing this WORKFLOW.
 # Build interactive proposal
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`sow-proposal.md`](_runtime/writing-diagnostics/references/registers/sow-proposal.md). Inputs, not a final pass.**
+> [`sow-proposal.md`](_runtime/writing/references/registers/sow-proposal.md). Inputs, not a final pass.**
 
 Turn a pursuit into a single-file interactive HTML page the prospect can explore: switch between
 versions and watch the page re-render, read what each version includes, see what it defers, and

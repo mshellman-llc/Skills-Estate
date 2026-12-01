@@ -9,7 +9,7 @@ into corrections.md in the rules folder it has not reached the rules. This
 script reads the Hub's database read-only, finds every such decision and adds
 one row to the Log table of corrections.md for each one not yet copied.
 
-A row records the date, the start of the correction, the channel and audience
+A row records the date, the whole correction, the channel and audience
 when the record states them, the rule IDs it names, "candidate" for the
 pattern, and "Hub decision N" with the tool. Each row ends with the marker
 `hub:N`, and a decision whose ID appears as `hub:N` or as "Hub decision N"
@@ -37,7 +37,6 @@ KEY_DATE = re.compile(r'writing-correction[:-](?:.*?)(\d{4}-\d{2}-\d{2})')
 CHANNEL = re.compile(r'(?:Channel and audience|Channel)\s*:\s*(.+?)(?=\.(?:\s|$)|\n|$)', re.I)
 TOOL = re.compile(r'\bTool\s*:\s*(.+?)(?=\.(?:\s|$)|\n|$)', re.I)
 COPIED = re.compile(r'(?:\bhub:|Hub decisions? )(\d+(?:(?:, | and )\d+)*)')
-SUMMARY_CHARS = 280
 
 
 def rules_home(arg):
@@ -74,12 +73,8 @@ def cell(text):
 
 
 def summary(body):
-    text = ' '.join(body.split())
-    if len(text) <= SUMMARY_CHARS:
-        return text
-    cut = text[:SUMMARY_CHARS]
-    stop = max(cut.rfind('. '), cut.rfind('; '))
-    return (cut[:stop + 1] if stop > SUMMARY_CHARS // 2 else cut.rsplit(' ', 1)[0]) + ' (continues in the Hub)'
+    """The whole correction on one line. A cut row loses the rejected text the regression set needs."""
+    return ' '.join(body.split())
 
 
 def row(item):

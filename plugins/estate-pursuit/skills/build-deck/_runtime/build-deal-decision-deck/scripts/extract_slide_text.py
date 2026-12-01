@@ -3,13 +3,13 @@
 extract_slide_text.py — extract slide copy from a PPTX for DDOC quality scanning.
 
 Usage:
-  python extract_slide_text.py DECK.pptx                  # plain text output for writing-diagnostics
+  python extract_slide_text.py DECK.pptx                  # plain text output for the writing check
   python extract_slide_text.py DECK.pptx --json           # structured JSON output
   python extract_slide_text.py DECK.pptx --manifest       # slide manifest format (for review/approval workflow)
   python extract_slide_text.py DECK.pptx --figures        # figures only (for tie-out check)
   python extract_slide_text.py DECK.pptx --layout         # bounds, text fit, placeholders; no images
 
-The plain text output is the format expected by writing-diagnostics.
+The plain text output is the format the writing check reads.
 The manifest format matches the DDOC quality skill's Phase 1 slide manifest.
 
 Requirements: python-pptx (pip install python-pptx)
@@ -119,7 +119,7 @@ def extract(pptx_path):
 # ---------------------------------------------------------------------------
 
 def as_plain_text(slides):
-    """Flat text, one line per paragraph, slide-separated for writing-diagnostics."""
+    """Flat text, one line per paragraph, slide-separated for the writing check."""
     parts = []
     for slide in slides:
         parts.append(f"=== Slide {slide['slide_number']} ===")

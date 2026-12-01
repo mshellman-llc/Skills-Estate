@@ -10,7 +10,7 @@ Run this module's relative commands from the directory containing this WORKFLOW.
 # Brand renderer
 
 > **Before writing: [`build-card.md`](../../_shared/build-card.md) plus
-> [`readout-brief.md`](../writing-diagnostics/references/registers/readout-brief.md). Read both before drafting.**
+> [`readout-brief.md`](../writing/references/registers/readout-brief.md). Read both before drafting.**
 
 Render the requested output using the selected brand profile while preserving its
 meaning in the final format. Use the canonical [brand policy](references/estate/brand.md)
@@ -63,9 +63,9 @@ Weight follows consequence, not file format. Email and Slack get the voice rules
 and a reading pass by default. They escalate to the full release gates when the
 message carries a figure, an approval, scope, a commitment, or a decision. That
 is the same trigger set the release validator fails closed on. The register is
-[`email-slack.md`](../writing-diagnostics/references/registers/email-slack.md); the
+[`email-slack.md`](../writing/references/registers/email-slack.md); the
 escalation rule is in
-[`surface-policy.md`](../writing-diagnostics/references/surface-policy.md).
+[`surface-policy.md`](../writing/references/surface-policy.md).
 
 ## Controls provided to the producing workflow
 
@@ -77,8 +77,8 @@ producing workflow -> brand-renderer -> visual profile and rendering checks
 producing workflow -> review-deliverable -> assembled deliverable review
 ```
 
-`writing` owns writing review. The internal `writing-diagnostics` module supplies
-diagnostic tools; the confirmed author profile supplies voice.
+`writing` owns writing review and its `check.py` is the writing check; the confirmed
+author profile supplies voice.
 `review-deliverable` owns the release decision. It fails closed on an unsupported
 figure, scope, approval, or go or no-go.
 
@@ -123,9 +123,9 @@ pass authorizes release.
    image files. For a deck or PDF, use its extracted text and the layout
    checks its renderer provides. A `requiredViews` list raises this reminder;
    the flag is not a substitute.
-3. **Prose gate** (the bundled `writing-diagnostics` runtime plus a reading pass). Run the
-   checker at the absolute `prose_check` path returned by runtime preflight. Its
-   config sits at the prose runtime root as `house.json`.
+3. **Prose gate** (the bundled `writing` check plus a reading pass). Run `check.py`
+   at the absolute `prose_check` path returned by runtime preflight with
+   `--file FILE --json --receipt-dir DIR`. It reads the owner's rules folder.
    The reading pass catches the cadence a matcher cannot. See "Voice" below.
 4. **Brand gate** (`scripts/brand_check.py`). Palette, borders, radii, type,
    assets, and the accessibility floor. Reads colors from the selected profile through `brand/tokens.py`,
@@ -149,8 +149,8 @@ Repair supported scanner findings, then read the complete result using Writing I
 4. Parity gate:
    `python3 scripts/parity_audit.py manifest.json artifact.html --strict`. Fix
    any error.
-5. Prose gate using the `prose_check` path from runtime preflight and the
-   `house.json` beside that runtime's `scripts/` directory.
+5. Prose gate: run `check.py` at the `prose_check` path from runtime preflight
+   with `--file artifact.html --json --receipt-dir DIR`.
    Fix every finding and rerun until the checker reports clean.
 6. Brand gate: `python3 scripts/brand_check.py artifact.html`. Fix every failure.
 7. Visual gate: `node scripts/layout_check.cjs artifact.html --manifest manifest.json`.
@@ -205,8 +205,8 @@ python3 scripts/layout_check_selftest.py
 ```
 
 The bundle carries a local runtime for both dependencies. They stay authored and
-verified in `writing-diagnostics` and `review-deliverable`; the bundler copies that exact source
-into `_runtime/writing-diagnostics` and `_runtime/review-deliverable` so a cloud mount does not
+verified in `writing` and `review-deliverable`; the bundler copies that exact source
+into `_runtime/writing` and `_runtime/review-deliverable` so a cloud mount does not
 depend on sibling discovery. Their skill metadata is stripped on the way in, so
 the loader sees one skill and cannot route to a nested copy.
 
@@ -261,8 +261,8 @@ that the renderer applied them correctly.
 
 ## Voice and money
 
-Writing-integrity governs prose review, with its diagnostic engine in the
-`writing-diagnostics` module; this rendering library supplies no competing voice.
+`writing` governs prose review with its `check.py`; this rendering library
+supplies no competing voice.
 Construction patterns expose the tell. The catalog covers em dashes, buzzword
 vocabulary, the `not just X, but Y` flip, trailing "-ing" benefit clauses,
 throat-clearing openers, rule-of-three triads for rhythm, plus monotone sentence

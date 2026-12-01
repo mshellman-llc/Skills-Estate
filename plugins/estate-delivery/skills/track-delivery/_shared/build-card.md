@@ -54,10 +54,10 @@ Read the applicable register for the format:
 
 | Output | Register |
 |---|---|
-| Slide deck, DDOC, PPTX | [Deck](../_runtime/writing-diagnostics/references/registers/deck.md) |
-| SOW, proposal, contract prose | [SOW and proposal](../_runtime/writing-diagnostics/references/registers/sow-proposal.md) |
-| Brief, readout, report, one-pager, journey map | [Readout and brief](../_runtime/writing-diagnostics/references/registers/readout-brief.md) |
-| Email, Slack, short-form message | [Email and Slack](../_runtime/writing-diagnostics/references/registers/email-slack.md) |
+| Slide deck, DDOC, PPTX | [Deck](../_runtime/writing/references/registers/deck.md) |
+| SOW, proposal, contract prose | [SOW and proposal](../_runtime/writing/references/registers/sow-proposal.md) |
+| Brief, readout, report, one-pager, journey map | [Readout and brief](../_runtime/writing/references/registers/readout-brief.md) |
+| Email, Slack, short-form message | [Email and Slack](../_runtime/writing/references/registers/email-slack.md) |
 
 ## Check the finished result
 
@@ -65,12 +65,12 @@ Follow [the release gate](release-gate.md). Run applicable validators using the
 paths returned by preflight:
 
 ```bash
-python3 <writing-diagnostics>/scripts/prose_check.py --config <writing-diagnostics>/house.json FILE
+python3 <writing>/scripts/check.py --file FILE --json --receipt-dir RECEIPTS
 python3 <brand-renderer>/scripts/brand_check.py FILE
 ```
 
-Use `writing-diagnostics/scripts/prose_receipt.py` when the producing workflow requires
-a narrative receipt. Review meaning and evidence as well as mechanical results.
+The `--receipt-dir` run writes the check.py record that `review-deliverable` requires
+for a final narrative artifact. Review meaning and evidence as well as mechanical results.
 Open or render the artifact, inspect every page or slide through its DOM and
 extracted text, and exercise its interactions. Never take screenshots or save
 raster captures to check it. Fix missing content, clipping, illegible contrast, wrong figures,
@@ -79,4 +79,4 @@ and broken controls before delivery.
 A hook is available only when its installation and invocation were verified.
 Run the finished-output checks explicitly regardless of hook configuration.
 
-Writing Integrity owns writing review. The `writing-diagnostics` paths above refer to its retained internal diagnostics; Prose Pass is retired as a standalone skill.
+`writing` owns writing review. Its `check.py` is the one writing check; `writing-diagnostics` and Prose Pass are retired.

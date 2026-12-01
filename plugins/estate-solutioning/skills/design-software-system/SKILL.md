@@ -16,7 +16,7 @@ Use the primary workflow below unless the request matches a mode in this table. 
 # Design software system
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`readout-brief.md`](_runtime/writing-diagnostics/references/registers/readout-brief.md). Read both before drafting; the final review still runs at the gate.**
+> [`readout-brief.md`](_runtime/writing/references/registers/readout-brief.md). Read both before drafting; the final review still runs at the gate.**
 
 Use this skill to design systems and evaluate architectural choices. Lead with a recommended design, then show the reasoning and the trade-offs behind it.
 

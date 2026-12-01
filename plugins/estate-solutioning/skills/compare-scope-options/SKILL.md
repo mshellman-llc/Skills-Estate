@@ -16,7 +16,7 @@ Use the primary workflow below unless the request matches a mode in this table. 
 
 Produce the reference itself: one self-contained HTML file with the scope matrix visible, plus a printable version when requested. A reader should be able to identify the difference between options and see what each price covers.
 
-Before drafting, read [the build card](_shared/build-card.md). Keep the commercial writing checks in [the proposal register](_runtime/writing-diagnostics/references/registers/sow-proposal.md): preserve exact scope and avoid strengthening a delivery claim. Brand identity comes from the [canonical profile](references/estate/brand.md), resolved through `brand-renderer`. The skill contains no company palette or required logo.
+Before drafting, read [the build card](_shared/build-card.md). Keep the commercial writing checks in [the proposal register](_runtime/writing/references/registers/sow-proposal.md): preserve exact scope and avoid strengthening a delivery claim. Brand identity comes from the [canonical profile](references/estate/brand.md), resolved through `brand-renderer`. The skill contains no company palette or required logo.
 
 ## Resolve the input and mode
 

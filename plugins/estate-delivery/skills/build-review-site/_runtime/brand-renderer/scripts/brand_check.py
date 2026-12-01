@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""brand_check.py - the visual-layer gate. What prose_check.py is to voice.
+"""brand_check.py - the visual-layer gate. What the writing check is to voice.
 
-prose_check.py stops AI writing patterns shipping. This stops off-brand pixels
+The writing check stops AI writing patterns shipping. This stops off-brand pixels
 shipping. Same shape: tiers, hard failures, review flags, a JSON contract, and
 no vocabulary or palette of its own - every color comes from brand/tokens.json,
 the single machine-readable brand source.

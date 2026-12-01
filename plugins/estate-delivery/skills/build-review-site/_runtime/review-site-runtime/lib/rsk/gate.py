@@ -77,26 +77,24 @@ def writing(config, content):
     with tempfile.TemporaryDirectory() as tmp:
         doc = Path(tmp) / 'authored.md'
         doc.write_text('\n\n'.join(text for _, text in strings) + '\n')
-        command = [sys.executable, str(checker), '--json', str(doc)]
-        house = checker.parent.parent / 'house.json'
-        if house.is_file():
-            command[2:2] = ['--config', str(house)]
+        command = [sys.executable, str(checker), '--file', str(doc), '--json',
+                   '--receipt-dir', str(Path(tmp) / 'receipts')]
         result = subprocess.run(command, capture_output=True, text=True)
         try:
-            report = json.loads(result.stdout)[str(doc)]
-        except (ValueError, KeyError):
+            report = json.loads(result.stdout)
+            status = report['status']
+        except (ValueError, KeyError, TypeError):
             return {'rule': 'W1', 'status': 'failed', 'detail': 'checker output unreadable: ' + result.stderr[-400:]}
+    if status == 'incomplete':
+        return {'rule': 'W1', 'status': 'pending', 'detail': 'writing check incomplete: ' + str(report.get('reason', ''))}
     findings = []
-    for item in report['findings']:
-        located = []
-        for sample in item.get('samples', []):
-            first = sample.split(' / ')[0].strip()
-            located += [where for where, text in strings if first and first[:60] in text]
-        findings.append({'rule': item['rule'], 'severity': item['severity'], 'message': item['message'],
-                         'samples': item.get('samples', []), 'fields': sorted(set(located))})
-    failing = [f for f in findings if f['severity'] == 'FAIL']
-    return {'rule': 'W1', 'status': 'failed' if failing else 'passed', 'strings': len(strings),
-            'findings': findings, 'read': 'WARN findings need a reading pass before publishing'}
+    for item in report.get('findings', []):
+        sample = str(item.get('text', '')).strip()
+        located = [where for where, text in strings if sample and sample[:60] in text]
+        findings.append({'rule': item.get('rule'), 'severity': 'FAIL', 'message': item.get('fix', ''),
+                         'samples': [sample] if sample else [], 'fields': sorted(set(located))})
+    return {'rule': 'W1', 'status': 'failed' if findings else 'passed', 'strings': len(strings),
+            'findings': findings, 'read': 'flagged lines and judgment rules need a reading pass before publishing'}
 
 
 def data(config_path, content_dir, tickets_path, dist):

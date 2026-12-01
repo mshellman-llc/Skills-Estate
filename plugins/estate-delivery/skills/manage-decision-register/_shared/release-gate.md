@@ -14,7 +14,7 @@ job. Packaging checks and a completion report do not establish that behavior.
    authorization, publication, installation, or deployment from a generated file.
 3. **Prose:** review all authored writing, including instructions and indexes,
    for meaning and the applicable writing policy. Read every title with its body and remove abstract instructions that leave the actual task unstated. For narrative artifacts, run
-   `writing-diagnostics` and its receipt tool when required by the producer's workflow.
+   `writing/scripts/check.py` with `--receipt-dir` when the producer's workflow requires a record.
    Machine schemas and raw quoted evidence need structural and accuracy checks.
 4. **Brand and presentation:** resolve the selected canonical brand profile and
    run `brand-renderer` for styled artifacts. Its colors, typography, assets, and
@@ -50,4 +50,4 @@ dependencies and repeat the task.
 Release claims must name the surface actually exercised. A local test of a
 connector adapter does not prove that its live service accepted an operation.
 
-Writing Integrity owns writing review. The `writing-diagnostics` paths above refer to its retained internal diagnostics; Prose Pass is retired as a standalone skill.
+`writing` owns writing review. Its `check.py` is the one writing check; `writing-diagnostics` and Prose Pass are retired.

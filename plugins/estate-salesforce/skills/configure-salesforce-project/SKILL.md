@@ -10,7 +10,7 @@ metadata:
 # Configure salesforce project
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`general.md`](_runtime/writing-diagnostics/references/registers/general.md). Read both before drafting.**
+> [`general.md`](_runtime/writing/references/registers/general.md). Read both before drafting.**
 
 This skill puts Estate's delivery discipline onto a project and proves it is still
 there later. It is **not** the thing you read while implementing a feature; that

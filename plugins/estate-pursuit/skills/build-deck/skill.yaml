@@ -39,7 +39,7 @@ connectors:
   - google-drive
 depends_on:
 - brand-renderer
-- writing-diagnostics
+- writing
 calls:
 - evidence-core
 - review-deliverable

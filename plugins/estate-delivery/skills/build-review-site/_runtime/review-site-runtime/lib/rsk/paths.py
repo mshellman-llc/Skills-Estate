@@ -15,14 +15,10 @@ def sibling(name):
 
 
 def writing_checker():
-    for name in ('writing-diagnostics', 'writing'):
-        base = sibling(name)
-        if base:
-            for candidate in (base / 'scripts/writing_check.py',
-                              base / '_runtime/writing-diagnostics/scripts/writing_check.py'):
-                if candidate.is_file():
-                    return candidate
-    return None
+    """The owner's writing check, check.py in the writing skill or its packaged runtime copy."""
+    base = sibling('writing')
+    candidate = base / 'scripts/check.py' if base else None
+    return candidate if candidate and candidate.is_file() else None
 
 
 def launch_policy():

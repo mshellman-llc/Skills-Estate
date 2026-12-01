@@ -7,7 +7,7 @@ description: 'Capture and structure business requirements in the Estate approved
 # Capture requirements
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`readout-brief.md`](_runtime/writing-diagnostics/references/registers/readout-brief.md). Inputs, not a final pass.**
+> [`readout-brief.md`](_runtime/writing/references/registers/readout-brief.md). Inputs, not a final pass.**
 
 ## Purpose
 

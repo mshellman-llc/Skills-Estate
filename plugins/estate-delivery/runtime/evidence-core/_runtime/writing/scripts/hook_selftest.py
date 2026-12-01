@@ -58,29 +58,22 @@ class HookTest(unittest.TestCase):
     def test_clean_reply_passes(self):
         self.assertIsNone(self.stop(CLEAN))
 
-    def test_failed_rewrites_stay_blocked_until_the_reply_is_clean(self):
+    def test_failed_reply_is_logged_and_never_held(self):
         for active in (False, True):
-            out = self.stop(BAD, active=active)
-            self.assertEqual(out['decision'], 'block')
-            self.assertIn('delve', out['reason'])
-        self.assertIsNone(self.stop(CLEAN, active=True))
+            self.assertIsNone(self.stop(BAD, active=active))
+        hits = (self.home / 'hits.jsonl').read_text()
+        self.assertIn('delve', hits)
 
-    def test_bold_labels_block_short_replies_and_rewrites_on_both_hosts(self):
+    def test_bold_labels_in_replies_are_logged_on_both_hosts(self):
         for host in ('claude-code', 'codex'):
-            for attempt, text in enumerate(('- **Owner:** Maya checks the forecast.',
-                                          '1. **Next step:** Maya checks the forecast.',
-                                          '- **Status:** Maya checked the forecast.')):
-                with self.subTest(host=host, attempt=attempt):
-                    out = self.run_hook({'hook_event_name': 'Stop', 'session_id': 'bold-' + host,
-                                         'last_assistant_message': text, 'stop_hook_active': attempt > 0}, host)
-                    self.assertEqual(out.get('decision'), 'block' if attempt < 2 else None)
-                    self.assertIn('list-bold-label', out.get('reason', out.get('systemMessage', '')))
-            clean = self.run_hook({'hook_event_name': 'Stop', 'session_id': 'bold-' + host,
-                                   'last_assistant_message': '- Maya checked the forecast.',
-                                   'stop_hook_active': True}, host)
-            self.assertIsNone(clean)
+            out = self.run_hook({'hook_event_name': 'Stop', 'session_id': 'bold-' + host,
+                                 'last_assistant_message': '- **Owner:** Maya checks the forecast.',
+                                 'stop_hook_active': False}, host)
+            self.assertIsNone(out)
+        rules = [json.loads(line)['rule'] for line in (self.home / 'hits.jsonl').read_text().splitlines()]
+        self.assertEqual(rules.count('list-bold-label'), 2)
 
-    def test_reply_stays_blocked_when_its_hits_log_cannot_be_written(self):
+    def test_reply_passes_when_its_hits_log_cannot_be_written(self):
         args = mock.Mock(tool='codex', register='megan')
         with mock.patch.object(hook, 'scan_text', return_value=('fail', [{'rule': 'list-bold-label',
                                                                         'text': '**Owner:**'}])), \
@@ -88,36 +81,14 @@ class HookTest(unittest.TestCase):
                 mock.patch.object(hook, 'gate_config', return_value=hook.DEFAULT_GATE), \
                 mock.patch.object(hook, 'untold', return_value=[]), \
                 contextlib.redirect_stdout(io.StringIO()) as output:
-            hook.on_stop({'last_assistant_message': BAD, 'stop_hook_active': True}, args, {'reply_blocks': 0})
-        self.assertEqual(json.loads(output.getvalue())['decision'], 'block')
+            hook.on_stop({'last_assistant_message': BAD, 'stop_hook_active': True}, args, {'deliverables': []})
+        self.assertEqual(output.getvalue(), '')
 
-    def test_failed_reply_blocks_before_an_unreadable_deliverable_is_checked(self):
-        path = self.work / 'unreadable.html'
-        path.write_text(CLEAN)
-        args = mock.Mock(tool='codex', register='megan')
-        with mock.patch.object(hook, 'scan_text', return_value=('fail', [{'rule': 'list-bold-label',
-                                                                        'text': '**Owner:**'}])), \
-                mock.patch.object(hook, 'log_hits'), \
-                mock.patch.object(hook, 'file_sha', side_effect=PermissionError('unreadable')) as hash_file, \
-                contextlib.redirect_stdout(io.StringIO()) as output:
-            hook.on_stop({'last_assistant_message': BAD, 'stop_hook_active': True}, args,
-                         {'deliverables': [str(path)]})
-        self.assertEqual(json.loads(output.getvalue())['decision'], 'block')
-        hash_file.assert_not_called()
-
-    def test_failed_reply_block_cannot_be_lost_to_a_state_write_error(self):
-        event = {'hook_event_name': 'Stop', 'session_id': 'retry-read-only-state',
-                 'last_assistant_message': '- **Owner:** Maya checks the forecast.', 'stop_hook_active': False}
-        with mock.patch.object(sys, 'stdin', io.StringIO(json.dumps(event))), \
-                mock.patch.object(hook, 'scan_text', return_value=('fail', [{'rule': 'list-bold-label',
-                                                                        'text': '**Owner:**'}])), \
-                mock.patch.object(hook, 'log_hits'), \
-                mock.patch.object(hook, 'write_json', side_effect=PermissionError('read-only state')) as save, \
-                mock.patch.object(hook, 'untold', side_effect=OSError('unreadable settings')), \
-                contextlib.redirect_stdout(io.StringIO()) as output:
-            self.assertEqual(hook.main(['--tool', 'codex']), 0)
-        self.assertEqual(json.loads(output.getvalue())['decision'], 'block')
-        save.assert_called_once()
+    def test_prompts_and_session_start_carry_no_review_rule(self):
+        out = self.run_hook({'hook_event_name': 'UserPromptSubmit', 'session_id': 'plain', 'prompt': 'Fix the test.'})
+        self.assertIsNone(out)
+        start = self.run_hook({'hook_event_name': 'SessionStart', 'session_id': 'plain-start'})
+        self.assertNotIn('independent reviewer', json.dumps(start or {}))
 
     def test_hits_record_the_tool(self):
         self.stop(BAD)
@@ -130,6 +101,50 @@ class HookTest(unittest.TestCase):
         out = self.run_hook({'hook_event_name': 'PostToolUse', 'session_id': 's2', 'tool_name': 'Write',
                              'tool_input': {'file_path': str(path)}})
         self.assertEqual(out['decision'], 'block')
+
+    def voice_rule(self):
+        """Add a rule scoped to the owner's voice, as her ledger scopes m-disclaimer."""
+        data = json.loads((self.rules / 'patterns.json').read_text())
+        data['rules'].append({'id': 'voice-caveat', 'class': 'megan', 'scope': 'megan', 'status': 'active',
+                              'weight': 3, 'terms': ['not verified'], 'repair': 'Cut the caveat.'})
+        (self.rules / 'patterns.json').write_text(json.dumps(data))
+        return CLEAN + ' The forecast is not verified.'
+
+    def test_voice_rules_skip_replies(self):
+        self.assertIsNone(self.stop(self.voice_rule(), session='voice-reply'))
+
+    def test_voice_rules_skip_written_files(self):
+        text = self.voice_rule()
+        for name in ('article.md', 'PROGRESS.md', 'sessions/note.md'):
+            with self.subTest(name=name):
+                record = self.work / name
+                record.parent.mkdir(exist_ok=True)
+                record.write_text(text)
+                out = self.run_hook({'hook_event_name': 'PostToolUse', 'session_id': 'voice-' + name,
+                                     'tool_name': 'Write', 'tool_input': {'file_path': str(record)}})
+                self.assertFalse(out and 'voice-caveat' in json.dumps(out), out)
+        self.assertNotIn('*/PROGRESS.md', hook.DEFAULT_GATE['exclude'])
+        self.assertNotIn('*/work-status.html', hook.DEFAULT_GATE['exclude'])
+
+    def test_publish_needs_a_full_review_that_declares_its_author(self):
+        page = self.work / 'bio.html'
+        page.write_text('<p>' + CLEAN + '</p>')
+        receipts = self.home / 'receipts'
+        receipts.mkdir()
+        sha = hashlib.sha256(page.read_bytes()).hexdigest()
+        steps = [{'step': s, 'status': 'ok'} for s in ('line pass', 'document pass', 'spot audit')]
+        allowed = lambda: self.publish({'file_path': str(page)}) is None
+        for name, extra, passes in (
+                ('none', {}, False),
+                ('blank', {'review_policy': {'audience': 'external'}}, False),
+                ('megan-without-register', {'review_policy': {'author': 'megan'}, 'register': []}, False),
+                ('megan', {'review_policy': {'author': 'megan'}, 'register': ['megan']}, True)):
+            with self.subTest(name=name):
+                for old in receipts.glob('*.json'):
+                    old.unlink()
+                (receipts / f'{name}.json').write_text(json.dumps(dict({'sha256': sha, 'status': 'pass',
+                                                                       'steps': steps}, **extra)))
+                self.assertEqual(allowed(), passes)
 
     def test_each_written_file_is_logged_with_its_session(self):
         path = self.work / 'verdicts.json'
@@ -229,7 +244,8 @@ class HookTest(unittest.TestCase):
         sha = hashlib.sha256(page.read_bytes()).hexdigest()
         (receipts / 'scan.json').write_text(json.dumps({'sha256': sha, 'status': 'scan-pass', 'steps': scan_only}))
         self.assertIsNotNone(self.publish({'file_path': str(page)}))
-        (receipts / 'full.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps}))
+        (receipts / 'full.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps,
+                                                         'review_policy': {'author': 'other'}}))
         self.assertIsNone(self.publish({'file_path': str(page)}))
         self.assertIsNone(self.publish({'content': page.read_text()}))
         page.write_text('<p>' + CLEAN + ' One more line.</p>')
@@ -407,14 +423,14 @@ class HookTest(unittest.TestCase):
         self.assertIn('"publish_tools" was ignored', out['systemMessage'])
         self.assertIsNone(self.stop(CLEAN, session='start'))   # already told
 
-    def test_a_malformed_ledger_setting_is_told_and_the_scan_still_blocks(self):
+    def test_a_malformed_ledger_setting_is_told_and_the_scan_still_logs(self):
         ledger = json.loads((self.rules / 'patterns.json').read_text())
         ledger['config']['hard_weight'] = '3'
         (self.rules / 'patterns.json').write_text(json.dumps(ledger))
         out = self.stop(BAD, session='ledger')
-        self.assertEqual(out['decision'], 'block')
-        self.assertIn('delve', out['reason'])
-        self.assertIn('ledger setting "hard_weight"', out['reason'])
+        self.assertNotIn('decision', out)
+        self.assertIn('ledger setting "hard_weight"', out['systemMessage'])
+        self.assertIn('delve', (self.home / 'hits.jsonl').read_text())
 
     def test_receipts_of_the_wrong_shape_are_skipped(self):
         page = self.work / 'page.html'
@@ -492,7 +508,8 @@ class HookTest(unittest.TestCase):
         receipts.mkdir()
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
         steps = [{'step': s, 'status': 'ok'} for s in ('line pass', 'document pass', 'spot audit')]
-        (receipts / 'r.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps}))
+        (receipts / 'r.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps,
+                                                      'review_policy': {'author': 'other'}}))
         self.assertIsNone(self.stop(CLEAN, session='s3'))
 
     def test_gate_releases_after_the_block_limit(self):

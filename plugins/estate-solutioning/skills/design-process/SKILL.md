@@ -7,7 +7,7 @@ description: 'Work with a business or operational process in two modes: document
 # Design process
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`readout-brief.md`](_runtime/writing-diagnostics/references/registers/readout-brief.md). Read both before drafting; the final review still runs at the gate.**
+> [`readout-brief.md`](_runtime/writing/references/registers/readout-brief.md). Read both before drafting; the final review still runs at the gate.**
 
 This skill works on one process in two modes. Document a process as a repeatable SOP, or analyze an
 existing process and recommend improvements. Pick the mode from the request: a

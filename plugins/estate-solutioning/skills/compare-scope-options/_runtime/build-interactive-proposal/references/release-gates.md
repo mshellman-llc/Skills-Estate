@@ -8,11 +8,9 @@ Run them. Do not narrate them. Report the result and the dispositions.
 
 ## Why the gate wiring is spelled out here
 
-Writing Integrity owns the prose review. Its retained internal `writing-diagnostics` runtime consolidated the older
-separate checkers: `../writing-diagnostics/scripts/prose_check.py` gates the mechanical and
-structural tells against `house.json`, and `../writing-diagnostics/scripts/rewrite_scan.py --tie-out`
-reconciles figures. Do not keep
-a local word list; writing-diagnostics is the single authoritative home.
+`writing` owns the prose review. Its `../writing/scripts/check.py` checks the page against the
+owner's writing rules, and this skill's `scripts/rewrite_scan.py --tie-out` reconciles figures.
+Do not keep a local word list; the owner's rules folder is the one home for writing rules.
 
 ## Gate 1: parity
 
@@ -63,7 +61,7 @@ landmark. This is the most commonly missed error in this skill.
 **Proposal mode also runs figure tie-out.**
 
 ```bash
-python3 ../writing-diagnostics/scripts/rewrite_scan.py --tie-out quote_export.json page.html
+python3 scripts/rewrite_scan.py --tie-out quote_export.json page.html
 ```
 
 A figure on the page that is not in the quote is invention and a hard fail. A quote figure missing
@@ -123,11 +121,11 @@ Record which views you read. `requiredViews` raises the reminder; your dispositi
 ## Gate 3: prose
 
 ```bash
-python3 ../writing-diagnostics/scripts/writing_check.py --rendered page.html --config ../writing-diagnostics/house.json
-python3 ../writing-diagnostics/scripts/rewrite_scan.py page.html --quiet
+python3 ../writing/scripts/check.py --file page.html --json --receipt-dir receipts
+python3 scripts/rewrite_scan.py page.html --quiet
 ```
 
-`--rendered` reads the built page as the client sees it: the page text and its embedded data, with
+`check.py` reads the built page as the client sees it: the page text and its embedded data, with
 script code, styles and comments left to the checks on their source files. A shared scope item that
 appears in each version's data, or an identical cell across a comparison row, counts once for
 repetition. Run the checker without the flag on the template and any authored script.

@@ -24,7 +24,7 @@ inputs and saved examples separate from reusable validation rules.
 
 ## Voice reading pass
 
-Writing Integrity owns prose review and uses the internal `writing-diagnostics` diagnostics. These seven questions are the
+`writing` owns prose review and runs its `check.py`. These seven questions are the
 reading pass a matcher cannot do:
 
 1. Does any sentence set up a contrast only to knock it down for effect?

@@ -26,7 +26,15 @@ class PolicyTest(unittest.TestCase):
         self.file.write_text('The support lead approves the release note.')
 
     def prepare(self, folder='review', digest='first', **kw):
+        kw.setdefault('author', 'other')
         return policy.prepare(self.file, self.root / folder, digest, ['writer'], **kw)
+
+    def test_the_record_stores_a_required_author_that_cannot_change(self):
+        with self.assertRaisesRegex(policy.PolicyError, 'megan, brand:<name> or other'):
+            self.prepare(author=None)
+        self.assertEqual(self.prepare(author='megan')['author'], 'megan')
+        with self.assertRaisesRegex(policy.PolicyError, 'cannot change'):
+            self.prepare(author='other')
 
     def test_internal_artifact_never_requests_an_independent_review(self):
         with mock.patch.object(hook, 'gate_config', return_value=dict(hook.DEFAULT_GATE, include=['*'])), \

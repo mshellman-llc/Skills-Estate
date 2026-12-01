@@ -17,7 +17,7 @@ Use the primary workflow below unless the request matches a mode in this table. 
 # Manage service offering
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`readout-brief.md`](_runtime/writing-diagnostics/references/registers/readout-brief.md). Inputs, not a final pass.**
+> [`readout-brief.md`](_runtime/writing/references/registers/readout-brief.md). Inputs, not a final pass.**
 
 Defines offerings with high clarity and keeps a catalog of them consistent. Two layers: **think** with the Clarity Framework (seven questions), then **present** in a fixed house format (scope, deliverables, value, buyer, Tldr, Eli5, and two one-pagers). Get the thinking right and the artifacts follow.
 

@@ -7,7 +7,7 @@ description: 'Decide whether a proposed client solution can be delivered, then w
 # Assess solution delivery
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`readout-brief.md`](_runtime/writing-diagnostics/references/registers/readout-brief.md). Read both before drafting.**
+> [`readout-brief.md`](_runtime/writing/references/registers/readout-brief.md). Read both before drafting.**
 
 Judge whether the proposed solution is technically deliverable and make the
 delivery logic inspectable. Do not begin with a section template. Begin with the

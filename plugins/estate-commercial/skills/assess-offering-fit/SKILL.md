@@ -7,7 +7,7 @@ description: 'Matches a prospect to an Estate playbook from discovery notes, tra
 # Assess offering fit
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`readout-brief.md`](_runtime/writing-diagnostics/references/registers/readout-brief.md). Inputs, not a final pass.**
+> [`readout-brief.md`](_runtime/writing/references/registers/readout-brief.md). Inputs, not a final pass.**
 
 Reads discovery material, extracts signals, scores them against every playbook's `qualifier.json`, and returns a ranked match with citations. The citations are the point: a rep sees why a fit scored, and an inference never gets laundered into a confirmed recommendation.
 

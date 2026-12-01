@@ -38,13 +38,14 @@ RELEASED = ("stable", "control")
 # nested skills: top-level metadata is omitted so the loader still sees one skill.
 #
 # The graph is a DAG with one root. brand-renderer is the cross-surface entry
-# point, so it carries the voice engine and the release validator it calls.
+# point, so it carries the release validator it calls. The writing check
+# reaches every package through config/required-runtimes.json.
 # review-deliverable carries neither: it is called BY brand-renderer, and giving it a
 # second copy of brand-renderer made the two skills package each other. Two
 # renderers then shipped from one upload, and a fix to either could reach an
 # artifact through the stale copy of the other.
 RUNTIME_DEPS = {
-    "brand-renderer": ("writing-diagnostics", "review-deliverable"),
+    "brand-renderer": ("review-deliverable",),
 }
 
 RUNTIME_DIR = "_runtime"

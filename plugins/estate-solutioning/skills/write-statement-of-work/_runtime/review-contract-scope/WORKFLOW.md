@@ -10,7 +10,7 @@ Run this module's relative commands from the directory containing this WORKFLOW.
 # Review contract scope
 
 > **Before writing: [`build-card.md`](../../_shared/build-card.md) plus
-> [`sow-proposal.md`](../writing-diagnostics/references/registers/sow-proposal.md). Inputs, not a final pass.**
+> [`sow-proposal.md`](../writing/references/registers/sow-proposal.md). Inputs, not a final pass.**
 
 ## Source authority and synthetic examples
 

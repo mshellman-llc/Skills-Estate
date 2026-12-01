@@ -16,7 +16,7 @@ Use the primary workflow below unless the request matches a mode in this table. 
 # Write statement of work
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`sow-proposal.md`](_runtime/writing-diagnostics/references/registers/sow-proposal.md). Read both before drafting.**
+> [`sow-proposal.md`](_runtime/writing/references/registers/sow-proposal.md). Read both before drafting.**
 
 Draft or generate the requested editable statement of work from the current quote,
 confirmed scope baseline, contracting entities, approved template and applicable

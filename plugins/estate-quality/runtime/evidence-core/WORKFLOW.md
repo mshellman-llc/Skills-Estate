@@ -10,7 +10,7 @@ Run this module's relative commands from the directory containing this WORKFLOW.
 # Evidence core
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`readout-brief.md`](_runtime/writing-diagnostics/references/registers/readout-brief.md). Inputs, not a final pass.**
+> [`readout-brief.md`](_runtime/writing/references/registers/readout-brief.md). Inputs, not a final pass.**
 
 Build the evidence foundation before planning an artifact. The visible document
 is never the first deliverable. The evidence ledger is.

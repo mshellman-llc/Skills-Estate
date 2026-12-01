@@ -3,17 +3,21 @@
 
     hook.py --tool claude-code|codex [--register NAME]     # reads the hook event JSON on stdin
 
+--register (default megan) names the register for the scan of a publish call that does not need a full
+review, such as a private Artifact. Replies and written files are scanned with no register: a reply is a
+report to the owner, and most files are working records. Copy under the owner's name gets her voice rules
+from its full review, which must declare --author; author megan runs the megan register.
+
 Events:
 
     SessionStart       adds the habits that reached the owner most often in the last 14 days
-    UserPromptSubmit   carries findings a reply was allowed through with, and asks for a logged
-                       correction when the owner corrects wording
+    UserPromptSubmit   asks for a logged correction when the owner corrects wording
     PreToolUse         holds a publish call (an artifact or a page going out) until the exact
                        bytes it publishes have a passing full review
     PostToolUse        scans each prose file a tool wrote, records deliverables for the gate and
                        logs which session wrote each file to writers.jsonl
-    Stop               scans every nonempty reply and allows at most two correction attempts per reply; holds
-                       the session while a deliverable it changed has no passing full review
+    Stop               scans every nonempty reply and logs its hits without holding it; holds the session
+                       while a deliverable it changed has no passing full review
 
 The scan is check.py on the rules folder (--rules-dir, then WRITING_HOME, then
 ~/.agents/writing/home). A scan that cannot run never blocks. Hits go to
@@ -22,8 +26,9 @@ hits.jsonl beside the state, with the tool that produced them.
 The gate reads gate.json beside the state: "include" and "exclude" are fnmatch
 patterns for deliverable paths, "max_blocks_per_file" caps how often one file can
 hold a session. A deliverable passes when a receipt in the receipts folder has
-the file's current sha256, status pass (a scan alone is scan-pass), and the line
-pass, document pass and spot audit all ok.
+the file's current sha256, status pass (a scan alone is scan-pass), the line
+pass, document pass and spot audit all ok, and a declared author. A receipt with
+author megan counts only when its registers include megan.
 
 The publish check reads "publish_tools" (fnmatch patterns for tool names) and
 "publish_requires" from gate.json. With "full", the default, a publish call is
@@ -302,9 +307,20 @@ def file_sha(path):
     return h.hexdigest()
 
 
+def authored(r):
+    """True when a full-review receipt declares whose name the copy goes out under, and author megan ran the megan
+    register. A receipt without an author predates the required declaration and does not count."""
+    policy = r.get('review_policy')
+    author = policy.get('author') if isinstance(policy, dict) else None
+    if not isinstance(author, str) or not author:
+        return False
+    registers = r.get('register')
+    return author != 'megan' or (isinstance(registers, list) and 'megan' in registers)
+
+
 def reviewed(sha):
-    """True when a receipt shows a passing full review of these exact bytes. A receipt of the wrong shape is
-    skipped, never counted and never an error."""
+    """True when a receipt shows a passing full review of these exact bytes with a declared author. A receipt of the
+    wrong shape is skipped, never counted and never an error."""
     if not RECEIPTS.is_dir():
         return False
     for receipt in sorted(RECEIPTS.glob('*.json'), key=lambda p: p.stat().st_mtime, reverse=True)[:3000]:
@@ -315,7 +331,7 @@ def reviewed(sha):
         if not isinstance(listed, list):
             continue
         steps = {str(s.get('step')): s.get('status') for s in listed if isinstance(s, dict)}
-        if all(steps.get(s) == 'ok' for s in FULL_STEPS):
+        if all(steps.get(s) == 'ok' for s in FULL_STEPS) and authored(r):
             return True
     return False
 
@@ -331,23 +347,9 @@ def on_stop(event, args, state):
         return True
     message = event.get('last_assistant_message') or ''
     if WORD.search(message):
-        status, findings = scan_text(message, args.register)
+        # Hub decision 446: a reply is never held for a rewrite. Its hits are logged as the measure.
+        status, findings = scan_text(message, None)   # a reply is a report to the owner, not her voice
         note_hits(tool, 'reply', 'chat', findings)
-        if status == 'fail' and findings:
-            state['reply_blocks'] = state.get('reply_blocks', 0) + 1
-            if state['reply_blocks'] > 2:
-                state['carry'] = findings
-                emit({'systemMessage': 'The two in-line correction attempts are used. Keep remaining findings open; '
-                      'do not launch a reviewer or keep retrying.\n' + describe(findings)})
-                return
-            reason = ('Your reply breaks the owner\'s writing rules. Rewrite these sentences, then give '
-                      'the whole reply again without mentioning this check:\n' + describe(findings))
-            try:
-                notes = untold(state)
-            except Exception:
-                notes = SCAN_NOTES
-            emit({'decision': 'block', 'reason': reason + ('\n\n' + settings_text(notes) if notes else '')})
-            return True
     cfg = gate_config()
     pending, blocked = [], state.setdefault('gate_blocks', {})
     for p in state.get('deliverables', []):
@@ -367,9 +369,7 @@ def on_stop(event, args, state):
     if pending:
         reasons.append('These deliverables changed without a passing full writing review of their current bytes:\n'
                        + '\n'.join(f'- {p}' for p in pending)
-                       + '\nUse one independent reviewer for all passes, with at most two review rounds. '
-                         'Continue with that same reviewer and retain accepted verdicts. Internal work stays '
-                         'in this session. After the limit, report remaining errors and stop; do not start more reviewers.')
+                       + '\nReview them under the owner\'s review rule for copy leaving her hands.')
     notes = untold(state)
     if reasons:
         emit({'decision': 'block', 'reason': '\n\n'.join(reasons + ([settings_text(notes)] if notes else []))})
@@ -424,7 +424,7 @@ def on_post_tool(event, args, state):
             state['deliverables'].append(str(path))
         if not is_prose(path) or not path.is_file():
             continue
-        status, findings = scan_file(path, args.register)
+        status, findings = scan_file(path, None)   # file writes carry no register; voice rules run in the full review
         log_hits(args.tool, 'file', path.name, findings)
         if status == 'fail' and findings:
             count = nags.get(str(path), 0) + 1
@@ -503,12 +503,6 @@ def may_publish(event):
         return is_publish_tool(event, gate_config())
     except Exception:
         return False   # the built-in list already said no
-
-
-REVIEW_POLICY = ('Keep internal work, chat and drafts in the main session, with an in-line writing review. '
-                 'Only copy leaving the owner gets one independent reviewer for all passes. No reviewer groups, '
-                 'cross-model requirement or nested agents. Use at most two rounds with that same reviewer; '
-                 'retain accepted verdicts. After the limit, report remaining errors and stop.')
 
 
 def delegation_request(event):
@@ -643,17 +637,15 @@ def on_pre_tool(event, args, state):
         return None
     note_hits(args.tool, 'publish', name, [{'rule': 'publish-without-review', 'text': where}])
     return (f'Not published: no passing full review covers {where} (sha256 {sha[:12]}). Save these exact bytes to a '
-            'file, run the full review (check.py --file FILE --full with the line pass, document pass and spot audit '
-            'by the one independent reviewer). Use at most two rounds; if errors remain, stop and report them. '
+            'file, run the full review (check.py --file FILE --full --audience external --author megan|brand:<name>|other, '
+            'with the line pass, document pass and spot audit by the one independent reviewer). A review record '
+            'without an author, or with author megan and no megan register, does not count. Use at most two rounds; '
+            'if errors remain, stop and report them. '
             'Publish only the reviewed bytes.')
 
 
 def on_prompt(event, args, state):
-    state['reply_blocks'] = 0
-    notes = [REVIEW_POLICY]
-    carry = state.pop('carry', None)
-    if carry:
-        notes.append('Your last reply went out with these rule breaks; keep them out of this one:\n' + describe(carry))
+    notes = []   # the review rule lives in the owner's preferences file, not in each prompt (Hub decision 446)
     if CORRECTION.search(event.get('prompt') or ''):
         notes.append('The owner may be correcting wording. Fix every instance in the piece. Then add a row to '
                      'corrections.md in the rules folder: the date, the words before and after, the channel and '
@@ -683,7 +675,7 @@ def recurring(days=14, top=3):
 
 def on_session_start(event, args, state):
     top = recurring()
-    parts = [REVIEW_POLICY]
+    parts = []
     if top:
         parts.append('Writing habits that reached the owner most often in the last 14 days. Keep them out: '
                      + '; '.join(f'{rule} ({n} times)' for rule, n in top) + '.')

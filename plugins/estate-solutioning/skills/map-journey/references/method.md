@@ -3,7 +3,7 @@
 Before writing, read the [writing standard](estate/writing.md). Apply it to every authored sentence. Review instructions and internal records too. Audience labels and file formats do not exempt prose from review.
 <!-- ESTATE-WRITING:END -->
 
-Before drafting, read the [build card](../_shared/build-card.md) and [readout brief](../_runtime/writing-diagnostics/references/registers/readout-brief.md).
+Before drafting, read the [build card](../_shared/build-card.md) and [readout brief](../_runtime/writing/references/registers/readout-brief.md).
 
 # Journey mapping
 

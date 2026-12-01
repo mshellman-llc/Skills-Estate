@@ -7,7 +7,7 @@ description: 'Produce a structured end-of-session handoff so a fresh agent can r
 # Prepare session handoff
 
 > **Before writing: [`build-card.md`](_shared/build-card.md) plus
-> [`email-slack.md`](_runtime/writing-diagnostics/references/registers/email-slack.md). Inputs, not a final pass.**
+> [`email-slack.md`](_runtime/writing/references/registers/email-slack.md). Inputs, not a final pass.**
 
 Produce a handoff so the user can clear context and start a fresh agent without losing continuity. The next agent should be able to resume by reading this alone.
 

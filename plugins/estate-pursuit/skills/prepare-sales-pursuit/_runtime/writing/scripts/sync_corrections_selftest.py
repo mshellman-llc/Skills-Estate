@@ -133,10 +133,10 @@ class SyncCorrections(unittest.TestCase):
             with sqlite3.connect(uri, uri=True) as conn:
                 conn.execute("INSERT INTO updates VALUES (9, 'x', 'decision', 'x', NULL, 'x', 'x', NULL)")
 
-    def test_a_long_correction_is_cut_at_a_sentence(self):
-        body = 'First sentence states the fault. ' * 20
-        self.assertTrue(sync.summary(body).endswith('(continues in the Hub)'))
-        self.assertLessEqual(len(sync.summary(body)), sync.SUMMARY_CHARS + 30)
+    def test_a_long_correction_is_copied_whole(self):
+        body = 'First sentence states the fault.\n' * 20
+        self.assertEqual(sync.summary(body), ' '.join(body.split()))
+        self.assertNotIn('continues in the Hub', sync.summary(body))
 
 
 if __name__ == '__main__':

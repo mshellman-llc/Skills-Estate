@@ -100,7 +100,7 @@ python3 scripts/status_check.py STATUS.md --raid-log RAID.md --decision-log DECI
 
 The gate is blocking. It verifies: the period is stated in the header; every stable ID referenced in the report exists in the corresponding log file; the scope-drift section is present and is either "None observed" or candidates each carrying at least one evidence citation; the hours-and-burn section names a source or a named gap; and no unfilled placeholders remain. Exit 0 passes; nonzero blocks issue. Report the counts it prints and write a one-line disposition.
 
-Review the report with `writing` and run its bundled internal `writing-diagnostics` diagnostics. If the diagnostics are unavailable, state the manual checks actually performed.
+Review the report with `writing` and run its `check.py`. If the check is unavailable, state the manual checks actually performed.
 
 ## Worked example, end to end
 

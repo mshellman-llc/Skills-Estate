@@ -15,7 +15,7 @@ Use only the current task's supplied or explicitly authorized account, project s
 
 
 > **Before writing: [`build-card.md`](../../_shared/build-card.md) plus
-> [`readout-brief.md`](../writing-diagnostics/references/registers/readout-brief.md).**
+> [`readout-brief.md`](../writing/references/registers/readout-brief.md).**
 
 This skill owns `opportunity.discovery`. It maintains a two-column ledger before
 and after each pursuit discovery session. `prepare-sales-pursuit` uses that ledger to package

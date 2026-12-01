@@ -38,7 +38,7 @@ class WatchTest(unittest.TestCase):
 
     def declare(self, path, digest):
         with mock.patch.dict(os.environ, self.env):
-            return review_policy.prepare(path, self.folder / 'review', digest, ['writer'])
+            return review_policy.prepare(path, self.folder / 'review', digest, ['writer'], author='other')
 
     def test_internal_files_never_start_a_model(self):
         (self.folder / 'private.md').write_text('A private draft.')

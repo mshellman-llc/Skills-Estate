@@ -20,7 +20,7 @@ Use the primary workflow below unless the request matches a mode in this table. 
 Use only the current task's supplied or explicitly authorized account, project sources and destinations. Resolve record names such as `client.profile` within that confirmed context; they are logical slots and never mean a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.
 
 
-Before writing, read the [build card](_shared/build-card.md) and the [readout brief](_runtime/writing-diagnostics/references/registers/readout-brief.md). They shape the draft from its first line.
+Before writing, read the [build card](_shared/build-card.md) and the [readout brief](_runtime/writing/references/registers/readout-brief.md). They shape the draft from its first line.
 
 Turn discovery calls into sourced research findings for the current project. Use its industry, participants and terminology.
 
@@ -90,8 +90,8 @@ Run the gate before you deliver. The full
 spec is in [`release-gate.md`](_shared/release-gate.md).
 
 1. Apply `writing` to the prose in both files. Review the page on its extracted text with
-   `writing`'s file review procedure, and run the bundled writing-diagnostics tools on the
-   Markdown and on that extracted text. For a final artifact they emit the receipt the quality
+   `writing`'s file review procedure, and run `check.py` on the
+   Markdown and on the page. For a final artifact, `--receipt-dir` writes the record the quality
    gate requires.
 2. Run brand-renderer's parity, brand and visual gates on the page. List the Markdown's findings,
    severities and quotes in the parity manifest, then read the page against the Markdown for
