@@ -5,7 +5,7 @@
   {
    "kind": "syntax",
    "reason": "Executable command arguments must retain their spelling.",
-   "text": "`check.py --file PATH --audience external --author AUTHOR --prepare REVIEW --sources SOURCES.json --writer WRITER_SESSION --json`"
+   "text": "`check.py --file PATH --audience external --prepare REVIEW --sources SOURCES.json --writer WRITER_SESSION --json`"
   },
   {
    "kind": "syntax",

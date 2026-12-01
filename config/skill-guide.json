@@ -1880,7 +1880,7 @@
       "inputs": "The draft or the saved file, the writing rules folder, and the channel and audience for the piece.",
       "outputs": "The reviewed text, and for a saved file a JSON result with status, line coverage, findings and a receipt.",
       "example": "Check this proposal page before it goes to the client, then run the full review with the line pass and the document pass.",
-      "reviewedEntrypointSha256": "0298cc18d8571c85f0e6d996da03205fce9bd45712c64132fd2f41dc416bfc18",
+      "reviewedEntrypointSha256": "1d5ba99dbe1d88c6f1e5f47866ff373e906ff705de4e053830740b82206fa84b",
       "expect": "It reads the rules, chooses the mode and register, then scans the extracted reader text. Internal work, replies and drafts stay in the main session with an in-line review. Only outgoing copy gets one independent reviewer for the line pass, claims check, document map and spot audit. The writer applies corrections. A persistent per-file budget allows at most two rounds with that same reviewer, including failures and timeouts. Accepted verdicts carry forward. After round two, remaining errors are reported and publication stays blocked. Reviewer groups, replacement agents and new folders cannot restart the budget. Code and exact quotations are exempt.",
       "connectors": {
         "required": [],
@@ -1888,11 +1888,11 @@
           "knowledge-hub"
         ]
       },
-      "requires": "Python 3 for check.py, and a writing rules folder with patterns.json named by --rules-dir, WRITING_HOME or the path in ~/.agents/writing/home.",
+      "requires": "Python 3 for check.py, and a patterns.json from the writing rules folder named by --rules-dir, WRITING_HOME or the path in ~/.agents/writing/home, or from an installed megan-writing-style skill.",
       "overview": "It loads the owner's writing rules for each task and scans the text readers see. Internal work stays in the main session. Outgoing copy uses one independent reviewer for every pass, with at most two rounds and no replacement reviewers. The writer applies changes, and publication requires a passing review of the exact bytes.",
       "value": "Keep writing checks within a fixed reviewer budget while preserving source checks and the publication gate.",
       "preparation": {
-        "where": "Provide the draft or the file path, and a writing rules folder that holds patterns.json. Name the folder with --rules-dir, the WRITING_HOME variable or the path in ~/.agents/writing/home. A full review also needs rules.md in that folder, a JSON list of the source documents and the project's confidentiality list from the Hub.",
+        "where": "Provide the draft or the file path, and a writing rules folder that holds patterns.json. Name the folder with --rules-dir, the WRITING_HOME variable or the path in ~/.agents/writing/home. Where none of those reaches the drive, an installed megan-writing-style skill supplies patterns.json and registers.md. A full review also needs rules.md in that folder, a JSON list of the source documents and the project's confidentiality list from the Hub.",
         "missing": "With no pattern ledger the check exits 2. With no rules.md the scan still runs and a full review is reported incomplete. A format the script does not read exits 2."
       },
       "preparationSkills": []

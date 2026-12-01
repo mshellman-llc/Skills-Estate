@@ -352,6 +352,10 @@
     "0.4.88": {
       "content_sha256": "d3b40a4fddc4ce1b28f3fb7cab8c9c6b5b7f0df4327421a2e103f1fad5e8af29",
       "note": "Writing hook lets Artifact quickstart, open, pin and unpin through the publish gate; none sends authored copy."
+    },
+    "0.4.89": {
+      "content_sha256": "3e2763d9d6b11363c3d354fe07df6582209c659093985fe683369bb553e1d242",
+      "note": "check.py drops the required author and runs the megan register by default for external copy; brand:<name> turns it off. writing_system.py builds patterns.json and registers.md beside the megan-writing-style skill with a build stamp, and check.py falls back to an installed skill folder."
     }
   },
   "source_conflicts": [
