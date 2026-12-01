@@ -29,6 +29,9 @@ class SystemTest(unittest.TestCase):
         (self.rules / 'corrections.md').write_text(CORRECTIONS)
         (self.rules / 'voice-profile.md').write_text('# Voice\n\nFirst person.\n')
         (self.rules / 'patterns.json').write_text(json.dumps({'config': {}, 'rules': []}))
+        (self.rules / 'registers.md').write_text('# Registers\n\n## megan\n\nHer own voice.\n')
+        (self.rules / 'tells').mkdir()
+        (self.rules / 'tells' / 'sample.md').write_text('A voice sample.\n')
         (self.rules / 'retired-wording.json').write_text(json.dumps([{'text': 'Give every sentence a specific',
                                                                       'replaced_by': 'R5'}]))
         self.living = root / 'CLAUDE.md'
@@ -144,6 +147,49 @@ class SystemTest(unittest.TestCase):
         self.assertTrue(skill.startswith('---\nname: megan-writing-style'))
         self.assertIn('R16. Write no slogans', skill)
         self.assertIn('First person', skill)
+
+    def test_build_puts_the_rules_check_needs_beside_the_skill_with_a_stamp(self):
+        out = self.run_tool('build')
+        self.assertEqual(out.returncode, 0, out.stderr)
+        skill_dir = self.ctx / 'generated' / 'claude-ai-skill' / 'megan-writing-style'
+        self.assertEqual(sorted(p.name for p in skill_dir.iterdir()),
+                         ['SKILL.md', 'build-stamp.json', 'patterns.json', 'registers.md'])
+        for name in ('patterns.json', 'registers.md'):
+            self.assertEqual((skill_dir / name).read_bytes(), (self.rules / name).read_bytes())
+        stamp = json.loads((skill_dir / 'build-stamp.json').read_text())
+        self.assertEqual(sorted(stamp['files']), ['SKILL.md', 'patterns.json', 'registers.md'])
+        self.assertEqual(self.run_tool('check', '--living', str(self.living)).returncode, 0)
+        (self.rules / 'registers.md').write_text('# Registers\n\n## megan\n\nChanged.\n')
+        bad = json.loads(self.run_tool('check', '--json', '--living', str(self.living)).stdout)
+        self.assertEqual([c['path'] for c in bad['outdated_copies']], [str(skill_dir / 'registers.md')])
+
+    def test_check_finds_the_rules_in_an_installed_skill_when_no_drive_is_linked(self):
+        import shutil
+        self.assertEqual(self.run_tool('build').returncode, 0)
+        home = Path(self.tmp.name) / 'nodrive-home'
+        shutil.copytree(self.ctx / 'generated' / 'claude-ai-skill' / 'megan-writing-style',
+                        home / '.claude' / 'skills' / 'megan-writing-style')
+        piece = Path(self.tmp.name) / 'piece.md'
+        piece.write_text('The release ships on Friday.\n')
+        env = {k: v for k, v in self.env.items() if k not in ('WRITING_HOME', 'WRITING_POINTER', 'HUMANIZE_HOME')}
+        env.update(HOME=str(home), WRITING_RECEIPTS=str(Path(self.tmp.name) / 'receipts'))
+        run = subprocess.run([sys.executable, str(HERE / 'check.py'), '--file', str(piece)], capture_output=True,
+                             text=True, env=env, timeout=120)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        line = next(x for x in run.stdout.splitlines() if x.startswith('Rules: '))
+        self.assertIn(str(home / '.claude' / 'skills' / 'megan-writing-style' / 'patterns.json'), line)
+        self.assertIn('installed skill', line)
+        self.assertIn('built 20', line)
+        env['WRITING_HOME'] = str(self.rules)
+        run = subprocess.run([sys.executable, str(HERE / 'check.py'), '--file', str(piece)], capture_output=True,
+                             text=True, env=env, timeout=120)
+        self.assertIn('(WRITING_HOME); no build stamp (source folder)', run.stdout)
+
+    def test_the_rules_stay_out_of_the_skill_package(self):
+        package = HERE.parent
+        found = [p for name in ('patterns.json', 'registers.md', 'corrections.md', 'build-stamp.json')
+                 for p in package.rglob(name)]
+        self.assertEqual(found, [], 'the rules reach other hosts through the built megan-writing-style folder only')
 
     def test_chatgpt_boxes_fill_in_order_within_the_limits(self):
         many = '# Writing rules\n\n' + ''.join(f'- R{i}. Rule number {i} keeps one plain habit out of the copy.\n'

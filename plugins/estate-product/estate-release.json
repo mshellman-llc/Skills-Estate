@@ -32,7 +32,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "bc5d788b859d6da3f680f1ee5b20a7ef1a3dc4e47e376ddd15ec79f22471d514",
+      "required_sha256": "cd80d8bbccff1f1872b64a81ff09c52b957d674a2ae376bf676322fb0b1f8299",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -537,11 +537,11 @@
       "subject": "write-statement-of-work"
     },
     {
-      "required_sha256": "d338197fc10249195b1eae720e0b09fe8769ebf14405fb1a6c82a07b55856312",
+      "required_sha256": "b23462ac249838a6b08f27368e7d628254080cd1e3d2a8a026e29906cae23540",
       "status": "review required",
       "subject": "writing"
     }
   ],
-  "source_sha256": "8daf67adb6d1e0757a96b71df9392328dcedd3cc6e7da910b9e8a769ab3cbb9e",
+  "source_sha256": "741d8fedaca09bef597e16ef2c5f19645f1ee1e1e43954f4b2f2a21c9fe78cbd",
   "status": "owner-published"
 }

@@ -126,7 +126,7 @@ class HookTest(unittest.TestCase):
         self.assertNotIn('*/PROGRESS.md', hook.DEFAULT_GATE['exclude'])
         self.assertNotIn('*/work-status.html', hook.DEFAULT_GATE['exclude'])
 
-    def test_publish_needs_a_full_review_that_declares_its_author(self):
+    def test_publish_needs_a_full_review_and_no_author(self):
         page = self.work / 'bio.html'
         page.write_text('<p>' + CLEAN + '</p>')
         receipts = self.home / 'receipts'
@@ -135,9 +135,9 @@ class HookTest(unittest.TestCase):
         steps = [{'step': s, 'status': 'ok'} for s in ('line pass', 'document pass', 'spot audit')]
         allowed = lambda: self.publish({'file_path': str(page)}) is None
         for name, extra, passes in (
-                ('none', {}, False),
-                ('blank', {'review_policy': {'audience': 'external'}}, False),
-                ('megan-without-register', {'review_policy': {'author': 'megan'}, 'register': []}, False),
+                ('none', {}, True),
+                ('blank', {'review_policy': {'audience': 'external'}}, True),
+                ('no-register', {'review_policy': {'author': 'megan'}, 'register': []}, True),
                 ('megan', {'review_policy': {'author': 'megan'}, 'register': ['megan']}, True)):
             with self.subTest(name=name):
                 for old in receipts.glob('*.json'):
@@ -248,8 +248,7 @@ class HookTest(unittest.TestCase):
         sha = hashlib.sha256(page.read_bytes()).hexdigest()
         (receipts / 'scan.json').write_text(json.dumps({'sha256': sha, 'status': 'scan-pass', 'steps': scan_only}))
         self.assertIsNotNone(self.publish({'file_path': str(page)}))
-        (receipts / 'full.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps,
-                                                         'review_policy': {'author': 'other'}}))
+        (receipts / 'full.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps}))
         self.assertIsNone(self.publish({'file_path': str(page)}))
         self.assertIsNone(self.publish({'content': page.read_text()}))
         page.write_text('<p>' + CLEAN + ' One more line.</p>')
@@ -512,8 +511,7 @@ class HookTest(unittest.TestCase):
         receipts.mkdir()
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
         steps = [{'step': s, 'status': 'ok'} for s in ('line pass', 'document pass', 'spot audit')]
-        (receipts / 'r.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps,
-                                                      'review_policy': {'author': 'other'}}))
+        (receipts / 'r.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps}))
         self.assertIsNone(self.stop(CLEAN, session='s3'))
 
     def test_gate_releases_after_the_block_limit(self):

@@ -405,8 +405,8 @@ class Review(Base):
             extra = (*extra, '--audience', 'external')
         if '--writer' not in extra:
             extra = (*extra, '--writer', 'writer-session')
-        if '--author' not in extra:
-            extra = (*extra, '--author', getattr(self, 'author', 'other'))
+        if '--register' not in extra and getattr(self, 'register', None):
+            extra = (*extra, '--register', self.register)
         return super().check(path, *extra, **kwargs)
 
     def load_plan(self, *extra):
@@ -476,53 +476,54 @@ class Review(Base):
         code, result = self.full(verdicts, document_map, '--audit', audit)
         self.assertEqual((code, self.step(result, 'review policy')), (2, 'failed'))
 
-    def test_an_external_review_with_no_author_refuses_to_start(self):
-        path = self.write('unsigned.md', self.TEXT)
-        for author in ((), ('--author', 'the team')):
-            code, result = Base.check(self, path, '--audience', 'external', '--writer', 'writer-session',
-                                      '--prepare', str(self.root / 'unsigned'), *author)
-            self.assertEqual((code, self.step(result, 'author')), (2, 'failed'))
-            self.assertIn('megan, brand:<name> or other', self.detail(result, 'author'))
-            self.assertFalse((self.root / 'unsigned' / 'assignments.json').exists())
-        self.assertEqual(self.check(path, '--prepare', str(self.root / 'unsigned'))[0], 0)
-        self.assertEqual(check.review_policy.read(path)['author'], 'other')
-        code, result = self.check(path, '--prepare', str(self.root / 'unsigned'), '--author', 'megan')
-        self.assertIn('cannot change between review rounds', self.detail(result, 'author'))
+    def test_external_review_runs_the_megan_register_unless_a_brand_is_named(self):
+        for register, expected in ((None, ['megan']), ('portfolio', ['portfolio', 'megan']),
+                                   ('brand:acme', ['brand:acme'])):
+            with self.subTest(register=register):
+                path = self.write(f'default-{register}.md', self.TEXT)
+                extra = ('--register', register) if register else ()
+                code, result = self.check(path, '--prepare', str(self.root / f'default-{register}'), *extra)
+                self.assertEqual(code, 0, result)
+                self.assertEqual(self.receipt(result)['register'], expected)
+        code, result = Base.check(self, self.write('internal.md', self.TEXT))
+        self.assertEqual(self.receipt(result)['register'], [])
 
-    def test_author_brand_adds_the_brand_voice_file_when_it_exists(self):
+    def test_brand_register_adds_the_brand_voice_file_when_it_exists(self):
         (self.rules / 'brands').mkdir()
         (self.rules / 'brands' / 'acme.md').write_text('# Acme voice\n')
         for brand, expected in (('acme', str(self.rules / 'brands' / 'acme.md')), ('nobody', None)):
             path = self.write(f'{brand}.md', self.TEXT)
-            self.check(path, '--prepare', str(self.root / brand), '--author', 'brand:' + brand)
+            self.check(path, '--prepare', str(self.root / brand), '--register', 'brand:' + brand)
             plan = json.loads((self.root / brand / 'assignments.json').read_text())
             self.assertEqual(plan.get('voice_file'), expected)
 
-    def voice_review(self, author):
-        """A full external review of a line that breaks the owner's voice rules, under AUTHOR."""
+    def voice_review(self, register):
+        """A full external review of a line that breaks the owner's voice rules, with REGISTER (None for the default)."""
         rule = {'id': 'm-banned-phrase', 'class': 'megan', 'scope': 'megan', 'status': 'active', 'weight': 3,
                 'repair': 'Say what she does.', 'terms': ['passionate about']}
         self.ledger(dict(LEDGER, rules=LEDGER['rules'] + [rule]))
-        self.path = self.write(f'bio-{author}.md', self.TEXT + '\nShe is passionate about renewals.\n')
-        self.work = self.root / f'review-{author}'
-        self.author = author
+        label = (register or 'default').replace(':', '-')
+        self.path = self.write(f'bio-{label}.md', self.TEXT + '\nShe is passionate about renewals.\n')
+        self.work = self.root / f'review-{label}'
+        self.register = register
         self.load_plan()
         verdicts, document_map = self.verdicts(), self.document_map()
         audit, _ = self.audit(verdicts)
         return self.full(verdicts, document_map, '--audit', audit)
 
-    def test_external_publish_of_passionate_about_fails_under_author_megan_and_passes_under_other(self):
+    def test_external_publish_of_passionate_about_fails_by_default_and_passes_under_a_brand(self):
         import hook
         self.policy.stop()
-        code, mine = self.voice_review('megan')
+        code, mine = self.voice_review(None)
         self.assertEqual((code, mine['status']), (1, 'fail'))
         self.assertIn('m-banned-phrase', [f['rule'] for f in mine['findings']])
         self.assertIn('megan', self.receipt(mine)['register'])
         with mock.patch.object(hook, 'RECEIPTS', self.receipts):
             self.assertFalse(hook.reviewed(self.receipt(mine)['sha256']))
-            code, theirs = self.voice_review('other')
+            code, theirs = self.voice_review('brand:acme')
             self.assertEqual((code, theirs['status']), (0, 'pass'))
-            self.assertEqual(self.receipt(theirs)['review_policy']['author'], 'other')
+            self.assertNotIn('megan', self.receipt(theirs)['register'])
+            self.assertNotIn('author', self.receipt(theirs)['review_policy'])
             self.assertTrue(hook.reviewed(self.receipt(theirs)['sha256']))
 
     def test_prepare_writes_parts_outline_workers_and_a_prepare_receipt(self):

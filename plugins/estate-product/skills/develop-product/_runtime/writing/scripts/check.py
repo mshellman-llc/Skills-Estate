@@ -28,8 +28,10 @@ any gap.
 
 Other options:
 
-    --rules-dir DIR       rules folder (otherwise $WRITING_HOME, then the path
-                          in ~/.agents/writing/home)
+    --rules-dir DIR       rules folder. Without it the check uses the first of $WRITING_HOME,
+                          the path in ~/.agents/writing/home and an installed megan-writing-style
+                          skill folder that holds patterns.json, and prints the source it used
+                          and that folder's build stamp
     --receipt-dir DIR     where receipts are written
     --prepare DIR         write bounded text parts, outline and one reviewer assignment
                           for the line pass and document pass
@@ -39,11 +41,10 @@ Other options:
     --audit FILE          spot-audit verdicts to validate
     --recheck FILE        after an audit miss: one rule swept across every line
                           marked ok, in place of a full line pass
-    --audience NAME       internal (default) or external; only external copy starts a reviewer
-    --author NAME         whose name external copy goes out under: megan, brand:<name> or other.
-                          Required with --audience external, no default; --prepare stores it and
-                          later rounds read it back. megan adds the megan register; brand:<name>
-                          adds brands/<name>.md from the rules folder to the assignment when it exists
+    --audience NAME       internal (default) or external; only external copy starts a reviewer.
+                          External copy runs the megan register by default; naming a
+                          brand:<name> register turns that default off and adds brands/<name>.md
+                          from the rules folder to the assignment when it exists
     --round N             round 1 or 2, persisted across review folders; round 2 logs style findings
     --sources FILE        the source list for the claims check (JSON list of names)
     --full                require the line pass and the document pass
@@ -114,22 +115,66 @@ def now():
 # Rules folder and ledger
 # ---------------------------------------------------------------------------
 
+SKILL_NAME = 'megan-writing-style'
+STAMP_FILE = 'build-stamp.json'
+
+
+def skill_folders():
+    """Where an installed megan-writing-style skill can sit: Claude Code, Codex and the shared agents folder on a
+    Mac, and the skills mount in Claude.ai and Cowork sessions."""
+    home = Path.home()
+    return [home / '.claude' / 'skills' / SKILL_NAME, home / '.agents' / 'skills' / SKILL_NAME,
+            home / '.codex' / 'skills' / SKILL_NAME, Path('/mnt/skills/user') / SKILL_NAME,
+            Path('/mnt/skills') / SKILL_NAME]
+
+
 def rules_home(arg):
+    """The rules folder and how it was found. --rules-dir is final. Otherwise the first of WRITING_HOME, the
+    pointer file and an installed skill folder that holds patterns.json, so a session with no drive still finds
+    the rules the skill carries."""
     if arg:
         return Path(arg).expanduser(), '--rules-dir'
+    candidates = []
     if os.environ.get('WRITING_HOME'):
-        return Path(os.environ['WRITING_HOME']).expanduser(), 'WRITING_HOME'
+        candidates.append((Path(os.environ['WRITING_HOME']).expanduser(), 'WRITING_HOME'))
     pointer = Path(os.environ.get('WRITING_POINTER') or Path.home() / '.agents' / 'writing' / 'home')
     if pointer.is_file():
         value = pointer.read_text(encoding='utf-8').strip()
         if value:
-            return Path(value).expanduser(), str(pointer)
-    return None, None
+            candidates.append((Path(value).expanduser(), str(pointer)))
+    candidates += [(folder, 'installed skill') for folder in skill_folders()]
+    for home, how in candidates:
+        if (home / 'patterns.json').is_file():
+            return home, how
+    return (candidates[0] if candidates and candidates[0][1] != 'installed skill' else (None, None))
+
+
+def build_stamp(home):
+    """The build stamp writing_system.py leaves beside a built copy of the rules, or None for the source folder."""
+    path = Path(home) / STAMP_FILE if home else None
+    if not path or not path.is_file():
+        return None
+    try:
+        stamp = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {'unreadable': str(path)}
+    return stamp if isinstance(stamp, dict) else {'unreadable': str(path)}
+
+
+def rules_source_line(info):
+    """One line naming where the rules came from and when that copy was built."""
+    stamp = info.get('build_stamp')
+    built = ('no build stamp (source folder)' if not stamp else
+             f'build stamp unreadable at {stamp["unreadable"]}' if 'unreadable' in stamp else
+             f'built {stamp.get("built", "at an unknown time")}, patterns.json sha256 '
+             f'{str((stamp.get("files") or {}).get("patterns.json", "unknown"))[:12]}')
+    return f'{info.get("ledger") or info.get("home")} ({info.get("resolved_by")}); {built}'
 
 
 def load_rules(arg):
     home, how = rules_home(arg)
-    info = {'home': str(home) if home else None, 'resolved_by': how, 'rules_md_sha256': None}
+    info = {'home': str(home) if home else None, 'resolved_by': how, 'rules_md_sha256': None,
+            'build_stamp': build_stamp(home)}
     candidates = []
     if home:
         candidates.append((home / 'patterns.json', 'rules folder'))
@@ -153,10 +198,12 @@ def load_rules(arg):
             ledger['config'], config_ignored = ledger_config(ledger.get('config', {}), 'config' in ledger, path)
             info['config_ignored'] = config_ignored + ignored
             info.update(ledger=str(path), ledger_source=source, ledger_sha256=sha(raw))
+            if source != 'rules folder':
+                info['resolved_by'], info['build_stamp'] = source, None
             info['rules_sha256'] = sha(info['ledger_sha256'] + (info['rules_md_sha256'] or ''))
             return ledger, info
-    raise Incomplete('no pattern ledger found; pass --rules-dir, set WRITING_HOME or write the rules '
-                     'folder path to ~/.agents/writing/home')
+    raise Incomplete('no pattern ledger found; pass --rules-dir, set WRITING_HOME, write the rules '
+                     'folder path to ~/.agents/writing/home or install the megan-writing-style skill')
 
 
 def _number(value, least, whole=False):
@@ -304,6 +351,9 @@ def note_registers(registers, home, ledger, source):
             continue
         if not home or re.search(r'[\n#`]', name):
             new[name] = 'not recorded'
+            continue
+        if (Path(home) / STAMP_FILE).is_file():
+            new[name] = 'not recorded: the rules came from a built copy; record it in the rules folder'
             continue
         listing = Path(home) / 'registers.md'
         entry = (f'\n### {name}\n\nFirst seen {dt.date.today().isoformat()} by the check, on `{source}`. '
@@ -1296,27 +1346,21 @@ def receipt_dir(arg):
     return Path(arg or os.environ.get('WRITING_RECEIPTS') or Path.home() / '.agents' / 'writing' / 'receipts').expanduser()
 
 
-AUTHORS = 'megan, brand:<name> or other'
+def default_registers(registers, audience):
+    """External copy runs the megan register unless a brand:<name> register names another author. Replies and
+    file writes pass no register and get none added."""
+    if audience == 'external' and 'megan' not in registers and not any(r.startswith('brand:') for r in registers):
+        return registers + ['megan']
+    return registers
 
 
-def declared_author(args, path, full):
-    """Whose name external copy goes out under. The writer must say it; there is no default, so a review cannot
-    skip the owner's voice rules quietly. --prepare stores it, and a later run reads it back. Returns (author,
-    problem); problem is None when the author is settled or the review is internal."""
-    if args.audience != 'external' or not (full or args.prepare):
-        return None, None
-    stored = review_policy.read(path).get('author')
-    author = (args.author or '').strip() or (None if args.prepare else stored)
-    if not author:
-        return None, ('external copy needs --author: say whose name it goes out under, ' + AUTHORS
-                      + '. The review does not start without it.')
-    if not (author in ('megan', 'other') or (author.startswith('brand:') and author[6:].strip()
-                                             and '/' not in author)):
-        return None, f'--author {author} is not one of {AUTHORS}.'
-    if stored and stored != author:
-        return None, (f'this file was declared with --author {stored}; the author cannot change between '
-                      'review rounds.')
-    return author, None
+def brand_voice(registers, home):
+    """brands/<name>.md from the rules folder for the first brand:<name> register, when that file exists."""
+    for name in registers:
+        brand = name[6:].strip() if name.startswith('brand:') else ''
+        if brand and '/' not in brand and home and (Path(home) / 'brands' / f'{brand}.md').is_file():
+            return str(Path(home) / 'brands' / f'{brand}.md')
+    return None
 
 
 def run(args):
@@ -1324,9 +1368,7 @@ def run(args):
     registers = [x.strip() for x in (args.register or '').split(',') if x.strip()]
     full = bool(args.full or args.verdicts or args.document_map or args.audit) and not (
         args.prepare and not (args.full or args.document_map or args.audit))
-    author, problem = declared_author(args, path, full)
-    if author == 'megan' and 'megan' not in registers:
-        registers.append('megan')
+    registers = default_registers(registers, args.audience)
     record = {'tool': 'writing check', 'version': VERSION, 'started': now(), 'file': str(path),
               'register': registers, 'status': 'incomplete', 'reason': '',
               'coverage': {'lines_total': 0, 'lines_reviewed': 0}, 'steps': [], 'parts': [],
@@ -1339,11 +1381,6 @@ def run(args):
             reasons.append(f'{name}: {detail}')
 
     records, findings = [], []
-    if problem:
-        step('author', 'failed', problem)
-        return finish(record, args, reasons, records)
-    if author:
-        record['author'] = author
     try:
         ledger, rules_info = load_rules(args.rules_dir)
         registers, aliased = resolve_registers(registers, rules_info['home'])
@@ -1430,7 +1467,7 @@ def run(args):
             digest = sha(record['sha256'] + rules_info['rules_sha256'])
             writers = piece_writers(path, args.writer)
             if args.prepare:
-                policy = review_policy.prepare(path, args.prepare, digest, writers, args.round, author)
+                policy = review_policy.prepare(path, args.prepare, digest, writers, args.round)
             else:
                 documents = []
                 for review_path in [*(args.verdicts or []), args.document_map, args.audit, args.recheck]:
@@ -1571,10 +1608,9 @@ def run(args):
                            args.verdicts or (), piece_writers(path, args.writer) if args.verdicts else ())
             plan = json.loads(made.read_text(encoding='utf-8'))
             plan['review_policy'] = record.get('review_policy', {'audience': 'internal', 'max_reviewers': 0})
-            if author and author.startswith('brand:') and rules_info['home']:
-                voice = Path(rules_info['home']) / 'brands' / f'{author[6:].strip()}.md'
-                if voice.is_file():
-                    plan['voice_file'] = str(voice)
+            voice = brand_voice(record['register'], rules_info['home'])
+            if voice:
+                plan['voice_file'] = voice
             if args.audience == 'internal':
                 plan['workers'] = []
             made.write_text(json.dumps(plan, indent=1) + '\n', encoding='utf-8')
@@ -1639,6 +1675,8 @@ def summary(record):
         out['logged'] = record['logged']
     out['advisories'] = len(record['advisories'])
     out['review'] = len(record.get('review', []))
+    if record.get('rules'):
+        out['rules_source'] = rules_source_line(record['rules'])
     ignored = (record.get('rules') or {}).get('config_ignored')
     if ignored:
         out['config_ignored'] = ignored
@@ -1689,7 +1727,6 @@ def main(argv=None):
     parser.add_argument('--recheck', metavar='FILE')
     parser.add_argument('--round', type=int, default=None)
     parser.add_argument('--audience', choices=['internal', 'external'], default='internal')
-    parser.add_argument('--author', help='whose name external copy goes out under: ' + AUTHORS)
     parser.add_argument('--sources', metavar='FILE')
     parser.add_argument('--full', action='store_true')
     parser.add_argument('--writer', metavar='NAME', nargs='+',
@@ -1720,6 +1757,8 @@ def main(argv=None):
     cov = record['coverage']
     print(f'{record["status"].upper()}: {cov["lines_reviewed"]} of {cov["lines_total"]} in-scope lines scanned, '
           f'{len(record["findings"])} findings')
+    if record.get('rules'):
+        print('Rules: ' + rules_source_line(record['rules']))
     for s in record['steps']:
         print(f'  {s["step"]}: {s["status"]} - {s.get("detail", "")}')
     for f in record['findings']:

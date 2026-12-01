@@ -12,6 +12,10 @@ build writes, from the rules folder and the Writing section of preferences.md:
                                                and before-and-after pairs from corrections.md
     <out>/claude-ai/style.txt                  the same core, shaped as a Claude custom style
     <out>/claude-ai-skill/<name>/SKILL.md      the full rules, for hosts that cannot reach the drive
+    <out>/claude-ai-skill/<name>/patterns.json  word-for-word copies of the pattern ledger and the
+    <out>/claude-ai-skill/<name>/registers.md   register list, so check.py runs where the drive is not
+                                               linked; corrections.md and the voice samples stay out
+    <out>/claude-ai-skill/<name>/build-stamp.json  when the folder was built and the sha256 of each copy
     <out>/chatgpt/custom-instructions.txt      ChatGPT's two boxes: chatgpt-about.md (beside the rules
                                                folder) in the 1,500-character one, and rules.md then
                                                voice-profile.md, word for word and in order, in the
@@ -93,6 +97,8 @@ DEFAULT_LIVING = [
 
 
 MIRROR_FILES = ('rules.md', 'voice-profile.md')
+SKILL_RULE_FILES = ('patterns.json', 'registers.md')  # what check.py needs; corrections and voice samples stay out
+SKILL_STAMP = 'build-stamp.json'
 DEFAULT_MIRRORS = ['Claude outputs/chatgpt-writing-project']  # relative to the drive, two levels above the rules folder
 
 
@@ -461,6 +467,21 @@ def build(args):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text if text.endswith('\n') else text + '\n', encoding='utf-8')
         written.append(str(path))
+    skill_dir = skill_path.parent
+    files = {}
+    for name in SKILL_RULE_FILES:
+        if (home / name).is_file():
+            data = (home / name).read_bytes()
+            (skill_dir / name).write_bytes(data)
+            files[name] = sha_bytes(data)
+            written.append(str(skill_dir / name))
+    files['SKILL.md'] = sha_bytes(skill_path.read_bytes())
+    built_at = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    (skill_dir / SKILL_STAMP).write_text(json.dumps(
+        {'built_by': 'writing_system.py', 'built': built_at, 'files': files,
+         'note': 'Copies of the rules folder for sessions with no drive. Edit the rules folder and build again; '
+                 'never edit these copies by hand.'}, indent=1) + '\n', encoding='utf-8')
+    written.append(str(skill_dir / SKILL_STAMP))
     mirrored = []
     for folder in mirror_dirs(home, args):
         for name in MIRROR_FILES:
@@ -503,12 +524,13 @@ def check(args, quiet=False):
         m = STAMP.search(path.read_text(encoding='utf-8')) if path.is_file() else None
         if not m or m.group(1) != digest:
             outdated.append({'path': str(path), 'built_from': m.group(1) if m else None, 'sources_now': digest})
-    for folder in mirror_dirs(home, args):
-        for name in MIRROR_FILES:
-            src, copy = home / name, folder / name
-            if src.is_file() and (not copy.is_file() or copy.read_bytes() != src.read_bytes()):
-                outdated.append({'path': str(copy), 'built_from': sources_sha(copy) if copy.is_file() else None,
-                                 'sources_now': sources_sha(src)})
+    skill_dir = out / 'claude-ai-skill' / SKILL_NAME
+    pairs = [(home / name, skill_dir / name) for name in SKILL_RULE_FILES]
+    pairs += [(home / name, folder / name) for folder in mirror_dirs(home, args) for name in MIRROR_FILES]
+    for src, copy in pairs:
+        if src.is_file() and (not copy.is_file() or copy.read_bytes() != src.read_bytes()):
+            outdated.append({'path': str(copy), 'built_from': sources_sha(copy) if copy.is_file() else None,
+                             'sources_now': sources_sha(src)})
     result = {'retired_wording': stale, 'outdated_copies': outdated, 'ok': not stale and not outdated}
     if not quiet:
         print(json.dumps(result, indent=1) if args.json else

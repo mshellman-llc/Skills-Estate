@@ -59,15 +59,10 @@ def read(path):
         return dict(data.get(key(path), {}))
 
 
-def prepare(path, folder, digest, writers=(), requested=None, author=None):
+def prepare(path, folder, digest, writers=(), requested=None):
     with ledger() as data:
         entry = data.setdefault(key(path), {'audience': 'external', 'rounds': [], 'writers': [],
                                              'reviewer_session': str(uuid.uuid4()), 'launches': 0, 'resumes': 0})
-        if not author:
-            raise PolicyError('External copy needs an author: megan, brand:<name> or other.')
-        if entry.get('author') and entry['author'] != author:
-            raise PolicyError(f'This file was declared with author {entry["author"]}; it cannot change between rounds.')
-        entry['author'] = author
         entry['audience'] = 'external'
         entry['aliases'] = sorted(set(entry.get('aliases', [])) | {str(Path(path).expanduser().absolute()), key(path)})
         entry['writers'] = sorted(set(entry['writers']) | set(writers))
@@ -92,9 +87,6 @@ def validate(path, digest, documents, requested=None):
         entry = data.get(key(path))
         if not entry or not entry.get('rounds'):
             raise PolicyError('Declare external copy and prepare its review once with --audience external --prepare DIR.')
-        if not entry.get('author'):
-            raise PolicyError('This review was prepared without an author. Prepare it again with --author '
-                              'megan, brand:<name> or other.')
         current = entry['rounds'][-1]
         if current['digest'] != digest:
             raise PolicyError('The text or rules changed. Prepare the same review folder for the remaining round.')
