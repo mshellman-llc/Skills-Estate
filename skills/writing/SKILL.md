@@ -37,7 +37,7 @@ Code and code comments are exempt. So are quotations kept word for word. A label
 3. Write as a brand for a piece published under that brand. Add `brands/<brand>.md`. Use a brand voice only when its file exists; if the file is missing, ask which voice applies.
 4. Learn when the owner corrects wording. Apply the fix to every affected passage. Then log it. Where the rules folder is on disk, add a row to `corrections.md`. Elsewhere, save it through the Hub with `save_update`, kind `decision`, key `writing-correction:<date>:<short-name>`. The record states the words before and after, the channel and audience, the date and the tool. `scripts/sync_corrections.py --apply` copies those Hub records into `corrections.md`, and `install_local.py --sync-corrections` runs it every day.
 
-Writing in another person's voice is outside this skill.
+To write as another person, use their confirmed profile only, following [references/author-profiles.md](references/author-profiles.md). With no confirmed profile, draft plainly.
 
 ## Set the register
 

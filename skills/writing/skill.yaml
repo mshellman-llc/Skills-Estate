@@ -23,7 +23,7 @@ triggers:
 - The owner corrects wording and the correction must be logged.
 exclusions:
 - Code, code comments and quotations kept word for word.
-- Writing in another person's voice.
+- Writing in another person's voice without their confirmed profile.
 inputs:
 - name: text_or_file
   required: true

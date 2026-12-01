@@ -382,9 +382,7 @@
     "evidence-core",
     "verify-work-state",
     "work-in-github-repository",
-    "apply-author-style",
     "verify-salesforce-org",
-    "author-style-runtime",
     "capture-salesforce-screens",
     "ingest-transcript",
     "review-site-runtime"

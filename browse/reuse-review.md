@@ -1,6 +1,6 @@
 # Skill reuse review
 
-92 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
+90 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
 
 Audience describes the intended user. It does not certify execution in every environment. This review combines workflow classification with an automated scan of UTF-8 source files, supporting resources, declared runtime dependencies, and shared policies. Binary assets and private sources outside this repository were not inspected.
 
@@ -12,14 +12,12 @@ Functional workflows accept explicit task context. Private originals remain outs
 
 | Workflow | Built for | Setup | Personal references in source |
 | --- | --- | --- | --- |
-| `apply-author-style` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `apply-salesforce-patterns` | General use | Requires the project’s Salesforce configuration and the documented CLI or connector. Live actions require the intended org and authorization. | No local path or configured private term detected in workflow text. |
 | `assess-career-options` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `assess-offering-fit` | General use | Requires caller-supplied qualifier data and its approved schema. The router checks minimum fields; schema and policy conformance need separate evidence. | No local path or configured private term detected in workflow text. |
 | `assess-solution-delivery` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `audit-accessibility` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `author-estate-skill` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
-| `author-style-runtime` | General use | Requires a confirmed profile for the intended author and an installation adapter. | No local path or configured private term detected in workflow text. |
 | `brand-renderer` | General use | Requires the bundled rendering runtime and the artifact format’s dependencies. Select the project brand or neutral profile. | No local path or configured private term detected in workflow text. |
 | `build-deal-decision-deck` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `build-deck` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |

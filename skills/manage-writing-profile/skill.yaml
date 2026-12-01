@@ -19,7 +19,7 @@ triggers:
   revoked, or deleted. Requires explicit authorization before analyzing any personal
   material; connector access alone is not consent.
 exclusions:
-- Applying anyone's voice to output. That is author-style-runtime.
+- Applying anyone's voice to output. That is writing, through references/author-profiles.md.
 inputs:
 - name: authorized_evidence
   required: true

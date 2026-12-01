@@ -36,7 +36,7 @@ class ReaderGuideTests(unittest.TestCase):
 
     def test_external_context_workflows_are_not_bound_to_the_original_author(self):
         guides = load(ROOT)
-        for name in ('prepare-job-application', 'prepare-sales-pursuit', 'apply-author-style'):
+        for name in ('prepare-job-application', 'prepare-sales-pursuit', 'writing'):
             with self.subTest(name=name):
                 current = dict(guides[name], reviewedEntrypointSha256=hashlib.sha256(
                     (ROOT/'skills'/name/'SKILL.md').read_bytes()).hexdigest())

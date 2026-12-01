@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""route_check.py - deterministic routing gate for author-style-runtime.
+"""route_check.py - routing gate for writing as another person (references/author-profiles.md).
 
 Stdlib only. Answers one question: given a request's routing dimensions and a
 confirmed profile, should the profile's voice apply? This is a hard gate a

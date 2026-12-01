@@ -1,5 +1,5 @@
 ---
-skill: author-style-runtime
+skill: writing
 title: Client delay email drafted in the author's confirmed voice
 source: fictional
 model: claude-sonnet-5-5
@@ -13,7 +13,7 @@ Please draft an email from me (Priya) to Tomas at Alderbank Retail telling him t
 
 ## Inputs
 
-Run of the `author-style-runtime` source module, which has no task package of its own. The recording session invented this scenario, the request and the inputs below before running the skill. It had no connectors, accounts or network access and could not execute scripts, so any scripted step was done by hand and the answer says so.
+Recorded as a run of the `author-style-runtime` source module, which has since been folded into `writing` (references/author-profiles.md). The recording session invented this scenario, the request and the inputs below before running the skill. It had no connectors, accounts or network access and could not execute scripts, so any scripted step was done by hand and the answer says so.
 
 #### notes.md
 

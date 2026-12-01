@@ -364,6 +364,10 @@
     "0.4.91": {
       "content_sha256": "f889ff242b61decff8fba830758d6731d3b08dcdeb803374c0f55ba044c0fb59",
       "note": "check.py never writes to the rules folder; a new register name is reported, not recorded"
+    },
+    "0.4.92": {
+      "content_sha256": "1fd241a9474c3120c1b3b865e80ac9c94336fa7ba6295f8a408445f01aa8d700",
+      "note": "Fold apply-author-style and author-style-runtime into writing (references/author-profiles.md, scripts/route_check.py)"
     }
   },
   "source_conflicts": [
