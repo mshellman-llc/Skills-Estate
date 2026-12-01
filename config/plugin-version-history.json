@@ -356,6 +356,10 @@
     "0.4.89": {
       "content_sha256": "3e2763d9d6b11363c3d354fe07df6582209c659093985fe683369bb553e1d242",
       "note": "check.py drops the required author and runs the megan register by default for external copy; brand:<name> turns it off. writing_system.py builds patterns.json and registers.md beside the megan-writing-style skill with a build stamp, and check.py falls back to an installed skill folder."
+    },
+    "0.4.90": {
+      "content_sha256": "ec447d87b393990f8fc7c678849cbb661c40d561059c75d7d6951adeab1821e4",
+      "note": "The writing check finds megan-writing-style in account-synced skill folders and uses the newest build stamp."
     }
   },
   "source_conflicts": [
