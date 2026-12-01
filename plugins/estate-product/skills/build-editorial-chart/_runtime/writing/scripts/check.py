@@ -356,34 +356,15 @@ def resolve_registers(registers, home):
     return out, used
 
 
-def note_registers(registers, home, ledger, source):
-    """Registers are not a fixed list. A name the check has not seen is accepted and recorded in registers.md.
+def note_registers(registers, home, ledger):
+    """Registers are not a fixed list. A name the check has not seen is accepted and reported.
 
-    Returns the names that were new, each with a note on whether the record was written.
+    The check never writes to the rules folder. Returns the new names, each with a note for the receipt, and the
+    known names.
     """
     known = valid_registers(home, ledger)
-    new = {}
-    for name in registers:
-        if name in known or name in new:
-            continue
-        if not home or re.search(r'[\n#`]', name):
-            new[name] = 'not recorded'
-            continue
-        if (Path(home) / STAMP_FILE).is_file():
-            new[name] = 'not recorded: the rules came from a built copy; record it in the rules folder'
-            continue
-        listing = Path(home) / 'registers.md'
-        entry = (f'\n### {name}\n\nFirst seen {dt.date.today().isoformat()} by the check, on `{source}`. '
-                 'No rules yet. Add what she teaches about this register here.\n')
-        try:
-            text = listing.read_text(encoding='utf-8') if listing.is_file() else '# Registers\n'
-            heading = '## Names first seen by the check'
-            if heading not in text:
-                text = text.rstrip('\n') + f'\n\n{heading}\n'
-            listing.write_text(text.rstrip('\n') + '\n' + entry, encoding='utf-8')
-            new[name] = 'recorded in registers.md'
-        except OSError as error:
-            new[name] = f'not recorded: {error}'
+    new = {name: 'not recorded; add it to registers.md in the rules folder to keep it'
+           for name in dict.fromkeys(registers) if name not in known}
     return new, known
 
 
@@ -1402,7 +1383,7 @@ def run(args):
         ledger, rules_info = load_rules(args.rules_dir)
         registers, aliased = resolve_registers(registers, rules_info['home'])
         record['register'] = registers
-        new_names, known = note_registers(registers, rules_info['home'], ledger, path)
+        new_names, known = note_registers(registers, rules_info['home'], ledger)
         rules = active_rules(ledger, registers)
         added = {name: sum(1 for r, _ in rules if r.get('scope') == name or name in (r.get('registers') or []))
                  for name in registers}

@@ -112,27 +112,28 @@ class Contract(Base):
         code, result = self.check(self.write('b.md', 'In short, the job failed.\n\nIn short, it ran twice.\n'))
         self.assertEqual([f['rule'] for f in result['findings']], ['twice', 'twice'])
 
-    def test_register_adds_rules_scoped_to_it_and_a_new_name_is_recorded(self):
+    def test_register_adds_rules_scoped_to_it_and_a_new_name_is_reported_not_written(self):
         path = self.write('bio.md', 'She leads delivery, whether it is a migration or a rebuild.\n')
         self.assertEqual(self.check(path)[0], 0)
         code, result = self.check(path, '--register', 'author')
         self.assertEqual((code, result['findings'][0]['rule']), (1, 'author-only'))
-        (self.rules / 'registers.md').write_text('# Registers\n\n### client-email-scope\n\nOpen on the issue.\n')
+        listing = '# Registers\n\n### client-email-scope\n\nOpen on the issue.\n'
+        (self.rules / 'registers.md').write_text(listing)
+        before = sorted(p.name for p in self.rules.iterdir())
         code, result = self.check(path, '--register', 'client-email-scope,author')
         self.assertEqual(code, 1)
         self.assertIn('register client-email-scope adds 0 rules', result['steps'][0]['detail'])
         code, result = self.check(path, '--register', 'slack to a client sponsor')
         self.assertEqual(code, 0)
         detail = result['steps'][0]['detail']
-        self.assertIn('register slack to a client sponsor is new and added no rules (recorded in registers.md)', detail)
+        self.assertIn('register slack to a client sponsor is new and added no rules (not recorded;', detail)
         self.assertIn('known names: author, client-email-scope, commit', detail)
-        listing = (self.rules / 'registers.md').read_text()
-        self.assertIn('### slack to a client sponsor', listing)
-        self.assertIn('No rules yet', listing)
-        self.assertIn(str(path), listing)
+        self.assertIn('slack to a client sponsor', self.receipt(result)['rules']['new_registers'])
+        self.assertEqual((self.rules / 'registers.md').read_text(), listing)
+        self.assertEqual(sorted(p.name for p in self.rules.iterdir()), before)
         code, result = self.check(path, '--register', 'slack to a client sponsor')
-        self.assertIn('register slack to a client sponsor adds 0 rules', result['steps'][0]['detail'])
-        self.assertEqual((self.rules / 'registers.md').read_text().count('### slack to a client sponsor'), 1)
+        self.assertIn('register slack to a client sponsor is new', result['steps'][0]['detail'])
+        self.assertEqual((self.rules / 'registers.md').read_text(), listing)
 
 
 class Scope(Base):
