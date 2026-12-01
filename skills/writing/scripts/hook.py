@@ -6,7 +6,8 @@
 --register (default megan) names the register for the scan of a publish call that does not need a full
 review, such as a private Artifact. Replies and written files are scanned with no register: a reply is a
 report to the owner, and most files are working records. Copy under the owner's name gets her voice rules
-from its full review, which must declare --author; author megan runs the megan register.
+from its full review: check.py --audience external runs the megan register unless a brand:<name>
+register is named.
 
 Events:
 
@@ -27,8 +28,7 @@ The gate reads gate.json beside the state: "include" and "exclude" are fnmatch
 patterns for deliverable paths, "max_blocks_per_file" caps how often one file can
 hold a session. A deliverable passes when a receipt in the receipts folder has
 the file's current sha256, status pass (a scan alone is scan-pass), the line
-pass, document pass and spot audit all ok, and a declared author. A receipt with
-author megan counts only when its registers include megan.
+pass, document pass and spot audit all ok.
 
 The publish check reads "publish_tools" (fnmatch patterns for tool names) and
 "publish_requires" from gate.json. With "full", the default, a publish call is
@@ -307,20 +307,9 @@ def file_sha(path):
     return h.hexdigest()
 
 
-def authored(r):
-    """True when a full-review receipt declares whose name the copy goes out under, and author megan ran the megan
-    register. A receipt without an author predates the required declaration and does not count."""
-    policy = r.get('review_policy')
-    author = policy.get('author') if isinstance(policy, dict) else None
-    if not isinstance(author, str) or not author:
-        return False
-    registers = r.get('register')
-    return author != 'megan' or (isinstance(registers, list) and 'megan' in registers)
-
-
 def reviewed(sha):
-    """True when a receipt shows a passing full review of these exact bytes with a declared author. A receipt of the
-    wrong shape is skipped, never counted and never an error."""
+    """True when a receipt shows a passing full review of these exact bytes. A receipt of the wrong shape is skipped,
+    never counted and never an error."""
     if not RECEIPTS.is_dir():
         return False
     for receipt in sorted(RECEIPTS.glob('*.json'), key=lambda p: p.stat().st_mtime, reverse=True)[:3000]:
@@ -331,7 +320,7 @@ def reviewed(sha):
         if not isinstance(listed, list):
             continue
         steps = {str(s.get('step')): s.get('status') for s in listed if isinstance(s, dict)}
-        if all(steps.get(s) == 'ok' for s in FULL_STEPS) and authored(r):
+        if all(steps.get(s) == 'ok' for s in FULL_STEPS):
             return True
     return False
 
@@ -642,9 +631,9 @@ def on_pre_tool(event, args, state):
         return None
     note_hits(args.tool, 'publish', name, [{'rule': 'publish-without-review', 'text': where}])
     return (f'Not published: no passing full review covers {where} (sha256 {sha[:12]}). Save these exact bytes to a '
-            'file, run the full review (check.py --file FILE --full --audience external --author megan|brand:<name>|other, '
-            'with the line pass, document pass and spot audit by the one independent reviewer). A review record '
-            'without an author, or with author megan and no megan register, does not count. Use at most two rounds; '
+            'file, run the full review (check.py --file FILE --full --audience external, adding --register '
+            'brand:<name> for copy under a brand, with the line pass, document pass and spot audit by the one '
+            'independent reviewer). Use at most two rounds; '
             'if errors remain, stop and report them. '
             'Publish only the reviewed bytes.')
 
