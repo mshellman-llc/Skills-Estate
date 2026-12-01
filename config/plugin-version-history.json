@@ -344,6 +344,10 @@
     "0.4.86": {
       "content_sha256": "db6ed2cd3a144fae5ab22243c2937bd6fbacd7e868341aed62c9e0a0330afb1c",
       "note": "Required author on external reviews; writing docs pass the estate gate"
+    },
+    "0.4.87": {
+      "content_sha256": "8121f12423b4e7d8454ba3ad91c75da9d14eb5618da31d16c803c548efe1990e",
+      "note": "Required author on external reviews; gate watch selftest declares one"
     }
   },
   "source_conflicts": [
