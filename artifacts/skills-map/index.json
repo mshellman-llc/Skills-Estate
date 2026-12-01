@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T01:58:03.922819+00:00",
-  "baseCommit": "186da73318fa5d1b3b94e78533ab99d5aef4987f",
+  "generatedAt": "2026-12-01T13:41:30.310796+00:00",
+  "baseCommit": "2c0428509c81edcf81165a5c24c3bcf68715202b",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
     {
@@ -65,7 +65,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/apply-author-style/SKILL.md",
       "sourceSha256": "34e0428c79e8675f900e75fecf1bb94858b1e339be3b6e4013e04f30c1622e66",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/apply-author-style/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/apply-author-style/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -196,7 +196,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/apply-salesforce-patterns/SKILL.md",
       "sourceSha256": "97a238283a12443797e0970f0483169d2c283e27a7735ef344d3a87bc2d58d2b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/apply-salesforce-patterns/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/apply-salesforce-patterns/SKILL.md",
       "taskPackages": [
         {
           "name": "apply-salesforce-patterns",
@@ -433,7 +433,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-career-options/SKILL.md",
       "sourceSha256": "5b031d7d1564ceba461c02ac0de7a8bed69666a82108f74769500554319749a8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/assess-career-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/assess-career-options/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-career-options",
@@ -572,11 +572,11 @@
       "title": "Assess offering fit",
       "family": 0,
       "description": "Matches a prospect to an Estate playbook from discovery notes, transcripts, or a filled Qualifier, and returns a ranked fit with the evidence behind every point scored. Use when asked \"which playbook fits this client\", \"is this a playbook deal\", \"route this prospect\", \"what play do we run here\", or when discovery material arrives and the next question is which offering applies. It routes and it cites. It does not price, does not lock a tier, and does not create client artifacts; artifact instantiation is a later capability, not built yet.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/assess-offering-fit/SKILL.md",
       "sourceSha256": "3308faad32514a11cab4967267a9356aefe33ad833e04d0e45b0e418175a621f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/assess-offering-fit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/assess-offering-fit/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-offering-fit",
@@ -728,11 +728,11 @@
       "title": "Assess solution delivery",
       "family": 1,
       "description": "Decide whether a proposed client solution can be delivered, then write the Solution Brief or build reference that explains its systems, interfaces, failure handling, scope, staffing, risks and cost reconciliation. Use for review-deal-economics approval, \"is this deliverable\", a build reference for developers, or a field guide for a scoping call. Stops at a Technical Readiness Memo when evidence is missing. For a product or service architecture without a deal, use design-software-system.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/assess-solution-delivery/SKILL.md",
       "sourceSha256": "859bd04bc591af3352d63a37045b93c86e2a2abb7800c74448979fc0656eccf6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/assess-solution-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/assess-solution-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-solution-delivery",
@@ -1112,7 +1112,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/audit-accessibility/SKILL.md",
       "sourceSha256": "6f6b392bdc3eb2cf4277e1d13ea2210888228695c933a6c6835dddda47ee798e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/audit-accessibility/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/audit-accessibility/SKILL.md",
       "taskPackages": [
         {
           "name": "audit-accessibility",
@@ -1244,7 +1244,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/author-estate-skill/SKILL.md",
       "sourceSha256": "24b0fa3b3246b650dd8b24613ddedd2b5086c56217caf4a21c6e0ae091434d2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/author-estate-skill/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/author-estate-skill/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -1456,11 +1456,11 @@
       "title": "Author style runtime",
       "family": 6,
       "description": "Generic template that applies one person''s confirmed private writing-style profile when they are the intended author or speaker. Not a runnable skill on its own; an install names a specific profile path and person, producing a thin per-person adapter. Does not build or change a profile; that is manage-writing-profile. Do not apply a personal profile to output written on behalf of another person, to quoted or verbatim material, or where organizational, legal, or contractual voice governs.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/author-style-runtime/SKILL.md",
       "sourceSha256": "a08a9507f0c32dd214eaddae761bea4e8ea1a7d7ba877e33d3f270746663b986",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/author-style-runtime/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/author-style-runtime/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -1638,11 +1638,11 @@
       "title": "Brand renderer",
       "family": 6,
       "description": "Render and check branded artifacts using a confirmed project profile or the shared neutral policy. Use for documents, decks, workbooks, PDFs, HTML, or brand-sensitive copy when the task needs visual identity applied without losing source meaning. Resolves required assets, preserves claims through export, and combines executable checks with inspection of the rendered result.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/brand-renderer/SKILL.md",
       "sourceSha256": "5128eb5b38e4e6c49ee85a09045aca771e24fbcc6c2da0e99f1e676e88c75c18",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/brand-renderer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/brand-renderer/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-offering-fit",
@@ -2049,11 +2049,11 @@
       "title": "Deal decision deck",
       "family": 1,
       "description": "Authors, gates, and builds the DDOC, the client-facing Deal Decision deck presented immediately before the proposal: interactive copy approval first, then the PPTX build. Two modes: decision mode when the client chooses between options, confirmation mode when there is one option. build_ddoc.js --check gates a manifest without rendering, so copy can be gated where the renderer cannot be installed. Use when asked to build, review, de-slop, gate, or rebuild a DDOC, deal decision deck, options deck, scope deck, or the deck presented before the proposal. Trigger on DDOC, options deck, version slide, discussion document, the deck that goes with the SOW, or a Q-number paired with a deck request. Do NOT use for SOW review (review-contract-scope), prose editing (`writing`), PPTX mechanics (pptx), or a generic multi-slide proposal deck (build-deck).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/build-deal-decision-deck/SKILL.md",
       "sourceSha256": "76be8109ebf39c9f3114fd359212d675e061013e4969257cc24aac571cb4f4c9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-deal-decision-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-deal-decision-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2327,11 +2327,11 @@
       "title": "Build deck",
       "family": 6,
       "description": "Build or repair a presentation or reading deck around an audience decision, supported claims and explanatory visuals. Plans the narrative before rendering, chooses diagrams or charts for the relationships they explain, and verifies the finished artifact. Use for proposals, pitches and technical briefings.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/build-deck/SKILL.md",
       "sourceSha256": "8508ae26b66f27c945f688b9a8cadf294666bb36fd13f9075ce92df08c399476",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2589,7 +2589,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-editorial-chart/SKILL.md",
       "sourceSha256": "cde02918eb0e09f72b62b58e9b75d66eed52f8a0421df36cfa3989ceb0b3f5d7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-editorial-chart/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-editorial-chart/SKILL.md",
       "taskPackages": [
         {
           "name": "build-editorial-chart",
@@ -2810,7 +2810,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-explorer/SKILL.md",
       "sourceSha256": "7c3f6b40512a561331d5c6003bd62a985ee383bc725748430063798f7a6a0121",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-interactive-explorer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-interactive-explorer/SKILL.md",
       "taskPackages": [
         {
           "name": "build-interactive-explorer",
@@ -2988,11 +2988,11 @@
       "title": "Build interactive proposal",
       "family": 1,
       "description": "Builds a single-file interactive proposal page that a prospect can click through. The page lets a prospect switch among scoped versions. Each version carries its team, timeline, assumptions, boundaries, and call to action. Proposal mode renders a priced scoping-app quote (Q-number) with every number tied to a quote field and reconciled by tie-out. Explorer mode covers pre-quote qualification with the same page and gates, scope and open decisions only, and zero currency on the surface. Use when asked for an interactive proposal, proposal page, quote page, clickable proposal, web version of the DDOC, scope explorer, or option explorer for a pursuit. Trigger on a Q-number or client name paired with interactive, page, site, explorer, or clickable. Do NOT use for the PPTX Deal Decision deck itself (that is ddoc) or a generic slide proposal deck (build-deck).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-proposal/SKILL.md",
       "sourceSha256": "eb5f626a2db1a67d50ad68f1f07efde64529d07db6387a641258aedf754ac646",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-interactive-proposal/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-interactive-proposal/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -3269,7 +3269,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-moscow-story-map/SKILL.md",
       "sourceSha256": "b6e46327dc11d0e86d97e9b9c99121f819f87f76c895c48dcdee6b8236722c82",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-moscow-story-map/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-moscow-story-map/SKILL.md",
       "taskPackages": [
         {
           "name": "build-moscow-story-map",
@@ -3429,7 +3429,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-review-site/SKILL.md",
       "sourceSha256": "1534d3e3d0b67916b536acc209f4f963ae1d2c0370ce8106bf1ca8993724578d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-review-site/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-review-site/SKILL.md",
       "taskPackages": [
         {
           "name": "build-review-site",
@@ -3642,7 +3642,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-roadmap/SKILL.md",
       "sourceSha256": "db7e32ba564b4400f0a35919459bcc64f79bbd8d1d6d1f48037a70d8d1621c9c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/build-roadmap/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/build-roadmap/SKILL.md",
       "taskPackages": [
         {
           "name": "build-roadmap",
@@ -3967,7 +3967,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-knowledge/SKILL.md",
       "sourceSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/capture-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/capture-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-knowledge",
@@ -4105,11 +4105,11 @@
       "title": "Capture requirements",
       "family": 2,
       "description": "Capture and structure business requirements in the Estate approved format: epics, capabilities, business needs, user stories, and Gherkin acceptance criteria, delivered as a branded two-tab Excel workbook. Use to define, write, organize, or refine requirements, to extract them from an uploaded deck, PRD, brief, spec, or transcript, or to turn a Salesforce SOW into a backlog (BA mode: analyze this SOW, SOW to backlog, Salesforce BA). Triggers on capture requirements, write user stories, define epics, requirements gathering, BRD, acceptance criteria, requirements CSV. Always read the host spreadsheet skill before generating the workbook. Grading sprint readiness is refine-backlog.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/capture-requirements/SKILL.md",
       "sourceSha256": "ad7ca0f3f738e2b9c90631f863e58f8cc5518fdc431bbb1af16ccba5b5471ce6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/capture-requirements/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/capture-requirements/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-requirements",
@@ -4326,7 +4326,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-salesforce-screens/SKILL.md",
       "sourceSha256": "a78f3f8a3aa09d11647d217ec599435f71050d74329203beeb6ee89240db9319",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/capture-salesforce-screens/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/capture-salesforce-screens/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -4476,7 +4476,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/check-knowledge-hub/SKILL.md",
       "sourceSha256": "86789af6c5068ade95ae70a4e523f74f5e5e641c90e1158381f5a28b99212a59",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/check-knowledge-hub/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/check-knowledge-hub/SKILL.md",
       "taskPackages": [
         {
           "name": "check-knowledge-hub",
@@ -4622,11 +4622,11 @@
       "title": "Compare scope options",
       "family": 1,
       "description": "Build a static scope summary or side-by-side option comparison from current quotes or a dated quote export. Reconciles every scope item, per-option hour value, status and staffing-snapshot price before producing a complete HTML reference. Use for scope matrices, tier comparisons and client leave-behinds. Route selectable proposal experiences to build-interactive-proposal, deal decision decks to ddoc, contracts to sow and quote changes to scope-project.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/compare-scope-options/SKILL.md",
       "sourceSha256": "704128468d76c609803599cb0bfa30f0cbc01ea62d78029fd2fe6ef61c0e47cf",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/compare-scope-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/compare-scope-options/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -4876,11 +4876,11 @@
       "title": "Configure salesforce project",
       "family": 3,
       "description": "Install, audit or repair a Salesforce repo''s delivery standards: git and Claude Code or Codex hooks, the CLAUDE.md or AGENTS.md contract, tracker and trunk settings, the DevOps Center local loop, initial retrieve and org-drift baseline. Use for set up delivery standards, install hooks, hooks not running, guard blocked me, switch tracker or trunk, first org commit or org drift. Not for ordinary implementation, deploys, promotion, releases or rollback (operate-salesforce-pipeline).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/configure-salesforce-project/SKILL.md",
       "sourceSha256": "d4a677822d22831a4b7a2561462029d6e099d122b3c9a3ca1bc90a434564307e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/configure-salesforce-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/configure-salesforce-project/SKILL.md",
       "taskPackages": [
         {
           "name": "configure-salesforce-project",
@@ -5622,7 +5622,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/deliver-salesforce-change/SKILL.md",
       "sourceSha256": "4b17df95e1078f8b0eb3c1dc255b87972f32e1bfb13af2280245ad287fffef66",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/deliver-salesforce-change/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/deliver-salesforce-change/SKILL.md",
       "taskPackages": [
         {
           "name": "deliver-salesforce-change",
@@ -5996,7 +5996,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/delivery-orchestrator/SKILL.md",
       "sourceSha256": "311a93b50a1e5d41b3da00d1ec6ff0a165461c2c45623956f26bf96be50273a7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/delivery-orchestrator/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/delivery-orchestrator/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-requirements",
@@ -6267,7 +6267,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-analytics-plan/SKILL.md",
       "sourceSha256": "78d27b364ce3a619d70ed5dc9008b93351254d3ae7ca3dd9952f85e7398f45be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/design-analytics-plan/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/design-analytics-plan/SKILL.md",
       "taskPackages": [
         {
           "name": "design-analytics-plan",
@@ -6399,7 +6399,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-information-architecture/SKILL.md",
       "sourceSha256": "92e0c2b50fb003ce4cfb5a91ce0b58f0760c4c7fb59e8effee35e36661070ad8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/design-information-architecture/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/design-information-architecture/SKILL.md",
       "taskPackages": [
         {
           "name": "design-information-architecture",
@@ -6527,11 +6527,11 @@
       "title": "Design process",
       "family": 4,
       "description": "Work with a business or operational process in two modes: document it as an SOP, or optimize it. Use Document mode to formalize a process into an SOP with purpose, scope, a RACI matrix, process flow, step detail, exceptions, and metrics for a handoff, audit, onboarding, or to standardize inconsistent work. Use Optimize mode to make a process, workflow, pipeline, or hand-off faster, cheaper, or more reliable. Triggers on write an SOP, document this process, build a RACI, this process is slow, too many steps or approvals, streamline this, remove the bottleneck, cut cycle time, reduce hand-offs. Not for one-off project plans, org charts, product requirements, incident runbooks, or code and query performance tuning.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/design-process/SKILL.md",
       "sourceSha256": "22bcd050709894e54b8d6848c170d1b549e51d2ddafadd54d19ef82831f780e1",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/design-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/design-process/SKILL.md",
       "taskPackages": [
         {
           "name": "design-process",
@@ -6710,11 +6710,11 @@
       "title": "Design software system",
       "family": 4,
       "description": "Produce a fast, unbranded working design for a new system, service, API, or data architecture, usually inline. Covers requirements, components, data flow, data model, API contracts, storage, caching, queues, scaling, reliability, capacity, and explicit trade-offs. Use when someone asks how to build or structure a new product or service, how it will scale, which database, cache, queue, or API style fits, or wants component boundaries explored before decisions are formalized. Do NOT use for reviewing existing code, capturing one already-made decision as a short ADR. For a formal sourced architecture document, use the formal architecture reference mode and its write-architecture-reference workflow.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/design-software-system/SKILL.md",
       "sourceSha256": "5cae7e967aaf33573dfcdfe1849f9880e08a59b2b30d63e1fd046cfb0a3fff20",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/design-software-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/design-software-system/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -6889,7 +6889,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-sticker/SKILL.md",
       "sourceSha256": "b6dab8536880885060e9221906488aa8c5cbbc26ce194e2b179169024193b345",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/design-sticker/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/design-sticker/SKILL.md",
       "taskPackages": [
         {
           "name": "design-sticker",
@@ -7024,7 +7024,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-independent-product/SKILL.md",
       "sourceSha256": "f307f7513c76d85026239a606f0f5c9b4488d35144e499e8435ba0ecd27979eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/develop-independent-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/develop-independent-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-independent-product",
@@ -7136,11 +7136,11 @@
       "title": "Develop product",
       "family": 4,
       "description": "Develop or resume a product through evidence review, product definition, release decisions, journey design, and delivery readiness. Use for historical product reconstruction, a new product, or continuation at a requested stage with durable progress. A standalone bug fix or one-off specification does not require this pathway.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/develop-product/SKILL.md",
       "sourceSha256": "15b20ae8b55fe908d4704fbb0a710836d6ded5c5280dca6f1f14f6296de33f94",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/develop-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/develop-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-product",
@@ -7362,7 +7362,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/draft-application-materials/SKILL.md",
       "sourceSha256": "a53b931a7ee559a7054537b27dd302dedf1baebf360e29afe879811f5a4e50e1",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/draft-application-materials/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/draft-application-materials/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -7520,11 +7520,11 @@
       "title": "Rough order of magnitude",
       "family": 1,
       "description": "Rough-estimate method within scope-project. Build a sourced effort or cost range from a supplied scope, comparables or quote, and preserve its basis and reopening conditions.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/estimate-project/SKILL.md",
       "sourceSha256": "90e524aa49d8ad7f4739968ec500aee5a722a123892c32f8e4c8d7d8dd5ac792",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/estimate-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/estimate-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -7767,11 +7767,11 @@
       "title": "Evidence core",
       "family": 5,
       "description": "Builds and validates the Knowledge Hub evidence records for Estate consulting work. Use before creating or materially revising a client artifact whose factual claims must trace to governed sources. Owns source authority, atomic claims, confidence, staleness, conflicts, inline claim references, and evidence sufficiency; it does not own Hub storage or the consulting lifecycle layout.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/evidence-core/SKILL.md",
       "sourceSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/evidence-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/evidence-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -8062,11 +8062,11 @@
       "title": "JTBD framing",
       "family": 0,
       "description": "Apply Jobs-to-be-Done as product methodology: job statements, struggling moments, hire and fire criteria, the functional, emotional and social dimensions of a job, and job-thinking in place of feature-thinking. Use it in positioning, discovery, prioritization or an audit of existing JTBD work. It also spots where JTBD has become ritual. Triggers on jobs-to-be-done, JTBD, switch triggers, switch interviews, outcome-driven innovation, planning or running a JTBD workshop, and on teams that lean on feature-request lists or persona archetypes that do not drive decisions. Do not trigger for generic prioritization or research synthesis with no JTBD angle.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/frame-jobs-to-be-done/SKILL.md",
       "sourceSha256": "3bd20b3b20a424381ec0926cfe6c188721448aa3d918b123f05265a9d6543e16",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/frame-jobs-to-be-done/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/frame-jobs-to-be-done/SKILL.md",
       "taskPackages": [
         {
           "name": "frame-jobs-to-be-done",
@@ -8343,7 +8343,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/guide-fortunes-weave/SKILL.md",
       "sourceSha256": "37b454505c67ac4f826ebcea8dd31ca32a66c86792c53424ed2b0190f8adb4eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/guide-fortunes-weave/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/guide-fortunes-weave/SKILL.md",
       "taskPackages": [
         {
           "name": "guide-fortunes-weave",
@@ -8457,7 +8457,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/import-tracker-export/SKILL.md",
       "sourceSha256": "303f8fd7642bf80652fad4907328277a1b920093202ecf3837c0013fe905ede3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/import-tracker-export/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/import-tracker-export/SKILL.md",
       "taskPackages": [
         {
           "name": "import-tracker-export",
@@ -8630,7 +8630,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-transcript/SKILL.md",
       "sourceSha256": "66efabab693f766ad6c78d6ef3b58916d4abcdbffe12e8b04e9f4155b5a2e97d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/ingest-transcript/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/ingest-transcript/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -8801,7 +8801,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/lay-out-sticker-sheets/SKILL.md",
       "sourceSha256": "4159e9acd36400d53067017e23c79e46047702f701b4117a941b168274102ab0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/lay-out-sticker-sheets/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/lay-out-sticker-sheets/SKILL.md",
       "taskPackages": [
         {
           "name": "lay-out-sticker-sheets",
@@ -8920,7 +8920,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/load-project-context/SKILL.md",
       "sourceSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/load-project-context/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/load-project-context/SKILL.md",
       "taskPackages": [
         {
           "name": "load-project-context",
@@ -9074,11 +9074,11 @@
       "title": "Maintain discovery record",
       "family": 0,
       "description": "Maintain the discovery record for a pursuit: supported facts and ranked open questions tied to the scope they unblock. Use to prepare discovery content, identify questions that affect scope or price, ingest a post-call transcript, close answered questions, log decisions, or propose scope revisions. Route company research and a packaged call brief to prepare-sales-pursuit, scope and pricing changes to scope-project, and signed-engagement requirements to capture-requirements.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/maintain-discovery-record/SKILL.md",
       "sourceSha256": "d69ade2e52d80c1a00e888d97b034fae57770495e5dd40517b80938f82a5bd56",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/maintain-discovery-record/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/maintain-discovery-record/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -9343,11 +9343,11 @@
       "title": "Maintain skills estate",
       "family": 9,
       "description": "Maintain a Skills Estate checkout by authoring or repairing workflows, validating and packaging them, installing reviewed releases, or replacing a skill in another host or account. Use for estate maintenance and select only the requested operation.",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-skills-estate/SKILL.md",
       "sourceSha256": "00a2bf8f0726d18b51e929cab355804e975529cde0f82e4d828172cbe84c6a09",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/maintain-skills-estate/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/maintain-skills-estate/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -9584,7 +9584,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-brand-profile/SKILL.md",
       "sourceSha256": "c2dd1b461b121606da88831fb29602ba6b26c57d394417bad9e905b5946ad7fb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-brand-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-brand-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-brand-profile",
@@ -9701,7 +9701,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-color-system/SKILL.md",
       "sourceSha256": "6ca791f214dca500df65669f232151d0064312cb0e99bbbe60a85ae0e3a1f695",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-color-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-color-system/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-color-system",
@@ -9909,7 +9909,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-consulting-knowledge/SKILL.md",
       "sourceSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-consulting-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-consulting-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-consulting-knowledge",
@@ -10255,7 +10255,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-cutover-closeout/SKILL.md",
       "sourceSha256": "ccb735fac1092a6073c9f18f3db775a6c0eb338507ee6a570ced71b9a3fcd468",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-cutover-closeout/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-cutover-closeout/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-cutover-closeout",
@@ -10491,7 +10491,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-decision-register/SKILL.md",
       "sourceSha256": "19063f7b8df5183a3f2e1c66e2c58f6e19a3c05ec3559b8b3e94af48b5a3e07c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-decision-register/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-decision-register/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-decision-register",
@@ -10651,7 +10651,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-linked-task/SKILL.md",
       "sourceSha256": "ee0dc7d81e24355c6cd393033b9afef225c892d1aab2fab3a788e275ffff3531",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-linked-task/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-linked-task/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "load-project-context"
@@ -10761,7 +10761,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-salesforce-devops/SKILL.md",
       "sourceSha256": "696aa80506a1d04ca45ae7a9fa0e17f03c75790c9be441c5f537584e6082cc3f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-salesforce-devops/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-salesforce-devops/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -10926,11 +10926,11 @@
       "title": "Manage service offering",
       "family": 1,
       "description": "Define, add, replace, deduplicate, audit, or maintain a productized offering, service, play, or playbook in a consistent catalog format. Use it to turn a rough idea into a sellable playbook, write internal and external one-pagers, settle scope, deliverables, value and buyer, audit a catalog against research findings, or keep a family of plays consistent when one entry changes. Works for any consulting, product, or service catalog, not just AI.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/manage-service-offering/SKILL.md",
       "sourceSha256": "ec56839b7b17dc35c435396df2acbca286b6c7d5b961765e0e8f53a00ff741b3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-service-offering/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-service-offering/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -11109,7 +11109,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-writing-profile/SKILL.md",
       "sourceSha256": "661cb380854e11b480c8ce08a449df7ae4365ff710f1ab8cff53e5cd11d33486",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/manage-writing-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/manage-writing-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-writing-profile",
@@ -11291,11 +11291,11 @@
       "title": "Map journey",
       "family": 4,
       "description": "Build a customer or role journey map, service blueprint, and opportunity map from touchpoints, goals, thoughts, emotions, friction, and the systems underneath, with every claim sourced or labeled as a hypothesis. Use for a client deliverable, a product's user or seller journey, or an internal lifecycle map. Triggers on customer journey, journey map, service blueprint, user journey, experience map, touchpoint analysis, friction map, emotional curve, line of visibility, CX blueprint, and on teams that hold different mental models of one experience. Testing one screen is a usability test; generative research comes first when no map exists.",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/map-journey/SKILL.md",
       "sourceSha256": "2b43a88c556f3e333b3c12837568aeaa88f093347ca8fcd83e62d444ff688b32",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/map-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/map-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-journey",
@@ -11500,7 +11500,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-sales-process/SKILL.md",
       "sourceSha256": "b748025f77345184a86a61a941fe6eb2f60d9ca16542011ddd84be537156dcc3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/map-sales-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/map-sales-process/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -11637,7 +11637,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/operate-salesforce-pipeline/SKILL.md",
       "sourceSha256": "587104dba57206c015cde53ae40c19b7118448ad95c74e13ea31b37f2b0fdd13",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/operate-salesforce-pipeline/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/operate-salesforce-pipeline/SKILL.md",
       "taskPackages": [
         {
           "name": "operate-salesforce-pipeline",
@@ -11879,11 +11879,11 @@
       "title": "Plan offering artifacts",
       "family": 1,
       "description": "Orchestrates the full Estate playbook artifact suite. Knows what a complete playbook is, what order the artifacts get built in, which skill builds each one, and what has to pass before anything ships. Use whenever someone wants to build, complete, audit, conform, or publish an Estate playbook, or asks what is left on one. Trigger on \"build the playbook\", \"what''s left on PB-CPQ\", \"conform this playbook\", \"playbook artifacts\", \"is this playbook ready\", \"run the playbook suite\", or any PB-code paired with build, audit, gate, or ship. Do NOT trigger for a single artifact when the user named that artifact directly; call the owning skill instead.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/plan-offering-artifacts/SKILL.md",
       "sourceSha256": "f380891130127a111e675d1ed16eebbdc037caf8945d0e3aa7e59c92691fef65",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/plan-offering-artifacts/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/plan-offering-artifacts/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -12098,7 +12098,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-sprint/SKILL.md",
       "sourceSha256": "d51a5e894bea166e84c169b6b9764c4ef75ced3949bacbfc2627661f35db7e38",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/plan-sprint/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/plan-sprint/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-sprint",
@@ -12336,7 +12336,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-team-onboarding/SKILL.md",
       "sourceSha256": "b73d1f4928571601cee0296007b0184fe2c7c2dd2f132be301dacd641150b0ba",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/plan-team-onboarding/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/plan-team-onboarding/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-team-onboarding",
@@ -12521,7 +12521,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-usability-study/SKILL.md",
       "sourceSha256": "252bcb7ec74179de8eccd9a6d19f4c50b15262cf1fd7d084f7d73b593a07b6ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/plan-usability-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/plan-usability-study/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-usability-study",
@@ -12653,7 +12653,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-delivery-handoff/SKILL.md",
       "sourceSha256": "7d5eaff9bc08793f6dee043f81f221f342d954ba34bcf6e66fd9c22c23bb3a07",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/prepare-delivery-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/prepare-delivery-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-delivery-handoff",
@@ -12947,7 +12947,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-job-application/SKILL.md",
       "sourceSha256": "02bb1104b4c1b905966c63a8357fe1303d02e0a3867fba62e11c043d95023e62",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/prepare-job-application/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/prepare-job-application/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -13135,11 +13135,11 @@
       "title": "Prepare sales pursuit",
       "family": 0,
       "description": "Plan a sales pursuit in two modes: maintain its canonical Pursuit Brief or prepare one upcoming call. Use for a pursuit overview, recommended call sequence, objective, attendee plan, agenda, tailored questions, talk track, negotiation preparation, or prospect, account, and competitor research before a sales conversation. Route post-call discovery and transcript ingestion to maintain-discovery-record, scope and pricing to scope-project, and signed work to delivery skills.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/prepare-sales-pursuit/SKILL.md",
       "sourceSha256": "7a4385d3600f7bfd6ef2536033e77da1ca443e7b7430ee0ec6cee9d54208f9cd",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/prepare-sales-pursuit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/prepare-sales-pursuit/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-sales-pursuit",
@@ -13433,11 +13433,11 @@
       "title": "Prepare session handoff",
       "family": 5,
       "description": "Produce a structured end-of-session handoff so a fresh agent can resume without re-explanation. Use when the user says session handoff, wrap up session, hand off, or summarize before I clear, or signals a /clear or new chat. Also use proactively under context pressure: an auto-compact warning, running low on context, or a long session about to be interrupted. Covers provenance, decisions, shipped changes, rejected approaches, user corrections, key files, running state, and open questions. Do not use for status reports written for humans, retrospectives, PR descriptions, commit messages, or memory consolidation.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/prepare-session-handoff/SKILL.md",
       "sourceSha256": "7331f35669f57a62e23cb84b2f179ecc09fd2afb4b57af4390b9e8e1039fe56b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/prepare-session-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/prepare-session-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-session-handoff",
@@ -13591,11 +13591,11 @@
       "title": "Prioritize work",
       "family": 4,
       "description": "Rank competing customer problems, jobs, desired outcomes, roadmap candidates or backlog items with one named scoring method (RICE, ICE, WSJF, ODI, Opportunity Score or a weighted decision matrix), write out each candidate's arithmetic and audit the source behind every input. Returns a ranked proposal for a named decision owner. Use when someone asks which scoring method fits, which outcomes are under-served, for RICE, ICE or WSJF scores, what to work on next, or to prioritize or rank a list. Roadmap layout belongs to build-roadmap, sprint commitment to plan-sprint, setting or editing MoSCoW classes on captured requirements to capture-requirements, and job-led discussion with no scoring to frame-jobs-to-be-done.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/prioritize-work/SKILL.md",
       "sourceSha256": "d24a5fa15a7dd0fcf30e9ba2c65d6b7cf810fca4adf3a42a2d1a1f1d5188ad6f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/prioritize-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/prioritize-work/SKILL.md",
       "taskPackages": [
         {
           "name": "prioritize-work",
@@ -13883,7 +13883,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/promote-salesforce-changes/SKILL.md",
       "sourceSha256": "20ecc948c080ca2f890499ff1a554838259b2a9e3cbe7c14e0869e886c8780f0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/promote-salesforce-changes/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/promote-salesforce-changes/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -14108,11 +14108,11 @@
       "title": "Publish content",
       "family": 6,
       "description": "Take content from topic to publishable draft through a gated pipeline: scout viable topics, research, collect the owner's evidence, draft, remove AI writing patterns, fact-check and package blog posts, conversational pieces, guides, news, reviews, case studies and proposals, or rescue an AI-written draft. Reviewing one finished text against writing rules is the writing skill.",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/publish-content/SKILL.md",
       "sourceSha256": "70f6d30f2a828f38b5a75a86d01e545dc0395a173840dcfe433e09494d01cf28",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/publish-content/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/publish-content/SKILL.md",
       "taskPackages": [
         {
           "name": "publish-content",
@@ -14414,7 +14414,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/reconcile-knowledge/SKILL.md",
       "sourceSha256": "b2eb4818675a45a54de6616941add8ba23b17138b59f696891a85be83c694ecc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/reconcile-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/reconcile-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "reconcile-knowledge",
@@ -14556,7 +14556,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/refine-backlog/SKILL.md",
       "sourceSha256": "a8904a379b92e3a8bd65f77898f8675a0b82c964d30e6110d1faaab2443a1784",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/refine-backlog/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/refine-backlog/SKILL.md",
       "taskPackages": [
         {
           "name": "refine-backlog",
@@ -14786,7 +14786,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/release-skill-package/SKILL.md",
       "sourceSha256": "18ced08f63182be20b58bb29afb4cc38c690163f52e31e79962eed6cecb4c381",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/release-skill-package/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/release-skill-package/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -14941,11 +14941,11 @@
       "title": "Render offering brief",
       "family": 1,
       "description": "Render a defined offering into a two-page internal sales brief and one-page external PDF. Use for playbook handouts, sales enablement sheets, or a catalog of offering PDFs. Accepts structured Markdown or rich JSON with qualification criteria, talking tracks, delivery steps, and scope boundaries. Applies the project brand profile or neutral estate profile, checks actual PDF page counts and browser layout, and retains outputs for review.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/render-offering-brief/SKILL.md",
       "sourceSha256": "330d8401cb5b6dd94eecf71acb444773b91ce5087a615dcec8bc720c19ca8893",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/render-offering-brief/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/render-offering-brief/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -15182,11 +15182,11 @@
       "title": "SOW quality",
       "family": 1,
       "description": "Quality gate for client-facing Statements of Work and other contract-class deliverables (MSAs, Change Orders, proposals with contractual scope). Use to review, audit, de-slop, tighten, or finalize a SOW or contract, as the final authoring pass after a SOW is generated and before scope review, or to apply the Basis of Estimate framework to a new tier. It audits structure and language: structural de-slop, Basis of Estimate (source-backed quantity meanings and change triggers), and cross-reference discipline. It does not compute pricing (the Pricing System does) or author or render the SOW itself (that is sow).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/review-contract-scope/SKILL.md",
       "sourceSha256": "1b95f8078d91241d87e8ffe781cf40c9a543ce7c411c44dfe43a554efd3bfd55",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/review-contract-scope/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/review-contract-scope/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -15398,7 +15398,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deal-economics/SKILL.md",
       "sourceSha256": "fd5db542ec246356f96fc01210d5ef8562e86aac39eb50c1cc97920e496095db",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/review-deal-economics/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/review-deal-economics/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deal-economics",
@@ -15652,11 +15652,11 @@
       "title": "Review deliverable",
       "family": 9,
       "description": "Select and run the required artifact release controls before any Word document, PowerPoint deck, Excel workbook, PDF, HTML page, proposal, report, email, Slack message, or decision-bearing artifact is finalized. Use for every styled or client-facing output. Requires inspected evidence from the prose review (with a check.py record for final narrative artifacts) and, for styled output, from brand-renderer plus the rendered result, not a claim that another skill was mentioned. Blocks release when a required runtime, receipt, source support, or rendered output is absent.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/review-deliverable/SKILL.md",
       "sourceSha256": "61d4da985e8eec54f5422744148bc6d2a96e8a16668a9d0d91d696d255ca4a9f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/review-deliverable/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/review-deliverable/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deliverable",
@@ -15875,7 +15875,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-sales-journey/SKILL.md",
       "sourceSha256": "2d8542e67dc50e8d0ebc086d7c60fddaabc8574a806fba340d1932727d3d3397",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/review-sales-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/review-sales-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -16021,11 +16021,11 @@
       "title": "Review site runtime",
       "family": 2,
       "description": "Internal runtime for the build-review-site series. Holds the data contract, tracker adapters, story map and decision calculations, page templates, the shared stylesheet, the renderer and the publish gates. Load it through import-tracker-export, build-moscow-story-map, manage-decision-register or build-review-site; it has no entrypoint of its own.",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/review-site-runtime/SKILL.md",
       "sourceSha256": "bba06bf6d55a823144888d369961f2adca0233c050939b1c870e32ac3b54474b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/review-site-runtime/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/review-site-runtime/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "build-moscow-story-map",
@@ -16363,7 +16363,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/scope-project/SKILL.md",
       "sourceSha256": "77670e283438bd9fb51094060c58bd4f8a1e489f7ed8442086e1a391285d99d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/scope-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/scope-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -16570,7 +16570,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/simplify-code/SKILL.md",
       "sourceSha256": "156e04c98dbf3090b7e649c9a173bee3dfea52c8b524acbb220b76ac5f87e67a",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/simplify-code/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/simplify-code/SKILL.md",
       "taskPackages": [
         {
           "name": "simplify-code",
@@ -16691,7 +16691,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/specify-implementation/SKILL.md",
       "sourceSha256": "13949c4b2674594085edde691b1bbf48c62bef1cefe2e1e957e7e7a3556caee4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/specify-implementation/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/specify-implementation/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -16859,7 +16859,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/start-delivery/SKILL.md",
       "sourceSha256": "d3f00831833b286ed7c84a5074f65a4db996fb9f948ae3f690551bc7b4f3e687",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/start-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/start-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "start-delivery",
@@ -17153,11 +17153,11 @@
       "title": "Synthesize discovery",
       "family": 0,
       "description": "Synthesize supplied discovery calls, interview notes, transcripts or Granola and Fathom exports into sourced findings: job statements, pain points with severity, exact verbatims, speaker-attributed insights, a TL;DR, open questions and next steps. Use when the user shares meeting content and asks what was learned, to pull insights from a transcript, map pain points or extract JTBDs. For the deal discovery record, ranked ledger or open questions, select the maintain pursuit findings mode and read maintain-discovery-record.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/synthesize-discovery/SKILL.md",
       "sourceSha256": "844c4bbd850f4fd34005b3e91249a60300a2171ec2e54e3d3af24c33351795b0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/synthesize-discovery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/synthesize-discovery/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -17360,7 +17360,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/tailor-resume/SKILL.md",
       "sourceSha256": "80f8f1b012df1ac678ef0ec88271a8abc5df1d98bb8d4d347ed5feed6c6b5248",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/tailor-resume/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/tailor-resume/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -17512,11 +17512,11 @@
       "title": "Track delivery",
       "family": 2,
       "description": "Continuous delivery documentation for Estate engagements: the weekly client status report, stewardship of the RAID and decision logs with stable IDs, and scope-drift detection against the SOW baseline that raises change-order candidates with an evidence trail. Use for a weekly or project status report, delivery update, what moved this week, logging a decision or risk from a meeting, updating the RAID log, or checking did we agree to that in scope. Do NOT use for authoring change orders or SOWs (write-statement-of-work), kickoff or charter (start-delivery), UAT tracking (validate-delivery), pricing (the Estate Pricing System), or sales pursuits (prepare-sales-pursuit).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/track-delivery/SKILL.md",
       "sourceSha256": "445636ea0434592cb2315e0d799229be1e6c9a3ec071682a8778e4484273fc0a",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/track-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/track-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "track-delivery",
@@ -17786,7 +17786,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/validate-delivery/SKILL.md",
       "sourceSha256": "e2cd8c66eb3b096bcc8f74658aa2e08c47fd29df07470376864027e0b3adfb02",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/validate-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/validate-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "validate-delivery",
@@ -18027,7 +18027,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-salesforce-org/SKILL.md",
       "sourceSha256": "ef7f119c9035f2562cc46ff755936355cb6fc0dd34439cca9a5f8f5f5d55fad5",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/verify-salesforce-org/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/verify-salesforce-org/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "deliver-salesforce-change"
@@ -18183,7 +18183,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-work-state/SKILL.md",
       "sourceSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/verify-work-state/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/verify-work-state/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-knowledge",
@@ -18357,7 +18357,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/work-in-github-repository/SKILL.md",
       "sourceSha256": "7d3edfe8b0755067d54fd27ee39e7dba685f8891d3b9ae0a38b4e4187778ee14",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/work-in-github-repository/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/work-in-github-repository/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -18456,11 +18456,11 @@
       "title": "Write architecture reference",
       "family": 1,
       "description": "Write a sourced architecture or technical design reference covering intent, components, interfaces, data, security, operations and trade-offs. Use for a formal reference document; use design-software-system for an exploratory working design.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/write-architecture-reference/SKILL.md",
       "sourceSha256": "8c51d0237f7196f20d9203a9fef90d103d884903a0ea59b90836f8542dad2356",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/write-architecture-reference/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/write-architecture-reference/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -18673,11 +18673,11 @@
       "title": "Write business case",
       "family": 1,
       "description": "Write the executive business case the funding approver reads: why now, the cost of waiting in shown arithmetic, alternatives, risks and a bounded ask. Use for a business case, investment or value case, ROI or cost-benefit, a why-now memo, \"should we fund this\", or getting the CFO to yes. Not for the deal decision deck (build-deck), the priced proposal (compare-scope-options), the internal margin review (review-deal-economics) or prospect research (prepare-sales-pursuit).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/write-business-case/SKILL.md",
       "sourceSha256": "a70e5b17a7bb9f189cf350d002bcbe45d28059d65e41321e6477764683febbbc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/write-business-case/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/write-business-case/SKILL.md",
       "taskPackages": [
         {
           "name": "write-business-case",
@@ -18907,7 +18907,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-feature-spec/SKILL.md",
       "sourceSha256": "37bec88975ff9246aa2e76451a73e6612f9835c0316634e6edb44b1cb0a7cbce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/write-feature-spec/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/write-feature-spec/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -19058,7 +19058,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-portfolio-case-study/SKILL.md",
       "sourceSha256": "99fb4ee3b98f03b1e4a4ab9132235c2df961bb772c53a9d121a628eba0a145e4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/write-portfolio-case-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/write-portfolio-case-study/SKILL.md",
       "taskPackages": [
         {
           "name": "write-portfolio-case-study",
@@ -19188,11 +19188,11 @@
       "title": "Statement of work",
       "family": 1,
       "description": "Generate Statements of Work (.docx) from a confirmed quote JSON and a selected contract profile, in Waterfall (fixed scope), Agile (adaptive scope), and Assess (advisory, readout-gated) variants. Use when asked to generate the SOW, draft the SOW from the quote, build the SOW for a Q-number, or turn a quote into a Statement of Work. The quote is the source of truth; this skill renders it, does not price (the Pricing System prices), and does not author scope language (scope-project does). It builds the .docx, resolves placeholders with an audit trail, verifies the required-clause gate, and hands off to the embedded contract review mode. For authoring quality review, select the embedded contract scope and obligation review mode; DDOC remains a deck workflow.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/write-statement-of-work/SKILL.md",
       "sourceSha256": "bc6a84d0bfa86ed29f44f858b1ec94cef96e673d629db94701f530f378d86b62",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/write-statement-of-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/write-statement-of-work/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -19497,10 +19497,10 @@
       "family": 6,
       "description": "Write or review every word a person will read, in any format, against the owner's writing rules folder. Use before returning a reply, document, page, deck, message, interface label, commit message or pull request description, and when asked for writing integrity, a prose pass, a de-AI pass or to humanize text. Reviews text, reviews rendered pages, workbooks and decks on their extracted text, writes as the owner or as a brand, and logs wording corrections. Code and exact quotations are exempt.",
       "status": "local-revision",
-      "entrypointChanged": true,
+      "entrypointChanged": false,
       "sourcePath": "skills/writing/SKILL.md",
       "sourceSha256": "0298cc18d8571c85f0e6d996da03205fce9bd45712c64132fd2f41dc416bfc18",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/186da73318fa5d1b3b94e78533ab99d5aef4987f/skills/writing/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/2c0428509c81edcf81165a5c24c3bcf68715202b/skills/writing/SKILL.md",
       "taskPackages": [
         {
           "name": "writing",
@@ -19652,7 +19652,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 32,
-        "packageFingerprint": "bc1dd142a5eeb42072845b9cbff9fc12178b7c21f311ab9ff32df68d65001501",
+        "packageFingerprint": "78672d2a80e9ba098cbaf9e813a3c676078e676b980a8e13eb15fba4ca671208",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -19865,15 +19865,15 @@
         },
         {
           "path": "scripts/hook.py",
-          "sha256": "47ae5f327421ae7ffa6a726d94c45238b385637d7caa62d51da4835ab429eee9",
-          "bytes": 35436,
-          "gitBlob": "d0fd6ab988ba7f518ebe447bebd0c27076cfcfc7"
+          "sha256": "a2d8586d0f429b40332b8ae874112294257809614fdb32b4bb649e2f564e4e70",
+          "bytes": 35643,
+          "gitBlob": "12a5a6de90965caea5eee82bd57313495e908039"
         },
         {
           "path": "scripts/hook_selftest.py",
-          "sha256": "eb235c3d25e90040493f3aeb41fbd9ec99d75f8b9e00ab6337c66e284afcbeb2",
-          "bytes": 33667,
-          "gitBlob": "0e5ce2c82e517f6922276feec888268b0846314c"
+          "sha256": "d8dd553b23283042e4ed9bbc73ea83d09400946da00df510b69cb05ba35f2585",
+          "bytes": 34112,
+          "gitBlob": "831434a7fa5f64fda7b2d63360a8d8c9404199d9"
         },
         {
           "path": "scripts/install_local.py",
@@ -20000,8 +20000,8 @@
     }
   ],
   "counts": {
-    "github": 57,
-    "local-revision": 35,
+    "github": 91,
+    "local-revision": 1,
     "local-addition": 0,
     "canonical": 92,
     "total": 92,
