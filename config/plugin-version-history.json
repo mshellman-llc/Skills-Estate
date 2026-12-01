@@ -360,6 +360,10 @@
     "0.4.90": {
       "content_sha256": "ec447d87b393990f8fc7c678849cbb661c40d561059c75d7d6951adeab1821e4",
       "note": "The writing check finds megan-writing-style in account-synced skill folders and uses the newest build stamp."
+    },
+    "0.4.91": {
+      "content_sha256": "f889ff242b61decff8fba830758d6731d3b08dcdeb803374c0f55ba044c0fb59",
+      "note": "check.py never writes to the rules folder; a new register name is reported, not recorded"
     }
   },
   "source_conflicts": [

@@ -46,9 +46,10 @@ class WritingCheckInterface(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual([f['rule'] for f in result['findings']], ['residue', 'channel-only'])
 
-    def test_new_register_is_accepted_and_recorded_in_the_rules_folder(self):
+    def test_new_register_is_accepted_and_the_rules_folder_is_not_written(self):
         rules = Path(self.temp.name) / 'rules'
         shutil.copytree(FIXTURES / 'rules', rules)
+        before = {p.name: p.read_bytes() for p in rules.rglob('*') if p.is_file()}
         done = subprocess.run([sys.executable, str(CHECK), '--file', str(FIXTURES / 'pass.md'), '--json',
                                '--rules-dir', str(rules), '--receipt-dir', self.temp.name,
                                '--register', 'weekly-update'], capture_output=True, text=True, timeout=60)
@@ -56,7 +57,7 @@ class WritingCheckInterface(unittest.TestCase):
         self.assertEqual((done.returncode, result['status']), (0, 'scan-pass'))
         self.assertIn('register weekly-update is new and added no rules', result['steps'][0]['detail'])
         self.assertIn('known names: commit, status-update', result['steps'][0]['detail'])
-        self.assertIn('### weekly-update', (rules / 'registers.md').read_text())
+        self.assertEqual({p.name: p.read_bytes() for p in rules.rglob('*') if p.is_file()}, before)
 
     def test_unparsed_file_exits_2_and_is_never_a_pass(self):
         code, result = self.run_check('open-fence.md')
