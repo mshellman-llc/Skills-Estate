@@ -320,6 +320,34 @@
     "0.4.80": {
       "content_sha256": "b3fedd6371aa644f5dc0cec52dffc7edb37e202339263513ef7cc2bba92f6300",
       "note": "Note in review-deliverable that the quality gate accepts scan-pass for final client prose only until the writing judgment read ships."
+    },
+    "0.4.81": {
+      "content_sha256": "8f7ce51a56060fc05f3c17bbb8cf9a47d7e9fa3f79a7d390588748d0283a59d8",
+      "note": "Writing hook: replies and internal records the gate excludes run without the owner's voice register."
+    },
+    "0.4.82": {
+      "content_sha256": "469b0e023130e570f4848607ea1af4a53b9b8b38b20006274fe7470ed434b2a6",
+      "note": "Hub decision 446: replies are logged, not held; review rule out of hook prompts"
+    },
+    "0.4.83": {
+      "content_sha256": "75e6226c9c8f04937991389040ed815cbb19f5a6b9972f1f0565c390a76b27f8",
+      "note": "Hub decision 446 with the hook register change: replies logged, not held; review rule out of hook prompts"
+    },
+    "0.4.84": {
+      "content_sha256": "b9de2281b9756442e0ebc0dd038e1b43f34459d2178fd8f9f378c2ac1e46783f",
+      "note": "Writing SKILL.md names instructions.md as the review rule's home"
+    },
+    "0.4.85": {
+      "content_sha256": "bd7d02c96488144704a39fa9c70ff4b10a114a362148d77a69d7149af984f573",
+      "note": "Required author on external reviews; no register on file writes"
+    },
+    "0.4.86": {
+      "content_sha256": "db6ed2cd3a144fae5ab22243c2937bd6fbacd7e868341aed62c9e0a0330afb1c",
+      "note": "Required author on external reviews; writing docs pass the estate gate"
+    },
+    "0.4.87": {
+      "content_sha256": "8121f12423b4e7d8454ba3ad91c75da9d14eb5618da31d16c803c548efe1990e",
+      "note": "Required author on external reviews; gate watch selftest declares one"
     }
   },
   "source_conflicts": [
