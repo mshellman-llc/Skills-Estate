@@ -7,7 +7,7 @@ description: 'Produce a fast, unbranded working design for a new system, service
 # Design software system
 
 > **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`readout-brief.md`](../writing-diagnostics/references/registers/readout-brief.md). Read both before drafting; the final review still runs at the gate.**
+> [`readout-brief.md`](../writing/references/registers/readout-brief.md). Read both before drafting; the final review still runs at the gate.**
 
 Use this skill to design systems and evaluate architectural choices. Lead with a recommended design, then show the reasoning and the trade-offs behind it.
 

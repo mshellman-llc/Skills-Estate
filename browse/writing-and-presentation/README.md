@@ -28,7 +28,6 @@ Each task links to its primary workflow. Packages are also listed here when one 
 - [manage-writing-profile](../../skills/manage-writing-profile/SKILL.md)
 - [publish-content](../../skills/publish-content/SKILL.md)
 - [writing](../../skills/writing/SKILL.md)
-- [writing-diagnostics](../../skills/writing-diagnostics/SKILL.md)
 
 ## Share this group
 

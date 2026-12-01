@@ -33,8 +33,8 @@ import subprocess
 import sys
 
 TOOL_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = TOOL_ROOT / 'skills/writing-diagnostics/scripts'
-HOUSE = TOOL_ROOT / 'skills/writing-diagnostics/house.json'
+SCRIPTS = TOOL_ROOT / 'tools/house-writing/scripts'
+HOUSE = TOOL_ROOT / 'tools/house-writing/house.json'
 SCOPES = ('skills/', 'agents/', 'policies/', 'docs/')
 UPSTREAM_TEXT = re.compile(r'^(LICENSE|NOTICE|COPYING)', re.I)
 RECEIPTS = '.writing-receipts'
@@ -44,7 +44,7 @@ CANDIDATES = {'C12-verbatim-recycling', 'all-caps-block',
               'C26-action-basis-candidate', 'C27-reaffirmation-candidate'}
 
 sys.path.insert(0, str(SCRIPTS))
-import writing_check  # noqa: E402  (the estate checker, loaded from the writing-diagnostics skill)
+import writing_check  # noqa: E402  (the repository's house checker in tools/house-writing)
 
 CONFIG = writing_check.strict_config(HOUSE)
 
@@ -275,8 +275,8 @@ def main(argv=None):
             print(('pass  ' if row['passed'] else 'FAIL  ') + row['path'] + ': ' + row['note'])
         print(f'Writing gate: {len(results)} file(s) checked, {len(failed)} failed.')
         if failed:
-            print('Run python3 skills/writing-diagnostics/scripts/writing_check.py --config '
-                  'skills/writing-diagnostics/house.json FILE to read the findings. '
+            print('Run python3 tools/house-writing/scripts/writing_check.py --config '
+                  'tools/house-writing/house.json FILE to read the findings. '
                   'policies/skill-standard.md explains receipts.')
     return 1 if failed else 0
 

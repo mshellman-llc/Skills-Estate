@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / 'skills/writing-diagnostics/scripts'
+SCRIPTS = ROOT / 'tools/house-writing/scripts'
 sys.path.insert(0, str(SCRIPTS))
 from prose_check import check
 from record_ids import RULE, html_reader_prose, markdown_reader_prose, record_id_finding

@@ -18,6 +18,29 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from rsk import cli, decisions, gate, render, stories, tracker, validate  # noqa: E402
 from test_capabilities import integration  # noqa: E402
 
+
+def setUpModule():
+    """W1 runs the writing skill's check.py, which reads an owner's rules folder.
+    CI has none, so the tests supply a fixture folder with one vocabulary rule."""
+    import os
+    folder = Path(tempfile.mkdtemp(prefix='review-site-rules-'))
+    (folder / 'rules.md').write_text('Fixture rules file.\n')
+    (folder / 'patterns.json').write_text(json.dumps({'version': 1, 'config': {}, 'rules': [
+        {'id': 'fixture-vocabulary', 'class': 'vocabulary', 'scope': 'general', 'status': 'active',
+         'weight': 3, 'repair': 'Use the plain word.', 'terms': ['robust', 'seamlessly'], 'inflect': True}]}))
+    saved = {key: os.environ.get(key) for key in ('WRITING_HOME', 'WRITING_AGENT_HOME')}
+    os.environ['WRITING_HOME'] = str(folder)
+    os.environ['WRITING_AGENT_HOME'] = str(folder / 'agent-home')
+
+    def restore():
+        for key, value in saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+        shutil.rmtree(folder, ignore_errors=True)
+    unittest.addModuleCleanup(restore)
+
 FIRST = EXAMPLE / 'tracker/jira-2026-01-09.csv'
 SECOND = EXAMPLE / 'tracker/jira-2026-01-16.csv'
 
@@ -444,7 +467,7 @@ class PortabilityTests(unittest.TestCase):
         item = catalog.entries(ROOT)['build-review-site']
         assemble(ROOT, item['source'], package, catalog.dependencies(ROOT, item, runtime_closure))
         catalog.apply_entrypoint(package, 'build-review-site', item)
-        for needed in ('_runtime/review-site-runtime/lib/rsk/render.py', '_runtime/writing-diagnostics/scripts/writing_check.py',
+        for needed in ('_runtime/review-site-runtime/lib/rsk/render.py', '_runtime/writing/scripts/check.py',
                        '_runtime/brand-renderer/scripts/browser_launch_policy.cjs', 'references/estate/brand.md'):
             self.assertTrue((package / needed).is_file(), needed)
         project = Project(self, script=package / 'scripts/review_site.py')

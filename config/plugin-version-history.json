@@ -312,6 +312,14 @@
     "0.4.78": {
       "content_sha256": "5f7075c7c78d7ff0085419de2ff7d1919998d69d4c6d788758fe485a2a2aab29",
       "note": "Loosen the writing review hook: private Artifact publishes get the scan, prompt words no longer count as a reviewer batch, and a reviewer launch that never started can be retried under the same reserved session"
+    },
+    "0.4.79": {
+      "content_sha256": "c658652183623dcdb5c32adb9cd08aa735c88d9568e32f4cfbc4bfe9cf0725f9",
+      "note": "Retire writing-diagnostics (Hub decision 447): brand-renderer and review-deliverable accept the record check.py writes, and no package carries the old diagnostics runtime. sync_corrections.py copies whole corrections."
+    },
+    "0.4.80": {
+      "content_sha256": "b3fedd6371aa644f5dc0cec52dffc7edb37e202339263513ef7cc2bba92f6300",
+      "note": "Note in review-deliverable that the quality gate accepts scan-pass for final client prose only until the writing judgment read ships."
     }
   },
   "source_conflicts": [

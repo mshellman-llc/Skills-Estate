@@ -38,7 +38,7 @@ connectors:
   - google-drive
 depends_on:
 - knowledge-hub
-- writing-diagnostics
+- writing
 calls:
 - review-deliverable
 knowledge_hub:

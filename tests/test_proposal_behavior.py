@@ -138,7 +138,7 @@ class ProposalTests(unittest.TestCase):
     def test_rendered_prose_gate_reads_the_page_not_its_code(self):
         result,out=self.build(json.loads((self.examples/'explorer.json').read_text()),name='prose')
         self.assertEqual(0,result.returncode,result.stderr)
-        checker=self.package/'_runtime/writing-diagnostics/scripts/writing_check.py'
+        checker=ROOT/'tools/house-writing/scripts/writing_check.py'
         rendered=subprocess.run([sys.executable,str(checker),'--rendered','--json',str(out)],capture_output=True,text=True)
         self.assertEqual(0,rendered.returncode,rendered.stdout+rendered.stderr)
         source=subprocess.run([sys.executable,str(checker),'--json',str(out)],capture_output=True,text=True)

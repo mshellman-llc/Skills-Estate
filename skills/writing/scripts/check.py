@@ -679,7 +679,7 @@ def section_heads(records):
 def load_json(path, what):
     try:
         data = json.loads(Path(path).read_text(encoding='utf-8'))
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         raise Incomplete(f'{what} {path} cannot be read: {error}')
     if not isinstance(data, dict):
         raise Incomplete(f'{what} {path} is not a JSON object')

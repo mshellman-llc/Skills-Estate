@@ -13,7 +13,7 @@ command to run.
 
 The last step runs tools/writing_gate.py against origin/main, as CI does for a
 pull request. It holds Markdown under skills/, agents/, policies/ and docs/ to
-writing-diagnostics `writing_check.py`, the estate's authoritative writing
+the house `writing_check.py` in tools/house-writing, the repository's Markdown
 check, and fails on any finding a receipt does not cover. The gate's
 docstring and policies/skill-standard.md explain receipts and older findings.
 
@@ -76,7 +76,7 @@ def steps(args, env):
     return plan
 
 
-CHECKER = 'skills/writing-diagnostics/scripts/writing_check.py'
+CHECKER = 'tools/house-writing/scripts/writing_check.py'
 
 
 def writing_step(env):
@@ -96,7 +96,7 @@ def writing_step(env):
     row.update(ok=done.returncode == 0 and not failed, files=len(report), failed=len(failed))
     if failed:
         row['output'] = '\n'.join(entry['path'] + ': ' + entry['note'] for entry in failed)
-        row['hint'] = f'Run python3 {CHECKER} --config skills/writing-diagnostics/house.json <file>, then rewrite those sentences.'
+        row['hint'] = f'Run python3 {CHECKER} --config tools/house-writing/house.json <file>, then rewrite those sentences.'
     return row
 
 

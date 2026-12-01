@@ -6,7 +6,7 @@ description: Rough-estimate method within scope-project. Build a sourced effort 
 
 # Estimate project
 
-> **Before writing: [`build-card.md`](../_shared/build-card.md) plus the writing-diagnostics register
+> **Before writing: [`build-card.md`](../_shared/build-card.md) plus the `writing` register
 > for briefs. Read both before drafting; the final review still runs at the gate.**
 
 The ROM answers one question: what will this roughly cost and take, and what is that estimate
@@ -138,7 +138,7 @@ Hand rendering to **brand-renderer**: it owns the palette, type, logo, layout
 tokens, and the parity, visual, and brand release gates. Do not inline hex values here or in
 the artifact build notes. Brand applies during the build, not after.
 
-Run the **writing-diagnostics** checker on every prose surface of the artifact and on this skill's own
+Run the `writing` check (`check.py`) on every prose surface of the artifact and on this skill's own
 output. Apply `writing` and the confirmed author profile. Preserve material
 uncertainty in the claim. Review the rendered result after the diagnostic checks.
 

@@ -9,7 +9,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / 'skills/writing-diagnostics/scripts'
+SCRIPTS = ROOT / 'tools/house-writing/scripts'
 sys.path.insert(0, str(SCRIPTS))
 from prose_check import check
 from writing_check import authored_text
@@ -144,64 +144,12 @@ class FramingCandidateTests(unittest.TestCase):
             path = Path(folder) / 'labels.md'
             path.write_text('# The Bet\n# The Call\nKeep v2, v3 and DEC-014 exactly.\n')
             original = hashlib.sha256(path.read_bytes()).hexdigest()
-            for script, args in [('writing_check.py', ['--json']), ('prose_check.py', ['--json']),
-                                 ('scan.py', ['--input']), ('scan.py', ['audit'])]:
+            for script, args in [('writing_check.py', ['--json']), ('prose_check.py', ['--json'])]:
                 run = subprocess.run([sys.executable, str(SCRIPTS/script), *args, str(path)],
                                      capture_output=True, text=True)
                 self.assertEqual(run.returncode, 1, run.stderr)
                 self.assertIn(RULE, run.stdout)
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), original)
-
-    def test_receipt_retention_is_explicit_narrow_and_hash_bound(self):
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'cast.md'; receipt = Path(folder) / 'receipt.json'
-            path.write_text('The Witness\nThe Messenger\nThe Keeper\n')
-            command = [sys.executable, str(SCRIPTS/'prose_receipt.py'), 'emit', str(path),
-                       '--out', str(receipt), '--no-change-justification',
-                       'The established cast names must remain unchanged.']
-            run = subprocess.run(command, capture_output=True, text=True)
-            self.assertEqual(run.returncode, 1)  # A generic no-change claim is insufficient.
-            run = subprocess.run(command + ['--retain-framing-reason', 'These are established cast names.',
-                '--retention-source', 'Synthetic performance program, supplied cast list.'],
-                capture_output=True, text=True)
-            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-            data = json.loads(receipt.read_text())
-            from prose_receipt import validate_receipt
-            self.assertEqual(validate_receipt(data), [])
-            sys.path.insert(0, str(ROOT/'skills/review-deliverable/scripts'))
-            from quality_gate import validate
-            gate_record = {
-                'artifact': {'path': str(path), 'narrative_final': True, 'client_prose': True,
-                             'brand_render': False, 'contract_scope': False},
-                'controls_selected': ['writing-diagnostics'],
-                'checks': [{'control': 'writing-diagnostics', 'verdict': 'pass', 'receipt': str(receipt),
-                            'citation': 'Synthetic cast list and hash-bound contextual retention.'}],
-                'assertions': [], 'release': {'released': True},
-                'hub_update': {'status': 'not_applicable'},
-            }
-            self.assertTrue(validate(gate_record, base_dir=Path(folder)).released)
-            changed_engine = dict(data, checker_fingerprint='old-engine')
-            self.assertIn('checker-mismatch', {code for code, _ in validate_receipt(changed_engine)})
-            missing_engine = dict(data); del missing_engine['checker_fingerprint']
-            self.assertIn('checker-missing', {code for code, _ in validate_receipt(missing_engine)})
-            data['candidate_reviews'][0]['rule'] = 'house-banned-term'
-            self.assertTrue(validate_receipt(data))
-            data = json.loads(receipt.read_text()); data['candidate_reviews'][0]['source_ref'] = ''
-            self.assertTrue(validate_receipt(data))
-            data = json.loads(receipt.read_text()); path.write_text(path.read_text() + 'Changed.\n')
-            self.assertIn('hash-mismatch', {code for code, _ in validate_receipt(data)})
-
-    def test_candidate_retention_cannot_waive_another_finding(self):
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'cast.md'; receipt = Path(folder) / 'receipt.json'
-            path.write_text('The Witness\nThe Messenger\nThe Keeper\nWe leverage synergy.\n')
-            run = subprocess.run([sys.executable, str(SCRIPTS/'prose_receipt.py'), 'emit', str(path),
-                '--out', str(receipt), '--no-change-justification', 'Keep cast names.',
-                '--retain-framing-reason', 'Established cast names.', '--retention-source', 'Synthetic cast list.'],
-                capture_output=True, text=True)
-            self.assertEqual(run.returncode, 1)
-            self.assertIn('house-banned-term', run.stdout)
-
 
 if __name__ == '__main__':
     unittest.main()

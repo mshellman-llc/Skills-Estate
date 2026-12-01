@@ -50,7 +50,7 @@ class ReleaseConsistencyTests(unittest.TestCase):
 
     def test_retired_names_and_aliases_refuse_while_successors_remain(self):
         policy = catalog.retired_entries(ROOT)
-        self.assertEqual(16, len(policy))
+        self.assertEqual(15, len(policy))
         self.assertNotIn('build-interactive-explorer', catalog.excluded_sources(ROOT))
         current = json.loads((ROOT/'config/skill-catalog.json').read_text())
         catalog.check_retirements(ROOT, current)

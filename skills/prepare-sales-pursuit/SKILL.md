@@ -12,7 +12,7 @@ Use only the current task's supplied or explicitly authorized account, project s
 
 
 > **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`readout-brief.md`](../writing-diagnostics/references/registers/readout-brief.md). Both shape the draft from its first line.**
+> [`readout-brief.md`](../writing/references/registers/readout-brief.md). Both shape the draft from its first line.**
 
 One skill turns the firm's pursuit knowledge into an actionable plan. Mode A
 maintains the canonical opportunity overview. Mode B prepares one upcoming call.

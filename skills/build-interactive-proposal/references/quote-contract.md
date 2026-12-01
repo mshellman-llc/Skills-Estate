@@ -99,7 +99,7 @@ calibration figure and it does not reach a client-facing surface.
 Reconcile every figure on the rendered page against the quote export before shipping:
 
 ```bash
-python3 ../writing-diagnostics/scripts/rewrite_scan.py --tie-out quote_export.json page.html
+python3 scripts/rewrite_scan.py --tie-out quote_export.json page.html
 ```
 
 A figure on the page that is not in the source is invention and a hard fail. A source figure

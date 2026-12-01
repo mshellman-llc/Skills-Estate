@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "artifact": "skills/writing-diagnostics/references/registers/pr-review.md",
+  "artifact": "skills/writing/references/registers/pr-review.md",
   "protected": [
     {
       "kind": "example",

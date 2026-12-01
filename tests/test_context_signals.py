@@ -9,7 +9,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / 'skills/writing-diagnostics/scripts'
+SCRIPTS = ROOT / 'tools/house-writing/scripts'
 sys.path.insert(0, str(SCRIPTS))
 from context_signals import ACTION, REAFFIRM, TABLE, RULES, context_candidates, html_blocks
 from prose_check import check
@@ -125,21 +125,6 @@ class ContextSignalTests(unittest.TestCase):
             self.assertTrue(RULES <= {f['rule'] for f in value['findings']})
             self.assertIn('not semantic verdicts',value['context_signals']['mode'])
             self.assertEqual(p.read_bytes(),before)
-
-    def test_candidate_retention_is_hash_bound_and_rule_specific(self):
-        with tempfile.TemporaryDirectory() as folder:
-            p = self.write(Path(folder)/'gate.md', 'What has to close to approve?')
-            receipt = Path(folder)/'receipt.json'
-            command=[sys.executable,str(SCRIPTS/'prose_receipt.py'),'emit',str(p),'--out',str(receipt),'--no-change-justification','The heading introduces externally supplied approval requirements.']
-            self.assertEqual(subprocess.run(command,capture_output=True).returncode,1)
-            accepted=subprocess.run(command+['--retain-candidate',ACTION+'=This heading labels the supplied approval conditions.','--retention-source','Synthetic policy REV-2, requirements section.'],capture_output=True,text=True)
-            self.assertEqual(accepted.returncode,0,accepted.stdout+accepted.stderr)
-            from prose_receipt import validate_receipt
-            data=json.loads(receipt.read_text());self.assertEqual(validate_receipt(data),[])
-            data['candidate_reviews'][0]['rule']='C2-antithesis'
-            self.assertTrue(validate_receipt(data))
-            p.write_text('What has to close to approve? Different text.')
-            self.assertTrue(validate_receipt(json.loads(receipt.read_text())))
 
     def test_large_inputs_fail_explicitly_instead_of_claiming_no_findings(self):
         with self.assertRaises(ValueError): context_candidates('x' * 4_000_001)

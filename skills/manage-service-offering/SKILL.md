@@ -7,7 +7,7 @@ description: 'Define, add, replace, deduplicate, audit, or maintain a productize
 # Manage service offering
 
 > **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`readout-brief.md`](../writing-diagnostics/references/registers/readout-brief.md). Inputs, not a final pass.**
+> [`readout-brief.md`](../writing/references/registers/readout-brief.md). Inputs, not a final pass.**
 
 Defines offerings with high clarity and keeps a catalog of them consistent. Two layers: **think** with the Clarity Framework (seven questions), then **present** in a fixed house format (scope, deliverables, value, buyer, Tldr, Eli5, and two one-pagers). Get the thinking right and the artifacts follow.
 

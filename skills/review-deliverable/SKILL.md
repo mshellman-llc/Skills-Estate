@@ -1,6 +1,6 @@
 ---
 name: review-deliverable
-description: 'Select and run the required artifact release controls before any Word document, PowerPoint deck, Excel workbook, PDF, HTML page, proposal, report, email, Slack message, or decision-bearing artifact is finalized. Use for every styled or client-facing output. Requires inspected evidence from the prose review (with a writing-diagnostics receipt for final narrative artifacts) and, for styled output, from brand-renderer plus the rendered result, not a claim that another skill was mentioned. Blocks release when a required runtime, receipt, source support, or rendered output is absent.'
+description: 'Select and run the required artifact release controls before any Word document, PowerPoint deck, Excel workbook, PDF, HTML page, proposal, report, email, Slack message, or decision-bearing artifact is finalized. Use for every styled or client-facing output. Requires inspected evidence from the prose review (with a check.py record for final narrative artifacts) and, for styled output, from brand-renderer plus the rendered result, not a claim that another skill was mentioned. Blocks release when a required runtime, receipt, source support, or rendered output is absent.'
 ---
 
 
@@ -42,11 +42,11 @@ absent report is a `blocked` verdict, never a `pass`.
 1. Review every piece of authored prose under `writing`, including
    instructions, labels and internal records. Read the complete result and
    repair actual defects; sound prose does not need arbitrary edits. The quality
-   record names this check `writing-diagnostics`, the control `quality_gate.py` looks for.
-   Run the `writing-diagnostics` diagnostics on saved files; they report only detectable
+   record names this check `writing`, the control `quality_gate.py` looks for.
+   Run `writing/scripts/check.py` on saved files; it reports only detectable
    patterns, so a clean scan does not show that the prose was read.
-   For a final narrative artifact, emit the receipt with
-   `writing-diagnostics/scripts/prose_receipt.py emit`, validate it, and put its path in
+   For a final narrative artifact, run `check.py --file DOC --json
+   --receipt-dir DIR`, and put the record's path in
    the check's `receipt` field and the document path in `artifact.path`.
    `quality_gate.py` validates the receipt against that document's current bytes
    and reruns its prose check. A bundled gate uses the prose validator inside its

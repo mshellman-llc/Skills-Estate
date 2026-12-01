@@ -8,21 +8,21 @@ description: 'Write the executive business case the funding approver reads: why 
 
 ## Caller context and source boundary
 
-Use only the current task's supplied or explicitly authorized account, project sources and destinations. Resolve record names such as `client.profile` within that confirmed context; they are logical slots, not a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.
+Use only the current task's supplied or explicitly authorized account, project sources and destinations. Resolve record names such as `client.profile` within that confirmed context; they are logical slots inside that context. They do not point to a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.
 
 
 > **Before writing: the shared build card (`../_shared/build-card.md`, where the
-> estate mounts it) plus the writing-diagnostics register
-> `../writing-diagnostics/references/registers/readout-brief.md`. Inputs, not a final pass.**
+> estate mounts it) plus the `writing` register
+> `../writing/references/registers/readout-brief.md`. Read both before drafting; the final review runs at the gate.**
 
 The business case is the document that gets someone to say yes and fund it. It
-lands a recommendation and then earns it: benefits each tied to a pain the
-client named, risks each with a severity and a real mitigation, the cost of
-doing nothing in arithmetic, and an ask bounded by what is priced and what
-still has to be decided.
+opens with a recommendation and supports it in four ways. Each benefit ties to a
+pain the client named. Each risk has a severity and a real mitigation. The cost
+of doing nothing is shown in arithmetic. The ask is bounded by what is priced and
+what still has to be decided.
 
-The governing idea: **the case against is what makes the case for credible.**
-A document that only lists upside is a sales pitch, and an approver who has
+The governing idea: **an honest case against the investment makes the case for it credible.**
+A document that lists only upside reads as a sales pitch. An approver who has
 signed budget before discounts it on sight. An honest case names what the
 skeptic in the room would say, then answers it or concedes it. The strongest
 line in a business case is often the one that concedes the downside and holds
@@ -59,12 +59,12 @@ the recommendation is their net:
 - **Benefits.** Each must name the sourced pain it closes. A benefit that does
   not trace to something the client said hurts is a feature, and features do
   not belong in a business case. Cut it.
-- **Costs and risks.** The investment, what is explicitly not priced, and the
-  honest risks. Each risk carries a severity and a mitigation that is an
-  action, not a restatement. Source risks from real friction: budget pushback,
+- **Costs and risks.** List the investment, what is explicitly not priced and
+  the honest risks. Each risk carries a severity and a mitigation that names an
+  action someone will take. Source risks from real friction: budget pushback,
   a capacity constraint, a cheaper competitor. A risk invented to look
   balanced is as bad as a benefit invented to look strong.
-- **Timing facts.** The dated events that drive the cost of waiting: a
+- **Timing facts.** The dated events that drive the cost of delay: a
   cutover, a renewal cliff, a compounding manual cost. These turn "why now"
   from urgency theater into arithmetic.
 
@@ -75,8 +75,7 @@ the sources, because the risks exist whether or not you logged them.
 
 ## Phase 2: the money rule
 
-Every number in the case has exactly one legitimate origin, and the case says
-which:
+Every number in the case has exactly one legitimate origin. The case names it:
 
 - **Engagement cost figures come from the quote.** The Q-number through the
   scoping integration, or an explicit user-supplied pricing source. This skill
@@ -101,8 +100,7 @@ Read it before writing sections 04 and 05.
 ## Phase 3: derive the structure, then write
 
 Derive the section set from the ledger before consulting any worked example.
-The catalog, with each section's job, bar, retrieval sources, and the
-load-bearing versus flex table, is in `references/section-catalog.md`.
+The catalog of sections, with the load-bearing versus flex table, is in `references/section-catalog.md`.
 
 Always present, because the artifact does not exist without them:
 
@@ -142,7 +140,7 @@ carries a source token, that every shown computation actually computes, and
 that no em dash appears anywhere. Exit 0 is the only pass. Report the counts
 it prints, never an adjective.
 
-The gate cannot judge whether the case against is honest or the benefits trace
+The gate cannot judge whether the objections section is honest or the benefits trace
 to real pains. That is your job, held to `references/depth-tests.md`. Run the
 depth tests and the clone test there before calling the draft done. The
 cardinal rule from that file: worked examples are depth-and-voice yardsticks
@@ -160,10 +158,10 @@ owners and dates, muted severity tags with no red/green fills. Density is
 visual where it earns it; prose carries judgment.
 
 All four of the renderer's release gates (parity, visual, prose, brand) need a
-written disposition before delivery. The prose gate runs the house checker:
+written disposition before delivery. The prose gate runs the writing check:
 
 ```bash
-python3 ../writing-diagnostics/scripts/prose_check.py case.md --config ../writing-diagnostics/house.json
+python3 ../writing/scripts/check.py --file case.md --json
 ```
 
 A clean tool run is not a release authorization. Write a one-line disposition
@@ -177,7 +175,7 @@ not durable anchors, so the stamp is what lets the next session detect drift.
 Deliver the file, commit it to the client or project folder, and write session
 memory pointing at the files rather than restating them.
 
-Then tell the user the recommendation, the two or three facts that carry it,
+Then tell the user the recommendation, the two or three facts that carry it
 and the landmines. Flag your biggest judgment call and argue the other side of
 it honestly. Every real case contains at least one fork: whether the timing
 argument is strong enough to lead, whether an inferred value number is safe to
@@ -203,8 +201,7 @@ Never ship a funding document to a client on an unattended run.
 - Does not price. The quote owns every engagement cost figure; this renders
   them.
 - Does not build the deal decision deck. That is `build-deck`.
-- Does not build the priced interactive proposal. That is
-  `compare-scope-options`.
+- The priced interactive proposal belongs to `compare-scope-options`.
 - Does not run the internal margin gate. That is the Deal Desk readout under
   evidence-core's `deal_desk` contract.
 - Does not research the prospect. That is `prepare-sales-pursuit`; this consumes
@@ -220,7 +217,7 @@ Never ship a funding document to a client on an unattended run.
   cost-of-delay arithmetic spec, and the case-against spec.
 - `references/depth-tests.md` · the depth tests, the cardinal rule, and the
   clone test.
-- `scripts/case_gate.py` · the structural gate. Stdlib only. Exit 0 pass,
-  1 fail.
+- `scripts/case_gate.py` · the structural gate. It uses only the standard
+  library and exits 0 on a pass and 1 on a fail.
 - `scripts/case_gate_selftest.py` · fixtures under `scripts/fixtures/`. Run it
   after any change to the gate.

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": "0.4.78",
+  "version": "0.4.80",
   "marketplace": "skills-estate-private",
   "bundles": {
     "estate-pursuit": {
@@ -108,7 +108,6 @@
       "internal": [
         "brand-renderer",
         "evidence-core",
-        "writing-diagnostics",
         "ingest-transcript"
       ],
       "opt_in": false,
@@ -477,11 +476,6 @@
         "evidence": ""
       },
       "develop-product": {
-        "status": "pending",
-        "reviewed_sha256": "",
-        "evidence": ""
-      },
-      "writing-diagnostics": {
         "status": "pending",
         "reviewed_sha256": "",
         "evidence": ""

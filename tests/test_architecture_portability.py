@@ -52,10 +52,10 @@ class ArchitecturePortabilityTests(unittest.TestCase):
         self.assertIn('architecture-templates.md is missing', result.stdout)
 
     def test_missing_diagnostics_are_not_skipped(self):
-        shutil.rmtree(self.package / '_runtime/writing-diagnostics')
+        shutil.rmtree(self.package / '_runtime/writing')
         result = self.run_check('_runtime/write-architecture-reference/scripts/architecture_doc_selftest.py')
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('required diagnostic runtime missing: writing-diagnostics', result.stdout)
+        self.assertIn('required diagnostic runtime missing: writing', result.stdout)
 
 
 if __name__ == '__main__':

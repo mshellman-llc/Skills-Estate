@@ -7,7 +7,7 @@ description: 'Build or repair a presentation or reading deck around an audience 
 # Build deck
 
 > **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`deck.md`](../writing-diagnostics/references/registers/deck.md). Read both before drafting.**
+> [`deck.md`](../writing/references/registers/deck.md). Read both before drafting.**
 
 Plan what the deck must explain before choosing layouts. Save the evidence and slide plan before rendering.
 Each slide must answer an audience question through its content. A claim repeated

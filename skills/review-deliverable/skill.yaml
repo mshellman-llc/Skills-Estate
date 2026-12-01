@@ -36,7 +36,7 @@ connectors:
   optional: []
 depends_on: []
 calls:
-- writing-diagnostics
+- writing
 - review-contract-scope
 knowledge_hub:
   requirement: not-applicable

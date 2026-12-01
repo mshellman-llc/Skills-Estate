@@ -12,6 +12,6 @@ Draft built outside the repository; the Skills-Estate checkout was not reachable
 
 Not run yet:
 
-- The estate's own gate (skills/writing-diagnostics writing_check.py with house.json), private-terms check, tools/estate.py validate and build.
+- The estate's own gate (tools/house-writing writing_check.py with house.json), private-terms check, tools/estate.py validate and build.
 - Host selection for the positive, adjacent and negative prompts in governance.yaml.
 - A full pipeline run on a real topic with the owner's evidence; cost and efficiency stay unknown until then.

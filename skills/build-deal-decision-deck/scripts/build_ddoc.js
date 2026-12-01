@@ -241,7 +241,7 @@ function preflight(m) {
     }
   });
 
-  // House voice, mechanical subset. The full gate is writing-diagnostics.
+  // House voice, mechanical subset. The full check is the writing skill's check.py.
   const text = allText(m);
   text.forEach((t) => {
     if (t.includes("\u2014")) warns.push(`em dash in authored copy: "${t.slice(0, 50)}"`);
