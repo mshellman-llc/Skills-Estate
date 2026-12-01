@@ -88,10 +88,10 @@ class PortableUtilityTests(unittest.TestCase):
                 preflight.resolve()
 
     def test_personal_profile_is_external_and_sources_keep_licenses(self):
-        path = ROOT / 'skills/apply-author-style/SKILL.md'
+        path = ROOT / 'skills/writing/references/author-profiles.md'
         text = path.read_text()
-        self.assertIn('explicitly supplied', text)
-        self.assertIn('no person', text)
+        self.assertIn('supplies or that its owner has authorized', text)
+        self.assertIn("carries no one's voice", text)
         for private in ('Example Person', '$660K', '184 tests', '--profile example-person', '/Volumes/PrivateData'):
             self.assertNotIn(private, text)
         for name in ('audit-accessibility', 'design-analytics-plan', 'plan-usability-study'):

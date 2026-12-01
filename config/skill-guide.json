@@ -296,7 +296,7 @@
       "inputs": "The current posting, the user’s career sources, and the role work record.",
       "outputs": "Role assessment, tailored materials, interview preparation, or authorized form work.",
       "example": "Assess this posting against my current career direction and prepare the selected application materials.",
-      "reviewedEntrypointSha256": "02bb1104b4c1b905966c63a8357fe1303d02e0a3867fba62e11c043d95023e62",
+      "reviewedEntrypointSha256": "b9205cd41f81dce7dd24a30fdfb57baff9d16bb4994f345616a89e22f195ac1f",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It reads the current posting, career authorities and role record, then selects evidence for that application. It checks role fit, career accuracy and evidence selection without requiring a people, practice or client theme. Form work retains its existing authorization and confirmation boundaries.",
       "connectors": {
@@ -327,7 +327,7 @@
       "inputs": "The role record, current career evidence, and the requested audience.",
       "outputs": "Complete drafts tied to the role and the user’s supported experience.",
       "example": "Draft a cover letter for this role from my current role work record.",
-      "reviewedEntrypointSha256": "a53b931a7ee559a7054537b27dd302dedf1baebf360e29afe879811f5a4e50e1",
+      "reviewedEntrypointSha256": "00f637396f9f7a90e31312e8bcb95c3364b13f7c8c83de23878ca09e7d54423b",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It drafts each requested letter, form answer or supporting piece for its question and audience. Facts stay consistent with the résumé, while the examples may differ. It uses corrected claim authority and preserves the existing boundaries for private material, sensitive form answers, sending and publication.",
       "connectors": {
@@ -356,7 +356,7 @@
       "inputs": "Role or offer terms, the user’s criteria, and the current career record.",
       "outputs": "A comparison, open questions, and negotiation drafts for the user’s decision.",
       "example": "Compare these offers against my recorded career gates and list the unresolved terms.",
-      "reviewedEntrypointSha256": "5b031d7d1564ceba461c02ac0de7a8bed69666a82108f74769500554319749a8",
+      "reviewedEntrypointSha256": "512c8f9bd2da9b41c3fca36cdaf1684b8dffd0cafe5b08254e9f190c96d78b05",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It compares the actual opportunity with the candidate’s current pay, scope, billability and progression criteria. Unknown terms remain questions. It does not infer a permanent market identity or downgrade an opportunity merely because its category differs from earlier applications.",
       "connectors": {
@@ -378,7 +378,7 @@
       "inputs": "Project evidence, the user’s template, and current claims and rights decisions.",
       "outputs": "A working copy and a clean publish copy with unresolved gaps kept in the working record.",
       "example": "Turn this project into a working case study and publish copy using my claims ledger.",
-      "reviewedEntrypointSha256": "99fb4ee3b98f03b1e4a4ab9132235c2df961bb772c53a9d121a628eba0a145e4",
+      "reviewedEntrypointSha256": "e63724e6b513931e13fcb978f715160e8f52132db2136c51a1560413cca69874",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It produces two copies each time: a working copy with evidence labels on every figure and a clean publish copy in first person. It brackets missing facts instead of filling them and checks six publish gates, including sanitization and ownership, before anything is called ready.",
       "connectors": {
@@ -394,8 +394,8 @@
       },
       "preparationSkills": [
         {
-          "skill": "apply-author-style",
-          "reason": "Uses your authorized profile when you want writing in a confirmed personal voice."
+          "skill": "writing",
+          "reason": "Reviews the publish copy and applies your confirmed profile when you want it in your own voice."
         }
       ]
     },
@@ -869,33 +869,6 @@
       },
       "preparationSkills": []
     },
-    "apply-author-style": {
-      "what": "Apply an explicitly selected author’s confirmed writing profile.",
-      "when": "The task names an author and provides or authorizes their profile.",
-      "inputs": "The draft, sources, intended author and confirmed profile.",
-      "outputs": "Complete prose preserving supported claims and confirmed author preferences.",
-      "example": "Rewrite this About draft in my voice while preserving its supported claims.",
-      "reviewedEntrypointSha256": "34e0428c79e8675f900e75fecf1bb94858b1e339be3b6e4013e04f30c1622e66",
-      "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It uses a writing profile only when one for the named author is supplied or authorized for the task, and reads the profile's ownership and revocation state first. With no profile it falls back to plain drafting, and it will not claim a profile was loaded or a scan was run when it was not.",
-      "connectors": {
-        "required": [],
-        "optional": []
-      },
-      "requires": "A confirmed author writing profile supplied in the task or held in an authorized private profile store.",
-      "overview": "It uses a writing profile only when one for the named author is supplied or authorized for the task, and reads the profile's ownership and revocation state first. With no profile it falls back to plain drafting, and it will not claim a profile was loaded or a scan was run when it was not.",
-      "value": "Use an authorized author's actual preferences while preserving the draft's claims and meaning. It is useful for personal copy where a generic house voice would misrepresent the writer.",
-      "preparation": {
-        "where": "Provide the draft, intended author and a writing profile explicitly authorized for this task. A profile is a private record of confirmed style preferences and its allowed uses; having an email connector does not authorize constructing one.",
-        "missing": "Without an authorized profile, it can draft plainly but cannot claim to match a learned voice. Use Manage writing profile only if you want to build a profile from samples you authorize; it is not required for ordinary editing."
-      },
-      "preparationSkills": [
-        {
-          "skill": "manage-writing-profile",
-          "reason": "Optional preparation when you want a new profile from authorized writing samples."
-        }
-      ]
-    },
     "verify-salesforce-org": {
       "what": "Verify the Salesforce organization before a write.",
       "when": "A Salesforce record change, upload, or deployment is about to occur.",
@@ -909,22 +882,6 @@
       "preparation": {
         "where": "Provide the intended org ID, whether it is a sandbox and the selected authenticated connection. The authoritative identity comes from querying Salesforce's Organization record, not from trusting a local alias name.",
         "missing": "A missing, unknown or mismatched identity blocks the write. Without login access this check cannot complete. A correct identity check does not itself authorize a production action."
-      },
-      "preparationSkills": []
-    },
-    "author-style-runtime": {
-      "what": "Apply one person’s confirmed writing profile.",
-      "when": "The intended author has an approved private style profile.",
-      "inputs": "That author’s profile, its scope, and a configured installation adapter.",
-      "outputs": "Writing reviewed against the selected author’s profile.",
-      "example": "Apply the confirmed author profile to this draft within its stated scope.",
-      "reviewedEntrypointSha256": "a08a9507f0c32dd214eaddae761bea4e8ea1a7d7ba877e33d3f270746663b986",
-      "expect": "It first decides who the author is, plus the surface, audience and purpose, and applies a confirmed profile only when the profiled person is the author. It falls back to plain drafting when the profile has no confirmed entry for that case, and never applies it to quotations or organizational voice.",
-      "overview": "It first decides who the author is, plus the surface, audience and purpose, and applies a confirmed profile only when the profiled person is the author. It falls back to plain drafting when the profile has no confirmed entry for that case, and never applies it to quotations or organizational voice.",
-      "value": "Apply the right parts of a confirmed writing profile to the actual author, audience and surface. It is a shared helper for profile-aware writing, rather than a second independent editing workflow.",
-      "preparation": {
-        "where": "The calling skill supplies author identity, task context and an authorized private profile through its installation adapter. The adapter connects the workflow to the chosen profile store; it must be configured for that environment.",
-        "missing": "If there is no confirmed profile entry for the situation, use plain drafting. Quoted text and organizational voice do not inherit a person's profile. This runtime is included by its callers; you normally select Apply author style instead."
       },
       "preparationSkills": []
     },
@@ -1150,7 +1107,7 @@
       "inputs": "Current career evidence, the posting, and the draft resume.",
       "outputs": "Revised bullets and layout that preserve the user’s stated scope and evidence.",
       "example": "Review my resume bullets against this posting and the current source figures.",
-      "reviewedEntrypointSha256": "80f8f1b012df1ac678ef0ec88271a8abc5df1d98bb8d4d347ed5feed6c6b5248",
+      "reviewedEntrypointSha256": "7196f28088267848beea335c415462881d282c4e0dbb770c06a68e393826311b",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It starts with the posting and selected evidence, checks claims against corrections, original sources and the ledger, then writes the relevant résumé copy. Keywords and platform names appear where they explain supported work, without numerical quotas or a required leadership or client example.",
       "connectors": {
@@ -1715,7 +1672,7 @@
       "inputs": "Authorized samples, the intended author, profile scope, and confirmation.",
       "outputs": "A reviewed private profile with supported style rules and update controls.",
       "example": "Build a draft style profile from these authorized samples and identify the rules I need to confirm.",
-      "reviewedEntrypointSha256": "661cb380854e11b480c8ce08a449df7ae4365ff710f1ab8cff53e5cd11d33486",
+      "reviewedEntrypointSha256": "1b9136350e56fe1c07816610cd033280fa8f89c85e78533c336fc53b2918791d",
       "expect": "It asks whose voice, from which sources and for what purpose, and stops without that authorization even if a mail or chat connector is available. It uses only material the person wrote, shows the proposed profile for confirmation before saving it, and declines to build one when the evidence is too thin.",
       "requires": "Explicit authorization from the person being profiled and material they supply or authorize; Python 3 runs the profile builder.",
       "overview": "It asks whose voice, from which sources and for what purpose, and stops without that authorization even if a mail or chat connector is available. It uses only material the person wrote, shows the proposed profile for confirmation before saving it, and declines to build one when the evidence is too thin.",
@@ -1880,7 +1837,7 @@
       "inputs": "The draft or the saved file, the writing rules folder, and the channel and audience for the piece.",
       "outputs": "The reviewed text, and for a saved file a JSON result with status, line coverage, findings and a receipt.",
       "example": "Check this proposal page before it goes to the client, then run the full review with the line pass and the document pass.",
-      "reviewedEntrypointSha256": "f28d1370c3338cee148fcd020b4648d9a995a5b688ee04e3d443f9dac66ceb3b",
+      "reviewedEntrypointSha256": "965461a80bd61f7ff19824659df1d6b0893c16e767951b4b2b7c3ff5240f62b3",
       "expect": "It reads the rules, chooses the mode and register, then scans the extracted reader text. Internal work, replies and drafts stay in the main session with an in-line review. Only outgoing copy gets one independent reviewer for the line pass, claims check, document map and spot audit. The writer applies corrections. A persistent per-file budget allows at most two rounds with that same reviewer, including failures and timeouts. Accepted verdicts carry forward. After round two, remaining errors are reported and publication stays blocked. Reviewer groups, replacement agents and new folders cannot restart the budget. Code and exact quotations are exempt.",
       "connectors": {
         "required": [],

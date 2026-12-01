@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "artifact": "skills/draft-application-materials/SKILL.md",
+  "protected": [
+    {
+      "kind": "identifier",
+      "reason": "Two required source file paths in the candidate record layout; they share a folder and file-name prefix.",
+      "text": "`00_Master/LinkedIn_Profile_Draft.md`"
+    },
+    {
+      "kind": "identifier",
+      "reason": "Two required source file paths in the candidate record layout; they share a folder and file-name prefix.",
+      "text": "`00_Master/LinkedIn_Profile_Positioning_Brief.md`"
+    }
+  ],
+  "candidates": []
+}

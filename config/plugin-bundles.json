@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": "0.4.91",
+  "version": "0.4.92",
   "marketplace": "skills-estate-private",
   "bundles": {
     "estate-pursuit": {
@@ -165,10 +165,7 @@
         "writing",
         "publish-content"
       ],
-      "internal": [
-        "apply-author-style",
-        "author-style-runtime"
-      ],
+      "internal": [],
       "opt_in": false,
       "router_source": "agents/writing-router.md",
       "additional_routes": [],
@@ -425,17 +422,7 @@
         "reviewed_sha256": "",
         "evidence": ""
       },
-      "apply-author-style": {
-        "status": "pending",
-        "reviewed_sha256": "",
-        "evidence": ""
-      },
       "verify-salesforce-org": {
-        "status": "pending",
-        "reviewed_sha256": "",
-        "evidence": ""
-      },
-      "author-style-runtime": {
         "status": "pending",
         "reviewed_sha256": "",
         "evidence": ""

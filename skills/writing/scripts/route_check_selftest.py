@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import route_check as rc  # noqa: E402
 
 PROFILE = json.loads(
-    (Path(__file__).resolve().parent.parent / "references" / "synthetic-fixtures" / "profile-sample.json")
+    (Path(__file__).resolve().parent.parent / "references" / "author-profile-fixture.json")
     .read_text()
 )
 

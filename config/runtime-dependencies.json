@@ -73,10 +73,6 @@
     "brand-renderer",
     "build-roadmap"
   ],
-  "author-style-runtime": [
-    "brand-renderer",
-    "manage-writing-profile"
-  ],
   "manage-service-offering": [
     "brand-renderer"
   ],
@@ -179,10 +175,6 @@
   ],
   "build-interactive-explorer": [
     "build-roadmap"
-  ],
-  "apply-author-style": [
-    "author-style-runtime",
-    "manage-writing-profile"
   ],
   "scope-project": [
     "brand-renderer",

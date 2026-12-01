@@ -13,7 +13,6 @@ SETUP = {
     **{n: 'Requires the project’s Salesforce configuration and the documented CLI or connector. Live actions require the intended org and authorization.' for n in 'promote-salesforce-changes manage-salesforce-devops verify-salesforce-org configure-salesforce-project operate-salesforce-pipeline apply-salesforce-patterns capture-salesforce-screens deliver-salesforce-change'.split()},
     'maintain-skills-estate': 'Requires an existing Skills Estate checkout, its configured repository pointer, and supported local install paths.',
     'release-skill-package': 'Requires the destination hosts and their current supported installation or upload method.',
-    'author-style-runtime': 'Requires a confirmed profile for the intended author and an installation adapter.',
     'brand-renderer': 'Requires the bundled rendering runtime and the artifact format’s dependencies. Select the project brand or neutral profile.',
     'write-statement-of-work': 'Requires a confirmed quote model, the project’s approved contract profile, and the document runtime.',
     'capture-salesforce-screens': 'Requires sfqa, a supported browser runtime, and an authorized Salesforce connection.',

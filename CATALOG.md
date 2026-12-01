@@ -1,6 +1,6 @@
 # Skills catalog
 
-This candidate contains 92 source modules and 65 task entrypoints. Consolidation and capability acceptance remain under review. The source modules below retain the restoration checkpoint; inventory presence does not establish parity.
+This candidate contains 90 source modules and 65 task entrypoints. Consolidation and capability acceptance remain under review. The source modules below retain the restoration checkpoint; inventory presence does not establish parity.
 
 
 <!-- SKILL-GROUPS:BEGIN -->
@@ -14,7 +14,7 @@ This candidate contains 92 source modules and 65 task entrypoints. Consolidation
 | [Salesforce development](browse/salesforce-development/README.md) | 8 | 5 |
 | [Product and experience](browse/product-and-experience/README.md) | 15 | 14 |
 | [Knowledge and context](browse/knowledge-and-context/README.md) | 9 | 6 |
-| [Writing and presentation](browse/writing-and-presentation/README.md) | 9 | 6 |
+| [Writing and presentation](browse/writing-and-presentation/README.md) | 7 | 6 |
 | [Career and applications](browse/career-and-personal/README.md) | 5 | 3 |
 | [Personal and creative](browse/personal-and-creative/README.md) | 3 | 3 |
 | [Estate and engineering controls](browse/estate-and-engineering-controls/README.md) | 7 | 3 |
@@ -94,14 +94,12 @@ This candidate contains 92 source modules and 65 task entrypoints. Consolidation
 
 Each module needs a reviewed capability disposition before release.
 
-- [apply-author-style](skills/apply-author-style/SKILL.md)
 - [apply-salesforce-patterns](skills/apply-salesforce-patterns/SKILL.md)
 - [assess-career-options](skills/assess-career-options/SKILL.md)
 - [assess-offering-fit](skills/assess-offering-fit/SKILL.md)
 - [assess-solution-delivery](skills/assess-solution-delivery/SKILL.md)
 - [audit-accessibility](skills/audit-accessibility/SKILL.md)
 - [author-estate-skill](skills/author-estate-skill/SKILL.md)
-- [author-style-runtime](skills/author-style-runtime/SKILL.md)
 - [brand-renderer](skills/brand-renderer/SKILL.md)
 - [build-deal-decision-deck](skills/build-deal-decision-deck/SKILL.md)
 - [build-deck](skills/build-deck/SKILL.md)

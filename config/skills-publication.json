@@ -3,12 +3,6 @@
   "targets": {
     "estate": {
       "skills": {
-        "apply-author-style": {
-          "visible": true,
-          "download": true,
-          "featured": false,
-          "order": 1000
-        },
         "apply-salesforce-patterns": {
           "visible": true,
           "download": true,
@@ -40,12 +34,6 @@
           "order": 1000
         },
         "author-estate-skill": {
-          "visible": true,
-          "download": true,
-          "featured": false,
-          "order": 1000
-        },
-        "author-style-runtime": {
           "visible": true,
           "download": true,
           "featured": false,
@@ -743,12 +731,6 @@
     },
     "portfolio": {
       "skills": {
-        "apply-author-style": {
-          "visible": true,
-          "download": true,
-          "featured": false,
-          "order": 1000
-        },
         "apply-salesforce-patterns": {
           "visible": true,
           "download": true,
@@ -780,12 +762,6 @@
           "order": 1000
         },
         "author-estate-skill": {
-          "visible": true,
-          "download": true,
-          "featured": false,
-          "order": 1000
-        },
-        "author-style-runtime": {
           "visible": true,
           "download": true,
           "featured": false,

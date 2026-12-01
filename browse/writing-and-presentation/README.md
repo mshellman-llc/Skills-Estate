@@ -19,8 +19,6 @@ Each task links to its primary workflow. Packages are also listed here when one 
 
 ## Source workflows
 
-- [apply-author-style](../../skills/apply-author-style/SKILL.md)
-- [author-style-runtime](../../skills/author-style-runtime/SKILL.md)
 - [brand-renderer](../../skills/brand-renderer/SKILL.md)
 - [build-deck](../../skills/build-deck/SKILL.md)
 - [build-roadmap](../../skills/build-roadmap/SKILL.md)

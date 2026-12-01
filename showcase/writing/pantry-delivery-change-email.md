@@ -1,5 +1,5 @@
 ---
-skill: apply-author-style
+skill: writing
 title: Delivery schedule email to member pantries in a manager's voice
 source: fictional
 model: claude-sonnet-5-5
@@ -13,7 +13,7 @@ Using Dana Whitlock's confirmed writing profile (attached), draft the email she'
 
 ## Inputs
 
-Run of the `apply-author-style` source module, which has no task package of its own. The recording session invented this scenario, the request and the inputs below before running the skill. It had no connectors, accounts or network access and could not execute scripts, so any scripted step was done by hand and the answer says so.
+Recorded as a run of the `apply-author-style` source module, which has since been folded into `writing` (references/author-profiles.md). The recording session invented this scenario, the request and the inputs below before running the skill. It had no connectors, accounts or network access and could not execute scripts, so any scripted step was done by hand and the answer says so.
 
 #### dana-profile.md
 
