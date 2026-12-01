@@ -66,7 +66,7 @@ before step 1 begins. No authorization means no analysis: say so and stop.
 
 6. **Store raw evidence separately from the compact runtime profile**, at the
    narrowest access the install allows, and never inside this repository or
-   any shared location. The runtime (`author-style-runtime`) reads
+   any shared location. The `writing` skill (references/author-profiles.md) reads
    only the compact profile, never the raw evidence.
 
 7. **Support ongoing change.** A later run can correct one field, add new
@@ -76,7 +76,7 @@ before step 1 begins. No authorization means no analysis: say so and stop.
 
 Use [scripts/profile_builder.py](scripts/profile_builder.py) to turn tagged,
 authorized evidence into a draft profile and to validate an existing one
-against [references/schema.md](references/schema.md). Run
+against `references/schema.md`. Run
 `scripts/profile_builder_selftest.py` against the synthetic fixtures in
 [references/synthetic-fixtures/](references/synthetic-fixtures/) before
 trusting a change to the builder itself. Never run it against a real profile.
