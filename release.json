@@ -1,18 +1,18 @@
 {
   "format": 1,
-  "sourceCommit": "6b15222e414275eb3f34eff6d34cf8ca8616f2fc",
+  "sourceCommit": "96513c90ee34f65022da92b62b041fbbfd2f7316",
   "files": {
     "private.html": {
-      "sha256": "c7fefa89479b9037d288bb602e9f74dda2b98aa02098d8094d08732cb25c8ddf",
-      "bytes": 826890
+      "sha256": "d714cfe9fd2a8d0aa9b36206d5334693b14bee01b151f5413d79c48d45857fc3",
+      "bytes": 823535
     },
     "public.html": {
-      "sha256": "a865baa98070f4021c12ca554cf38b143baa58cfe12a25ac221674c0a1148398",
-      "bytes": 790714
+      "sha256": "c796429d9fda3771b24b07ab7cc5f37cebe9dbe39e604e69975611e912e77b11",
+      "bytes": 787723
     },
     "catalog.json": {
-      "sha256": "3203337283c31e976be041c723c9d1dcf9e1f5f87f56b10c5d285c9edb59f50c",
-      "bytes": 454115
+      "sha256": "86a8a090256e7b716539a624249b0b39a91e0de4a9f3a9aa5188ad0518d9770d",
+      "bytes": 446282
     }
   }
 }
