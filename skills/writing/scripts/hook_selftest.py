@@ -113,16 +113,9 @@ class HookTest(unittest.TestCase):
     def test_voice_rules_skip_replies(self):
         self.assertIsNone(self.stop(self.voice_rule(), session='voice-reply'))
 
-    def test_voice_rules_run_on_files_but_not_on_excluded_internal_records(self):
+    def test_voice_rules_skip_written_files(self):
         text = self.voice_rule()
-        (self.home / 'gate.json').write_text(json.dumps({'external': [], 'exclude': ['*/sessions/*', '*/PROGRESS.md']}))
-        page = self.work / 'article.md'
-        page.write_text(text)
-        out = self.run_hook({'hook_event_name': 'PostToolUse', 'session_id': 'voice-file', 'tool_name': 'Write',
-                             'tool_input': {'file_path': str(page)}})
-        self.assertEqual(out['decision'], 'block')
-        self.assertIn('voice-caveat', out['reason'])
-        for name in ('sessions/note.md', 'PROGRESS.md'):
+        for name in ('article.md', 'PROGRESS.md', 'sessions/note.md'):
             with self.subTest(name=name):
                 record = self.work / name
                 record.parent.mkdir(exist_ok=True)
@@ -130,6 +123,28 @@ class HookTest(unittest.TestCase):
                 out = self.run_hook({'hook_event_name': 'PostToolUse', 'session_id': 'voice-' + name,
                                      'tool_name': 'Write', 'tool_input': {'file_path': str(record)}})
                 self.assertFalse(out and 'voice-caveat' in json.dumps(out), out)
+        self.assertNotIn('*/PROGRESS.md', hook.DEFAULT_GATE['exclude'])
+        self.assertNotIn('*/work-status.html', hook.DEFAULT_GATE['exclude'])
+
+    def test_publish_needs_a_full_review_that_declares_its_author(self):
+        page = self.work / 'bio.html'
+        page.write_text('<p>' + CLEAN + '</p>')
+        receipts = self.home / 'receipts'
+        receipts.mkdir()
+        sha = hashlib.sha256(page.read_bytes()).hexdigest()
+        steps = [{'step': s, 'status': 'ok'} for s in ('line pass', 'document pass', 'spot audit')]
+        allowed = lambda: self.publish({'file_path': str(page)}) is None
+        for name, extra, passes in (
+                ('none', {}, False),
+                ('blank', {'review_policy': {'audience': 'external'}}, False),
+                ('megan-without-register', {'review_policy': {'author': 'megan'}, 'register': []}, False),
+                ('megan', {'review_policy': {'author': 'megan'}, 'register': ['megan']}, True)):
+            with self.subTest(name=name):
+                for old in receipts.glob('*.json'):
+                    old.unlink()
+                (receipts / f'{name}.json').write_text(json.dumps(dict({'sha256': sha, 'status': 'pass',
+                                                                       'steps': steps}, **extra)))
+                self.assertEqual(allowed(), passes)
 
     def test_each_written_file_is_logged_with_its_session(self):
         path = self.work / 'verdicts.json'
@@ -229,7 +244,8 @@ class HookTest(unittest.TestCase):
         sha = hashlib.sha256(page.read_bytes()).hexdigest()
         (receipts / 'scan.json').write_text(json.dumps({'sha256': sha, 'status': 'scan-pass', 'steps': scan_only}))
         self.assertIsNotNone(self.publish({'file_path': str(page)}))
-        (receipts / 'full.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps}))
+        (receipts / 'full.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps,
+                                                         'review_policy': {'author': 'other'}}))
         self.assertIsNone(self.publish({'file_path': str(page)}))
         self.assertIsNone(self.publish({'content': page.read_text()}))
         page.write_text('<p>' + CLEAN + ' One more line.</p>')
@@ -492,7 +508,8 @@ class HookTest(unittest.TestCase):
         receipts.mkdir()
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
         steps = [{'step': s, 'status': 'ok'} for s in ('line pass', 'document pass', 'spot audit')]
-        (receipts / 'r.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps}))
+        (receipts / 'r.json').write_text(json.dumps({'sha256': sha, 'status': 'pass', 'steps': steps,
+                                                      'review_policy': {'author': 'other'}}))
         self.assertIsNone(self.stop(CLEAN, session='s3'))
 
     def test_gate_releases_after_the_block_limit(self):

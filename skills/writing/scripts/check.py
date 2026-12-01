@@ -40,6 +40,10 @@ Other options:
     --recheck FILE        after an audit miss: one rule swept across every line
                           marked ok, in place of a full line pass
     --audience NAME       internal (default) or external; only external copy starts a reviewer
+    --author NAME         whose name external copy goes out under: megan, brand:<name> or other.
+                          Required with --audience external, no default; --prepare stores it and
+                          later rounds read it back. megan adds the megan register; brand:<name>
+                          adds brands/<name>.md from the rules folder to the assignment when it exists
     --round N             round 1 or 2, persisted across review folders; round 2 logs style findings
     --sources FILE        the source list for the claims check (JSON list of names)
     --full                require the line pass and the document pass
@@ -1292,11 +1296,37 @@ def receipt_dir(arg):
     return Path(arg or os.environ.get('WRITING_RECEIPTS') or Path.home() / '.agents' / 'writing' / 'receipts').expanduser()
 
 
+AUTHORS = 'megan, brand:<name> or other'
+
+
+def declared_author(args, path, full):
+    """Whose name external copy goes out under. The writer must say it; there is no default, so a review cannot
+    skip the owner's voice rules quietly. --prepare stores it, and a later run reads it back. Returns (author,
+    problem); problem is None when the author is settled or the review is internal."""
+    if args.audience != 'external' or not (full or args.prepare):
+        return None, None
+    stored = review_policy.read(path).get('author')
+    author = (args.author or '').strip() or (None if args.prepare else stored)
+    if not author:
+        return None, ('external copy needs --author: say whose name it goes out under, ' + AUTHORS
+                      + '. The review does not start without it.')
+    if not (author in ('megan', 'other') or (author.startswith('brand:') and author[6:].strip()
+                                             and '/' not in author)):
+        return None, f'--author {author} is not one of {AUTHORS}.'
+    if stored and stored != author:
+        return None, (f'this file was declared with --author {stored}; the author cannot change between '
+                      'review rounds.')
+    return author, None
+
+
 def run(args):
     path = Path(args.file).expanduser().resolve()
     registers = [x.strip() for x in (args.register or '').split(',') if x.strip()]
     full = bool(args.full or args.verdicts or args.document_map or args.audit) and not (
         args.prepare and not (args.full or args.document_map or args.audit))
+    author, problem = declared_author(args, path, full)
+    if author == 'megan' and 'megan' not in registers:
+        registers.append('megan')
     record = {'tool': 'writing check', 'version': VERSION, 'started': now(), 'file': str(path),
               'register': registers, 'status': 'incomplete', 'reason': '',
               'coverage': {'lines_total': 0, 'lines_reviewed': 0}, 'steps': [], 'parts': [],
@@ -1309,6 +1339,11 @@ def run(args):
             reasons.append(f'{name}: {detail}')
 
     records, findings = [], []
+    if problem:
+        step('author', 'failed', problem)
+        return finish(record, args, reasons, records)
+    if author:
+        record['author'] = author
     try:
         ledger, rules_info = load_rules(args.rules_dir)
         registers, aliased = resolve_registers(registers, rules_info['home'])
@@ -1395,7 +1430,7 @@ def run(args):
             digest = sha(record['sha256'] + rules_info['rules_sha256'])
             writers = piece_writers(path, args.writer)
             if args.prepare:
-                policy = review_policy.prepare(path, args.prepare, digest, writers, args.round)
+                policy = review_policy.prepare(path, args.prepare, digest, writers, args.round, author)
             else:
                 documents = []
                 for review_path in [*(args.verdicts or []), args.document_map, args.audit, args.recheck]:
@@ -1536,6 +1571,10 @@ def run(args):
                            args.verdicts or (), piece_writers(path, args.writer) if args.verdicts else ())
             plan = json.loads(made.read_text(encoding='utf-8'))
             plan['review_policy'] = record.get('review_policy', {'audience': 'internal', 'max_reviewers': 0})
+            if author and author.startswith('brand:') and rules_info['home']:
+                voice = Path(rules_info['home']) / 'brands' / f'{author[6:].strip()}.md'
+                if voice.is_file():
+                    plan['voice_file'] = str(voice)
             if args.audience == 'internal':
                 plan['workers'] = []
             made.write_text(json.dumps(plan, indent=1) + '\n', encoding='utf-8')
@@ -1650,6 +1689,7 @@ def main(argv=None):
     parser.add_argument('--recheck', metavar='FILE')
     parser.add_argument('--round', type=int, default=None)
     parser.add_argument('--audience', choices=['internal', 'external'], default='internal')
+    parser.add_argument('--author', help='whose name external copy goes out under: ' + AUTHORS)
     parser.add_argument('--sources', metavar='FILE')
     parser.add_argument('--full', action='store_true')
     parser.add_argument('--writer', metavar='NAME', nargs='+',

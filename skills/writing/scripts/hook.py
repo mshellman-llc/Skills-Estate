@@ -3,10 +3,10 @@
 
     hook.py --tool claude-code|codex [--register NAME]     # reads the hook event JSON on stdin
 
---register (default megan) names the register for files the hook scans and for publish calls. A reply
-is scanned with no register: it is a report to the owner, not copy in her voice. A file that matches the
-gate's "exclude" patterns, such as a session note or PROGRESS.md, is an internal record and is scanned
-with no register too.
+--register (default megan) names the register for the scan of a publish call that does not need a full
+review, such as a private Artifact. Replies and written files are scanned with no register: a reply is a
+report to the owner, and most files are working records. Copy under the owner's name gets her voice rules
+from its full review, which must declare --author; author megan runs the megan register.
 
 Events:
 
@@ -26,8 +26,9 @@ hits.jsonl beside the state, with the tool that produced them.
 The gate reads gate.json beside the state: "include" and "exclude" are fnmatch
 patterns for deliverable paths, "max_blocks_per_file" caps how often one file can
 hold a session. A deliverable passes when a receipt in the receipts folder has
-the file's current sha256, status pass (a scan alone is scan-pass), and the line
-pass, document pass and spot audit all ok.
+the file's current sha256, status pass (a scan alone is scan-pass), the line
+pass, document pass and spot audit all ok, and a declared author. A receipt with
+author megan counts only when its registers include megan.
 
 The publish check reads "publish_tools" (fnmatch patterns for tool names) and
 "publish_requires" from gate.json. With "full", the default, a publish call is
@@ -92,8 +93,7 @@ FILE_NAG_LIMIT = 2
 DEFAULT_GATE = {
     'include': ['/Volumes/BeastMode/*/artifacts/*', '/Volumes/BeastMode/Claude outputs/*',
                 '/Volumes/BeastMode/Portfolio Site/site/*'],
-    'exclude': ['*/archive/*', '*/99-archive/*', '*/sessions/*', '*.text.md', '*/.writing-receipts/*',
-                '*/PROGRESS.md', '*/work-status.html'],
+    'exclude': ['*/archive/*', '*/99-archive/*', '*/sessions/*', '*.text.md', '*/.writing-receipts/*'],
     'extensions': ['.md', '.html', '.htm', '.docx', '.pptx', '.xlsx', '.txt'],
     'max_blocks_per_file': 2,
     'external': [],
@@ -289,13 +289,6 @@ def settings_text(notes):
     return 'Writing hook settings ignored:\n' + '\n'.join(f'- {n}' for n in notes)
 
 
-def file_register(path, cfg, register):
-    """The register for a written file: none for an internal record the gate excludes, else REGISTER."""
-    if any(fnmatch.fnmatch(str(path), pat) for pat in cfg['exclude']):
-        return None
-    return register
-
-
 def is_deliverable(path, cfg):
     text = str(path)
     if path.suffix.lower() not in cfg['extensions']:
@@ -314,9 +307,20 @@ def file_sha(path):
     return h.hexdigest()
 
 
+def authored(r):
+    """True when a full-review receipt declares whose name the copy goes out under, and author megan ran the megan
+    register. A receipt without an author predates the required declaration and does not count."""
+    policy = r.get('review_policy')
+    author = policy.get('author') if isinstance(policy, dict) else None
+    if not isinstance(author, str) or not author:
+        return False
+    registers = r.get('register')
+    return author != 'megan' or (isinstance(registers, list) and 'megan' in registers)
+
+
 def reviewed(sha):
-    """True when a receipt shows a passing full review of these exact bytes. A receipt of the wrong shape is
-    skipped, never counted and never an error."""
+    """True when a receipt shows a passing full review of these exact bytes with a declared author. A receipt of the
+    wrong shape is skipped, never counted and never an error."""
     if not RECEIPTS.is_dir():
         return False
     for receipt in sorted(RECEIPTS.glob('*.json'), key=lambda p: p.stat().st_mtime, reverse=True)[:3000]:
@@ -327,7 +331,7 @@ def reviewed(sha):
         if not isinstance(listed, list):
             continue
         steps = {str(s.get('step')): s.get('status') for s in listed if isinstance(s, dict)}
-        if all(steps.get(s) == 'ok' for s in FULL_STEPS):
+        if all(steps.get(s) == 'ok' for s in FULL_STEPS) and authored(r):
             return True
     return False
 
@@ -420,7 +424,7 @@ def on_post_tool(event, args, state):
             state['deliverables'].append(str(path))
         if not is_prose(path) or not path.is_file():
             continue
-        status, findings = scan_file(path, file_register(path, cfg, args.register))
+        status, findings = scan_file(path, None)   # file writes carry no register; voice rules run in the full review
         log_hits(args.tool, 'file', path.name, findings)
         if status == 'fail' and findings:
             count = nags.get(str(path), 0) + 1
@@ -633,8 +637,10 @@ def on_pre_tool(event, args, state):
         return None
     note_hits(args.tool, 'publish', name, [{'rule': 'publish-without-review', 'text': where}])
     return (f'Not published: no passing full review covers {where} (sha256 {sha[:12]}). Save these exact bytes to a '
-            'file, run the full review (check.py --file FILE --full with the line pass, document pass and spot audit '
-            'by the one independent reviewer). Use at most two rounds; if errors remain, stop and report them. '
+            'file, run the full review (check.py --file FILE --full --audience external --author megan|brand:<name>|other, '
+            'with the line pass, document pass and spot audit by the one independent reviewer). A review record '
+            'without an author, or with author megan and no megan register, does not count. Use at most two rounds; '
+            'if errors remain, stop and report them. '
             'Publish only the reviewed bytes.')
 
 
