@@ -160,10 +160,14 @@ class HookTest(unittest.TestCase):
                               'tool_input': dict(tool_input, audience='external')})
 
     def test_artifact_reads_and_deletes_do_not_require_copy(self):
-        for action in ('read', 'get', 'list', 'search', 'inspect', 'delete'):
+        for action in ('read', 'get', 'list', 'search', 'inspect', 'delete', 'open', 'pin', 'unpin'):
             with self.subTest(action=action):
                 self.assertIsNone(self.run_hook({'hook_event_name': 'PreToolUse', 'tool_name': 'Artifact',
                                                 'tool_input': {'action': action, 'url': 'https://example.test/private'}}))
+        self.assertIsNone(self.run_hook({'hook_event_name': 'PreToolUse', 'tool_name': 'Artifact',
+                                        'tool_input': {'action': 'quickstart', 'intent': 'other'}}))
+        self.assertIsNotNone(self.run_hook({'hook_event_name': 'PreToolUse', 'tool_name': 'Artifact',
+                                           'tool_input': {'action': 'share', 'url': 'https://example.test/private'}}))
 
     def test_internal_json_asset_uses_scan_with_external_boundaries(self):
         url = 'https://example.test/private'

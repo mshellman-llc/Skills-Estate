@@ -589,6 +589,11 @@ def internal_scan_bytes(event, cfg, payload):
     return json.dumps(walk(json.loads(payload)), ensure_ascii=False).encode('utf-8')
 
 
+# Artifact actions that look up, show, pin or remove a page and send no authored copy.
+ARTIFACT_NO_COPY_ACTIONS = ('read', 'get', 'list', 'search', 'inspect', 'delete',
+                            'quickstart', 'open', 'pin', 'unpin')
+
+
 def on_pre_tool(event, args, state):
     """The denial reason for a publish call, or None when it may go out. main() denies on any exception."""
     cfg = gate_config()
@@ -603,7 +608,7 @@ def on_pre_tool(event, args, state):
     if not is_publish_tool(event, cfg):
         return None
     # These Artifact operations send no authored copy. Unknown actions stay gated.
-    if artifact_action(event) in ('read', 'get', 'list', 'search', 'inspect', 'delete'):
+    if artifact_action(event) in ARTIFACT_NO_COPY_ACTIONS:
         return None
     name = event.get('tool_name') or ''
     tool_input = event.get('tool_input')
