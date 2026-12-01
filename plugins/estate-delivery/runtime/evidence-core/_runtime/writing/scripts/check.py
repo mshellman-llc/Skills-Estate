@@ -30,8 +30,9 @@ Other options:
 
     --rules-dir DIR       rules folder. Without it the check uses the first of $WRITING_HOME,
                           the path in ~/.agents/writing/home and an installed megan-writing-style
-                          skill folder that holds patterns.json, and prints the source it used
-                          and that folder's build stamp
+                          skill folder that holds patterns.json (including the account copies in
+                          ~/.claude/skills/synced/*/, newest build stamp first), and prints the
+                          source it used and that folder's build stamp
     --receipt-dir DIR     where receipts are written
     --prepare DIR         write bounded text parts, outline and one reviewer assignment
                           for the line pass and document pass
@@ -119,13 +120,29 @@ SKILL_NAME = 'megan-writing-style'
 STAMP_FILE = 'build-stamp.json'
 
 
+def stamp_time(folder):
+    """The build time in a folder's build stamp, or '' when it has none or it cannot be read. The stamp writes
+    UTC times as YYYY-MM-DDTHH:MM:SSZ, so the newest sorts last as text."""
+    stamp = build_stamp(folder)
+    built = stamp.get('built') if isinstance(stamp, dict) else None
+    return built if isinstance(built, str) else ''
+
+
+def newest_first(folders):
+    """Folders that hold patterns.json, newest build stamp first; folders with no readable stamp go last."""
+    found = [f for f in folders if (f / 'patterns.json').is_file()]
+    return sorted(found, key=lambda f: (stamp_time(f), str(f)), reverse=True)
+
+
 def skill_folders():
-    """Where an installed megan-writing-style skill can sit: Claude Code, Codex and the shared agents folder on a
-    Mac, and the skills mount in Claude.ai and Cowork sessions."""
+    """Where an installed megan-writing-style skill can sit: Claude Code, the copies Claude Code syncs from the
+    account (~/.claude/skills/synced/<id>/), Codex and the shared agents folder on a Mac, and the skills mount in
+    Claude.ai and Cowork sessions. When more than one synced copy holds the rules, the newest build stamp wins."""
     home = Path.home()
-    return [home / '.claude' / 'skills' / SKILL_NAME, home / '.agents' / 'skills' / SKILL_NAME,
-            home / '.codex' / 'skills' / SKILL_NAME, Path('/mnt/skills/user') / SKILL_NAME,
-            Path('/mnt/skills') / SKILL_NAME]
+    synced = newest_first(sorted((home / '.claude' / 'skills' / 'synced').glob(f'*/{SKILL_NAME}')))
+    return ([home / '.claude' / 'skills' / SKILL_NAME] + synced +
+            [home / '.agents' / 'skills' / SKILL_NAME, home / '.codex' / 'skills' / SKILL_NAME,
+             Path('/mnt/skills/user') / SKILL_NAME, Path('/mnt/skills') / SKILL_NAME])
 
 
 def rules_home(arg):

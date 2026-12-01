@@ -321,6 +321,40 @@ class NeverSilent(Base):
                 os.environ.pop(key, None)
             os.environ.update({k: v for k, v in saved.items() if v is not None})
 
+    def test_synced_skill_copies_are_found_and_the_newest_build_stamp_wins(self):
+        home = self.root / 'mac-home'
+        synced = home / '.claude' / 'skills' / 'synced'
+        stamps = {'aaa_old': '2026-11-01T09:00:00Z', 'bbb_new': '2026-12-01T09:00:00Z', 'ccc_none': None}
+        for name, built in stamps.items():
+            folder = synced / name / check.SKILL_NAME
+            folder.mkdir(parents=True)
+            (folder / 'patterns.json').write_text(json.dumps(LEDGER))
+            if built:
+                (folder / check.STAMP_FILE).write_text(json.dumps({'built': built, 'files': {}}))
+        (synced / 'ddd_skill_only' / check.SKILL_NAME).mkdir(parents=True)
+        empty = self.root / 'none'
+        empty.mkdir()
+        saved = {k: os.environ.pop(k, None) for k in ('WRITING_HOME', 'WRITING_POINTER')}
+        os.environ['WRITING_POINTER'] = str(empty / 'home')
+        try:
+            with mock.patch.object(check.Path, 'home', return_value=home):
+                folders = check.skill_folders()
+                home_dir, how = check.rules_home(None)
+                synced_found = [f.parent.name for f in folders if 'synced' in f.parts]
+                self.assertEqual(synced_found, ['bbb_new', 'aaa_old', 'ccc_none'])
+                self.assertEqual((home_dir, how), (synced / 'bbb_new' / check.SKILL_NAME, 'installed skill'))
+                self.assertEqual(check.build_stamp(home_dir)['built'], '2026-12-01T09:00:00Z')
+                path = self.write('note.md', 'The export job writes one file per client.\n')
+                code, result = self.check(path, rules=False)
+                self.assertEqual(code, 0)
+                direct = home / '.claude' / 'skills' / check.SKILL_NAME
+                direct.mkdir(parents=True)
+                (direct / 'patterns.json').write_text(json.dumps(LEDGER))
+                self.assertEqual(check.rules_home(None)[0], direct)
+        finally:
+            os.environ.pop('WRITING_POINTER', None)
+            os.environ.update({k: v for k, v in saved.items() if v is not None})
+
     def test_malformed_ledger_settings_fall_back_to_their_defaults_and_are_listed(self):
         path = self.write('reply.md', 'The report is attached.\n\nI hope this helps.\n')
         for key, value in (('hard_weight', '3'), ('hard_weight', None), ('min_words', [40]), ('flag_density', 0),
