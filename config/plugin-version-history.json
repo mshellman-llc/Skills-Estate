@@ -348,6 +348,10 @@
     "0.4.87": {
       "content_sha256": "8121f12423b4e7d8454ba3ad91c75da9d14eb5618da31d16c803c548efe1990e",
       "note": "Required author on external reviews; gate watch selftest declares one"
+    },
+    "0.4.88": {
+      "content_sha256": "d3b40a4fddc4ce1b28f3fb7cab8c9c6b5b7f0df4327421a2e103f1fad5e8af29",
+      "note": "Writing hook lets Artifact quickstart, open, pin and unpin through the publish gate; none sends authored copy."
     }
   },
   "source_conflicts": [
