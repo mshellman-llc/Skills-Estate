@@ -1880,7 +1880,7 @@
       "inputs": "The draft or the saved file, the writing rules folder, and the channel and audience for the piece.",
       "outputs": "The reviewed text, and for a saved file a JSON result with status, line coverage, findings and a receipt.",
       "example": "Check this proposal page before it goes to the client, then run the full review with the line pass and the document pass.",
-      "reviewedEntrypointSha256": "1d5ba99dbe1d88c6f1e5f47866ff373e906ff705de4e053830740b82206fa84b",
+      "reviewedEntrypointSha256": "f28d1370c3338cee148fcd020b4648d9a995a5b688ee04e3d443f9dac66ceb3b",
       "expect": "It reads the rules, chooses the mode and register, then scans the extracted reader text. Internal work, replies and drafts stay in the main session with an in-line review. Only outgoing copy gets one independent reviewer for the line pass, claims check, document map and spot audit. The writer applies corrections. A persistent per-file budget allows at most two rounds with that same reviewer, including failures and timeouts. Accepted verdicts carry forward. After round two, remaining errors are reported and publication stays blocked. Reviewer groups, replacement agents and new folders cannot restart the budget. Code and exact quotations are exempt.",
       "connectors": {
         "required": [],
