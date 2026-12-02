@@ -39,7 +39,7 @@ python3 scripts/decisions.py export --content <project>/content --saved answers.
 The export writes two files:
 
 - `decisions.csv`: one row per question and ticket, for import as tracker comments. A proposal goes in the `Proposed answer` column and never in `Answer`.
-- `decisions.md`: a decision log grouped by epic. Each answer keeps its label, `Proposed answer:` or `Answer:`.
+- `decisions.md`: a decision log grouped by epic, where every answer keeps its label: `Proposed answer:` or `Answer:`.
 
 Saved statuses and answers from the page override the authored ones in both files. Ask the user before writing anything to the tracker. The export prepares the file; the import is the client's action or needs their approval.
 

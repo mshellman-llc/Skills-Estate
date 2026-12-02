@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "artifact": "skills/import-tracker-export/SKILL.md",
+  "candidates": [
+    {
+      "rule": "C12-verbatim-recycling",
+      "reason": "\"pulled through a connector\" names one input kind in the description and again in the inputs table; \"added, removed and changed\" names the three delta lists in the output description and again in what to report.",
+      "source": "skills/import-tracker-export/SKILL.md, lines 3, 14, 42 and 51"
+    }
+  ]
+}

@@ -8,11 +8,11 @@ Seeded by `start-delivery` at Mobilize. IDs are permanent for the life of the en
 
 | Prefix | Log | Meaning |
 |--------|-----|---------|
-| R-001 | RAID log | Risk |
-| A-001 | RAID log | Assumption |
-| I-001 | RAID log | Issue |
-| D-001 | RAID log | Dependency |
-| DEC-001 | Decision log | Decision |
+| R | RAID log | Risk |
+| A | RAID log | Assumption |
+| I | RAID log | Issue |
+| D | RAID log | Dependency |
+| DEC | Decision log | Decision |
 
 - Three digits, zero-padded, sequential per prefix. The next risk after R-017 is R-018 even if R-005 was closed long ago.
 - Never renumber, never reuse, never delete. A closed entry stays in the log with status Closed. An ID that once meant something must always mean that thing, because status reports, transcripts, and emails reference IDs and those references must never dangle.

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "artifact": "skills/review-site-runtime/references/data-contract.md",
+  "candidates": [
+    {
+      "rule": "C12-verbatim-recycling",
+      "reason": "\"Inward issue link (Blocks)\" and \"Outward issue link (Blocks)\" are Jira's exact column names, so \"issue link (Blocks) columns\" repeats.",
+      "source": "skills/review-site-runtime/references/data-contract.md, line 26"
+    }
+  ]
+}

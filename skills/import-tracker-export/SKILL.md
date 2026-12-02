@@ -19,11 +19,11 @@ The `tracker` block in `site.json` selects the adapter:
 
 - `jira-csv`: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats `Inward issue link (Blocks)` as the tickets that block this one.
 - `table-csv`: any tracker's table export. Set `tracker.columns` to map `key`, `summary`, `status` and any of `type`, `epic`, `parent`, `sprint`, `points`, `labels`, `priority`, `created`, `updated`, `description`, `acceptance`, `blocked_by` and `blocks` to the export's column names.
-- `table-csv` also reads `comments`: a column holding a comment count, or the comments one per line. Without it every count is 0, and the intake record says so.
+- `table-csv` also reads `comments`: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.
 - `github-json`: the raw output of `gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments`, or the same array from the GitHub REST API. Number becomes the key (set `tracker.key_prefix`, for example `"LK-"`), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped.
-- `json`: tickets already in [the ticket schema](../review-site-runtime/schema/tickets.schema.json): at least `key`, `summary` and `status`, with any of `type`, `epic`, `parent`, `sprint` or `sprints`, `points`, `labels`, `priority`, `created`, `updated`, `description`, `acceptance`, `blocked_by`, `blocks` and `comments` or `comment_count`. Convert any other connector response to these fields first, or use `github-json` for GitHub. The adapter keeps only the schema's fields, so comments, people and full descriptions are dropped here too.
+- `json`: tickets already in [the ticket schema](../review-site-runtime/schema/tickets.schema.json). Each needs `key`, `summary` and `status`; the optional fields are the `table-csv` names above plus `sprints`, `comments` and `comment_count`. Convert any other connector response to these fields first, or use `github-json` for GitHub. The adapter keeps only the schema's fields, so comments, people and full descriptions are dropped here too.
 
-Acceptance criteria are read from the section under the heading `tracker.acceptance_heading`, `Acceptance criteria` by default. Set it when the tracker uses another heading, such as `Done when`. The intake record states the heading and how many tickets had criteria; report a count of 0 as a likely wrong heading.
+Acceptance criteria are read from the section under the heading `tracker.acceptance_heading`, `Acceptance criteria` by default. Set it when the tracker uses another heading, such as `Done when`. The intake record states the heading and the number of tickets with criteria. When that number is 0, check the heading first.
 
 Set `tracker.status_map` for statuses the default list does not know. Set `tracker.base_url` to the tracker's browse URL so pages can link each ticket.
 
@@ -44,7 +44,7 @@ The script writes these files to `--out`:
 
 The previous `tickets.json` moves to `history/`. An export with the same hash as the current one changes nothing and reports `unchanged`.
 
-The adapter drops comment text, assignees and reporters. It keeps comment counts when the export carries them, and the record says when it does not. It keeps descriptions only as acceptance-criteria and background extracts plus a hash. Keep the original export in the engagement's evidence folder; it never goes into the skill or the rendered site.
+The adapter drops comment text, assignees and reporters. Comment counts survive only when the export carries them; the record names the case. It keeps descriptions only as acceptance-criteria and background extracts plus a hash. Keep the original export in the engagement's evidence folder; it never goes into the skill or the rendered site.
 
 ## Report
 
