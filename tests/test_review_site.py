@@ -265,6 +265,123 @@ class RegressionTests(unittest.TestCase):
         self.assertNotIn('/items', page)
 
 
+class TrackerDefectTests(unittest.TestCase):
+    """Issues 210 to 214, reproduced with an invented bakery."""
+
+    def temp(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        return folder
+
+    def github_pull(self, folder):
+        path = folder / 'issues.json'
+        path.write_text(json.dumps([
+            {'number': 2, 'title': 'Take a cake order', 'state': 'OPEN', 'body': '## Done when\n- The order is saved',
+             'labels': [{'name': 'orders'}], 'milestone': {'title': 'Week 2'}, 'createdAt': '2026-11-01T09:00:00Z',
+             'updatedAt': '2026-11-02T09:00:00Z', 'comments': [{'body': 'private'}, {'body': 'private'}],
+             'author': {'login': 'baker'}},
+            {'number': 1, 'title': 'Price a cake', 'state': 'CLOSED', 'stateReason': 'NOT_PLANNED', 'body': '',
+             'labels': [], 'milestone': None, 'createdAt': '2026-11-01T09:00:00Z', 'updatedAt': '2026-11-01T10:00:00Z',
+             'comments': []}]))
+        return path
+
+    def test_intake_accepts_a_site_file_with_only_the_tracker_block(self):
+        folder = self.temp()
+        (folder / 'site.json').write_text(json.dumps({'format': 1, 'tracker': {'adapter': 'github-json'}}))
+        result = cli.intake(folder / 'site.json', self.github_pull(folder), folder / 'tracker', 'bakery', 'all issues')
+        self.assertEqual(result['status'], 'recorded')
+        with self.assertRaises(ValueError):
+            validate.load(folder / 'site.json', 'site')
+
+    def test_acceptance_heading_is_configurable_and_counted(self):
+        folder = self.temp()
+        pull = self.github_pull(folder)
+        (folder / 'site.json').write_text(json.dumps({'format': 1, 'tracker': {'adapter': 'github-json'}}))
+        cli.intake(folder / 'site.json', pull, folder / 'a', 'bakery', 'all issues')
+        self.assertEqual(json.loads((folder / 'a/intake-log.json').read_text())[-1]['with_acceptance'], 0)
+        (folder / 'site.json').write_text(json.dumps({'format': 1, 'tracker': {'adapter': 'github-json',
+                                                                                 'acceptance_heading': 'Done when'}}))
+        result = cli.intake(folder / 'site.json', pull, folder / 'b', 'bakery', 'all issues')
+        self.assertEqual(result['with_acceptance'], 1)
+        self.assertEqual(tracker.acceptance('Done when:\n- Saved\nNotes:\n- x', heading='Done when'), ['Saved'])
+
+    def test_github_adapter_reads_a_raw_pull(self):
+        folder = self.temp()
+        doc, warnings = tracker.load(self.github_pull(folder), {'tracker': {'adapter': 'github-json', 'key_prefix': 'BK-',
+                                                                             'acceptance_heading': 'Done when'}})
+        t = {x['key']: x for x in doc['tickets']}
+        self.assertEqual(warnings, [])
+        self.assertEqual((t['BK-2']['category'], t['BK-2']['sprint'], t['BK-2']['comment_count']), ('todo', 'Week 2', 2))
+        self.assertEqual(t['BK-2']['acceptance'], ['The order is saved'])
+        self.assertEqual(t['BK-1']['category'], 'canceled')
+        self.assertNotIn('baker', json.dumps(doc))
+        self.assertNotIn('private', json.dumps(doc))
+
+    def test_table_comment_counts_and_the_record_says_whether_they_were_kept(self):
+        folder = self.temp()
+        path = folder / 'board.csv'
+        path.write_text('ID,Title,State,Notes\nBK-1,Price a cake,Open,2\nBK-2,Take an order,Open,\n')
+        columns = {'key': 'ID', 'summary': 'Title', 'status': 'State'}
+        doc, warnings = tracker.load(path, {'tracker': {'adapter': 'table-csv', 'columns': columns}})
+        record = tracker.intake_record(path, doc, warnings, 'bakery', 'board')
+        self.assertTrue(any('every count is 0' in r for r in record['redactions']))
+        doc, warnings = tracker.load(path, {'tracker': {'adapter': 'table-csv', 'columns': dict(columns, comments='Notes')}})
+        self.assertEqual([x['comment_count'] for x in doc['tickets']], [2, 0])
+        self.assertIn('comment text dropped; counts kept', tracker.intake_record(path, doc, warnings, 'b', 'b')['redactions'])
+
+    def test_record_names_the_original_export_when_one_was_converted(self):
+        folder = self.temp()
+        original = self.github_pull(folder)
+        converted = folder / 'board.csv'
+        converted.write_text('ID,Title,State\nBK-1,Price a cake,Open\n')
+        (folder / 'site.json').write_text(json.dumps({'format': 1, 'tracker': {'adapter': 'table-csv', 'columns': {
+            'key': 'ID', 'summary': 'Title', 'status': 'State'}}}))
+        script = ROOT / 'skills/import-tracker-export/scripts/intake.py'
+        result = run(script, '--config', folder / 'site.json', '--input', converted, '--out', folder / 'tracker',
+                     '--origin', 'bakery', '--scope', 'all', '--source-file', original)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        record = json.loads((folder / 'tracker/intake-log.json').read_text())[-1]
+        self.assertEqual(record['converted_from']['name'], 'issues.json')
+        self.assertEqual(len(record['converted_from']['sha256']), 64)
+
+
+class StoryMapDefectTests(unittest.TestCase):
+    """Issues 221 to 223, reproduced with an invented bakery."""
+
+    def tickets(self, *rows):
+        return {'format': 1, 'source': {'adapter': 'json', 'file': 'x', 'sha256': 'x', 'rows': len(rows)},
+                'tickets': [{'key': k, 'summary': s, 'status': c, 'category': c, 'type': 'Story', 'epic': None,
+                             'points': p, 'blocked_by': [], 'acceptance': []} for k, s, c, p in rows]}
+
+    def test_unclassed_without_release_epics_lists_every_unreferenced_open_ticket(self):
+        doc = self.tickets(('BK-1', 'Price a cake', 'todo', None), ('BK-2', 'Box a cake', 'todo', None),
+                           ('BK-3', 'Old menu', 'done', None))
+        synced = stories.sync({'stories': [{'id': 'st-a', 'label': 'a', 'step': 's', 'class': 'must', 'tickets': ['BK-1']}]}, doc)
+        self.assertEqual([u['key'] for u in stories.unclassed(synced, doc, {})], ['BK-2'])
+
+    def test_must_share_is_not_computed_when_nothing_is_estimated(self):
+        doc = self.tickets(('BK-1', 'a', 'todo', None), ('BK-2', 'b', 'todo', None))
+        synced = stories.sync({'stories': [{'id': f'st-{k}', 'label': k, 'step': 's', 'class': 'must', 'tickets': [k]}
+                                           for k in ('BK-1', 'BK-2')]}, doc)
+        share = stories.must_share(synced)
+        self.assertIsNone(share['must_share'])
+        self.assertIn('not computed', share['basis'])
+
+    def test_a_dependency_blocks_while_its_work_is_open(self):
+        doc = self.tickets(('BK-1', 'Price a cake', 'todo', 1.0), ('BK-2', 'Take a cake order', 'todo', 1.0),
+                           ('BK-3', 'Print the order slip', 'todo', 1.0))
+        story_doc = {'stories': [
+            {'id': 'st-price', 'label': 'Price a cake', 'step': 's', 'class': 'must', 'tickets': ['BK-1']},
+            {'id': 'st-order', 'label': 'Take a cake order', 'step': 's', 'class': 'must', 'tickets': ['BK-2'],
+             'depends_on': ['st-price']},
+            {'id': 'st-list', 'label': 'List the cakes', 'step': 's', 'class': 'must', 'status': 'done'},
+            {'id': 'st-slip', 'label': 'Print the order slip', 'step': 's', 'class': 'must', 'tickets': ['BK-3'],
+             'depends_on': ['st-list']}]}
+        by_id = {s['id']: s['computed'] for s in stories.sync(story_doc, doc)}
+        self.assertEqual(by_id['st-order']['blockers'], ['st-price'])
+        self.assertEqual(by_id['st-slip']['blockers'], [])
+
+
 class StoryMapTests(unittest.TestCase):
     def setUp(self):
         self.project = Project(self)
@@ -317,7 +434,7 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(rows['q-photo']['status'], 'Blocked')
         table = list(csv.reader(decisions.export_csv(questions, saved).splitlines()))
         self.assertEqual(table[0][:2], ['Issue key', 'Question id'])
-        self.assertIn(['NW-13', 'q-region', 'Which regions get their own queue at launch?', 'Answered', 'North and South', '', '2026-01-20T10:00'], table)
+        self.assertIn(['NW-13', 'q-region', 'Which regions get their own queue at launch?', 'Answered', 'North and South', '', '', '2026-01-20T10:00'], table)
         self.assertIn('## Visit planning', decisions.export_markdown(questions, saved))
 
     def test_store_listing_shapes_are_accepted(self):
@@ -326,6 +443,18 @@ class DecisionTests(unittest.TestCase):
         path = temp / 'answers.json'
         path.write_text(json.dumps([{'id': 'q-slot', 'data': {'status': 'Deferred'}}]))
         self.assertEqual(decisions.load_saved(path), {'q-slot': {'status': 'Deferred'}})
+
+    def test_a_proposed_answer_is_never_exported_as_an_answer(self):
+        questions = {'groups': [{'id': 'g', 'label': 'Orders'}], 'questions': [
+            {'id': 'q-cake', 'group': 'g', 'text': 'Can a cake order be changed after payment?', 'status': 'Proposed',
+             'answer': {'label': 'Proposed answer', 'text': 'Until two days before pickup.'}, 'tickets': ['BK-1']}]}
+        table = list(csv.reader(decisions.export_csv(questions, {}).splitlines()))
+        self.assertEqual(table[1][4:6], ['', 'Until two days before pickup.'])
+        self.assertIn('Proposed answer: Until two days before pickup.', decisions.export_markdown(questions, {}))
+        self.assertNotIn('\nAnswer:', decisions.export_markdown(questions, {}))
+        accepted = {'q-cake': {'state': 'Proposal accepted'}}
+        self.assertEqual(list(csv.reader(decisions.export_csv(questions, accepted).splitlines()))[1][4:6],
+                         ['Until two days before pickup.', ''])
 
     def test_problems_name_unknown_references(self):
         questions = validate.load(EXAMPLE / 'content/questions.json', 'questions')

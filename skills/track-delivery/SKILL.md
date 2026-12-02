@@ -29,7 +29,7 @@ is not authorization to read, write, or publish.
 | Input | Role | If missing |
 |-------|------|------------|
 | This period's meeting transcripts | Evidence for log entries, drift, and quotes | Named gap in the report; ask the user what happened |
-| RAID log and decision log | The record this skill stewards | Stop; offer to seed per `references/log-stewardship.md` |
+| RAID log and decision log | The record this skill stewards | Stop; offer to seed them from `assets/raid-log-template.md` and `assets/decision-log-template.md`, start-delivery's templates, per `references/log-stewardship.md` |
 | SOW scope baseline (scope body + Exhibit A) | The drift comparison target | The drift check is flagged as lacking a baseline |
 | Previous status file | Reconciliation baseline | Say in the report that no earlier status exists |
 | Timesheet export or quote (Q-number) | The only legitimate burn source | Burn becomes a named gap, never an estimate |
@@ -51,7 +51,7 @@ Pin all five before writing anything:
 1. **The engagement.** Client, engagement name, SOW identifier. From the kickoff record or the user.
 2. **The period.** Explicit start and end dates. Ask if ambiguous. The report header carries `Period: YYYY-MM-DD to YYYY-MM-DD`; the gate fails without it.
 3. **The previous status file.** Find it in the engagement folder and read it. Open items, RAID counts, and last-reported burn come from that file. If none exists, say this is the first status of the engagement and that there is no prior baseline to reconcile against.
-4. **The governance logs.** Both logs are seeded at kickoff by `start-delivery`, using the stable ID convention in `references/log-stewardship.md` (R-001, A-001, I-001, D-001 for RAID, where D is a dependency; DEC-001 for decisions). If the logs do not exist, stop and offer to seed them per that reference before producing any status.
+4. **The governance logs.** Both logs are seeded at kickoff by `start-delivery`, using the stable ID convention in `references/log-stewardship.md` (R-001, A-001, I-001, D-001 for RAID, where D is a dependency; DEC-001 for decisions). If the logs do not exist, stop and offer to seed them from the bundled copies of start-delivery's templates (`assets/raid-log-template.md`, `assets/decision-log-template.md`) before producing any status.
 5. **The SOW scope baseline.** The signed SOW's scope section and its Exhibit A Basis of Estimate where one exists. Without a baseline, scope-drift detection reports "no baseline on file", listed among the flags as a named gap.
 
 ## Phase 1: harvest the period's evidence
@@ -66,7 +66,7 @@ Where transcripts live in Granola, Drive, or Slack, read what is actually there 
 
 `references/log-stewardship.md` holds the full rules; these are the essentials:
 
-- **Append-only.** New entries get the next sequential ID. Existing entries are never renumbered, deleted, or rewritten; a correction is a new dated status line on the entry.
+- **Append-only.** New entries get the next sequential ID. Existing entries are never renumbered, deleted, or rewritten; a correction is a new dated line in the entry's Resolution.
 - **Every entry sourced.** Transcript quote with speaker and date, SOW clause, or a named person's statement. An unsourced item is proposed to the user, not written.
 - **Every entry owned and dated.** Owner, status, resolve-by date, and the gate it blocks where applicable. Unowned actions evaporate.
 - **Closure needs a sourced basis.** Never close a risk or mark a decision superseded because it stopped being mentioned. No source, stays open.
@@ -152,7 +152,8 @@ In the delivery chain (SOW, then prepare-delivery-handoff, then kickoff, then st
 ## Files
 
 - `references/status-report-spec.md` : section-by-section spec for the weekly status, with worked line examples.
-- `references/log-stewardship.md` : RAID and decision log rules, ID numbering, entry and closure formats.
+- `references/log-stewardship.md` : RAID and decision log rules, ID numbering, seeding, entry and closure formats.
+- `assets/raid-log-template.md`, `assets/decision-log-template.md` : copies of start-delivery's log templates, for seeding a missing log.
 - `references/scope-drift-protocol.md` : detection protocol, trigger classification, the evidence-trail format for a candidate.
 - `assets/weekly-status-template.md` : the report template the model fills. Placeholders are `{{LIKE_THIS}}`; the gate fails on any that survive.
 - `scripts/status_check.py` : the deterministic gate. Stdlib only.

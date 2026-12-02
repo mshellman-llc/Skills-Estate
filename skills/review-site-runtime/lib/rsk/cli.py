@@ -32,8 +32,10 @@ def _latest(document):
     return max((t.get('updated') or '' for t in document['tickets']), default='')
 
 
-def intake(config_path, export, out_dir, origin, scope, allow_older=False):
-    config = validate.load(config_path, 'site')
+def intake(config_path, export, out_dir, origin, scope, allow_older=False, source_file=None):
+    # Intake reads only the tracker block, so a site file holding a format number and
+    # that block is enough; build and check still require the whole site file.
+    config = validate.load(config_path, 'site', required=('format', 'tracker'))
     out = Path(out_dir)
     current_path = out / 'tickets.json'
     previous = json.loads(current_path.read_text()) if current_path.exists() else None
@@ -43,7 +45,7 @@ def intake(config_path, export, out_dir, origin, scope, allow_older=False):
     if previous and not allow_older and _latest(document) and _latest(document) < _latest(previous):
         return {'status': 'failed', 'error': f'this export\'s latest update ({_latest(document)}) is older than the '
                 f'current one ({_latest(previous)}); pass --allow-older to replace it anyway'}
-    record = tracker.intake_record(export, document, warnings, origin, scope, previous)
+    record = tracker.intake_record(export, document, warnings, origin, scope, previous, source_file=source_file)
     change = tracker.delta(previous, document)
     if previous:
         dump(out / 'history' / f'tickets-{previous["source"]["sha256"][:12]}.json', previous)
@@ -54,7 +56,8 @@ def intake(config_path, export, out_dir, origin, scope, allow_older=False):
     log.append(record)
     dump(log_path, log)
     return {'status': 'recorded', 'tickets': len(document['tickets']), 'added': len(change['added']),
-            'removed': len(change['removed']), 'changed': len(change['changed']), 'conflicts': warnings}
+            'removed': len(change['removed']), 'changed': len(change['changed']),
+            'with_acceptance': record['with_acceptance'], 'conflicts': warnings}
 
 
 def queue(content_dir, tickets_path, delta_path, out_dir):
