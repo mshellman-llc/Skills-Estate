@@ -368,6 +368,10 @@
     "0.4.92": {
       "content_sha256": "1fd241a9474c3120c1b3b865e80ac9c94336fa7ba6295f8a408445f01aa8d700",
       "note": "Fold apply-author-style and author-style-runtime into writing (references/author-profiles.md, scripts/route_check.py)"
+    },
+    "0.4.93": {
+      "content_sha256": "231cd0f1c83df5c3c5f94391ae5fba7e42a9fd23d60abb66ab5ab50519273ebf",
+      "note": "Fix the 15 stage-6 delivery skill defects (issues 210 to 234): tracker intake, readiness routing, story map, decision export, sprint capacity, log seeding and UAT coverage."
     }
   },
   "source_conflicts": [
