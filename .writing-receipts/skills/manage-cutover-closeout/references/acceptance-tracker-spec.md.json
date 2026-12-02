@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "artifact": "skills/manage-cutover-closeout/references/acceptance-tracker-spec.md",
+  "candidates": [
+    {
+      "rule": "C12-verbatim-recycling",
+      "reason": "The gate commands \"scripts/closeout_gate.py --type acceptance\" and \"--type signature\" name the two acceptance layouts; \"Contested in writing on <date>\" is the same status value in both layouts, so a tracker reads alike whichever applies.",
+      "source": "skills/manage-cutover-closeout/references/acceptance-tracker-spec.md, the required fields, tracking body and signature sections"
+    }
+  ]
+}

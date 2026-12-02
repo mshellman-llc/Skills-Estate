@@ -35,6 +35,17 @@ Below the header fields:
 - **Status line**: one of `Clock running (N business days remain as of <date>)`, `Contested in writing on <date> (effect on clock requires contract review; escalated to authorized commercial owner)`, `Accepted by client on <date> (reference)`, or `Deemed accepted on <deadline> (uncontested; reference to the notice sent)`.
 - **Surfacing log**: each time the deadline was surfaced to the Program Lead and CSE, with date and channel. The failure mode this artifact exists to prevent is a missed deadline nobody was watching; the log proves it was watched.
 
+## Acceptance by signature, with no clock
+
+When the agreement has no deemed-acceptance clause, or one the calculator cannot represent, use this layout instead of the required fields above. The gate is `scripts/closeout_gate.py --type signature`; it checks the fields and computes nothing.
+
+- `Acceptance method (verbatim):` how the agreement says acceptance happens, quoted exactly, with the document, section and execution date. When the clock rule exists but cannot be represented, quote it here and add `Manual review:` with the person reviewing it.
+- `Action owed:` the human action that completes acceptance, such as signing the acceptance form.
+- `Action owner:` the person or role who owes it.
+- `Status:` one of `Awaiting signature from <owner>`, `Accepted by client on <date> (reference)` or `Contested in writing on <date> (escalated to authorized commercial owner)`. No status names a deadline or days remaining.
+- **Acceptance criteria table**, with the columns Criterion, Source, Status and Evidence. Status is Met, Not met or Open; a Met row cites its evidence.
+- **Open defect disposition** and **surfacing log**, as in the tracking body above. The log records each time the owed signature was raised with its owner.
+
 ## Draft and decide
 
 Humans accept. The client signs or contests; the CSE decides how to respond to a contest; deemed acceptance is a legal consequence that follows from the clause, not something this skill declares. The tracker records dates, computes the deadline, and surfaces it. It never issues acceptance, never waives a contested item, and never advises the client that the clock has run out on them.

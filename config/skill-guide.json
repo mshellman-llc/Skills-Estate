@@ -467,7 +467,7 @@
       "inputs": "Executed scope, release evidence, owners, and the go or no-go decision.",
       "outputs": "A cutover runbook, acceptance record, hypercare plan, and closeout materials.",
       "example": "Prepare the cutover runbook and hypercare plan from this accepted release.",
-      "reviewedEntrypointSha256": "ccb735fac1092a6073c9f18f3db775a6c0eb338507ee6a570ced71b9a3fcd468",
+      "reviewedEntrypointSha256": "7043a7667cfe45d5ce6a4086a16d4cd03e8aebd384f3ece76ca4a8bc74a39942",
       "expect": "It builds the cutover runbook, the Go-Live Acceptance tracker, hypercare triage and the closeout record from the executed SOW and the signed readiness pack. It will not plan production cutover without the go decision, will not invent an acceptance deadline the SOW does not support, and leaves acceptance, rollback and closeout approvals to humans.",
       "requires": "Needs an approved go or no-go decision, the executed SOW, and python3 to run the closeout gate.",
       "overview": "It builds the cutover runbook, the Go-Live Acceptance tracker, hypercare triage and the closeout record from the executed SOW and the signed readiness pack. It will not plan production cutover without the go decision, will not invent an acceptance deadline the SOW does not support, and leaves acceptance, rollback and closeout approvals to humans.",

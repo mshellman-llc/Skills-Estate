@@ -30,7 +30,9 @@ is not authorization to read, write, or publish.
 Read `engagement.front_door`, `engagement.contract_commitments`,
 `engagement.delivery_status`, `engagement.test_acceptance`, and
 `deliverables.register`. The executed SOW owns scope, acceptance terms, fees,
-and dates. The signed readiness pack owns the release decision. Timesheets own
+and dates. The signed readiness pack owns the release decision. From
+validate-delivery, read the cutover readiness checklist (each item with status
+and owner) and the open defect list; this stage inherits both. Timesheets own
 actual effort. Record a missing load-bearing fact as a gap with an owner, due
 date, and blocked gate.
 
@@ -43,7 +45,10 @@ impact but never creates rates, hours, fees, or a change price.
 ### Cutover runbook
 
 Build the executable plan from `references/runbook-format.md` and
-`assets/cutover-runbook-template.md`. Name owners, timing, prerequisites,
+`assets/cutover-runbook-template.md`. Restate every item of the inherited
+cutover readiness checklist in the entry conditions with its status and owner.
+While an item that blocks cutover is not Ready, stop: name it, its owner and
+the gate it holds, and do not build the step table. Name owners, timing, prerequisites,
 verification, rollback triggers, communications, and evidence locations. Every
 step must be observable. A rollback decision remains human-owned.
 
@@ -52,7 +57,9 @@ step must be observable. A rollback decision remains human-owned.
 Read the exact executed-SOW acceptance mechanism. If it contains a deemed-acceptance
 clause compatible with the calculator, compute its deadline from the sourced trigger
 date and contract day-counting rules. Otherwise record the required acceptance actions
-and the manual review gap; do not invent or calculate a deadline. Track delivery, client response,
+in the signature-only layout of `references/acceptance-tracker-spec.md`: the method
+quoted from its source, the criteria with status and evidence, the action owed and its
+owner, and a status line with no clock. Do not invent or calculate a deadline. Track delivery, client response,
 exceptions, and deemed-acceptance status with
 `references/acceptance-tracker-spec.md`. Never infer acceptance from silence
 before the contractual clock expires.
@@ -87,8 +94,9 @@ Validate every runbook, acceptance tracker, and closeout record:
 
 ```bash
 python3 scripts/closeout_gate.py artifact.md --type runbook
-# Use --type acceptance only for a supported sourced deemed-acceptance clock;
-# use --type closeout for the closeout Markdown record.
+# Use --type acceptance only for a supported sourced deemed-acceptance clock,
+# --type signature for acceptance by signature with no clock,
+# and --type closeout for the closeout Markdown record.
 ```
 
 Exit 0 passes. Exit 1 reports content defects. Exit 2 reports invocation or
