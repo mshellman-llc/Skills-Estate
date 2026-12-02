@@ -370,8 +370,8 @@
       "note": "Fold apply-author-style and author-style-runtime into writing (references/author-profiles.md, scripts/route_check.py)"
     },
     "0.4.93": {
-      "content_sha256": "ea5405b77c83ed9825f7aacdac45bc5472de63bbabcaf93385b0c1aee41f1f86",
-      "note": "publish-content prompt 1.4: writing-skill scan then line read in B6, review allocation rule 15, bundled rules skill fallback, no different-model-family judge"
+      "content_sha256": "4f373d0dfa058e9c92f513f752162663359b3976ee6f65ab4fda998a741e762a",
+      "note": "publish-content prompt 1.4: writing-skill scan then line read in B6, review allocation rule 15, bundled rules skill fallback, no different-model-family judge; agents.md and orchestrator.md name agents and move source keys to a Sources table"
     }
   },
   "source_conflicts": [

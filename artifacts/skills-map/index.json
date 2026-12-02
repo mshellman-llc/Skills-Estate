@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T19:57:59.112717+00:00",
+  "generatedAt": "2026-12-02T20:03:25.903294+00:00",
   "baseCommit": "64e565db778514cc93ace62b2bd27e5fd5a16ee0",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
@@ -13889,7 +13889,7 @@
         ],
         "sharedReferences": [],
         "textFilesScanned": 15,
-        "packageFingerprint": "6dcc459c05a4403b3e52a571662bb73e982299e601715c8cc792ef00b693befd",
+        "packageFingerprint": "e6ce3c070924bcaca12c534829dfb1cdfe6c94f063c663bc091a67de406d65a1",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -14018,15 +14018,15 @@
         },
         {
           "path": "references/agents.md",
-          "sha256": "b1c0279800c46c2cf8acb1c245234de78f833be3e9183884fb2d51cc8fbfe836",
-          "bytes": 31837,
-          "gitBlob": "ed89d445c3dc504df43d4d67f505ae8992f9d975"
+          "sha256": "16fff3eba3d6cd0ccc6f7205cafcb8e251ee295d959513d14500de977339178b",
+          "bytes": 33608,
+          "gitBlob": "e86479ec293ba4e116284f24efd541ed94443cee"
         },
         {
           "path": "references/orchestrator.md",
-          "sha256": "2033903b114b15f00af3a513f9f707ba3207477bc773dc5fbde6f6b672cd6d54",
-          "bytes": 10968,
-          "gitBlob": "f7ce0929207f695fa1f7cfb4f32e25173d962849"
+          "sha256": "917082d6e538c897c95970b10bd24509d59cd86cebceb4915491101c02b17bd4",
+          "bytes": 11700,
+          "gitBlob": "fa860a9c345488c5df0299ee68a06efa51fd119a"
         },
         {
           "path": "references/owner-profile.md",
