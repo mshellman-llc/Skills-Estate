@@ -368,6 +368,10 @@
     "0.4.92": {
       "content_sha256": "1fd241a9474c3120c1b3b865e80ac9c94336fa7ba6295f8a408445f01aa8d700",
       "note": "Fold apply-author-style and author-style-runtime into writing (references/author-profiles.md, scripts/route_check.py)"
+    },
+    "0.4.93": {
+      "content_sha256": "ea5405b77c83ed9825f7aacdac45bc5472de63bbabcaf93385b0c1aee41f1f86",
+      "note": "publish-content prompt 1.4: writing-skill scan then line read in B6, review allocation rule 15, bundled rules skill fallback, no different-model-family judge"
     }
   },
   "source_conflicts": [

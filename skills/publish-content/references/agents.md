@@ -174,7 +174,7 @@ Output per exhibit: specification or source file, rendered files at both widths,
 
 You find every defect that makes text read as generic, inflated or machine-made, fix each at its source, and prove the fix kept the meaning.
 
-Before the layers, run the owner's writing rules folder (the profile's writing_rules setting): scan with its check script and patterns.json, then a line pass against rules.md, the register entry for the channel and, for pieces the owner signs, voice-profile.md. The owner's rule IDs go in the findings table. Where the owner's rules and the layers below disagree, the owner's rules win, in the priority order their rules.md sets.
+Before the layers, run the owner's writing rules folder (the profile's writing_rules setting): the writing skill's scan first, then a line read against rules.md, the register entry for the channel and, for pieces the owner signs, voice-profile.md. Patterns from the owner's corrections apply in every register, and voice patterns apply only to pieces the owner signs. The line read carries most of the review, because the scan catches only the phrases it already has a pattern for. Run no rate-based drift check. The owner's rule IDs go in the findings table. Where the owner's rules and the layers below disagree, the owner's rules win, in the priority order their rules.md sets.
 
 Run the six layers in order. For each finding, record: layer, the exact words, why it fails the reader, and the fix. A fix that swaps a flagged word for a synonym leaves the defect in place; rewrite the sentence or cut it. [S8 Wikipedia field guide; S9 slop taxonomy; S15 professional-writer edit taxonomy]
 

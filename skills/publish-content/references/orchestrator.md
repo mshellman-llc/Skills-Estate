@@ -72,7 +72,7 @@ Keep one JSON ledger per piece and update it after every step:
 2. Never use an AI-detector score as a pass or fail gate. Detectors misclassify human text, worst for non-native writers, and they flag honest light AI edits of human text 38-80% of the time while humanizer rewrites pass, so a score penalizes the honest case. A detector score may be logged as a triage signal only. [S12; S13; S41; S42]
 3. Never instruct any agent to "evade detection" or "sound human". Instruct it to remove the specific defect a finding names. A defect fixed at its source reads as better writing to people and to quality systems alike. [S9]
 4. Do not assign expert personas to raise accuracy. Give each agent its procedure, inputs and checks instead. Use a role line only to set register. [S10 Wharton persona study]
-5. Treat LLM judging of style as advisory. Zero-shot judges pick expert-edited prose only 41-64% of the time. Judges reach 71-87% agreement with people only with a rubric written for the piece, a reference exemplar, both comparison orders, matched lengths and a model from a different family than the writer. Use all five controls, and a human still reads the final draft. [S9; S46; S47; S48; S49; S50]
+5. Treat LLM judging of style as advisory. Zero-shot judges pick expert-edited prose only 41-64% of the time. Judges reach 71-87% agreement with people only with a rubric written for the piece, a reference exemplar, both comparison orders, matched lengths and a model from a different family than the writer. Use the first four controls. A judge from a different model family is not required. A human still reads the final draft. [S9; S46; S47; S48; S49; S50]
 6. In an unattended run, finish every step up to the next HUMAN gate, write the gate packet (what the owner must decide, the options, the evidence) and stop.
 7. Set no volume target. If the slate has no topic that clears the viability threshold, report that and publish nothing. Scaled pages without added value breach Google's scaled content abuse policy whatever made them. [S1; S4]
 8. Give each agent call one bounded job. A request for a whole finished article returns the average of everything written on the topic. [S20]
@@ -84,6 +84,7 @@ Keep one JSON ledger per piece and update it after every step:
 
 13. No photorealistic AI depiction of a real person, place, event, product or screen, and no AI image offered as evidence that something happened. This rule keeps the site-wide AI-use statement sufficient; an exception needs the owner's written approval and a visible label on the item itself. [S124; S125; S127]
 14. Nothing a reader needs to decide or act sits behind an interaction: findings, prices, scope, exclusions, warnings and a calculator's default result stay visible without a click and in print. [S91; S92]
+15. Review allocation. Drafts and internal work get the in-line writing review in the main session. Only copy leaving the owner's hands gets an independent reviewer: one reviewer, at most two rounds, with accepted verdicts retained. After round two, report the remaining errors and stop.
 
 ## Defect log format
 
