@@ -27,7 +27,8 @@
           "what": {"type": "string"},
           "interim": {"type": "string"},
           "acceptance": {"type": "array", "items": {"type": "string"}},
-          "depends_on": {"type": "array", "items": {"type": "string"}}
+          "depends_on": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["done", "canceled"]}
         }
       }
     }

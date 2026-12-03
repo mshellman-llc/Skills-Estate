@@ -8,7 +8,8 @@ refinement: Estimate Days, Depends On and Refinement Sessions.
 Verdicts:
     READY      score >= threshold, estimated and testable
     REFINE     fixable gaps; the report names each failed criterion
-    DISCOVERY  score <= 2, or still not ready after three refinement sessions
+    DISCOVERY  four or more criteria fail (Small is not graded without an estimate),
+               or still not ready after three refinement sessions
 
 Exit codes: 0 when every graded item is READY, 1 when any item is not READY,
 2 when the input cannot be read or an item has no requirement number.
@@ -114,11 +115,14 @@ def grade(item, raid_ids, max_days, threshold):
     criteria = {}
 
     deps = item["depends_on"]
-    untracked = [d for d in deps if not (RAID_ID.fullmatch(d) and (raid_ids is None or d in raid_ids))]
+    # Without a RAID log no D-### number can be confirmed, so every dependency is untracked.
+    untracked = [d for d in deps if raid_ids is None or not (RAID_ID.fullmatch(d) and d in raid_ids)]
     criteria["Independent"] = (
         not untracked,
         "No dependencies." if not deps
         else "Dependencies are tracked in the RAID log: " + ", ".join(deps) + "." if not untracked
+        else "No RAID log was given, so these dependencies cannot be confirmed as tracked: " + ", ".join(untracked)
+        + ". Pass --raid-log." if raid_ids is None
         else "Untracked dependencies: " + ", ".join(untracked) + ". Record each in the RAID log or split the item.",
     )
 
@@ -148,9 +152,11 @@ def grade(item, raid_ids, max_days, threshold):
         estimable,
         f"The team estimated {days:g} days." if estimable else "No team estimate. Estimates come from the delivery team during refinement.",
     )
+    # A missing estimate fails Estimable only; Small is not graded until there is an estimate,
+    # so one missing number is never counted twice.
     criteria["Small"] = (
-        estimable and days <= max_days,
-        "No estimate to compare." if not estimable
+        None if not estimable else days <= max_days,
+        "Not graded until the team estimates the item." if not estimable
         else f"{days:g} days fits the {max_days:g}-day limit." if days <= max_days
         else f"{days:g} days exceeds the {max_days:g}-day limit. Split it with a recipe from references/splitting.md.",
     )
@@ -166,6 +172,7 @@ def grade(item, raid_ids, max_days, threshold):
     )
 
     score = sum(1 for passed, _ in criteria.values() if passed)
+    failed = sum(1 for passed, _ in criteria.values() if passed is False)
     notes = []
     if found and len(complete) < len(found):
         notes.append(f"{len(found) - len(complete)} scenario(s) lack Given, When or Then.")
@@ -175,7 +182,7 @@ def grade(item, raid_ids, max_days, threshold):
         notes.append(f"Status is {item['status']}; stakeholders have not reviewed it.")
     sessions = item["sessions"] or 0
 
-    if score <= 2 or (sessions >= 3 and score < threshold):
+    if failed >= 4 or (sessions >= 3 and score < threshold):
         verdict = "DISCOVERY"
         if sessions >= 3:
             notes.append(f"Refined {sessions:g} times without becoming ready; route the open question to discovery with an owner.")
@@ -209,14 +216,14 @@ def markdown(report):
         "|---|---|---:|---|---|---|",
     ]
     for r in report["items"]:
-        failed = ", ".join(k for k, v in r["criteria"].items() if not v["pass"]) or "none"
+        failed = ", ".join(k for k, v in r["criteria"].items() if v["pass"] is False) or "none"
         # A reader scans by name; the workbook ID stays at the row's end for lookup.
         lines.append(f"| {r['name'] or r['id']} | {r['priority']} | {r['score']}/6 | {r['verdict']} | {failed} | {r['id']} |")
     for r in report["items"]:
         if r["verdict"] == "READY" and not r["notes"]:
             continue
         lines += ["", f"## {r['name']} ({r['id']})" if r["name"] else f"## {r['id']}", ""]
-        lines += [f"- {k}: {v['reason']}" for k, v in r["criteria"].items() if not v["pass"]]
+        lines += [f"- {k}: {v['reason']}" for k, v in r["criteria"].items() if v["pass"] is not True]
         lines += [f"- {n}" for n in r["notes"]]
     return "\n".join(lines) + "\n"
 

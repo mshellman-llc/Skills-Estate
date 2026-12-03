@@ -69,10 +69,11 @@ def _title(line):
 
 def section(description, name, markup='wiki'):
     heading = WIKI_HEADING if markup == 'wiki' else MARKDOWN_HEADING
+    known = KNOWN_SECTIONS + (name.lower(),)
     lines, out, active = (description or '').replace('\r', '').split('\n'), [], False
     for line in lines:
         stripped = line.strip()
-        if heading.fullmatch(stripped) or stripped.rstrip(':').strip().lower() in KNOWN_SECTIONS:
+        if heading.fullmatch(stripped) or stripped.rstrip(':').strip().lower() in known:
             if active:
                 break
             if _title(stripped).startswith(name.lower()):
@@ -83,9 +84,12 @@ def section(description, name, markup='wiki'):
     return out
 
 
-def acceptance(description, base_url='', markup='wiki'):
+DEFAULT_ACCEPTANCE_HEADING = 'Acceptance criteria'
+
+
+def acceptance(description, base_url='', markup='wiki', heading=DEFAULT_ACCEPTANCE_HEADING):
     out = []
-    for line in section(description, 'Acceptance Criteria', markup):
+    for line in section(description, heading or DEFAULT_ACCEPTANCE_HEADING, markup):
         bullet = re.match(r'\s*(#+|\*+|-)\s+(.*)', line) or re.match(r'\s*(\d+)[.)]\s+(.*)', line)
         text = clean(bullet.group(2) if bullet else line, base_url)
         if not text:
@@ -157,7 +161,7 @@ def _epic_of(key, parent, types, parents):
     return parent if kind is None else None
 
 
-def jira_csv(path, base_url='', status_map=None):
+def jira_csv(path, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_HEADING):
     """Jira 'All fields' CSV. Repeated headers (Sprint, Labels, links, Comment) become lists."""
     with open(path, encoding='utf-8-sig', newline='') as handle:
         reader = csv.reader(handle)
@@ -213,7 +217,7 @@ def jira_csv(path, base_url='', status_map=None):
             'labels': sorted(set(record.get('Labels', []))), 'priority': first('Priority'),
             'created': _date(first('Created')), 'updated': _date(first('Updated')),
             'description_sha': hashlib.sha256(description.encode()).hexdigest()[:12],
-            'acceptance': acceptance(description, base_url), 'background': background(description, base_url),
+            'acceptance': acceptance(description, base_url, heading=heading), 'background': background(description, base_url),
             'blocked_by': sorted(set(blocked_by)), 'blocks': sorted(set(blocks)),
             'comment_count': len(record.get('Comment', [])),
         })
@@ -224,7 +228,7 @@ def _split(value):
     return [v.strip() for v in re.split(r'[;,]', value or '') if v.strip()]
 
 
-def table_csv(path, columns, base_url='', status_map=None):
+def table_csv(path, columns, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_HEADING):
     """Any tracker exported as a table. `columns` maps canonical fields to column names."""
     need = {'key', 'summary', 'status'}
     if not need <= set(columns):
@@ -254,12 +258,20 @@ def table_csv(path, columns, base_url='', status_map=None):
             'labels': _split(get(row, 'labels')), 'priority': get(row, 'priority') or None,
             'created': _date(get(row, 'created')), 'updated': _date(get(row, 'updated')),
             'description_sha': hashlib.sha256(description.encode()).hexdigest()[:12],
-            'acceptance': acceptance(description, base_url, 'markdown') or _split(get(row, 'acceptance')),
+            'acceptance': acceptance(description, base_url, 'markdown', heading) or _split(get(row, 'acceptance')),
             'background': background(description, base_url, 'markdown'),
             'blocked_by': _split(get(row, 'blocked_by')), 'blocks': _split(get(row, 'blocks')),
-            'comment_count': 0,
+            'comment_count': _count(get(row, 'comments')),
         })
     return tickets, warnings
+
+
+def _count(value):
+    """A comment column holds a number, or the comments themselves one per line."""
+    text = str(value or '').strip()
+    if not text:
+        return 0
+    return int(text) if text.isdigit() else len([line for line in text.splitlines() if line.strip()])
 
 
 FIELDS_KEPT = ('key', 'summary', 'type', 'status', 'category', 'epic', 'parent', 'sprint', 'sprints', 'points',
@@ -267,7 +279,7 @@ FIELDS_KEPT = ('key', 'summary', 'type', 'status', 'category', 'epic', 'parent',
                'blocked_by', 'blocks', 'comment_count')
 
 
-def json_tickets(path, base_url='', status_map=None):
+def json_tickets(path, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_HEADING):
     """Tickets pulled through a connector. Each is rebuilt from the kept fields only,
     so comments, people and full descriptions never reach tickets.json."""
     data = json.loads(Path(path).read_text())
@@ -294,12 +306,61 @@ def json_tickets(path, base_url='', status_map=None):
             'points': _points(item.get('points')), 'labels': list(item.get('labels') or []),
             'created': _date(item.get('created')), 'updated': _date(item.get('updated')),
             'description_sha': item.get('description_sha') or hashlib.sha256(description.encode()).hexdigest()[:12],
-            'acceptance': list(item.get('acceptance') or acceptance(description, base_url, 'markdown')),
+            'acceptance': list(item.get('acceptance') or acceptance(description, base_url, 'markdown', heading)),
             'background': list(item.get('background') or background(description, base_url, 'markdown')),
             'blocked_by': sorted(set(item.get('blocked_by') or [])), 'blocks': sorted(set(item.get('blocks') or [])),
             'comment_count': int(item.get('comment_count') or len(item.get('comments') or [])),
         })
         tickets.append(ticket)
+    return tickets, warnings
+
+
+def github_json(path, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_HEADING, key_prefix=''):
+    """A raw `gh issue list --json` pull, or the same array from the GitHub REST API.
+
+    Field mapping: number -> key (with tracker.key_prefix), title -> summary,
+    state (with stateReason) -> status, labels -> labels, milestone -> sprint,
+    createdAt and updatedAt -> created and updated, body -> acceptance and background
+    extracts, comments -> comment_count. Author and assignees are dropped.
+    Ask for at least number, title, state, body, labels, milestone, createdAt,
+    updatedAt and comments.
+    """
+    data = json.loads(Path(path).read_text())
+    items = data.get('issues', data.get('items', [])) if isinstance(data, dict) else data
+    tickets, warnings, seen = [], [], set()
+    for item in items:
+        if item.get('pull_request'):
+            continue
+        number = item.get('number')
+        key = f'{key_prefix}{number}' if number not in (None, '') else ''
+        if not key or key in seen:
+            warnings.append(f'issue without a number or duplicate number {key!r} skipped')
+            continue
+        seen.add(key)
+        state = str(item.get('state') or '').lower()
+        reason = str(item.get('stateReason') or item.get('state_reason') or '').lower()
+        status = 'Not planned' if state == 'closed' and reason == 'not_planned' else state.capitalize()
+        category, known = categorize(status, dict({'not planned': 'canceled'}, **(status_map or {})))
+        if not known:
+            warnings.append(f'{key}: status "{status}" mapped to todo; add it to tracker.status_map')
+        description = item.get('body') or ''
+        labels = sorted({(l.get('name') if isinstance(l, dict) else str(l)) for l in item.get('labels') or []} - {None})
+        milestone = item.get('milestone')
+        sprint = (milestone.get('title') if isinstance(milestone, dict) else milestone) or None
+        comments = item.get('comments')
+        count = len(comments) if isinstance(comments, list) else int(comments or 0)
+        tickets.append({
+            'key': key, 'summary': str(item.get('title') or ''), 'type': 'Issue', 'status': status,
+            'category': category, 'epic': None, 'parent': None,
+            'sprint': sprint, 'sprints': [sprint] if sprint else [], 'points': None,
+            'labels': labels, 'priority': None,
+            'created': _date(item.get('createdAt') or item.get('created_at')),
+            'updated': _date(item.get('updatedAt') or item.get('updated_at')),
+            'description_sha': hashlib.sha256(description.encode()).hexdigest()[:12],
+            'acceptance': acceptance(description, base_url, 'markdown', heading),
+            'background': background(description, base_url, 'markdown'),
+            'blocked_by': [], 'blocks': [], 'comment_count': count,
+        })
     return tickets, warnings
 
 
@@ -319,18 +380,32 @@ def load(path, config):
     tracker = config.get('tracker', {})
     adapter = tracker.get('adapter', 'jira-csv')
     base_url = tracker.get('base_url', '')
+    heading = tracker.get('acceptance_heading') or DEFAULT_ACCEPTANCE_HEADING
+    status_map = tracker.get('status_map')
     if adapter == 'jira-csv':
-        tickets, warnings = jira_csv(path, base_url, tracker.get('status_map'))
+        tickets, warnings = jira_csv(path, base_url, status_map, heading)
+        counts = True
     elif adapter == 'table-csv':
-        tickets, warnings = table_csv(path, tracker.get('columns', {}), base_url, tracker.get('status_map'))
+        columns = tracker.get('columns', {})
+        tickets, warnings = table_csv(path, columns, base_url, status_map, heading)
+        counts = 'comments' in columns
     elif adapter == 'json':
-        tickets, warnings = json_tickets(path, base_url, tracker.get('status_map'))
+        tickets, warnings = json_tickets(path, base_url, status_map, heading)
+        raw = json.loads(Path(path).read_text())
+        items = raw['tickets'] if isinstance(raw, dict) else raw
+        counts = any('comment_count' in i or 'comments' in i for i in items)
+    elif adapter == 'github-json':
+        tickets, warnings = github_json(path, base_url, status_map, heading, tracker.get('key_prefix', ''))
+        raw = json.loads(Path(path).read_text())
+        items = raw.get('issues', raw.get('items', [])) if isinstance(raw, dict) else raw
+        counts = any('comments' in i for i in items)
     else:
         raise ValueError(f'unknown tracker adapter: {adapter}')
     _inverse_links(tickets)
     document = {'format': 1,
                 'source': {'adapter': adapter, 'file': Path(path).name, 'sha256': _sha(path),
-                           'rows': len(tickets), 'base_url': base_url},
+                           'rows': len(tickets), 'base_url': base_url,
+                           'acceptance_heading': heading, 'comment_counts': counts},
                 'tickets': tickets}
     validate.require(document, 'tickets')
     return document, warnings
@@ -362,17 +437,26 @@ def natural(key):
     return [int(p) if p.isdigit() else p for p in parts]
 
 
-def intake_record(path, document, warnings, origin, scope, previous=None, redactions=None):
-    return {'format': 1,
+def intake_record(path, document, warnings, origin, scope, previous=None, redactions=None, source_file=None):
+    source = document['source']
+    comments = ('comment text dropped; counts kept' if source.get('comment_counts', True) else
+                'comment text dropped; the export carries no comment counts, so every count is 0')
+    record = {'format': 1,
             'original_name': Path(path).name,
-            'sha256': document['source']['sha256'],
+            'sha256': source['sha256'],
             'received': dt.date.today().isoformat(),
             'origin': origin, 'scope': scope,
             'adapter': document['source']['adapter'],
             'tickets': len(document['tickets']),
+            'acceptance_heading': source.get('acceptance_heading', DEFAULT_ACCEPTANCE_HEADING),
+            'with_acceptance': sum(1 for t in document['tickets'] if t.get('acceptance')),
             'latest_update': max((t.get('updated') or '' for t in document['tickets']), default=''),
             'redactions': redactions if redactions is not None else
-                ['comment text dropped; counts kept', 'assignee and reporter dropped', 'description kept only as acceptance and background extracts'],
+                [comments, 'assignee and reporter dropped', 'description kept only as acceptance and background extracts'],
             'conflicts': warnings,
             'previous_sha256': (previous or {}).get('source', {}).get('sha256')}
+    if source_file:
+        # The export was converted before intake; tie the record back to the original.
+        record['converted_from'] = {'name': Path(source_file).name, 'sha256': _sha(source_file)}
+    return record
 

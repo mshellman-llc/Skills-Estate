@@ -370,7 +370,11 @@
       "note": "Fold apply-author-style and author-style-runtime into writing (references/author-profiles.md, scripts/route_check.py)"
     },
     "0.4.93": {
-      "content_sha256": "4f373d0dfa058e9c92f513f752162663359b3976ee6f65ab4fda998a741e762a",
+      "content_sha256": "d326d332882ae5dc4c07b33432551b949961850fb3a2ba1940e28ecd07953ead",
+      "note": "Fix the 17 stage-6 delivery skill defects (issues 210 to 236): tracker intake, readiness routing, story map, decision export, sprint capacity, log seeding, UAT coverage, the cutover readiness checklist and signature-only acceptance."
+    },
+    "0.4.94": {
+      "content_sha256": "6d85bf0567e0b513894bcfcb52302faa25a2ba2e39902cf722d11990db36d564",
       "note": "publish-content prompt 1.4: writing-skill scan then line read in B6, review allocation rule 15, bundled rules skill fallback, no different-model-family judge; agents.md and orchestrator.md name agents and move source keys to a Sources table"
     }
   },

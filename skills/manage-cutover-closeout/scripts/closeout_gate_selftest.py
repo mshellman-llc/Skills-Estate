@@ -14,6 +14,16 @@ import closeout_gate  # noqa: E402
 
 RUNBOOK_PASS = """# Cutover runbook: Northwind go-live
 
+## Go / no-go entry conditions
+
+| Item | Status | Owner | Blocks cutover |
+|------|--------|-------|----------------|
+| Rollback plan rehearsed | Ready | TA | Yes |
+| Hypercare rota published | Ready | Program Lead | Yes |
+| End-user training | Not ready | Client trainer | No |
+
+## Step table
+
 | # | Step | Owner | Verification | Rollback point |
 |---|------|-------|--------------|----------------|
 | 1 | Freeze production changes | Program Lead | Change-freeze notice acknowledged in writing by client IT | Lift freeze notice |
@@ -100,8 +110,41 @@ CLOSEOUT_FAIL = """# Hypercare Closeout Report
 EMDASH_FAIL = RUNBOOK_PASS.replace("Lift freeze notice",
                                    "Lift freeze notice " + "\u2014" + " easy")
 
+RUNBOOK_FAIL_CHECKLIST = RUNBOOK_PASS.replace("| Rollback plan rehearsed | Ready | TA | Yes |",
+                                              "| Rollback plan rehearsed | Not ready | TA | Yes |")
+RUNBOOK_FAIL_NO_CHECKLIST = RUNBOOK_PASS.split("## Step table")[0].split("## Go")[0] + RUNBOOK_PASS.split("## Step table")[1]
+
+SIGNATURE_PASS = """# Go-Live Acceptance tracker: bakery ordering release
+
+- Acceptance method (verbatim): "The release is accepted when the Owner signs the
+  acceptance form." (Bakery agreement, section 4, signed 2026-10-01)
+- Action owed: sign the acceptance form
+- Action owner: Bakery owner
+- Status: Awaiting signature from the bakery owner
+
+| Criterion | Source | Status | Evidence |
+|-----------|--------|--------|----------|
+| Orders print on the kitchen slip | Agreement section 4.1 | Met | UAT run 2026-11-20, script TS-004 |
+| Pickup reminder is sent | Agreement section 4.2 | Open | |
+"""
+
+SIGNATURE_FAIL = """# Go-Live Acceptance tracker: bakery ordering release
+
+- Acceptance method (verbatim): "The release is accepted when the Owner signs the acceptance form."
+- Status: Clock running (3 business days remain as of 2026-12-02)
+
+| Criterion | Source | Status | Evidence |
+|-----------|--------|--------|----------|
+| Orders print on the kitchen slip | | Met | |
+"""
+
 CASES = [
     ("runbook pass", RUNBOOK_PASS, "runbook", 0),
+    ("runbook fail (a checklist item that blocks cutover is not ready)", RUNBOOK_FAIL_CHECKLIST, "runbook", 1),
+    ("runbook fail (no cutover readiness checklist)", RUNBOOK_FAIL_NO_CHECKLIST, "runbook", 1),
+    ("signature-only acceptance pass", SIGNATURE_PASS, "signature", 0),
+    ("signature-only acceptance fail (clock, no owner, no source, Met without evidence)", SIGNATURE_FAIL, "signature", 1),
+    ("auto-detect signature-only acceptance", SIGNATURE_PASS, "auto", 0),
     ("runbook fail (empty rollback, no owner, TBD verify, reasonless no-rollback)",
      RUNBOOK_FAIL, "runbook", 1),
     ("acceptance pass (10 business days over two weekends)", ACCEPT_PASS,

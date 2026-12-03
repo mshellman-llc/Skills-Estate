@@ -92,9 +92,20 @@ def check(plan, readiness=None, raid_ids=None):
     focus = field(cap, "focus_factor", DEFAULT_FOCUS)
     members = cap.get("team_members") or []
     member_rows = []
+    assumed = {}
     for member in members:
         hours, basis = member_hours(member, sprint_days, hours_per_day, focus)
         member_rows.append({"name": member.get("name", "(unnamed)"), "hours": round(hours, 1), "basis": basis})
+        if member.get("available_hours") is None:
+            # Name every default that reached a capacity figure; the team never gave it.
+            if member.get("working_days") is None and cap.get("sprint_days") is None:
+                assumed["sprint length"] = f"{sprint_days:g} working days"
+            if member.get("hours_per_day") is None and cap.get("hours_per_day") is None:
+                assumed["working day"] = f"{hours_per_day:g} hours"
+            if member.get("focus_factor") is None and cap.get("focus_factor") is None:
+                assumed["focus factor"] = f"{focus:g}"
+    for name, value in assumed.items():
+        add("warn", "capacity", f"No {name} was given, so capacity assumes {value}. Confirm it with the team.")
     capacity = sum(row["hours"] for row in member_rows)
     if not members and cap.get("total_available_hours") is not None:
         capacity = field(cap, "total_available_hours")

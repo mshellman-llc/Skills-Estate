@@ -61,9 +61,15 @@ def merged(questions_doc, saved):
     for q in questions_doc['questions']:
         s = saved.get(q['id'], {})
         status = s.get('status') or ('Answered' if s.get('state') in ('Answered', 'Proposal accepted') else q['status'])
-        answer = s.get('answer') or (q.get('answer') or {}).get('text', '')
+        authored = q.get('answer') or {}
+        answer = s.get('answer') or authored.get('text', '')
+        label = 'Answer' if s.get('answer') else authored.get('label', 'Answer')
+        if status == 'Proposed':
+            label = 'Proposed answer'
+        elif status == 'Answered':
+            label = 'Answer'
         rows.append({'id': q['id'], 'group': q['group'], 'question': q['text'], 'status': status,
-                     'answer': answer, 'conditions': s.get('conditions', ''), 'state': s.get('state', ''),
+                     'answer': answer if answer else '', 'label': label if answer else '', 'conditions': s.get('conditions', ''), 'state': s.get('state', ''),
                      'updated': s.get('at', ''), 'tickets': ' '.join(q.get('tickets', []))})
     return rows
 
@@ -72,11 +78,14 @@ def export_csv(questions_doc, saved):
     """A table the client can import into the tracker as comments or a decision log."""
     buffer = io.StringIO()
     writer = csv.writer(buffer)
-    writer.writerow(['Issue key', 'Question id', 'Question', 'Status', 'Answer', 'Conditions', 'Updated'])
+    writer.writerow(['Issue key', 'Question id', 'Question', 'Status', 'Answer', 'Proposed answer', 'Conditions', 'Updated'])
     for row in merged(questions_doc, saved):
         keys = row['tickets'].split() or ['']
+        proposed = row['label'] == 'Proposed answer'
         for key in keys:
-            writer.writerow([key, row['id'], row['question'], row['status'], row['answer'], row['conditions'], row['updated']])
+            # A proposal never fills the Answer column, so a tracker import cannot read it as decided.
+            writer.writerow([key, row['id'], row['question'], row['status'], '' if proposed else row['answer'],
+                             row['answer'] if proposed else '', row['conditions'], row['updated']])
     return buffer.getvalue()
 
 
@@ -89,7 +98,7 @@ def export_markdown(questions_doc, saved):
             lines += [f'## {groups.get(current, current)}', '']
         lines.append(f'**{row["question"]}** ({row["status"]})')
         if row['answer']:
-            lines.append(f'Answer: {row["answer"]}')
+            lines.append(f'{row["label"]}: {row["answer"]}')
         if row['conditions']:
             lines.append(f'Conditions: {row["conditions"]}')
         if row['tickets']:

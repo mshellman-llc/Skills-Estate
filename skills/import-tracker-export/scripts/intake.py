@@ -30,8 +30,10 @@ def main():
     parser.add_argument('--origin', required=True, help='who supplied the export and how')
     parser.add_argument('--scope', required=True, help='what the export covers')
     parser.add_argument('--allow-older', action='store_true', help='replace a newer export with this older one')
+    parser.add_argument('--source-file', help='the original export, when --input was converted from it; '
+                        'its name and SHA-256 go into the intake record')
     a = parser.parse_args()
-    return cli.run(cli.intake, a.config, a.input, a.out, a.origin, a.scope, a.allow_older)
+    return cli.run(cli.intake, a.config, a.input, a.out, a.origin, a.scope, a.allow_older, a.source_file)
 
 
 if __name__ == '__main__':
