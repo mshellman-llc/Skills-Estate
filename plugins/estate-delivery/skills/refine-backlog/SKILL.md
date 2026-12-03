@@ -32,7 +32,7 @@ Refinement adds three columns to the Requirements tab export: `Estimate Days`, `
 2. **Triage quickly.** Run the check on the candidates and spend about a minute per item sorting them into READY, REFINE and DISCOVERY.
 3. **Fix REFINE items.** For each failed criterion, make the change the report names. Rewrite acceptance criteria as observable outcomes in Gherkin; split items over the Small limit with [the splitting reference](references/splitting.md); move untracked dependencies into the RAID log through track-delivery.
 4. **Estimate.** The people who will build the item estimate it. Record the estimate in `Estimate Days`.
-5. **Route DISCOVERY items.** An item scoring 2 or less, or one refined three times without becoming ready, has an open question that refinement cannot answer. Name the question and its owner, then send it to `synthesize-discovery`, `frame-jobs-to-be-done` or the client contact who can answer it.
+5. **Route DISCOVERY items.** An item failing four or more criteria, or one refined three times without becoming ready, has an open question that refinement cannot answer. Name the question and its owner, then send it to `synthesize-discovery`, `frame-jobs-to-be-done` or the client contact who can answer it.
 6. **Run the check again** and save the JSON report for plan-sprint.
 
 Record splits and wording changes in the requirements workbook through capture-requirements's iteration phase so the workbook stays the single record. The readiness report never replaces the workbook.
@@ -46,11 +46,11 @@ python3 scripts/readiness_check.py requirements.csv --raid-log RAID.md      # Ma
 
 | Criterion | Passes when |
 |---|---|
-| Independent | No dependencies, or every dependency is a D-### entry in the RAID log |
+| Independent | No dependencies, or every dependency is a D-### entry in the RAID log. Without `--raid-log`, every dependency counts as untracked |
 | Negotiable | The I Want To statement exists, is 400 characters or fewer and names no implementation terms such as an API, endpoint or component |
 | Valuable | The So That statement says what changes, does not repeat I Want To and is not a placeholder such as "so that it works" |
 | Estimable | The team recorded an estimate |
-| Small | The estimate is at or below the limit (default 5 days) |
+| Small | The estimate is at or below the limit (default 5 days). Not graded without an estimate, so a missing estimate counts once |
 | Testable | At least one Gherkin scenario has Given, When and Then |
 
 READY needs a score of at least 5 of 6, an estimate and a complete scenario. The check exits 1 when any graded item is not READY and 2 when the input is unreadable, an ID is missing or a requested ID does not exist. `--ids` grades only the named candidates. Report the counts it prints.

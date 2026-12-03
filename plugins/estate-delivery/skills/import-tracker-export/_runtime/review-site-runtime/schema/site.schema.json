@@ -11,10 +11,12 @@
       "type": "object",
       "required": ["adapter"],
       "properties": {
-        "adapter": {"enum": ["jira-csv", "table-csv", "json"]},
+        "adapter": {"enum": ["jira-csv", "table-csv", "json", "github-json"]},
         "base_url": {"type": "string"},
         "status_map": {"type": "object"},
         "columns": {"type": "object"},
+        "acceptance_heading": {"type": "string"},
+        "key_prefix": {"type": "string"},
         "sprint_order": {"type": "array", "items": {"type": "string"}}
       }
     },

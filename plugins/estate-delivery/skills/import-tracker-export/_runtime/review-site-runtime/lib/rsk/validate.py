@@ -55,6 +55,16 @@ def require(value, name):
     return value
 
 
-def load(path, name):
+def load(path, name, required=None):
+    """Load and validate a document. `required` replaces the schema's top-level
+    required list, for commands that read only part of the document."""
     with open(path, encoding='utf-8') as handle:
-        return require(json.load(handle), name)
+        value = json.load(handle)
+    if required is None:
+        return require(value, name)
+    schema = dict(json.loads(paths.schema(name).read_text()), required=list(required))
+    found = []
+    _check(value, schema, name, found)
+    if found:
+        raise ValueError('\n'.join(found))
+    return value

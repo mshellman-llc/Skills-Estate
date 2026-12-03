@@ -19,7 +19,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "42f6c566ad9c4c7a6dd6ccfc437b842aa40a4bfb22e27dd8fdc68645d04ee60f",
+      "required_sha256": "0053bfed7959679e89687aaa397d3f95b98313f85033c1b92df55284408acde8",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -129,7 +129,7 @@
       "subject": "build-interactive-proposal"
     },
     {
-      "required_sha256": "1a5299887b8e0910d9c41a4dd8387a2a758543478a5e7fd23637d83b638eac56",
+      "required_sha256": "0ddda0bfd0483e71bbff75255edd438fd3945618c19668febd4904c0d2e53066",
       "status": "review required",
       "subject": "build-moscow-story-map"
     },
@@ -244,7 +244,7 @@
       "subject": "guide-fortunes-weave"
     },
     {
-      "required_sha256": "fe6c9524d083dc1f27d020e82cd45aa1ed52a218d92b61932cfccb4666eb48c9",
+      "required_sha256": "ddc74bd31544e1121b746e575edc6804c35654c7a4caa856752d049db2da520f",
       "status": "review required",
       "subject": "import-tracker-export"
     },
@@ -289,12 +289,12 @@
       "subject": "manage-consulting-knowledge"
     },
     {
-      "required_sha256": "9fb523397d64cc11db2c92a0a76c72b82eef81b3685fc435e79ec0865ad0c8ef",
+      "required_sha256": "2ea686fefc852323afd67a1e1c9b77f3314565cd0822dcfba69850e28e7b1348",
       "status": "review required",
       "subject": "manage-cutover-closeout"
     },
     {
-      "required_sha256": "f0d483713aeddc3ec5a232f0c9a4c727cdb66a2e97f5b63780444a51cb4ce355",
+      "required_sha256": "a1673603feb11380b47e43aaaf6bc1eba11ba2b117ab45267cd809825c69a912",
       "status": "review required",
       "subject": "manage-decision-register"
     },
@@ -339,7 +339,7 @@
       "subject": "plan-offering-artifacts"
     },
     {
-      "required_sha256": "9fbe1dc26f7ff5fc9cb51bc06bf9ad90ba2514758452453ae4f6f824f6882f9e",
+      "required_sha256": "c697190e1580d462b43b1fedfb1d08c0d7b2cdbf33e26eb55be37d0a9beaa707",
       "status": "review required",
       "subject": "plan-sprint"
     },
@@ -394,7 +394,7 @@
       "subject": "reconcile-knowledge"
     },
     {
-      "required_sha256": "7ccb6e1d807b6418a879c495e28515a974496c5f3820639a60f109f249377784",
+      "required_sha256": "90df287acfa9bb0315bd037d54aa35fb8e62210846061353f6d823a311815d3c",
       "status": "review required",
       "subject": "refine-backlog"
     },
@@ -429,7 +429,7 @@
       "subject": "review-sales-journey"
     },
     {
-      "required_sha256": "d81dc41cfdb200a142812feb24e19a2b4035f16b5565412be5e6217223f15b78",
+      "required_sha256": "74c92352bb3386555834eba1e5b4b96d4bf543e36affde56db8f13726387394a",
       "status": "review required",
       "subject": "review-site-runtime"
     },
@@ -464,12 +464,12 @@
       "subject": "tailor-resume"
     },
     {
-      "required_sha256": "8467cab38e497029bd32072f5631da4e5a996a871b8c5e4916affef282d54005",
+      "required_sha256": "adb19133cf42c11d1415dfc2cb5223877f4d6485a3223ac02c0b23714bacc962",
       "status": "review required",
       "subject": "track-delivery"
     },
     {
-      "required_sha256": "cacf76935c1d1c745bc03cac456e6149ed570fcd4881b04fbe57bcae72c20726",
+      "required_sha256": "fc4418776989afb6fb14a8f707a5cc12f309da73a74960ad768d2ee204b603b4",
       "status": "review required",
       "subject": "validate-delivery"
     },
@@ -519,6 +519,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "3c76adbd103566291cd3614e1e455b6b7c08c26874952a85d5cfd4b3a312f747",
+  "source_sha256": "d16fd118d2e5eb87289c03ff1eb57d5b3e13345b2415719cd3ad8a537a5f7d7a",
   "status": "owner-published"
 }

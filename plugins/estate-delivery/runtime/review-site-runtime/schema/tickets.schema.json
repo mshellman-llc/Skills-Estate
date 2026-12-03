@@ -9,7 +9,7 @@
       "type": "object",
       "required": ["adapter", "file", "sha256", "rows"],
       "properties": {
-        "adapter": {"enum": ["jira-csv", "table-csv", "json"]},
+        "adapter": {"enum": ["jira-csv", "table-csv", "json", "github-json"]},
         "file": {"type": "string"},
         "sha256": {"type": "string"},
         "rows": {"type": "integer"},

@@ -41,7 +41,7 @@
 
 | Field | Meaning |
 |---|---|
-| `capacity.team_members[]` | One row per person. `available_hours` overrides the calculation when the person's hours are known directly. Otherwise the gate computes `(working_days - pto_days) x hours_per_day`, subtracts `meeting_hours`, `on_call_hours` and `interrupt_hours`, and multiplies by `focus_factor`. A person-level value overrides the team default. |
+| `capacity.team_members[]` | One row per person. `available_hours` overrides the calculation when the person's hours are known directly. Otherwise the gate computes `(working_days - pto_days) x hours_per_day`, subtracts `meeting_hours`, `on_call_hours` and `interrupt_hours`, and multiplies by `focus_factor`. A person-level value overrides the team default. When neither gives `sprint_days` (or `working_days`), `hours_per_day` or `focus_factor`, the gate uses 10 days, 8 hours and 0.7, and warns once for each value it assumed. |
 | `capacity.total_available_hours` | Used only when there are no per-person rows, with a warning. |
 | `items[].type` | `commit` or `stretch`. |
 | `items[].dependencies[].raid_id` | The D-### entry in the RAID log. With `--raid-log`, an ID missing from the log fails the gate. |

@@ -72,14 +72,22 @@ def _read_csv(path_or_text, from_text=False):
         return reader.fieldnames, [row for row in reader]
 
 
-def load_requirements(source, from_text=False):
+MUST = "must have"
+
+
+def load_requirements(source, from_text=False, with_priority=False):
     fields, rows = _read_csv(source, from_text)
     col = _pick_column(fields, ["requirement id", "requirement number", "req id"]) or fields[0]
-    ids = []
+    prio_col = _pick_column(fields, ["priority", "moscow"])
+    ids, priority = [], {}
     for row in rows:
         rid = (row.get(col) or "").strip()
         if rid:
             ids.append(rid)
+            if prio_col:
+                priority[rid] = (row.get(prio_col) or "").strip()
+    if with_priority:
+        return ids, (priority if prio_col else None)
     return ids
 
 
@@ -88,6 +96,8 @@ def load_scripts(source, from_text=False):
     id_col = _pick_column(fields, ["test script id", "script id"]) or fields[0]
     req_col = _pick_column(fields, ["requirement ids", "requirements", "traces to", "requirement id"])
     orphan_col = _pick_column(fields, ["orphan flag", "orphan"])
+    phase_col = _pick_column(fields, ["phase"])
+    prio_col = _pick_column(fields, ["priority"])
     scripts = []
     for row in rows:
         sid = (row.get(id_col) or "").strip()
@@ -96,7 +106,12 @@ def load_scripts(source, from_text=False):
         raw = (row.get(req_col) or "").strip() if req_col else ""
         req_ids = [r.strip() for r in SPLIT_RE.split(raw) if r.strip()]
         orphan_flag = (row.get(orphan_col) or "").strip() if orphan_col else ""
-        scripts.append({"id": sid, "req_ids": req_ids, "orphan_flag": orphan_flag})
+        script = {"id": sid, "req_ids": req_ids, "orphan_flag": orphan_flag}
+        if phase_col:
+            script["phase"] = (row.get(phase_col) or "").strip()
+        if prio_col:
+            script["priority"] = (row.get(prio_col) or "").strip()
+        scripts.append(script)
     return scripts
 
 
@@ -117,8 +132,28 @@ def load_gaps(source, from_text=False):
     return gaps
 
 
-def run_checks(req_ids, scripts, gaps, gonogo):
-    """Returns (failures, counts). failures is a list of strings; empty means pass."""
+def must_have_uat(req_ids, scripts, priority=None):
+    """Must Have requirements with no UAT script, or (None, reason) when the check cannot run.
+
+    A requirement is Must Have by the requirements file's Priority column when it has one,
+    otherwise by the Priority of any script tracing to it. Phase comes from the scripts.
+    """
+    if not scripts or any("phase" not in s for s in scripts):
+        return None, "the test scripts have no Phase column"
+    musts = set()
+    if priority is not None:
+        musts = {r for r in req_ids if priority.get(r, "").lower() == MUST}
+    elif all("priority" in s for s in scripts):
+        musts = {r for s in scripts if s["priority"].lower() == MUST for r in s["req_ids"] if r in set(req_ids)}
+    else:
+        return None, "neither the requirements nor the test scripts have a Priority column"
+    with_uat = {r for s in scripts if s["phase"].upper() == "UAT" for r in s["req_ids"]}
+    return sorted(musts - with_uat), None
+
+
+def run_checks(req_ids, scripts, gaps, gonogo, priority=None, notes=None):
+    """Returns (failures, counts). failures is a list of strings; empty means pass.
+    `notes` collects checks that were skipped, with the reason."""
     failures = []
 
     seen = set()
@@ -175,6 +210,13 @@ def run_checks(req_ids, scripts, gaps, gonogo):
         else:
             failures.append("gap entry for unknown requirement ID: %s" % rid)
 
+    missing_uat, skipped = must_have_uat(req_ids, scripts, priority)
+    if skipped and notes is not None:
+        notes.append("Must Have UAT check skipped: " + skipped)
+    for rid in missing_uat or []:
+        if rid in covered:
+            failures.append("Must Have requirement %s has no UAT script; SIT-only coverage of a Must Have is a finding" % rid)
+
     counts = {
         "total_requirements": len(req_set),
         "requirements_with_coverage": len(covered & req_set),
@@ -197,10 +239,12 @@ def run_checks(req_ids, scripts, gaps, gonogo):
     return failures, counts
 
 
-def report(failures, counts, out=sys.stdout):
+def report(failures, counts, out=sys.stdout, notes=()):
     print("traceability counts (recomputed from source files):", file=out)
     for key in GONOGO_KEYS:
         print("  %s: %d" % (key, counts[key]), file=out)
+    for note in notes:
+        print("  NOTE: " + note, file=out)
     if failures:
         print("GATE FAILED: %d finding(s)" % len(failures), file=out)
         for f in failures:
@@ -274,6 +318,14 @@ def selftest():
     failures, _ = run_checks(reqs, scripts, dict(gaps, **stale), None)
     expect("stale gap entry for a covered requirement fails", any("stale gap" in f for f in failures))
 
+    sit_only = load_scripts("Test Script ID,Requirement IDs,Phase,Priority\nTS-1,BAK-001,SIT,Must Have\nTS-2,BAK-002,SIT,Must Have\n",
+                            from_text=True)
+    failures, _ = run_checks(["BAK-001", "BAK-002"], sit_only, {}, None)
+    expect("Must Have with SIT-only coverage fails", sum("no UAT script" in f for f in failures) == 2)
+    notes = []
+    run_checks(reqs, scripts, gaps, None, notes=notes)
+    expect("Must Have UAT check says it was skipped without a Phase column", any("skipped" in n for n in notes))
+
     print("SELFTEST %s" % ("PASSED" if ok else "FAILED"))
     return 0 if ok else 1
 
@@ -296,7 +348,7 @@ def main(argv=None):
         return 2
 
     try:
-        reqs = load_requirements(args.requirements)
+        reqs, priority = load_requirements(args.requirements, with_priority=True)
         scripts = load_scripts(args.scripts)
         gaps = load_gaps(args.gaps) if args.gaps else {}
         gonogo = None
@@ -313,8 +365,9 @@ def main(argv=None):
         print("error: requirements file contains no requirement IDs", file=sys.stderr)
         return 2
 
-    failures, counts = run_checks(reqs, scripts, gaps, gonogo)
-    return report(failures, counts)
+    notes = []
+    failures, counts = run_checks(reqs, scripts, gaps, gonogo, priority, notes)
+    return report(failures, counts, notes=notes)
 
 
 if __name__ == "__main__":

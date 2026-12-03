@@ -21,6 +21,12 @@ Escalation path: first {ROLE_NAME}, then {ROLE_NAME}, then CSE {NAME}.
 ## Go / no-go entry conditions
 
 State each condition that was true at sign-off so drift is visible on the day.
+Restate every item of the cutover readiness checklist validate-delivery handed over.
+An item that blocks cutover and is not Ready stops the runbook here.
+
+| Item | Status | Owner | Blocks cutover |
+|------|--------|-------|----------------|
+| {CHECKLIST_ITEM} | {READY_OR_NOT_READY} | {ROLE/NAME} | {YES_OR_NO} |
 
 - Open defects at sign-off: {LIST_WITH_IDS_AND_DISPOSITIONS}
 - Environment freeze: {IN_PLACE_SINCE, EVIDENCE}

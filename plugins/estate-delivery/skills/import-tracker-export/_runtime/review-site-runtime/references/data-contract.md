@@ -38,7 +38,7 @@ The renderer adds computed fields under `computed` and never writes them back to
 - `blockers`: open blocking tickets, plus dependencies on stories that have no ticket.
 - `checks` and `ready`: the configured readiness rules. A done story is always ready.
 
-Must share is open Must points divided by open Must, Should and Could points. Stories without an estimate are counted separately in `unestimated_must_should`.
+Must share is open Must points divided by open Must, Should and Could points. Stories without an estimate are counted separately in `unestimated_must_should`. When no open Must, Should or Could story is estimated, `must_share` is `null` and `basis` says it was not computed.
 
 ## Questions
 

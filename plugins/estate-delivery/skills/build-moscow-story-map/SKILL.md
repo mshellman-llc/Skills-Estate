@@ -16,11 +16,11 @@ Read the release's epics and tickets in `tracker/tickets.json` and the client's 
 - `roles`, plus `what` (what it does, in one sentence) and `interim` (the manual workaround until it is built).
 - `depends_on` for story-level dependencies.
 
-A planned story with no ticket yet gets an empty `tickets` list and `planned_in` set to the epic that plans it.
+A planned story with no ticket yet gets an empty `tickets` list and `planned_in` set to the epic that plans it. A story whose work finished outside the tracker gets `status: "done"`; that is the only status you write, and only for a story with no ticket.
 
 Take class definitions from the client. Put them in `config/site.json` under `classes`, and never write your own. A class is the client's decision. A proposed class change goes through the story panel's class review or the decision register, not a silent edit.
 
-Do not store status, sprint, points or readiness in `stories.json`; the renderer computes them. Leave acceptance criteria to the tickets unless the client wrote them somewhere else; then list them under `acceptance`.
+Do not store status (other than the case above), sprint, points or readiness in `stories.json`; the renderer computes them. Leave acceptance criteria to the tickets unless the client wrote them somewhere else; then list them under `acceptance`.
 
 ## Calculate
 
@@ -32,11 +32,11 @@ python3 scripts/story_map.py summary --config <project>/config/site.json \
 The summary reports these values:
 
 - Stories by class and the stories that are not ready.
-- Open points per class and the Must share.
-- Unclassed tickets: open tickets under the release epics that no story references.
+- Open points per class and the Must share. When no open Must, Should or Could story has points, the share is `null` with a `basis` saying it was not computed; report it that way, never as 0.
+- Unclassed tickets: open tickets that no story references, under `release_epics` when the config names them, otherwise across the whole export.
 - The critical path: open Must tickets, their open upstream blockers, and Musts not in the tracker yet.
 
-A story is ready when it meets every rule in `config.readiness`. The default rules are acceptance criteria, an estimate, no open question and no blocked or unticketed dependency. A done story is always ready.
+A story is ready when it meets every rule in `config.readiness`. The default rules are acceptance criteria, an estimate, no open question and no blocked dependency. A dependency blocks while the story it names is unfinished: any of its tickets is open, or it has no ticket and no `status: "done"`. A done story is always ready.
 
 ## After a new export
 

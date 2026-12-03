@@ -38,7 +38,7 @@ is not authorization to read, write, or publish.
   every fact in the pack (a pass, a defect state, an acceptance criterion status) traces to
   a source with a date. Test results are evidence only when they carry an executor and a
   date. If a load-bearing input (requirements workbook, Test Plan, SOW acceptance section)
-  is missing or insufficient, produce a readiness-gap memo naming what is missing and stop;
+  is missing or insufficient, produce a readiness-gap memo per `references/readiness-gap-memo.md` and stop;
   a go/no-go pack built on an unsourced requirement set is a hard fail.
 - **brand-renderer** owns brand for any client-facing render of these artifacts.
   Never inline hex values here.
@@ -83,7 +83,8 @@ missing AC back through capture-requirements as an open question rather than
 quietly repairing the requirement inside a test script.
 
 Coverage rules: every requirement gets at least one script; Must Haves get a UAT script
-executed by the client persona; a requirement that cannot be scripted yet goes on the named
+executed by the client persona (the gate fails a Must Have with no UAT script when the
+tracker has Phase and Priority columns, and says when it skipped the check); a requirement that cannot be scripted yet goes on the named
 gap list with owner, reason, and resolve-by. A script tracing to nothing is scope drift:
 flag it in its Orphan Flag field and route it to track-delivery so the drift
 surfaces in status, not in a test asset.
@@ -155,9 +156,11 @@ delivery-orchestrator's `references/delivery-state-spec.md`.
 ## Durable output
 
 Every run leaves a Markdown record per `_shared/output-contract.md`: the
-go/no-go pack when the stage completes, or a run record with the gate counts,
-the coverage numbers, the named gaps, and the outstanding human decisions when
-it does not. The CSV trackers and defect log are secondary artifacts listed in
+go/no-go pack when the stage completes; the readiness-gap memo
+(`references/readiness-gap-memo.md`) when a load-bearing input is missing and the
+pack cannot be built; or a run record with the gate counts, the coverage numbers,
+the named gaps, and the outstanding human decisions when the run stops for another
+reason. The CSV trackers and defect log are secondary artifacts listed in
 that record with their paths. Deliver or link the file; never just say it was
 written.
 
@@ -211,6 +214,9 @@ routed to track-delivery, never absorbed into the test assets.
   math and reporting rules.
 - `references/go-no-go-pack.md` · the nine pack sections, SOW authority rules, cutover
   readiness checklist, neutrality rules.
+- `references/readiness-gap-memo.md` · the memo written instead of the pack when a
+  load-bearing input is missing: missing inputs with owners, gate counts, named gaps,
+  assessable acceptance status, the cutover readiness checklist and decisions owed.
 - `assets/test-script-template.md` · single-script template with the Gherkin-derived layout.
 - `assets/uat-tracker-template.csv` · tracker header plus example rows; this file is also
   the `--scripts` input to the gate.

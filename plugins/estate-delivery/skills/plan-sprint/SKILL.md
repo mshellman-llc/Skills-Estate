@@ -19,7 +19,7 @@ Use only the caller-confirmed engagement or product team, its backlog, its RAID 
 | Input | Source | If missing |
 |---|---|---|
 | Candidate items with IDs and team estimates | The readiness report from `refine-backlog` | Run refine-backlog first. Without it the gate relies on self-reported flags and says so. |
-| Capacity per person | Sprint length, working days, PTO, meetings, on-call and interrupt hours, focus factor | Ask for the two or three that change the total most. Use a 0.7 focus factor otherwise and state it. |
+| Capacity per person | Sprint length, working days, PTO, meetings, on-call and interrupt hours, focus factor | Ask for the two or three that change the total most. Use a 0.7 focus factor otherwise and state it. The gate also assumes a 10-day sprint and an 8-hour day when none is given, and warns for each. |
 | Velocity for the last three to five sprints | The tracker or the previous sprint reports | Plan on hours only and say velocity was unavailable. |
 | RAID log | Seeded by `start-delivery`, maintained by `track-delivery` | Dependencies stay in the plan with a warning; propose RAID entries through track-delivery. |
 | Team definition of done | The team's working agreement | Ask once. Without it, completion criteria cannot be checked and the gate warns. |
