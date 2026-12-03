@@ -57,7 +57,7 @@ For visual elements, follow [visual-elements.md](references/visual-elements.md).
 
 ### Claude Code and Codex
 
-Run each agent as its own subagent with only its procedure and inputs, so the editor and the panel never judge their own draft. Keep the run ledger as JSON beside the drafts. Use a judge from a different model family for the reader panel when one is available.
+Run each agent as its own subagent with only its procedure and inputs, so the editor and the panel never judge their own draft. Keep the run ledger as JSON beside the drafts.
 
 ### Claude.ai and other single-agent hosts
 
