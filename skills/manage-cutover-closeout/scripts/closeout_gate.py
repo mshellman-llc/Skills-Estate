@@ -5,13 +5,22 @@ Checks three artifact types, auto-detected or forced with --type:
 
   runbook     Every step row has an owner, a verification, and either a
               rollback point or the literal "No rollback:" with a stated
-              reason. Blank, TBD, or reasonless cells fail.
+              reason. Blank, TBD, or reasonless cells fail. The entry
+              conditions restate validate-delivery's cutover readiness
+              checklist (Item, Status, Owner, Blocks cutover); every item has
+              a status and an owner, and an item that blocks cutover must be
+              Ready.
   acceptance  The Go-Live Acceptance tracker carries the go-live date, the
               acceptance period as read from the executed SOW clause, the
               verbatim clause text, and a deemed-acceptance deadline. The
               gate recomputes the deadline from the go-live date and the
               stated period (business days skip weekends and any listed
               holidays) and fails on a mismatch. The computation is printed.
+  signature   Go-Live Acceptance with no deemed-acceptance clock: the
+              acceptance method quoted from its source, a criteria table
+              (Criterion, Source, Status, Evidence) with evidence on every
+              Met row, the human action owed and its owner, and a status
+              line that names no clock. No deadline is computed.
   closeout    The Hypercare Closeout Report's actuals-vs-estimate table has
               a source or a named gap ("GAP: reason") on every row, and
               every hypercare issue row has a stable HC-ID, a severity, and
@@ -116,6 +125,41 @@ def check_runbook(text: str, out):
                                 f"without a stated reason")
     out.append(f"runbook: {len(body)} step rows checked in table under "
                f"'{heading or '(no heading)'}'")
+    failures += check_readiness_checklist(parse_tables(text), out)
+    return failures
+
+
+READY = {"ready", "done", "met", "complete", "completed", "in place"}
+
+
+def check_readiness_checklist(tables, out):
+    """validate-delivery hands over the cutover readiness checklist; the runbook restates it."""
+    found = find_table(tables, ["item", "status", "owner", "blocks cutover"])
+    if not found:
+        return ["runbook: no cutover readiness checklist table with Item, Status, Owner and "
+                "Blocks cutover columns; restate the checklist validate-delivery handed over "
+                "(see references/runbook-format.md)"]
+    heading, header, body, colmap = found
+    failures = []
+    if not body:
+        failures.append("runbook: the cutover readiness checklist has no items")
+    for n, row in enumerate(body, start=1):
+        if len(row) <= max(colmap.values()):
+            failures.append(f"checklist row {n}: fewer cells than header")
+            continue
+        item = row[colmap["item"]]
+        status = row[colmap["status"]].strip().strip("*_`")
+        if is_empty(item):
+            failures.append(f"checklist row {n}: item is empty")
+        if is_empty(status):
+            failures.append(f"checklist row {n} ({item[:40]}): no status")
+        if is_empty(row[colmap["owner"]]):
+            failures.append(f"checklist row {n} ({item[:40]}): no owner")
+        blocks = row[colmap["blocks cutover"]].strip().lower()
+        if blocks.startswith("y") and status.lower() not in READY:
+            failures.append(f"checklist row {n} ({item[:40]}): blocks cutover and is '{status}'; "
+                            f"cutover planning stops until it is Ready")
+    out.append(f"runbook: {len(body)} readiness checklist items checked")
     return failures
 
 
@@ -193,6 +237,56 @@ def check_acceptance(text: str, out):
     return failures
 
 
+SIGNATURE_STATUS = re.compile(
+    r"(?i)^(awaiting signature\b.*|accepted by client on \d{4}-\d{2}-\d{2}\b.*|"
+    r"contested in writing on \d{4}-\d{2}-\d{2}\b.*)$")
+
+
+def check_signature(text: str, out):
+    """Acceptance by signature only: no clock, so nothing is computed."""
+    failures = []
+    method = grab_field(text, r"acceptance method \(verbatim\)")
+    if not method or is_empty(method):
+        failures.append("signature: no 'Acceptance method (verbatim):' field; quote how the "
+                        "agreement says acceptance happens, with its source")
+    for label, name in ((r"action owed", "Action owed"), (r"action owner", "Action owner")):
+        value = grab_field(text, label)
+        if not value or is_empty(value):
+            failures.append(f"signature: no '{name}:' field")
+    status = grab_field(text, r"status")
+    if not status:
+        failures.append("signature: no 'Status:' line")
+    elif not SIGNATURE_STATUS.match(status.strip()):
+        failures.append(f"signature: status '{status}' must read 'Awaiting signature ...', "
+                        f"'Accepted by client on YYYY-MM-DD ...' or 'Contested in writing on "
+                        f"YYYY-MM-DD ...'; a signature-only acceptance has no clock")
+    if re.search(r"(?i)deemed[- ]acceptance deadline|days remain|clock running", text):
+        failures.append("signature: the tracker names a deadline or a running clock; the "
+                        "agreement has none, so use --type acceptance only for a sourced clock")
+    found = find_table(parse_tables(text), ["criterion", "source", "status", "evidence"])
+    if not found:
+        failures.append("signature: no acceptance criteria table with Criterion, Source, "
+                        "Status and Evidence columns")
+        return failures
+    heading, header, body, colmap = found
+    if not body:
+        failures.append("signature: the acceptance criteria table has no rows")
+    for n, row in enumerate(body, start=1):
+        if len(row) <= max(colmap.values()):
+            failures.append(f"criteria row {n}: fewer cells than header")
+            continue
+        criterion = row[colmap["criterion"]]
+        state = row[colmap["status"]].strip().lower()
+        if is_empty(row[colmap["source"]]):
+            failures.append(f"criteria row {n} ({criterion[:40]}): no source")
+        if is_empty(state):
+            failures.append(f"criteria row {n} ({criterion[:40]}): no status")
+        elif state.startswith("met") and is_empty(row[colmap["evidence"]]):
+            failures.append(f"criteria row {n} ({criterion[:40]}): Met without evidence")
+    out.append(f"signature: {len(body)} acceptance criteria checked; no deadline computed")
+    return failures
+
+
 def check_closeout(text: str, out):
     failures = []
     tables = parse_tables(text)
@@ -257,6 +351,8 @@ def check_closeout(text: str, out):
 
 def detect_type(text: str):
     t = text.lower()
+    if "acceptance method (verbatim)" in t:
+        return "signature"
     if "deemed-acceptance deadline" in t or "deemed acceptance deadline" in t:
         return "acceptance"
     if "actuals vs estimate" in t or ("hypercare" in t and "closeout" in t):
@@ -269,7 +365,7 @@ def detect_type(text: str):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Gate cutover/closeout artifacts")
     ap.add_argument("file", help="markdown artifact to check")
-    ap.add_argument("--type", choices=["runbook", "acceptance", "closeout", "auto"],
+    ap.add_argument("--type", choices=["runbook", "acceptance", "signature", "closeout", "auto"],
                     default="auto")
     args = ap.parse_args(argv)
 
@@ -283,7 +379,7 @@ def main(argv=None):
     kind = args.type if args.type != "auto" else detect_type(text)
     if kind is None:
         print("error: could not detect artifact type; pass --type "
-              "runbook|acceptance|closeout")
+              "runbook|acceptance|signature|closeout")
         return 2
 
     if "\u2014" in text:
@@ -292,7 +388,7 @@ def main(argv=None):
 
     out, failures = [], []
     check = {"runbook": check_runbook, "acceptance": check_acceptance,
-             "closeout": check_closeout}[kind]
+             "signature": check_signature, "closeout": check_closeout}[kind]
     failures = check(text, out)
 
     for line in out:

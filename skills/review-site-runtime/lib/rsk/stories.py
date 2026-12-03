@@ -29,7 +29,20 @@ def story_status(story, tickets):
     return {'category': primary['category'], 'label': primary['status']}
 
 
+FINISHED = ('done', 'canceled')
+
+
+def _story_finished(story, tickets):
+    """A story's work is finished when every ticket it names is done or canceled.
+    A story with no ticket in this export is finished only when it says so in `status`."""
+    present = [tickets[k] for k in story.get('tickets', []) if k in tickets]
+    if present:
+        return all(t['category'] in FINISHED for t in present)
+    return str(story.get('status') or '').strip().lower() in FINISHED
+
+
 def open_blockers(story, tickets, stories_by_id):
+    """Open upstream tickets, plus stories this one depends on whose work is not finished."""
     found = []
     for key in story.get('tickets', []):
         for blocker in tickets.get(key, {}).get('blocked_by', []):
@@ -38,7 +51,7 @@ def open_blockers(story, tickets, stories_by_id):
                 found.append(blocker)
     for dep in story.get('depends_on', []):
         other = stories_by_id.get(dep)
-        if other is not None and not other.get('tickets'):
+        if other is None or not _story_finished(other, tickets):
             found.append(dep)
     return sorted(set(found), key=natural)
 
@@ -94,18 +107,24 @@ def must_share(stories):
             continue
         totals[story['class']] += c['points']
     scoped = totals['must'] + totals['should'] + totals['could']
-    share = totals['must'] / scoped if scoped else 0.0
-    return {'open_points': totals, 'must_share': round(share, 4), 'unestimated_must_should': unestimated}
+    if not scoped:
+        # No open story in scope carries points, so a points share would read 0 and pass any ceiling.
+        return {'open_points': totals, 'must_share': None, 'unestimated_must_should': unestimated,
+                'basis': 'not computed: no open Must, Should or Could story is estimated'}
+    return {'open_points': totals, 'must_share': round(totals['must'] / scoped, 4),
+            'unestimated_must_should': unestimated, 'basis': 'open estimated points'}
 
 
 def unclassed(stories, tickets_doc, config=None):
-    """Open tickets under the release's epics that no story references."""
+    """Open tickets that no story references: under `release_epics` when the config names
+    them, otherwise every open ticket in the export."""
     config = config or {}
-    epics = set(config.get('release_epics') or [s['computed']['epic'] for s in stories if s['computed']['epic']])
+    epics = set(config.get('release_epics') or [])
     referenced = {k for s in stories for k in s.get('tickets', [])}
     out = []
     for t in tickets_doc['tickets']:
-        if t.get('epic') in epics and t['key'] not in referenced and t['key'] not in epics \
+        in_scope = t.get('epic') in epics if epics else True
+        if in_scope and t['key'] not in referenced and t['key'] not in epics \
                 and t['category'] not in ('done', 'canceled') and (t.get('type') or '').lower() != 'epic':
             out.append({'key': t['key'], 'summary': t['summary'], 'epic': t['epic'], 'status': t['status']})
     return sorted(out, key=lambda x: natural(x['key']))

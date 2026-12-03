@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "artifact": "skills/manage-cutover-closeout/assets/cutover-runbook-template.md",
+  "candidates": [
+    {
+      "rule": "C12-verbatim-recycling",
+      "reason": "\"No rollback: <reason and remedy>\" is the literal cell value the gate accepts; the template states the rule above the step table and shows it in an example row.",
+      "source": "skills/manage-cutover-closeout/assets/cutover-runbook-template.md, step table"
+    },
+    {
+      "rule": "all-caps-block",
+      "reason": "Upper-case braces are the template placeholders a run replaces, such as {ACTION} and {ROLE/NAME}.",
+      "source": "skills/manage-cutover-closeout/assets/cutover-runbook-template.md, every table"
+    }
+  ]
+}

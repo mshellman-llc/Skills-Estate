@@ -4,6 +4,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,13 +35,25 @@ def main():
         failures.append(f"plan_fail: expected exit 1, got {code}")
     failures += [f"plan_fail: missing fail finding '{e}'" for e in expected if e not in messages]
 
+    # A bakery plan naming one person and no sprint length, working day or focus factor.
+    with tempfile.TemporaryDirectory() as folder:
+        plan = Path(folder) / "bakery.json"
+        plan.write_text(json.dumps({"sprint": {"goal": "Take cake orders at the counter."},
+                                    "capacity": {"team_members": [{"name": "Rosa"}]},
+                                    "items": [{"id": "BAK-001", "type": "commit", "estimate_hours": 20}]}))
+        code, out = run(plan, "--format", "json")
+        warnings = " ".join(f["message"] for f in json.loads(out)["findings"] if f["severity"] == "warn")
+        for value in ("10 working days", "8 hours", "0.7"):
+            if value not in warnings:
+                failures.append(f"assumed capacity: no warning names the assumed {value}")
+
     code, _ = run(FIX / "missing.json")
     if code != 2:
         failures.append(f"missing input: expected exit 2, got {code}")
 
     for line in failures:
         print("FAIL " + line)
-    print(f"{3 - len({f.split(':')[0] for f in failures})} of 3 cases passed")
+    print(f"{4 - len({f.split(':')[0] for f in failures})} of 4 cases passed")
     return 1 if failures else 0
 
 

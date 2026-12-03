@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "artifact": "skills/build-moscow-story-map/SKILL.md",
+  "candidates": [
+    {
+      "rule": "C12-verbatim-recycling",
+      "reason": "\"python3 scripts/story_map.py\" and the \"--tickets <project>/tracker/tickets.json\" argument repeat across the three command blocks, one per subcommand; \"stories by workflow step\" is the skill's job named in the description and again in its trigger phrase.",
+      "source": "skills/build-moscow-story-map/SKILL.md, lines 3, 12, 28 to 29, 44 to 45 and 60 to 61"
+    }
+  ]
+}

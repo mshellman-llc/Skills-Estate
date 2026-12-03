@@ -88,6 +88,16 @@ def main():
         r = run_gate(tmp, {"reqs.csv": REQS, "scripts.csv": SCRIPTS_FULL_COVERAGE})
         case("full coverage with no gaps file exits 0", r.returncode == 0, r.stdout)
 
+        bakery_reqs = "Requirement Number,Name,Priority\nBAK-001,Take a cake order,Must Have\nBAK-002,Print the slip,Must Have\n"
+        sit_only = "Test Script ID,Requirement IDs,Phase,Priority\nTS-1,BAK-001,SIT,Must Have\nTS-2,BAK-002,SIT,Must Have\n"
+        r = run_gate(tmp, {"reqs.csv": bakery_reqs, "scripts.csv": sit_only})
+        case("Must Have with SIT-only coverage exits 1", r.returncode == 1, r.stdout)
+        case("failure names each Must Have without a UAT script",
+             "BAK-001 has no UAT script" in r.stdout and "BAK-002 has no UAT script" in r.stdout, r.stdout)
+
+        r = run_gate(tmp, {"reqs.csv": REQS, "scripts.csv": SCRIPTS_FULL_COVERAGE})
+        case("missing Phase column is reported as a skipped check", "UAT check skipped" in r.stdout, r.stdout)
+
         r = subprocess.run([sys.executable, GATE, "--requirements", os.path.join(tmp, "missing.csv"),
                             "--scripts", os.path.join(tmp, "scripts.csv")], capture_output=True, text=True)
         case("missing input file exits 2", r.returncode == 2, r.stderr)
