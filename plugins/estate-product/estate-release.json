@@ -32,7 +32,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "0053bfed7959679e89687aaa397d3f95b98313f85033c1b92df55284408acde8",
+      "required_sha256": "43b374d3573c1b7cf063125c5483e81d67accb6bcf1a7e4c4cd6ec53faa39ef5",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -397,7 +397,7 @@
       "subject": "promote-salesforce-changes"
     },
     {
-      "required_sha256": "bdffc0b3fe86c201e8fe06e1ad09e309ac24f824d0156bbfc9309d8a812fa5a2",
+      "required_sha256": "1243099b2bc2400341b7eecfc5e74c97805ee7cb713398275c71ce992bbf2de9",
       "status": "review required",
       "subject": "publish-content"
     },
@@ -532,6 +532,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "d16fd118d2e5eb87289c03ff1eb57d5b3e13345b2415719cd3ad8a537a5f7d7a",
+  "source_sha256": "f9ee5bb08e43244bbfc8eae1611db861efa9b1bae1925abab5fa2eca43ab4bc7",
   "status": "owner-published"
 }
