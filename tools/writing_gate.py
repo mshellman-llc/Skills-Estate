@@ -9,6 +9,12 @@
 The gate covers Markdown under skills/, agents/, policies/ and docs/. Upstream
 LICENSE, NOTICE and COPYING files keep their exact text and are not checked.
 
+Agent instruction files skip C28, the record-ID density rule: a skill's
+SKILL.md, everything under its references/ and assets/, and agents/. Agents
+read those files, and IDs such as B6 or S7 are keys they act on. Every other
+rule still applies to them, and C28 still applies under docs/ and policies/,
+to README files and to any other page a person reads.
+
 A file passes when writing_check.py, run with house.json, reports nothing. It
 can also pass with a receipt at .writing-receipts/<path>.json. The receipt
 lists protected text, quoted exactly, with a kind and a reason. Each kind is
@@ -37,6 +43,8 @@ SCRIPTS = TOOL_ROOT / 'tools/house-writing/scripts'
 HOUSE = TOOL_ROOT / 'tools/house-writing/house.json'
 SCOPES = ('skills/', 'agents/', 'policies/', 'docs/')
 UPSTREAM_TEXT = re.compile(r'^(LICENSE|NOTICE|COPYING)', re.I)
+AGENT_FACING = re.compile(r'^(?:skills/[^/]+/(?:SKILL\.md$|references/|assets/)|agents/)')
+AGENT_SKIPPED_RULES = {'C28-record-id-density'}
 RECEIPTS = '.writing-receipts'
 KINDS = {'quotation', 'syntax', 'identifier', 'example'}
 CANDIDATES = {'C12-verbatim-recycling', 'all-caps-block',
@@ -65,9 +73,15 @@ def in_scope(path):
             and not UPSTREAM_TEXT.match(Path(path).name))
 
 
-def findings(text):
+def agent_facing(path):
+    """True for instruction files an agent reads, where record IDs are working keys."""
+    return bool(path) and bool(AGENT_FACING.match(path))
+
+
+def findings(text, path=None):
     found, _words = writing_check.check(text, CONFIG)
-    return [item.as_dict() for item in found]
+    skipped = AGENT_SKIPPED_RULES if agent_facing(path) else set()
+    return [item.as_dict() for item in found if item.rule not in skipped]
 
 
 def measure(finding):
@@ -136,7 +150,7 @@ def check_receipt(root, path, text, remaining):
             problems.append('protected text is not in the file: ' + item['text'][:60])
     if problems:
         return problems
-    after = findings(mask(text, protected))
+    after = findings(mask(text, protected), path)
     retained = {}
     for item in candidates:
         if (not isinstance(item, dict) or item.get('rule') not in CANDIDATES
@@ -154,16 +168,16 @@ def check_receipt(root, path, text, remaining):
 
 def judge(root, path, before, after):
     """Return (passed, note) for one file."""
-    now = findings(after)
+    now = findings(after, path)
     if not now:
         return True, 'clean'
     problems = check_receipt(root, path, after, now)
     if problems is None:
         return True, 'clean with a receipt'
     rules = ', '.join(item['rule'] for item in now)
-    if before is not None and findings(before):
+    if before is not None and findings(before, path):
         if prose_words(before) == prose_words(after):
-            grown = added_findings(findings(before), now)
+            grown = added_findings(findings(before, path), now)
             if not grown:
                 return True, 'older findings kept by a change outside the prose; on the clean-up list (' + rules + ')'
             return False, 'the change adds findings: ' + ', '.join(grown)
@@ -241,8 +255,8 @@ def describe_receipt(root, path):
     protected = []
     if receipt_path.is_file():
         protected = json.loads(receipt_path.read_text(encoding='utf-8')).get('protected', [])
-    return {'artifact': path, 'findings': findings(text),
-            'after_masking': findings(mask(text, [p for p in protected if p.get('text') in text])),
+    return {'artifact': path, 'findings': findings(text, path),
+            'after_masking': findings(mask(text, [p for p in protected if p.get('text') in text]), path),
             'problems': check_receipt(root, path, text, None) or []}
 
 
