@@ -5,6 +5,7 @@
     writing_system.py check   [--rules-dir DIR] [--out DIR] [--living FILE ...] [--json]
     writing_system.py nightly [--rules-dir DIR] [--since HOURS] [--weekly] [--json]
     writing_system.py instructions [--rules-dir DIR] [--source FILE] [--init] [--install] [--home DIR] [--json]
+    writing_system.py cost    [--since DATE] [--until DATE] [--out FILE] [--out-dir DIR]
 
 build writes, from the rules folder and the Writing section of preferences.md:
 
@@ -53,6 +54,12 @@ reports whether each home file matches.
 nightly scans deliverables changed in the last --since hours with check.py, and
 with --weekly adds hit counts per tool, gate releases, corrections logged and the
 habits that recur. It prints JSON for the nightly scan's report.
+
+cost counts what the writing system cost between two dates, inclusive: pattern
+hits, gate holds, reviewer launches and the Claude Code and Codex tokens in the
+local transcripts. The default range is the seven days before today. --out also
+writes the record to a file, and --out-dir to <since>-writing-cost-week.json in
+that folder. writing_cost.py describes each figure.
 
 Standard library only.
 """
@@ -625,6 +632,11 @@ def nightly(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
+    cost = sub.add_parser('cost')
+    cost.add_argument('--since', help='first day, YYYY-MM-DD')
+    cost.add_argument('--until', help='last day, YYYY-MM-DD; default yesterday')
+    cost.add_argument('--out', help='also write the JSON record to this file')
+    cost.add_argument('--out-dir', help='also write it to <since>-writing-cost-week.json in this folder')
     for name in ('build', 'check', 'nightly', 'instructions'):
         p = sub.add_parser(name)
         p.add_argument('--rules-dir')
@@ -645,6 +657,9 @@ def main(argv=None):
             p.add_argument('--weekly', action='store_true')
             p.add_argument('--living', nargs='*')
     args = ap.parse_args(argv)
+    if args.cmd == 'cost':
+        import writing_cost
+        return writing_cost.run(args)
     if args.cmd == 'build':
         return build(args)
     if args.cmd == 'check':

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Install the writing check, hook and gate command on this computer.
 
-    install_local.py [--git-hooks] [--services] [--watch DIR] [--sync-corrections] [--dry]
+    install_local.py [--git-hooks] [--services] [--watch DIR] [--sync-corrections] [--cost-weekly DIR] [--dry]
 
 Copies check.py, extract_review_text.py, hook.py, writing_system.py,
-check_selection.py, gate_watch.py, review_policy.py, rendered_read_guard.py and sync_corrections.py to ~/.agents/writing/bin with a manifest of their sha256, so
+check_selection.py, gate_watch.py, review_policy.py, rendered_read_guard.py, sync_corrections.py and
+writing_cost.py to ~/.agents/writing/bin with a manifest of their sha256, so
 the hooks keep working whichever branch the repository has checked out. Writes
 gate.json there when none exists, and the gate command for Claude Code
 (~/.claude/commands/gate.md) and Codex (~/.codex/prompts/gate.md). When the
@@ -23,6 +24,10 @@ for the gate's check on client and public pieces.
              reach corrections.md. Run sync_corrections.py --seed ID ... once for
              corrections copied by hand before the first run; it saves the IDs
              without --apply.
+--cost-weekly DIR
+             installs a launchd agent that runs writing_system.py cost every Monday at
+             07:00 for the seven days before, and writes <since>-writing-cost-week.json
+             into DIR. The record stays on the Mac; saving it to the Hub is a separate step.
 
 The delegation guard is registered in both hosts while preserving other hooks.
 The publish check needs a separate PreToolUse entry in ~/.claude/settings.json with the matcher
@@ -42,9 +47,10 @@ SKILL = HERE.parent
 HOME = Path.home()
 BIN = HOME / '.agents' / 'writing' / 'bin'
 FILES = ['review_policy.py', 'check.py', 'extract_review_text.py', 'hook.py', 'writing_system.py', 'check_selection.py', 'gate_watch.py',
-         'rendered_read_guard.py', 'sync_corrections.py']
+         'rendered_read_guard.py', 'sync_corrections.py', 'writing_cost.py']
 WATCH_LABEL = 'com.mshellman.writing-gate-watch'
 SYNC_LABEL = 'com.mshellman.writing-corrections-sync'
+COST_LABEL = 'com.mshellman.writing-cost-week'
 EVIDENCE_SCAN = SKILL.parent / 'publish-content' / 'scripts' / 'evidence_scan.py'
 HOOK_NAMES = ['applypatch-msg', 'pre-applypatch', 'post-applypatch', 'pre-commit', 'pre-merge-commit',
               'prepare-commit-msg', 'commit-msg', 'post-commit', 'pre-rebase', 'post-checkout', 'post-merge',
@@ -326,12 +332,47 @@ def install_sync(dry):
     return {'plist': str(plist), 'body': body} if dry else {'plist': str(plist)}
 
 
+def install_cost(folder, dry):
+    plist = HOME / 'Library' / 'LaunchAgents' / f'{COST_LABEL}.plist'
+    logs = HOME / '.agents' / 'writing'
+    folder = Path(folder).expanduser().resolve()
+    body = f'''<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>{COST_LABEL}</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>{NODE}</string>
+		<string>-e</string>
+		<string>{SYNC_JS}</string>
+		<string>{BIN / 'writing_system.py'}</string>
+		<string>cost</string>
+		<string>--out-dir</string>
+		<string>{folder}</string>
+	</array>
+	<key>StartCalendarInterval</key><dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
+	<key>StandardOutPath</key><string>{logs / 'cost-week.out'}</string>
+	<key>StandardErrorPath</key><string>{logs / 'cost-week.err'}</string>
+</dict>
+</plist>
+'''
+    if not dry:
+        plist.parent.mkdir(parents=True, exist_ok=True)
+        plist.write_text(body, encoding='utf-8')
+        domain = f'gui/{subprocess.run(["id", "-u"], capture_output=True, text=True).stdout.strip()}'
+        subprocess.run(['launchctl', 'bootout', domain, str(plist)], capture_output=True)
+        subprocess.run(['launchctl', 'bootstrap', domain, str(plist)], capture_output=True)
+    return {'plist': str(plist), 'body': body} if dry else {'plist': str(plist), 'folder': str(folder)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--git-hooks', action='store_true')
     ap.add_argument('--services', action='store_true')
     ap.add_argument('--watch', metavar='DIR')
     ap.add_argument('--sync-corrections', action='store_true')
+    ap.add_argument('--cost-weekly', metavar='DIR')
     ap.add_argument('--dry', action='store_true')
     args = ap.parse_args(argv)
     report = {'bin': install_bin(args.dry), 'commands': install_commands(args.dry),
@@ -344,6 +385,8 @@ def main(argv=None):
         report['watch'] = install_watch(args.watch, args.dry)
     if args.sync_corrections:
         report['sync_corrections'] = install_sync(args.dry)
+    if args.cost_weekly:
+        report['cost_weekly'] = install_cost(args.cost_weekly, args.dry)
     print(json.dumps(report, indent=1))
     return 0
 

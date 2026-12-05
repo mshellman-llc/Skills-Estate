@@ -17,6 +17,7 @@ One entry point for writing and reviewing every word a person will read. It repl
 | `scripts/hook.py` | Host hooks: reply scan, deliverable hold and the publish check |
 | `scripts/sync_corrections.py` | Copies Hub writing corrections into `corrections.md` |
 | `scripts/writing_system.py` | Builds the rules copies and the instruction files for both hosts |
+| `scripts/writing_cost.py` | Counts hits, gate holds, reviewer launches and tokens for `writing_system.py cost` |
 
 ## The check
 
@@ -134,3 +135,4 @@ The owner confirmed on 2026-11-19 that the estate keeps one writing skill.
 ### Read-only rules folder, 2026-12-01
 
 61. `check.py` never writes to the rules folder. An unknown register name is reported in the rules step and in `new_registers` in the receipt, marked not recorded, and `registers.md` stays as it was. The owner adds an entry by hand when the name should stay.
+62. `writing_system.py cost --since DATE --until DATE` prints one JSON record of what the writing system cost, read from local files only. It counts pattern hits by source and the top five rules from `hits.jsonl`, gate holds, releases and nudges from the hook's session state, and reviewer launches, rounds and failed starts from `review-policy.json`. It adds Claude Code tokens per week from every transcript under `~/.claude/projects`, subagent files included, with the subagent share and the count of Agent launches. Codex tokens come from the `token_count` events in `~/.codex/sessions`, which do not mark subagent turns. Session state and the review ledger carry no dates, so the record dates them by file time and by transcript, and says so in each part's `gaps`. With `--cost-weekly DIR`, `install_local.py` schedules the command for 07:00 each Monday. Each run writes the record for the week before into DIR.
