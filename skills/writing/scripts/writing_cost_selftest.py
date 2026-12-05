@@ -77,7 +77,11 @@ class CostTest(unittest.TestCase):
                  'payload': {'type': 'token_count', 'info': {'last_token_usage': {
                      'input_tokens': 500, 'cached_input_tokens': 400, 'output_tokens': 50,
                      'reasoning_output_tokens': 20}}}}
-        jsonl(self.codex / '2026' / '11' / '20' / 'rollout.jsonl', [token, token])
+        token['payload']['info']['total_token_usage'] = {'input_tokens': 500}
+        second = json.loads(json.dumps(token))
+        second['payload']['info']['total_token_usage'] = {'input_tokens': 1000}
+        repeat = json.loads(json.dumps(second))   # Codex repeats the event when the running total has not moved
+        jsonl(self.codex / '2026' / '11' / '20' / 'rollout.jsonl', [token, second, repeat])
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -126,6 +130,7 @@ class CostTest(unittest.TestCase):
     def test_codex_tokens_split_cached_input(self):
         codex = self.run_cost()['codex']
         self.assertEqual(codex['token_events'], 2)
+        self.assertEqual(codex['repeated_events_skipped'], 1)
         self.assertEqual(codex['per_week'], [{'week': '2026-11-16', 'input_uncached': 200, 'cached_input': 800,
                                               'output': 100, 'reasoning': 40}])
 
@@ -133,6 +138,14 @@ class CostTest(unittest.TestCase):
         out = Path(self.tmp.name) / 'reports' / 'week.json'
         record = self.run_cost('--out', str(out))
         self.assertEqual(json.loads(out.read_text()), record)
+
+    def test_bad_or_empty_dates_get_a_clean_error(self):
+        for value in ('2026-13-01', ''):
+            done = subprocess.run([sys.executable, str(TOOL), 'cost', '--since', value, '--until', '2026-11-29'],
+                                  capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, 1)
+            self.assertIn('--since needs a date as YYYY-MM-DD', done.stderr)
+            self.assertNotIn('Traceback', done.stderr)
 
     def test_out_dir_names_the_file_by_its_first_day(self):
         folder = Path(self.tmp.name) / 'weeks'

@@ -13,9 +13,10 @@ Prints one JSON record with five parts:
     claude     Claude Code transcripts under ~/.claude/projects, searched recursively so subagent
                transcripts in their own files count: input, output and cache tokens per week, the
                share spent by subagents, and Agent tool launches
-    codex      Codex sessions under ~/.codex/sessions: tokens per week from token_count events
+    codex      Codex sessions under ~/.codex/sessions: tokens per week from token_count events, skipping
+               an event that repeats the session's previous running total
 
-Dates are inclusive and read in UTC. Weeks start on Monday. WRITING_AGENT_HOME moves the hook's
+Dates are inclusive. Transcript and file times are read in UTC; hits.jsonl keeps the hook's local date. Weeks start on Monday. WRITING_AGENT_HOME moves the hook's
 files; CLAUDE_PROJECTS_DIR and CODEX_SESSIONS_DIR move the transcript folders. Each part names
 what it could not read in its own "gaps" list. Standard library only.
 """
@@ -255,16 +256,24 @@ def codex_part(root, since, until):
         return {'gaps': [f'{root} is missing']}
     weeks = collections.defaultdict(lambda: {'input_uncached': 0, 'cached_input': 0, 'output': 0, 'reasoning': 0})
     files = events = 0
+    repeats = 0
     for path in sorted(root.rglob('*.jsonl')):
         files += 1
+        previous = None
         for row in read_jsonl(path):
             payload = row.get('payload') or {}
             if row.get('type') != 'event_msg' or payload.get('type') != 'token_count':
                 continue
+            info = payload.get('info') or {}
+            total, last = info.get('total_token_usage'), info.get('last_token_usage') or {}
+            repeated = total is not None and total == previous
+            previous = total if total is not None else previous
             when = day(row.get('timestamp'))
-            last = ((payload.get('info') or {}).get('last_token_usage')) or {}
             if when is None or not last or not since <= when <= until:
                 continue
+            if repeated:
+                repeats += 1
+                continue   # Codex re-emits the last turn's usage when the session total has not moved
             events += 1
             bucket = weeks[week_of(when)]
             cached = int(last.get('cached_input_tokens') or 0)
@@ -277,7 +286,8 @@ def codex_part(root, since, until):
             'Codex reasoning tokens are part of output and are shown for reference']
     if not events:
         gaps.append('no token_count events in the range')
-    return {'sessions_read': files, 'token_events': events, 'per_week': per_week, 'gaps': gaps}
+    return {'sessions_read': files, 'token_events': events, 'repeated_events_skipped': repeats,
+            'per_week': per_week, 'gaps': gaps}
 
 
 def report(since, until):
@@ -293,9 +303,17 @@ def report(since, until):
             'codex': codex_part(codex_root(), since, until)}
 
 
+def parse_day(flag, value):
+    try:
+        return dt.date.fromisoformat(value)
+    except ValueError:
+        raise SystemExit(f'{flag} needs a date as YYYY-MM-DD, not {value!r}')
+
+
 def run(args):
-    until = dt.date.fromisoformat(args.until) if args.until else dt.date.today() - dt.timedelta(days=1)
-    since = dt.date.fromisoformat(args.since) if args.since else until - dt.timedelta(days=6)
+    until = (parse_day('--until', args.until) if args.until is not None
+             else dt.date.today() - dt.timedelta(days=1))
+    since = parse_day('--since', args.since) if args.since is not None else until - dt.timedelta(days=6)
     if since > until:
         raise SystemExit('--since must not be after --until')
     record = report(since, until)
