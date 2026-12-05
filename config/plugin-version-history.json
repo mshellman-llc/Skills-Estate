@@ -376,6 +376,10 @@
     "0.4.94": {
       "content_sha256": "6d85bf0567e0b513894bcfcb52302faa25a2ba2e39902cf722d11990db36d564",
       "note": "publish-content prompt 1.4: writing-skill scan then line read in B6, review allocation rule 15, bundled rules skill fallback, no different-model-family judge; agents.md and orchestrator.md name agents and move source keys to a Sources table"
+    },
+    "0.4.95": {
+      "content_sha256": "c687ef50f005583aaad9568334dd63d1072c246b247a8f2ca6f849e7384e2261",
+      "note": "Writing gate skips the record-ID rule (C28) for agent instruction files; publish-content references get their inline source keys back; writing_system.py cost counts what the writing system costs each week."
     }
   },
   "source_conflicts": [

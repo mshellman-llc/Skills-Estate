@@ -16,6 +16,8 @@ FLAWED = '# Demo\n\nThe tool reads each changed file and reports what it finds. 
 TEACHING = ('# Demo\n\nThe tool reads each changed file and reports what it finds.\n\n'
             '> It makes delivery seamless for owners.\n\nOwners fix the text and run it again.\n')
 QUOTED = '> It makes delivery seamless for owners.'
+ID_DENSE = ('# Demo\n\nP1 reads the brief and hands it to B6. B6 checks each claim against S1 and S7. '
+            'P1 sends the result to B6 again when S7 changes. S1 and S7 stay open until B6 signs off.\n')
 
 
 class WritingGateTests(unittest.TestCase):
@@ -108,6 +110,25 @@ class WritingGateTests(unittest.TestCase):
         self.write('.writing-receipts/skills/demo/references/legacy.md.json',
                    json.dumps({'format': 1, 'artifact': 'skills/demo/references/legacy.md', 'protected': []}))
         self.assertIn('skills/demo/references/legacy.md', self.staged())
+
+    def test_record_ids_pass_in_agent_files_and_fail_in_reader_pages(self):
+        agent_files = ('skills/demo/references/agents.md', 'skills/demo/SKILL.md',
+                       'skills/demo/assets/brief.md', 'agents/demo-router.md')
+        reader_pages = ('docs/demo.md', 'policies/demo.md', 'skills/demo/README.md', 'skills/demo/guide.md')
+        for name in agent_files + reader_pages:
+            self.write(name, ID_DENSE)
+        rows = self.staged()
+        for name in agent_files:
+            self.assertTrue(rows[name]['passed'], name + ': ' + rows[name]['note'])
+        for name in reader_pages:
+            self.assertFalse(rows[name]['passed'], name)
+            self.assertIn('C28-record-id-density', rows[name]['note'])
+
+    def test_agent_files_keep_every_other_rule(self):
+        self.write('skills/demo/references/agents.md', ID_DENSE + '\nIt makes delivery seamless for owners.\n')
+        row = self.staged()['skills/demo/references/agents.md']
+        self.assertFalse(row['passed'])
+        self.assertNotIn('C28', row['note'])
 
     def test_upstream_license_text_is_not_checked(self):
         self.write('skills/demo/LICENSE-UPSTREAM.md', FLAWED + '\nMore seamless text.\n')
