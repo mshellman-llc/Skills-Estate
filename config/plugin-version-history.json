@@ -380,6 +380,10 @@
     "0.4.95": {
       "content_sha256": "c6d169463b69ff094fc32244d6c2b94fdd04e6144cedd56187d118229a31b84c",
       "note": "Writing gate skips the record-ID rule (C28) for agent instruction files; publish-content references get their inline source keys back; writing_system.py cost counts what the writing system costs each week."
+    },
+    "0.4.96": {
+      "content_sha256": "15894e1c9093f79b0b5bde6b636cd813d5ea8de5a615e4a98a2e0fade15b2f28",
+      "note": "Writing selftest ignores the account-synced skill folder in the real home"
     }
   },
   "source_conflicts": [
