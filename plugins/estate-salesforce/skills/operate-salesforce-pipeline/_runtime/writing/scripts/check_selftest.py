@@ -316,7 +316,8 @@ class NeverSilent(Base):
         saved = {k: os.environ.pop(k, None) for k in ('WRITING_HOME', 'HUMANIZE_HOME', 'WRITING_POINTER')}
         os.environ.update(HUMANIZE_HOME=str(empty), WRITING_POINTER=str(empty / 'home'))
         try:
-            self.assertEqual(self.check(path, rules=False)[0], 2)
+            with mock.patch.object(check.Path, 'home', return_value=empty):
+                self.assertEqual(self.check(path, rules=False)[0], 2)
         finally:
             for key in ('HUMANIZE_HOME', 'WRITING_POINTER'):
                 os.environ.pop(key, None)
