@@ -380,6 +380,10 @@
     "0.4.95": {
       "content_sha256": "c6d169463b69ff094fc32244d6c2b94fdd04e6144cedd56187d118229a31b84c",
       "note": "Writing gate skips the record-ID rule (C28) for agent instruction files; publish-content references get their inline source keys back; writing_system.py cost counts what the writing system costs each week."
+    },
+    "0.4.96": {
+      "content_sha256": "e95be61fe097c08d880893f93f649e8e6e2326944d995746f20d1367f21cd4af",
+      "note": "Retired the review-folder watcher: removed gate_watch.py, its selftest and the install_local.py --watch option"
     }
   },
   "source_conflicts": [
