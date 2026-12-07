@@ -174,6 +174,10 @@ If she overrules the model's view that a line is fine, her view wins and the lin
 
 `pattern_check.py report` combines the counts files with the correction log. It lists only exceptions: files written but never checked, apps with no checks in a week, finders the writer keeps overriding, entries marked as missing a case and changes the heal step made. It runs when asked. A model working with the owner reads it at the start of a writing task and mentions an exception only when it bears on that task or when she flags a line. No message, Hub record or receipt is sent when the report changes.
 
+### Scout
+
+Once a month a scheduled, read-only model run looks for machine habits the owner has not flagged yet. It reads the Wikipedia guide "Signs of AI writing" and recent research on machine-written text, such as Shaib et al., "Measuring AI 'Slop' in Text" (arXiv 2509.19163). It drafts each new habit as a candidate entry at `describe` under `candidates/`, with a name, a description, an allowed-when line and outside examples. `test` runs each candidate against her samples, and any candidate that matches her writing is dropped. The model working with her lists the rest at the start of her next writing task, and she approves or ignores each one. An approved candidate becomes a normal entry at `describe` and gains a finder only through her flags. Candidates never block a draft. This is the only model run the engine schedules, and it changes nothing without her approval.
+
 ## Limits on self-change
 
 These ideas come from autonomous operations practice, where an engine that changes live systems is held inside fixed limits. They are scaled down here to one person's writing rules.
@@ -279,7 +283,7 @@ The engine is ready to replace the old system when:
 Three pull requests in this repository, plus one in the Hub's repository:
 
 1. The engine, its finders, counts and report, tests, code standards in CI, and the first entries written to the drive from the correction log.
-2. Hooks for both coding apps, the loaded-instructions block, and the Hub's `check_writing` and `flag_pattern` tools, its counts file and the record-save change.
+2. Hooks for both coding apps, the monthly scout, the loaded-instructions block, and the Hub's `check_writing` and `flag_pattern` tools, its counts file and the record-save change.
 3. Removal, after the proof step.
 
 ## Decisions the owner still holds
