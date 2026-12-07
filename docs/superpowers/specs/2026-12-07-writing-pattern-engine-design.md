@@ -84,6 +84,7 @@ Allowed when: the line states a fact or decision the reader needs, such as a dat
 Examples:
 - "<flagged line>" -> cut (<date>)
 - "<flagged line>" -> "<her fix>" (<date>)
+- "<line that looks like the pattern but meets the allowed case>" -> pass (<date>)
 ```
 
 The description and the allowed-when line are what the model reads to understand the pattern. The finder only points at candidates.
@@ -98,6 +99,8 @@ The description and the allowed-when line are what the model reads to understand
 ## Finders
 
 Finders are named functions in the engine's code, each with tests. An entry chooses a finder and sets its arguments. Examples of finder kinds: `phrase` (a word-boundary regular expression the entry supplies), `closing_verdict` (a paragraph's short last sentence with a linking verb and no name, number or date), `triad` (three parallel items in one sentence), `contrast_reframe` (a negation followed by a correction), `trailing_ing` (a sentence ending in a participle clause), `title_tail` (a heading with a comma followed by a short phrase), `question_close` (a paragraph or piece ending on a question).
+
+A `pass` example resembles the pattern yet fits its allowed-when case. It marks the boundary the finder must respect.
 
 A new finder kind is code and arrives through a pull request with its tests. Choosing a finder and its arguments for an entry is data, kept on the drive.
 
@@ -162,7 +165,7 @@ When the owner flags a line, the model in the conversation:
 1. Names the pattern. If an entry fits, it says the pattern is known and whether the check should have caught it. If none fits, it proposes a name and a description. If it thinks the line is fine, it says why.
 2. Runs `pattern_check.py flag` (or the Hub's `flag_pattern` tool from Claude.ai) with the line, her fix if she gave one, and the entry name or the new entry's text. The example is added to the entry and a row is added to `corrections.md`.
 3. A new entry starts at `describe`. When a second flag lands on the same entry, the model proposes a finder and arguments from the existing kinds.
-4. `pattern_check.py test` runs before any finder is saved. The finder must match every example in its entry and must match nothing in the owner's writing samples. A finder that fails is not saved and the entry stays at `describe`.
+4. `pattern_check.py test` runs before any finder is saved. The finder must match every flagged example in its entry, and must match none of its `pass` examples and nothing in the owner's writing samples. `test` only reports; demotions belong to the heal step. A finder that fails is not saved and the entry stays at `describe`.
 5. The entry is live from the next check. The model shows the owner the entry in its reply, where she can reject it.
 
 If she overrules the model's view that a line is fine, her view wins and the line becomes an example.
@@ -223,7 +226,7 @@ The repository requires a self-test for every script, run in CI. The new engine 
 - Type hints on every function, checked with `mypy --strict` in CI.
 - `ruff check` and `ruff format` in CI, with a complexity limit of 7 per function.
 - No file over 300 lines and no function over 40.
-- Tests written before the code. Every finder has tests for a match, a non-match and the boundary between them, all on synthetic fixtures.
+- Tests written before the code. Every finder has tests for a match, a non-match and its allowed-when boundary, all on synthetic fixtures. A speed test checks a synthetic 10,000-word document in under a second.
 - One module per job, in a package beside the existing scripts: the command line, the text splitter, the entry reader, the finders grouped by kind, keeps, counts and the policy gate.
 - `pattern_check.py regress` runs the engine against the private correction log and samples on the owner's Mac, reports what it caught and missed, and writes nothing. CI cannot run it, since the repository is public.
 
