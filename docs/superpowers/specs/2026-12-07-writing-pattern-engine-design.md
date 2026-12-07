@@ -136,7 +136,9 @@ These changes happen without the owner, each as a commit in the patterns folder:
 - A line she flags under a pattern whose finder should have caught it is added to the entry's examples, and `test` runs again. If the finder now fails, it is not loosened by hand; the entry is marked as missing that case and listed in the report.
 - A rewrite loop on one line stops after two tries, as above.
 
-Automatic changes can only add examples, lower a level or remove an entry from the loaded block. Raising a level, adding a finder or changing a finder's arguments needs a flag from the owner and a passing `test`. The writer's keeps never lower a finder, since that would let the writer weaken the engine. Such a finder is listed in the report for the owner to judge instead.
+The writer's keeps never lower a finder, since that would let the writer weaken the engine. The report lists such a finder for the owner to judge instead.
+
+Each self-change commit message is its own write-up: the signal that triggered it, the change, the `test` result and, later, the outcome of its verification. No separate record is kept.
 
 ### Resolve
 
@@ -153,6 +155,50 @@ If she overrules the model's view that a line is fine, her view wins and the lin
 ### Operate
 
 `pattern_check.py report` combines the counts files with the correction log. It lists only exceptions: files written but never checked, apps with no checks in a week, finders the writer keeps overriding, entries marked as missing a case and changes the heal step made. It runs when asked. A model working with the owner reads it at the start of a writing task and mentions an exception only when it bears on that task or when she flags a line. No message, Hub record or receipt is sent when the report changes.
+
+## Limits on self-change
+
+These ideas come from autonomous operations practice, where an engine that changes live systems is held inside fixed limits. They are scaled down here to one person's writing rules.
+
+### Autonomy levels
+
+Each kind of change has a level, and the engine acts only at the level its kind allows:
+
+| Level | Meaning | Changes at this level |
+|---|---|---|
+| 0, report | The engine notes it in the report and changes nothing | Repeated writer overrides; an app with no checks; a finder missing a case |
+| 1, propose | The model proposes it to the owner in the conversation and waits for her | New finder code; rewording an entry outside a flag |
+| 2, act on her flag | The model makes it after she flags a line, and it must pass `test` | Adding an entry, adding a finder to an entry, changing finder arguments, raising a level |
+| 3, act alone | Made by the heal step alone, inside the policy gate | Adding an example, lowering a level, retiring an entry from the loaded block, reverting a failed change |
+
+The rollout climbs these levels. In the shadow week the engine runs at level 0 only. Levels 2 and 3 switch on once the proof is done.
+
+### Policy gate
+
+Every self-change, whether a model or the heal step makes it, passes a fixed check in code before it is committed. The gate reads the change, not the model's reasoning, and refuses it when:
+
+- its kind is above the level allowed for its source;
+- `test` fails;
+- it would reword an entry the owner edited herself;
+- the heal step has already changed three entries that day.
+
+The gate is ordinary code with its own tests. A model cannot change it; changing it takes a pull request.
+
+### Evidence before acting
+
+One signal is not enough to act on, since a single odd piece is noise. The heal step lowers a level only after the same signal appears in three separate pieces, and the report lists a finder the writer overrides only after five keeps.
+
+### Verification and rollback
+
+A self-change is watched for 14 days, or 20 checks that involve its entry, whichever comes later. If the owner flags more lines under that entry during the window than in the 14 days before the change, the heal step reverts the commit and lists the revert in the report. If the window passes cleanly, the commit message records that it held.
+
+### Breakers on the writer's loop
+
+The check uses no model, so there is no token budget to cap in the engine itself. The writer's rewrite loop has two breakers: a line rewritten twice stops blocking, and a hit that comes back with the same line after a rewrite is reported as a repeat rather than run again.
+
+### Compact output
+
+Models read the check's output and the report, so both are digests: hits with their entry text, exceptions with one line each, never raw counts or logs. The Hub tool returns the same digest.
 
 ## Code standards
 
