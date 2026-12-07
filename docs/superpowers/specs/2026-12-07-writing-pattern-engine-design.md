@@ -126,7 +126,7 @@ The writer that drafted the text reads the hit and either rewrites the line or k
 
 ### How it ships
 
-The engine ships in the `estate-writing` plugin, which already carries the writing skill. The plugin adds the check script and the Claude Code hooks, since a skill on its own is advisory and the hooks are what make the check run. For Claude.ai and cloud sessions, the two Hub tools above sit on the Hub's existing MCP server; no new MCP server is added. Codex does not read Claude plugins, so the installer adds its hook. Pattern entries, the correction log and the samples stay in the private patterns repository and never enter the plugin, whose repository is public.
+The engine ships in the `estate-writing` plugin, which already carries the writing skill. The plugin adds the check script and the Claude Code hooks, since a skill on its own is advisory and the hooks are what make the check run. For Claude.ai and cloud sessions, the Hub's new check and flag tools sit on the Hub's existing MCP server; no new MCP server is added. Codex does not read Claude plugins, so the installer adds its hook. Pattern entries, the correction log and the samples stay in the private patterns repository and never enter the plugin, whose repository is public.
 
 ### Loaded instructions
 
