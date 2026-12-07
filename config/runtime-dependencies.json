@@ -53,8 +53,7 @@
     "manage-consulting-knowledge"
   ],
   "evidence-core": [
-    "brand-renderer",
-    "manage-consulting-knowledge"
+    "brand-renderer"
   ],
   "build-interactive-proposal": [
     "brand-renderer",
@@ -185,8 +184,7 @@
     "evidence-core"
   ],
   "ingest-transcript": [
-    "evidence-core",
-    "manage-consulting-knowledge"
+    "evidence-core"
   ],
   "import-tracker-export": [
     "review-site-runtime"
@@ -225,5 +223,9 @@
   "develop-product": [
     "brand-renderer",
     "verify-work-state"
+  ],
+  "manage-consulting-knowledge": [
+    "evidence-core",
+    "ingest-transcript"
   ]
 }
