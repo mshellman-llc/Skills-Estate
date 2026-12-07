@@ -102,7 +102,8 @@ The writer that drafted the text reads the hit and either rewrites the line or k
 ### Where the check runs
 
 - In Claude Code and Codex, a hook runs the check after a prose file is written or edited, and before an artifact is published, and hands the result back to the model. Chat replies are not checked.
-- Claude.ai and Cowork cannot run local scripts. The Hub gains a `check_writing` tool that runs the same script on the owner's Mac and returns the same result. The loaded instructions tell the model to call it before it makes a file or artifact. Nothing can force the call in these apps.
+- Cowork runs the script through its device shell, which has the drive mounted.
+- Claude.ai cannot run local scripts. The Hub gains a `check_writing` tool that runs the same script on the owner's Mac and returns the same result. The loaded instructions tell the model to call it before it makes a file or artifact. Nothing can force the call there.
 - Sessions without the drive, such as cloud sessions, use the Hub tools for both the check and flags.
 - The Hub's `write_record` and `bulk_edit_records` today require a full-review receipt from the old checker. They change to run the new check on the content and refuse a save while hits remain.
 
