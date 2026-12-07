@@ -275,7 +275,9 @@ function validateMap(map) {
   if (!Array.isArray(map.phases) || !map.phases.length || map.phases.some(p => typeof p !== "string" || !p.trim())) fail("Provide at least one named phase.");
   const n = map.phases.length;
   if (typeof map.title !== "string" || !map.title.trim()) fail("Provide a map title.");
-  if (map.visibilityUnknown !== undefined && (!Array.isArray(map.visibilityUnknown) || map.visibilityUnknown.length !== n || map.visibilityUnknown.some(v => v !== null && typeof v !== "string"))) fail(requiredCells("Unknown visibility"));
+  // An unknown-visibility cell is null, plain text, or {text, basis, source} so a hypothesis can reach the evidence list.
+  const visibilityCell = v => v === null || typeof v === "string" || (v && typeof v === "object" && !Array.isArray(v) && typeof v.text === "string" && v.text.trim() && ["observed", "reported", "hypothesis"].includes(v.basis) && typeof v.source === "string" && v.source.trim());
+  if (map.visibilityUnknown !== undefined && (!Array.isArray(map.visibilityUnknown) || map.visibilityUnknown.length !== n || !map.visibilityUnknown.every(visibilityCell))) fail(requiredCells("Unknown visibility") + " A cell given as an object needs text, an evidence basis and a source or hypothesis reason.");
   if (!["evidence", "hypothesis", "not captured"].includes(map.emotionBasis)) fail("State the emotional curve's evidence basis.");
   if (map.emotion == null) {
     if (map.emotionBasis !== "not captured") fail("Missing emotion values must be marked not captured.");
@@ -371,7 +373,15 @@ if (MAP.emotionLabels !== undefined) {
 }
 const divider = label => { const band = el("div", "vis"); band.append(el("span", null, label)); band.style.gridColumn = "1 / -1"; grid.append(band); };
 MAP.rows.forEach(r => addRow(r));
-if (MAP.visibilityUnknown?.some(t => t !== null && t.trim())) addRow({label:"Visibility not captured", cells:MAP.visibilityUnknown});
+const unknownText = c => c !== null && typeof c === "object" ? c.text : c;
+if (MAP.visibilityUnknown?.some(c => { const t = unknownText(c); return t !== null && t.trim(); })) {
+  grid.append(labelCell("Visibility not captured"));
+  MAP.visibilityUnknown.forEach((c, i) => {
+    const cell = el("div", "cell", c === null ? "Not captured" : unknownText(c));
+    if (c !== null && typeof c === "object") cell.append(ref(`Visibility not captured, phase ${String(i + 1).padStart(2, "0")}: ${cap(c.basis)} · ${c.source}`));
+    grid.append(cell);
+  });
+}
 addRow(MAP.blueprint[0], "bp");
 divider("Line of visibility");
 addRow(MAP.blueprint[1], "bp");

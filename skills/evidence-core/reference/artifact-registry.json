@@ -57,6 +57,22 @@
       "referenceComponents": ["Synthetic single-interview discovery synthesis fixture"]
     },
     {
+      "artifactType": "journey_map",
+      "adapter": "journey_map",
+      "decisionJob": "Show what one actor tries to do across an experience, where it hurts and what sits underneath, so the team can pick opportunities that trace to sourced friction.",
+      "primaryAudience": ["product or research lead", "experience owner", "delivery lead"],
+      "requiredDomains": ["journey lanes", "pain points", "blueprint", "opportunities"],
+      "hypothesisKind": "hypothesis",
+      "sourceLocationRequired": true,
+      "traceRules": [{"domain": "opportunities", "tracesToDomains": ["pain points", "job statements"]}],
+      "passRule": "Passes when every lane entry (touchpoint, goal, thought, emotion, pain point) and every blueprint step is a claim that gives a source location for each source it cites, or is labeled a hypothesis (gapKind hypothesis) with its reasoning in confidenceRationale, and every opportunity lists in tracesTo a pain point or job statement claim. An opportunity that is not itself a labeled hypothesis traces to a sourced claim.",
+      "terminalIfInsufficient": true,
+      "fullOutput": "Journey map, service blueprint and opportunity map",
+      "insufficientOutput": "Journey map readiness gap memo",
+      "hardFails": ["lane entry or blueprint step without a source location or hypothesis label", "hypothesis without its reasoning", "opportunity with no pain point or job behind it", "opportunity traced to an unsourced pain point"],
+      "referenceComponents": ["map-journey journey map template"]
+    },
+    {
       "artifactType": "rom",
       "adapter": "rom",
       "decisionJob": "State a defensible effort and cost range, explain its basis and confidence, and name what reopens the range.",

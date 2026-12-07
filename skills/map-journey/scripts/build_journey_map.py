@@ -5,6 +5,26 @@
 
 The page stays one file with no network requests. Colors come from the
 starter's :root roles; replace them with a confirmed project profile.
+
+Unknown visibility. Each `visibilityUnknown` entry, one per phase, is null, plain
+text, or {"text", "basis", "source"} with basis observed, reported or hypothesis.
+The object form adds the basis and source (or the reasoning for a hypothesis) to
+the page's evidence list, with a reference number on the cell, so an inferred
+action such as a reminder email nobody confirmed reaches the list that method.md
+requires every hypothesis to appear in.
+
+Evidence gate for a governed engagement. Run evidence-core with the journey_map
+contract: python3 evidence-core/scripts/evidence_core.py ledger.json journey_map.
+Record each lane entry (touchpoint, goal, thought, emotion, pain point), each
+blueprint step and each opportunity as a claim in the domains "journey lanes",
+"pain points", "blueprint" and "opportunities". A claim gives a source location
+for each source it cites, or is a labeled hypothesis (gapKind hypothesis, with
+its reasoning in confidenceRationale). Each opportunity lists in tracesTo the
+pain point or job statement claims it addresses. A contract built for another
+artifact, such as discovery_synthesis, does not check the map. In the quality
+record set artifact.evidence_contract to journey_map and give the evidence-core
+check artifact_type journey_map; review-deliverable rejects a pass that ran
+another contract.
 """
 import argparse
 import json
