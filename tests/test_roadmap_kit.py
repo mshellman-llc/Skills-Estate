@@ -11,11 +11,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from test_capabilities import integration
+from test_capabilities import configured, integration
 KIT = ROOT / 'skills/build-roadmap'
 sys.path.insert(0, str(KIT / 'scripts'))
 import rk_embed  # noqa: E402
-from build import check  # noqa: E402
+from build import check, cited as rk_embed_cited  # noqa: E402
 
 
 def brand_check(path):
@@ -150,6 +150,71 @@ assert.deepEqual(errors,[]);
 """, encoding='utf-8')
             result = subprocess.run([node, str(runner), str(out)], capture_output=True, text=True, env={**os.environ, "ESTATE_BROWSER_POLICY": str(ROOT/"skills/brand-renderer/scripts/browser_launch_policy.cjs")})
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+def node_present():
+    return bool(os.environ.get('ESTATE_NODE') or shutil.which('node'))
+
+
+class PageProseTests(unittest.TestCase):
+    """Issue 119: a built page passes the prose check; issue 120: citations sit on the sentence they support."""
+
+    def test_example_page_has_a_clean_prose_receipt(self):
+        data = json.loads((KIT / 'examples/01-now-next-later.json').read_text())
+        document, _, notes = rk_embed.build_page(data)
+        self.assertEqual(notes, [])
+        self.assertIn('<title>' + data['meta']['pageTitle'] + '</title>', document)
+        self.assertNotEqual(data['meta']['pageTitle'], data['meta']['title'])
+        self.assertNotIn('pageTitle', document.split('id="rk-plan">')[1].split('</script>')[0])
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / 'page.html'
+            out.write_text(document)
+            result = subprocess.run([sys.executable, str(ROOT / 'tools/house-writing/scripts/writing_check.py'),
+                                     '--rendered', str(out)], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('0 findings', result.stdout)
+
+    def test_page_without_a_page_title_says_the_tab_repeats_the_heading(self):
+        document, _, notes = rk_embed.build_page(plan())
+        self.assertIn('<title>Synthetic test</title>', document)
+        self.assertTrue(any('pageTitle' in n for n in notes))
+
+    def test_inline_markers_count_as_cites_and_need_entries(self):
+        marked = plan(blocks=[{'type': 'text', 'body': ['One.[[1]] Two. Three.[[1, 2]]']},
+                              {'type': 'evidence', 'items': ['Hypothesis · synthetic']}])
+        self.assertEqual(sorted(rk_embed_cited(marked)), [1, 2])
+        self.assertTrue(any('cite 2' in e for e in check(marked)))
+        marked['blocks'][1]['items'].append('Observation · synthetic')
+        self.assertEqual(check(marked), [])
+
+    @configured('node', node_present)
+    def test_inline_markers_render_on_the_sentence_they_support(self):
+        node = os.environ.get('ESTATE_NODE') or shutil.which('node')
+        prose = 'Riverbend Library (synthetic) lost renewals.[[1]] Staff blame the fee form. Patrons name the queue.[[4]]'
+        with tempfile.TemporaryDirectory() as folder:
+            runner = Path(folder) / 'check.cjs'
+            runner.write_text(r"""
+const fs=require('fs'),assert=require('assert/strict');
+global.window=global;global.document={readyState:'complete',createElement:()=>({}),getElementById:()=>null,addEventListener(){}};
+window.addEventListener=()=>{};
+eval(fs.readFileSync(process.argv[2],'utf8'));
+const prose=process.argv[3];
+const root={classList:{contains:()=>true,add(){}},setAttribute(){},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},getBoundingClientRect:()=>({})};
+const plan={kit:1,id:'t',persist:false,meta:{title:'T',subtitle:prose},legend:{items:[]},blocks:[
+ {type:'text',body:[prose]},
+ {type:'callouts',items:[{title:'Callout',body:prose,cite:[2]}]},
+ {type:'table',columns:[{key:'a',label:'A'},{key:'b',label:'B'}],rows:[{a:'Row',b:prose}]},
+ {type:'board',columns:[{id:'c',title:'C'}],cards:[{col:'c',title:'Card',body:prose}]},
+ {type:'evidence',items:['a','b','c','d']}]};
+const rk=window.RoadmapKit.mount(plan,root,{embed:true,live:false});
+const html=root.innerHTML;
+const want='lost renewals.<sup class="rk-cites"><a class="rk-ref" href="#ev-1" aria-label="Evidence 1">1</a></sup> Staff blame the fee form. Patrons name the queue.<sup class="rk-cites"><a class="rk-ref" href="#ev-4" aria-label="Evidence 4">4</a></sup>';
+assert.equal(html.split(want).length-1,5,'subtitle, text, callout, table and card each carry the markers in place');
+assert.ok(!html.includes('[['),'no raw markers');
+assert.ok(html.includes('Callout<sup class="rk-cites"><a class="rk-ref" href="#ev-2"'),'the per-item list stays as a fallback');
+""", encoding='utf-8')
+            result = subprocess.run([node, str(runner), str(KIT / 'assets/rk.js'), prose], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == '__main__':
