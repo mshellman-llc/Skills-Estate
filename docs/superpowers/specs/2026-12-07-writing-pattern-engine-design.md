@@ -124,6 +124,10 @@ The writer that drafted the text reads the hit and either rewrites the line or k
 - Sessions without the drive, such as cloud sessions, use the Hub tools for both the check and flags.
 - The Hub's `write_record` and `bulk_edit_records` today require a full-review receipt from the old checker. They change to run the new check on the content and refuse a save while hits remain.
 
+### How it ships
+
+The engine ships in the `estate-writing` plugin, which already carries the writing skill. The plugin adds the check script and the Claude Code hooks, since a skill on its own is advisory and the hooks are what make the check run. For Claude.ai and cloud sessions, the two Hub tools above sit on the Hub's existing MCP server; no new MCP server is added. Codex does not read Claude plugins, so the installer adds its hook. Pattern entries, the correction log and the samples stay in the private patterns repository and never enter the plugin, whose repository is public.
+
 ### Loaded instructions
 
 `writing_system.py build` adds a patterns block to the text every AI loads (the home instruction files and the core file Claude.ai reads through the Hub). It holds one line per entry, with its allowed-when case and one example. Entries are ranked by their hits and flags over the last 90 days and the block takes the top twelve. Ranking by hits as well as flags puts first the patterns the writer keeps producing. The block stays under 250 words. Every other entry is still checked by code. This block replaces the current "corrections she made" section, which pairs her notes with old rule text and has no before and after lines.
