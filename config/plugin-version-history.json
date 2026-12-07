@@ -384,6 +384,10 @@
     "0.4.96": {
       "content_sha256": "15894e1c9093f79b0b5bde6b636cd813d5ea8de5a615e4a98a2e0fade15b2f28",
       "note": "Writing selftest ignores the account-synced skill folder in the real home"
+    },
+    "0.4.97": {
+      "content_sha256": "f49507a11ae83ade200c2ab5270881576747efe6f17feacdffd4554fd0c4ab0e",
+      "note": "manage-color-system: the output page is described as interactive, with the mobile-first wording removed"
     }
   },
   "source_conflicts": [
