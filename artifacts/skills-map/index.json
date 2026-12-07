@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T02:58:23.364367+00:00",
-  "baseCommit": "77c709fcf24a632e59a22575ae6459c6cd4fca14",
+  "generatedAt": "2026-12-07T17:01:05.415732+00:00",
+  "baseCommit": "28e7c16d01bc2cca0eebccda592ee3150c302240",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
     {
@@ -65,7 +65,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/apply-salesforce-patterns/SKILL.md",
       "sourceSha256": "97a238283a12443797e0970f0483169d2c283e27a7735ef344d3a87bc2d58d2b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/apply-salesforce-patterns/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/apply-salesforce-patterns/SKILL.md",
       "taskPackages": [
         {
           "name": "apply-salesforce-patterns",
@@ -302,7 +302,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-career-options/SKILL.md",
       "sourceSha256": "512c8f9bd2da9b41c3fca36cdaf1684b8dffd0cafe5b08254e9f190c96d78b05",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/assess-career-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/assess-career-options/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-career-options",
@@ -436,11 +436,11 @@
       "title": "Assess offering fit",
       "family": 0,
       "description": "Matches a prospect to an Estate playbook from discovery notes, transcripts, or a filled Qualifier, and returns a ranked fit with the evidence behind every point scored. Use when asked \"which playbook fits this client\", \"is this a playbook deal\", \"route this prospect\", \"what play do we run here\", or when discovery material arrives and the next question is which offering applies. It routes and it cites. It does not price, does not lock a tier, and does not create client artifacts; artifact instantiation is a later capability, not built yet.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/assess-offering-fit/SKILL.md",
       "sourceSha256": "3308faad32514a11cab4967267a9356aefe33ad833e04d0e45b0e418175a621f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/assess-offering-fit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/assess-offering-fit/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-offering-fit",
@@ -487,7 +487,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 4,
-        "packageFingerprint": "41680b51836d1bd054b186ae14505b394f984784db555d9aa98d86792efe7a12",
+        "packageFingerprint": "404361fcecc8ac63b508b252e291864179ccff40071860856c5d188559ff87f5",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -560,15 +560,15 @@
         },
         {
           "path": "scripts/route.py",
-          "sha256": "3ff7b9d7aa293b9c4872e0add4c6567a578b7c9ea614c7e473afd01ef676eb4a",
-          "bytes": 17112,
-          "gitBlob": "e1742204c1733ad6297da9f719b74f0bfd826f6b"
+          "sha256": "40afebe43d3a52945812a4f70eabace6ce58d3a215a5c2d0308fc765facd03f6",
+          "bytes": 20900,
+          "gitBlob": "2def52ed6a3182ef791d67dd9135b64ff3a4c8dc"
         },
         {
           "path": "scripts/route_selftest.py",
-          "sha256": "12f7ec0ea476fd6fc3d16b120c1a830705938f83cc164b7c8917203a87e15009",
-          "bytes": 2849,
-          "gitBlob": "d11ac3d32d85b2bc79f54a467408bf27a249b639"
+          "sha256": "b34117bd641b3f436fcc91cb3095b3b2d612a715204606cea40417912fe20cb1",
+          "bytes": 7279,
+          "gitBlob": "5de32e5db92c2893c73d807235c4f4624b0ebc8e"
         }
       ],
       "examples": [
@@ -596,7 +596,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-solution-delivery/SKILL.md",
       "sourceSha256": "859bd04bc591af3352d63a37045b93c86e2a2abb7800c74448979fc0656eccf6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/assess-solution-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/assess-solution-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-solution-delivery",
@@ -972,11 +972,11 @@
       "title": "Audit accessibility",
       "family": 4,
       "description": "Audit a specified interface against WCAG or verify requested accessibility fixes. Use for explicit accessibility reviews and remediation checks; routine QA and copy edits do not require this audit. Default target is WCAG 2.2 AA.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/audit-accessibility/SKILL.md",
       "sourceSha256": "6f6b392bdc3eb2cf4277e1d13ea2210888228695c933a6c6835dddda47ee798e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/audit-accessibility/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/audit-accessibility/SKILL.md",
       "taskPackages": [
         {
           "name": "audit-accessibility",
@@ -1018,7 +1018,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 4,
-        "packageFingerprint": "d15f10639f8ecfed539010249699512a43cac76cef5f0ad43b570b8ec3af067c",
+        "packageFingerprint": "40e5a6553dadba9cfb0e3d26ac497a0cfc4442e69eec9b45ca5b0649e9ee663e",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -1078,9 +1078,9 @@
         },
         {
           "path": "references/audit-coverage.md",
-          "sha256": "9142c83c5dae43c310c103575746b0a496359e25e08b3b09ded5720a690c2ea5",
-          "bytes": 3987,
-          "gitBlob": "a79b2ea71e2344c300ec60f2a2ff09e955e0e32f"
+          "sha256": "53a598c36eb9ebf5af248c1301ac514e7b2d05dca174d898c6672b8c05756009",
+          "bytes": 5102,
+          "gitBlob": "cca0998646023be45f22248a115cfcb2a5fa0bd7"
         }
       ],
       "examples": [
@@ -1108,7 +1108,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/author-estate-skill/SKILL.md",
       "sourceSha256": "24b0fa3b3246b650dd8b24613ddedd2b5086c56217caf4a21c6e0ae091434d2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/author-estate-skill/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/author-estate-skill/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -1320,11 +1320,11 @@
       "title": "Brand renderer",
       "family": 6,
       "description": "Render and check branded artifacts using a confirmed project profile or the shared neutral policy. Use for documents, decks, workbooks, PDFs, HTML, or brand-sensitive copy when the task needs visual identity applied without losing source meaning. Resolves required assets, preserves claims through export, and combines executable checks with inspection of the rendered result.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/brand-renderer/SKILL.md",
       "sourceSha256": "5128eb5b38e4e6c49ee85a09045aca771e24fbcc6c2da0e99f1e676e88c75c18",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/brand-renderer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/brand-renderer/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-offering-fit",
@@ -1334,6 +1334,7 @@
         "build-moscow-story-map",
         "build-review-site",
         "build-roadmap",
+        "capture-knowledge",
         "capture-requirements",
         "compare-scope-options",
         "configure-salesforce-project",
@@ -1342,7 +1343,9 @@
         "develop-product",
         "frame-jobs-to-be-done",
         "import-tracker-export",
+        "load-project-context",
         "maintain-skills-estate",
+        "manage-consulting-knowledge",
         "manage-cutover-closeout",
         "manage-decision-register",
         "manage-service-offering",
@@ -1354,6 +1357,7 @@
         "prepare-sales-pursuit",
         "prepare-session-handoff",
         "prioritize-work",
+        "reconcile-knowledge",
         "refine-backlog",
         "review-deal-economics",
         "scope-project",
@@ -1393,7 +1397,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 30,
-        "packageFingerprint": "1ec067b2a475ace6b459332de7f2fb051ea0648aec26b579e4f4518de72ba48c",
+        "packageFingerprint": "9db70ffc7e034f9902dcb42bee4893957c7dd9968af584ef927e653a4f738bc3",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -1542,15 +1546,15 @@
         },
         {
           "path": "brand/brand_profile.js",
-          "sha256": "db13ff048896d7f874077da280ff13f6197414e80218cbc6c06794d01ddcb63a",
-          "bytes": 4679,
-          "gitBlob": "4fce1439bc89fcf2d238f4985fcff2729055aeda"
+          "sha256": "3c5f14b8713ec04889e858b3936de00d9fa8e3485cccbccb6eb4bd89a3c3ab3a",
+          "bytes": 5066,
+          "gitBlob": "2e6c0b80af897a52a8db3208de9b98e7c59a4d28"
         },
         {
           "path": "brand/brand_profile.py",
-          "sha256": "e80006b514efc6999cc01c422574060aff26529f607a776745b0941dcb28ae0e",
-          "bytes": 6058,
-          "gitBlob": "4ca06e15f7b80ade8f043c48fd8978f1d808f3c8"
+          "sha256": "56e8fce8e8a174de222f8212f4f70fb3ffc457a61a1a018a40f7b9eb188af78f",
+          "bytes": 6900,
+          "gitBlob": "876e4df318013dcb9b9928e954f2abc861c4c725"
         },
         {
           "path": "brand/browser_check.py",
@@ -1596,9 +1600,9 @@
         },
         {
           "path": "reference/brand-gate.md",
-          "sha256": "551a8655b9b5cf3bb0dc5506e68ae94aec314893cd13c694b72e6a2dc684bcda",
-          "bytes": 4343,
-          "gitBlob": "ed1ea722034b988cfaf8b537d0585fb01f942d83"
+          "sha256": "daa6a4ca5d61ca5285490ef5740b1df0472b12fd8868a612948c8be7d72c02d4",
+          "bytes": 6398,
+          "gitBlob": "96216665cdec93d3e5347f71835f056eed039c54"
         },
         {
           "path": "scripts/brand_check.py",
@@ -1644,15 +1648,15 @@
         },
         {
           "path": "scripts/layout_check.cjs",
-          "sha256": "314512d7cf93e2c01873300151a273d72fac02e0cc08e20415b840d5dc2767c5",
-          "bytes": 9258,
-          "gitBlob": "da659b91f11309183555a44d328e4b153f7a69d3"
+          "sha256": "877eee177e529d76f63d318b7a05ec8c534e87bb0b2ab795cf77ef7851f276f7",
+          "bytes": 12204,
+          "gitBlob": "18023b989092bf5a711f2cf5a3cfd95c16830299"
         },
         {
           "path": "scripts/layout_check_selftest.py",
-          "sha256": "47a4c23bd8a7e264a4070b95ae80477b9e7ff4cc69ccdf441d0879fdf127aab2",
-          "bytes": 6207,
-          "gitBlob": "ee4c5ac71474fbc8da8dd47655d789a04fa6d463"
+          "sha256": "1567635398cf43de0758348b0d004b0496d18851ca468d4613691f4de06fd028",
+          "bytes": 10324,
+          "gitBlob": "1ae083277657462619a86fa38311046931964267"
         },
         {
           "path": "scripts/palette_selftest.py",
@@ -1662,15 +1666,15 @@
         },
         {
           "path": "scripts/parity_audit.py",
-          "sha256": "10921dc3395ad2975448ab69f4dd53bed8b91d78cb1b9b873445f6632bffb942",
-          "bytes": 15862,
-          "gitBlob": "f4d8158df31ddd61ad9378c350915627f4d18862"
+          "sha256": "e87b2540b30c39fd54cbf86ffb62d9a09a89cc3d7260b4ccb49943851dadbcad",
+          "bytes": 18060,
+          "gitBlob": "d934181af237bbcd9ceef6b9a089ce0a455148c6"
         },
         {
           "path": "scripts/parity_audit_selftest.py",
-          "sha256": "7f5766d4c052e64c4b53a30b41ac305adf61c5f2352cb5bbfbca470d5243bb17",
-          "bytes": 8923,
-          "gitBlob": "f8550b030aaa715614266ec5d999da3f7e64793f"
+          "sha256": "2fbafa3ab21b7705bd06a2480607acec1b15f1558b72d704c9df498c28299ea1",
+          "bytes": 10420,
+          "gitBlob": "ac61a6a07f0b20017f4b56d8b16ced83c9598377"
         },
         {
           "path": "scripts/requirements.txt",
@@ -1686,15 +1690,15 @@
         },
         {
           "path": "scripts/runtime_preflight.py",
-          "sha256": "68f8150887263740ebf92760a7f773f11715f9d81f979c3e380a0335c72c8340",
-          "bytes": 5581,
-          "gitBlob": "63eda2c60196ce29855630fdfa5ddcf494c71cd1"
+          "sha256": "35da17bb744451ec6e23521a5227edcc0eafe7f5400fddd286dd381719dc79cb",
+          "bytes": 5587,
+          "gitBlob": "e2565a6511d7bd3c5116e4cd17b9d44f0284cab1"
         },
         {
           "path": "scripts/runtime_preflight_selftest.py",
-          "sha256": "abef103fb8f88257bca50c532221f998e5c5e0f12daeddffef992017e6bdd91c",
-          "bytes": 1616,
-          "gitBlob": "9a42b56b07f6a89c21d6e32d93b237453419edc0"
+          "sha256": "56e14a607a398712da3a31e9dcbabae0754db18503e15c7866225eddddb381d1",
+          "bytes": 2548,
+          "gitBlob": "33af568784080227e09dd1616f14b6ef26a6b233"
         },
         {
           "path": "scripts/sync_tokens.py",
@@ -1734,7 +1738,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deal-decision-deck/SKILL.md",
       "sourceSha256": "76be8109ebf39c9f3114fd359212d675e061013e4969257cc24aac571cb4f4c9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-deal-decision-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-deal-decision-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2012,7 +2016,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deck/SKILL.md",
       "sourceSha256": "8508ae26b66f27c945f688b9a8cadf294666bb36fd13f9075ce92df08c399476",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2270,7 +2274,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-editorial-chart/SKILL.md",
       "sourceSha256": "cde02918eb0e09f72b62b58e9b75d66eed52f8a0421df36cfa3989ceb0b3f5d7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-editorial-chart/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-editorial-chart/SKILL.md",
       "taskPackages": [
         {
           "name": "build-editorial-chart",
@@ -2491,7 +2495,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-explorer/SKILL.md",
       "sourceSha256": "7c3f6b40512a561331d5c6003bd62a985ee383bc725748430063798f7a6a0121",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-interactive-explorer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-interactive-explorer/SKILL.md",
       "taskPackages": [
         {
           "name": "build-interactive-explorer",
@@ -2669,11 +2673,11 @@
       "title": "Build interactive proposal",
       "family": 1,
       "description": "Builds a single-file interactive proposal page that a prospect can click through. The page lets a prospect switch among scoped versions. Each version carries its team, timeline, assumptions, boundaries, and call to action. Proposal mode renders a priced scoping-app quote (Q-number) with every number tied to a quote field and reconciled by tie-out. Explorer mode covers pre-quote qualification with the same page and gates, scope and open decisions only, and zero currency on the surface. Use when asked for an interactive proposal, proposal page, quote page, clickable proposal, web version of the DDOC, scope explorer, or option explorer for a pursuit. Trigger on a Q-number or client name paired with interactive, page, site, explorer, or clickable. Do NOT use for the PPTX Deal Decision deck itself (that is ddoc) or a generic slide proposal deck (build-deck).",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-proposal/SKILL.md",
       "sourceSha256": "eb5f626a2db1a67d50ad68f1f07efde64529d07db6387a641258aedf754ac646",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-interactive-proposal/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-interactive-proposal/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -2712,7 +2716,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 17,
-        "packageFingerprint": "4071a4fdfe4a4815325c6508d65bb6513477f79507e2bcfeb4a3b9df9abcce85",
+        "packageFingerprint": "c97d7425501832cc034d6b19057856e58007048be5c1ba32d507d4468f3605f9",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -2866,15 +2870,15 @@
         },
         {
           "path": "references/release-gates.md",
-          "sha256": "8b0deed79dfa5d2e43b2df59c6d0cf191f50a19219f1e13e7a6b0c3f3268e0b1",
-          "bytes": 7984,
-          "gitBlob": "bfd58cf33b5f437db201480e8e42d5fcdd85d667"
+          "sha256": "9234eda9f64259909da125b4d503296ac3e67d55a3f2f6fa47d8969b3ed69f47",
+          "bytes": 8579,
+          "gitBlob": "5b626755c906c90f979277bcba2473d69faa5bce"
         },
         {
           "path": "references/synthetic-scope-explorer.manifest.json",
-          "sha256": "b3ab506cdf8d7e0ab5ef6094f2c60565010e8a3734effd96461a2b97c3cbc4c3",
-          "bytes": 506,
-          "gitBlob": "37ff87cd487286caa2087454eb2228adb2206b8d"
+          "sha256": "a29a3150a7b7cabf31697af96162005a54d62c44ea43b227f95e1d6be0347aa9",
+          "bytes": 715,
+          "gitBlob": "b1b3032161cd0f7b2737dbf26aaa7b50788cd4b5"
         },
         {
           "path": "scripts/brand_runtime.py",
@@ -2950,7 +2954,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-moscow-story-map/SKILL.md",
       "sourceSha256": "5282c7d0a825456bf1421b92cf96da86c67bd791fbf365520d288b24493d744b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-moscow-story-map/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-moscow-story-map/SKILL.md",
       "taskPackages": [
         {
           "name": "build-moscow-story-map",
@@ -3110,7 +3114,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-review-site/SKILL.md",
       "sourceSha256": "1534d3e3d0b67916b536acc209f4f963ae1d2c0370ce8106bf1ca8993724578d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-review-site/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-review-site/SKILL.md",
       "taskPackages": [
         {
           "name": "build-review-site",
@@ -3319,11 +3323,11 @@
       "title": "Build roadmap",
       "family": 6,
       "description": "Build interactive roadmaps (now/next/later boards, Gantt timelines, swimlanes, sprint trains, launch countdowns, RAID overlays, outcome roadmaps, GTM, content, brand/demand and OKR roadmaps) as embeddable components in the governing org's brand, with data from connected tools such as Google Sheets, Linear, Jira, Asana or Notion. Use whenever the user asks for a roadmap, timeline, release plan, migration plan, launch plan, campaign calendar or delivery plan as an artifact, page section or embedded element, or wants an existing roadmap rebranded, connected to live data, or turned from a feature list into outcomes. Do not use it to rank candidates (use prioritization) or to plan a sprint (use plan-sprint).",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/build-roadmap/SKILL.md",
       "sourceSha256": "db7e32ba564b4400f0a35919459bcc64f79bbd8d1d6d1f48037a70d8d1621c9c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/build-roadmap/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/build-roadmap/SKILL.md",
       "taskPackages": [
         {
           "name": "build-roadmap",
@@ -3376,7 +3380,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 26,
-        "packageFingerprint": "7dba703d78baa14a5c275b05f0c6ef275b4ad60505f876f75aadef8ffae8b666",
+        "packageFingerprint": "234337087dcc5f99c860c80aad110e31d42612425d369b5445d460a54810a526",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -3498,45 +3502,45 @@
         },
         {
           "path": "assets/rk.js",
-          "sha256": "b0c63ac02d6d64bf68436fab824e096dde25861cb4c9b0eae9481ee82c332c9b",
-          "bytes": 39547,
-          "gitBlob": "8a325d03995d04a80a651aff2ddce4de7c7b4637"
+          "sha256": "85dedbb3710f90e7f8f759c759cda236ecd8c27f0918f464132bc4b1958f8a38",
+          "bytes": 40156,
+          "gitBlob": "7c85b91ac023487c7411e816303c8b568e3edf83"
         },
         {
           "path": "examples/01-now-next-later.json",
-          "sha256": "370d79927e222871366212196dc8e5767d2f9deaf0b000e462fead6f49b77177",
-          "bytes": 4179,
-          "gitBlob": "58e4d39943541830b6cd5085584a6e81c230833f"
+          "sha256": "b1b037bbd1aacfba90e3fe4f709569006952cd6a5ddd12f53e74b72af1592c91",
+          "bytes": 4250,
+          "gitBlob": "28cbea9a4749d4853024bf87960dfc95914e69c6"
         },
         {
           "path": "examples/02-feature-timeline.json",
-          "sha256": "18b6cee172a7fa9ace8a021c2e7e3c0d088bc1f74eb7e18ea473a12debeebb57",
-          "bytes": 2654,
-          "gitBlob": "7c23325aa5d873f7088022675f622ad8ae04e560"
+          "sha256": "022edb7741c8389788270018310f2701c31f1287f0c81a680534b05b3fbbf4d1",
+          "bytes": 2720,
+          "gitBlob": "aa01cefac52b2ce56bb2415af82ae70c8ba85c61"
         },
         {
           "path": "examples/03-release-train.json",
-          "sha256": "f811cd8c6e71065caac1b7df7fb208c2690dac7a79691a52b37d264a4389f7bc",
-          "bytes": 5481,
-          "gitBlob": "15e398a7d377d20fee7073f7fbb7a5a3c8bc6282"
+          "sha256": "a9fa122a66c95ada0fd6b388aaa96fb08297d3ea1a739264c39d4b1a125691a7",
+          "bytes": 5534,
+          "gitBlob": "15cf6caf9dcee5395a38ab8a8a356fb4b46aac28"
         },
         {
           "path": "examples/04-gtm-launch.json",
-          "sha256": "d08cf3e2fcf3fb3467c6c74f67e02012b8ffac608b0db46bea538edabf662997",
-          "bytes": 3853,
-          "gitBlob": "e2fea7cf286e3f76596fd3a2d35ca27130cb96e5"
+          "sha256": "f8b7517afbc9e5aa100ddf94aa2563daec47340dddbf5c0bde394a7b1c5e159f",
+          "bytes": 3920,
+          "gitBlob": "4f47d93b5bdfae17a7a0f7358bae0c37976dde6b"
         },
         {
           "path": "examples/05-raid.json",
-          "sha256": "962778c47ae9939ee992ddfa222a531bee8d13f8a82378ecaac71fd06b80fd9d",
-          "bytes": 4339,
-          "gitBlob": "9e9eaac9cfbd3ec96f39e5f1b90a2f73372631cc"
+          "sha256": "eca46dda5b8e7fc81ab4523220037e213ec69f777262d22452915fca0333dbbf",
+          "bytes": 4401,
+          "gitBlob": "52aaf6f69c86a0f93bb8d56ec8e5003f9502e90d"
         },
         {
           "path": "examples/06-sheets-live.json",
-          "sha256": "7d54ecba35ba530b42b37290c47f8ee95925f2d2f1a2fbd7c07db1cfa69f8c70",
-          "bytes": 2274,
-          "gitBlob": "970ba05a885a4aa01cc61545562509cac9a17371"
+          "sha256": "55f323bd3caa7bf52a21d6604d3f5003eb41ddb014245d81fa6e512668885839",
+          "bytes": 2331,
+          "gitBlob": "de48f29f512d031281d0f9505ff73f523e314699"
         },
         {
           "path": "references/branding.md",
@@ -3576,9 +3580,9 @@
         },
         {
           "path": "scripts/build.py",
-          "sha256": "7b4fb9f68a14e61fe25c3b44642765d23983da12d20e431214ae7849eb4a68d4",
-          "bytes": 9508,
-          "gitBlob": "1c4b222b7623b6ae81a797f4a9a63e74b194be4f"
+          "sha256": "048d6dc54ae12fc9eb01c9d4dcf67145a8d78770dd054679cb1c3fdea79f8823",
+          "bytes": 10332,
+          "gitBlob": "f9b900d6ec43738399c0a2286a0c4fae3294458f"
         },
         {
           "path": "scripts/fixtures/no_board.json",
@@ -3606,9 +3610,9 @@
         },
         {
           "path": "scripts/rk_embed.py",
-          "sha256": "b41f3093a5d1f6aa9bdada2eadae8059eee1c68b2d67b6b327030f28a52ddb8d",
-          "bytes": 10802,
-          "gitBlob": "d00af796a0f2fbb8d8f5e5ab459168d51fde7c40"
+          "sha256": "dc7b6734e3c9d485b25c0b6b79d8e7e3878e1246eb88ce2b4037bfea18dc5f58",
+          "bytes": 12394,
+          "gitBlob": "8676b25801cf33e2a0d3e05216306208098f77e9"
         },
         {
           "path": "themes/example-brand.md",
@@ -3648,7 +3652,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-knowledge/SKILL.md",
       "sourceSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/capture-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/capture-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-knowledge",
@@ -3790,7 +3794,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-requirements/SKILL.md",
       "sourceSha256": "ad7ca0f3f738e2b9c90631f863e58f8cc5518fdc431bbb1af16ccba5b5471ce6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/capture-requirements/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/capture-requirements/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-requirements",
@@ -4007,7 +4011,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-salesforce-screens/SKILL.md",
       "sourceSha256": "a78f3f8a3aa09d11647d217ec599435f71050d74329203beeb6ee89240db9319",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/capture-salesforce-screens/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/capture-salesforce-screens/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -4157,7 +4161,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/check-knowledge-hub/SKILL.md",
       "sourceSha256": "86789af6c5068ade95ae70a4e523f74f5e5e641c90e1158381f5a28b99212a59",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/check-knowledge-hub/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/check-knowledge-hub/SKILL.md",
       "taskPackages": [
         {
           "name": "check-knowledge-hub",
@@ -4303,11 +4307,11 @@
       "title": "Compare scope options",
       "family": 1,
       "description": "Build a static scope summary or side-by-side option comparison from current quotes or a dated quote export. Reconciles every scope item, per-option hour value, status and staffing-snapshot price before producing a complete HTML reference. Use for scope matrices, tier comparisons and client leave-behinds. Route selectable proposal experiences to build-interactive-proposal, deal decision decks to ddoc, contracts to sow and quote changes to scope-project.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/compare-scope-options/SKILL.md",
       "sourceSha256": "704128468d76c609803599cb0bfa30f0cbc01ea62d78029fd2fe6ef61c0e47cf",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/compare-scope-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/compare-scope-options/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -4346,7 +4350,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 17,
-        "packageFingerprint": "a562e1f95b4de0ae2df26176eafe13a59e07239eb602ca16956e4773de81f6ee",
+        "packageFingerprint": "2aaec6ab1318a2f3415f20dd5de41fbc7e499582938b50269099969649dc72a7",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -4501,9 +4505,9 @@
         },
         {
           "path": "scripts/build_scope.py",
-          "sha256": "6968f178cc40a3698b6e152069f91b474c007afb12502c7c9104fae3e2806c81",
-          "bytes": 8926,
-          "gitBlob": "b8cd9adea76715ec8b28d59b187100c4e00bd569"
+          "sha256": "b9819ed9b844e5dc5f9e386f1383c6160bcd4f950ee8ee6bc11edc040a7af865",
+          "bytes": 8969,
+          "gitBlob": "d92bdfdcd056b04c6b564fa88d16cccefc356496"
         },
         {
           "path": "scripts/check_scope.mjs",
@@ -4561,7 +4565,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/configure-salesforce-project/SKILL.md",
       "sourceSha256": "d4a677822d22831a4b7a2561462029d6e099d122b3c9a3ca1bc90a434564307e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/configure-salesforce-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/configure-salesforce-project/SKILL.md",
       "taskPackages": [
         {
           "name": "configure-salesforce-project",
@@ -5303,7 +5307,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/deliver-salesforce-change/SKILL.md",
       "sourceSha256": "4b17df95e1078f8b0eb3c1dc255b87972f32e1bfb13af2280245ad287fffef66",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/deliver-salesforce-change/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/deliver-salesforce-change/SKILL.md",
       "taskPackages": [
         {
           "name": "deliver-salesforce-change",
@@ -5677,7 +5681,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/delivery-orchestrator/SKILL.md",
       "sourceSha256": "311a93b50a1e5d41b3da00d1ec6ff0a165461c2c45623956f26bf96be50273a7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/delivery-orchestrator/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/delivery-orchestrator/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-requirements",
@@ -5948,7 +5952,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-analytics-plan/SKILL.md",
       "sourceSha256": "78d27b364ce3a619d70ed5dc9008b93351254d3ae7ca3dd9952f85e7398f45be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/design-analytics-plan/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/design-analytics-plan/SKILL.md",
       "taskPackages": [
         {
           "name": "design-analytics-plan",
@@ -6080,7 +6084,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-information-architecture/SKILL.md",
       "sourceSha256": "92e0c2b50fb003ce4cfb5a91ce0b58f0760c4c7fb59e8effee35e36661070ad8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/design-information-architecture/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/design-information-architecture/SKILL.md",
       "taskPackages": [
         {
           "name": "design-information-architecture",
@@ -6212,7 +6216,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-process/SKILL.md",
       "sourceSha256": "22bcd050709894e54b8d6848c170d1b549e51d2ddafadd54d19ef82831f780e1",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/design-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/design-process/SKILL.md",
       "taskPackages": [
         {
           "name": "design-process",
@@ -6395,7 +6399,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-software-system/SKILL.md",
       "sourceSha256": "5cae7e967aaf33573dfcdfe1849f9880e08a59b2b30d63e1fd046cfb0a3fff20",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/design-software-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/design-software-system/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -6570,7 +6574,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-sticker/SKILL.md",
       "sourceSha256": "b6dab8536880885060e9221906488aa8c5cbbc26ce194e2b179169024193b345",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/design-sticker/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/design-sticker/SKILL.md",
       "taskPackages": [
         {
           "name": "design-sticker",
@@ -6705,7 +6709,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-independent-product/SKILL.md",
       "sourceSha256": "f307f7513c76d85026239a606f0f5c9b4488d35144e499e8435ba0ecd27979eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/develop-independent-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/develop-independent-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-independent-product",
@@ -6817,11 +6821,11 @@
       "title": "Develop product",
       "family": 4,
       "description": "Develop or resume a product through evidence review, product definition, release decisions, journey design, and delivery readiness. Use for historical product reconstruction, a new product, or continuation at a requested stage with durable progress. A standalone bug fix or one-off specification does not require this pathway.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/develop-product/SKILL.md",
       "sourceSha256": "15b20ae8b55fe908d4704fbb0a710836d6ded5c5280dca6f1f14f6296de33f94",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/develop-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/develop-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-product",
@@ -6866,7 +6870,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 8,
-        "packageFingerprint": "fca64da60d5b11309b11ccc3f4e42d3059004f5758048daa6d9c8f3b5b61b904",
+        "packageFingerprint": "5e5391ec3888a4758e0b351fbf5682a99cdd937ff0ff24a0cd2e8d5a5ca9dabe",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -7007,15 +7011,15 @@
         },
         {
           "path": "references/records.md",
-          "sha256": "67f6a1b3191405cdda8704f63122f2160bb20f4a94a2a5eeb9a6c6d2951617b7",
-          "bytes": 9688,
-          "gitBlob": "61ffd8b8b480fd2603096d149b57734f905fc808"
+          "sha256": "bee1440729a0ca95cb334bd3ed3ca274486c3c6da6b19b822228d1b1bd11b0f3",
+          "bytes": 10299,
+          "gitBlob": "b11229362f1836f5c7d9e2c38209db0436211833"
         },
         {
           "path": "references/stages.md",
-          "sha256": "4f4a51776c452c8dffd475a48f2b65b00f9a785200ef2adfcb0ddcbc895d8f6d",
-          "bytes": 15056,
-          "gitBlob": "a31569a2e3082014bbed591b5dab4ddc31d102c7"
+          "sha256": "6a891b46d87f4941ed56103067e62e1a8fd55ed0881b8373e7a7f7cfc578b50d",
+          "bytes": 15852,
+          "gitBlob": "2d784c654073f0723e8835fd710f26508bf7f829"
         }
       ],
       "examples": [
@@ -7043,7 +7047,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/draft-application-materials/SKILL.md",
       "sourceSha256": "00f637396f9f7a90e31312e8bcb95c3364b13f7c8c83de23878ca09e7d54423b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/draft-application-materials/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/draft-application-materials/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -7200,7 +7204,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/estimate-project/SKILL.md",
       "sourceSha256": "90e524aa49d8ad7f4739968ec500aee5a722a123892c32f8e4c8d7d8dd5ac792",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/estimate-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/estimate-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -7443,24 +7447,28 @@
       "title": "Evidence core",
       "family": 5,
       "description": "Builds and validates the Knowledge Hub evidence records for Estate consulting work. Use before creating or materially revising a client artifact whose factual claims must trace to governed sources. Owns source authority, atomic claims, confidence, staleness, conflicts, inline claim references, and evidence sufficiency; it does not own Hub storage or the consulting lifecycle layout.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/evidence-core/SKILL.md",
       "sourceSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/evidence-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/evidence-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
         "build-deck",
+        "capture-knowledge",
         "capture-requirements",
         "compare-scope-options",
         "design-process",
+        "load-project-context",
+        "manage-consulting-knowledge",
         "manage-cutover-closeout",
         "map-journey",
         "plan-sprint",
         "prepare-delivery-handoff",
         "prepare-sales-pursuit",
         "prioritize-work",
+        "reconcile-knowledge",
         "refine-backlog",
         "review-deal-economics",
         "scope-project",
@@ -7500,7 +7508,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 19,
-        "packageFingerprint": "a67b021ef65e45a68dbb33c439470e4f117b5635924ccde9d454f6f737675483",
+        "packageFingerprint": "564178178f1b79cace996b696b4e587001fd0d05e72a0be3205378efe66935bf",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -7534,8 +7542,7 @@
         ],
         "plugins": [],
         "bundles": [
-          "brand-renderer",
-          "manage-consulting-knowledge"
+          "brand-renderer"
         ],
         "usedBy": [
           "assess-solution-delivery",
@@ -7547,6 +7554,7 @@
           "estimate-project",
           "ingest-transcript",
           "maintain-discovery-record",
+          "manage-consulting-knowledge",
           "manage-cutover-closeout",
           "map-journey",
           "plan-sprint",
@@ -7604,9 +7612,9 @@
       "resources": [
         {
           "path": "README.md",
-          "sha256": "b6fb9fa1a017507966d0e5f950862bfb063f497b069abed5ca357e451413e4bd",
-          "bytes": 811,
-          "gitBlob": "8cfee0183f3a3cc7a97ecd8dde1b70456e075837"
+          "sha256": "a9f0cb61b822e7d57499ea431748c9b2130d5502cf9f1b12468c53dc7f10a905",
+          "bytes": 767,
+          "gitBlob": "ce13e4b4908cf624c81fb9f5ab86e2d9587acabe"
         },
         {
           "path": "SKILL.md",
@@ -7670,39 +7678,39 @@
         },
         {
           "path": "reference/artifact-registry.json",
-          "sha256": "adf344729182a572ff9ffb599e7ccacbc8ebaa1567a4040c2ec5b0fe39cd246b",
-          "bytes": 11537,
-          "gitBlob": "b2613abc974bce2c7a313c47d735297c4ac44cc4"
+          "sha256": "14ea1c7669e358dcfd3fa2e5c69c3af0ee567821921fb9bc196c17be5bdda42d",
+          "bytes": 13082,
+          "gitBlob": "6c79edcd37261f12068d8bf8bf2bee064e4749b8"
         },
         {
           "path": "schemas/evidence-ledger.schema.json",
-          "sha256": "b2a1398689d28ccdf53c101c8378c724f147d7e0543e3e5da11f16a671aca2fb",
-          "bytes": 7398,
-          "gitBlob": "9a053f69e88d3a28e00749e9aca565b520d83ff2"
+          "sha256": "74be27419b341751b28e708e2634ed83766ed01940d1326a398d0eaa0924c30a",
+          "bytes": 7598,
+          "gitBlob": "c8af227b035e2c4ab67e15993b67cd474635a171"
         },
         {
           "path": "scripts/evidence_core.py",
-          "sha256": "a2e2735645aed2b7ed8d6eff1471e94b40241f921d2676c41c00db5fc3e33997",
-          "bytes": 26994,
-          "gitBlob": "74ffdd500abcb51bd9c57d6201828d6ae20834fb"
+          "sha256": "10d44b275c69ee8f60a1da89c4055324df82520cc516c11bc6ffbb04bf8987f6",
+          "bytes": 31866,
+          "gitBlob": "d4f32c3842410f7b8f9661e9e94766c419b2f818"
         },
         {
           "path": "scripts/evidence_core_selftest.py",
-          "sha256": "33c6a1cc0585386c6a8daf4e392f8582732f7a89977863fb1ee4691feb673b40",
-          "bytes": 18807,
-          "gitBlob": "1266d6d5532a8fa6e3e65cc84300c55c785ef75b"
+          "sha256": "2ec68e2771b6a72b181e6cec155ba1d97c6a239f89cba75a06a5d274d07b26a9",
+          "bytes": 23016,
+          "gitBlob": "9462c0d29a6c0e48b656ec0efaca68ecfa9e6653"
         },
         {
           "path": "scripts/ledger_events.py",
-          "sha256": "09427174a3afc2fa1d1ed8ddae4de85b20e140bbe0bed41c794c3c14b0f5b3ab",
-          "bytes": 19472,
-          "gitBlob": "3741d0c68f8943d31a8a5a6edf17ed88a2df0357"
+          "sha256": "dbeb23e0028f08e233cd5bd73b259a7cd9e3ade90079ae3bf86b7f95d9a52545",
+          "bytes": 22201,
+          "gitBlob": "70aa2445d4a7476a797357da6f98a1eb3ff2f3e4"
         },
         {
           "path": "scripts/ledger_events_selftest.py",
-          "sha256": "254ad6b7640ac9fa2597955c0a965840fd0a72e2ffb4f1e201d80cdebfc13819",
-          "bytes": 9890,
-          "gitBlob": "4c78836f1b18504c917325281858ff4ff6df2c17"
+          "sha256": "9df195016e0a3b9cf9e2be9aa9a8b295e44ee4f94c809c3416881d9e35650728",
+          "bytes": 12830,
+          "gitBlob": "3c77821ccbf487214638517f6b7f019ed3522c72"
         },
         {
           "path": "scripts/requirements.txt",
@@ -7742,7 +7750,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/frame-jobs-to-be-done/SKILL.md",
       "sourceSha256": "3bd20b3b20a424381ec0926cfe6c188721448aa3d918b123f05265a9d6543e16",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/frame-jobs-to-be-done/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/frame-jobs-to-be-done/SKILL.md",
       "taskPackages": [
         {
           "name": "frame-jobs-to-be-done",
@@ -8019,7 +8027,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/guide-fortunes-weave/SKILL.md",
       "sourceSha256": "37b454505c67ac4f826ebcea8dd31ca32a66c86792c53424ed2b0190f8adb4eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/guide-fortunes-weave/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/guide-fortunes-weave/SKILL.md",
       "taskPackages": [
         {
           "name": "guide-fortunes-weave",
@@ -8133,7 +8141,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/import-tracker-export/SKILL.md",
       "sourceSha256": "659443e259c0816744fbf3d2921164321b6906aa8d04cbf7499f908b1c179752",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/import-tracker-export/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/import-tracker-export/SKILL.md",
       "taskPackages": [
         {
           "name": "import-tracker-export",
@@ -8302,13 +8310,33 @@
       "title": "Ingest transcript",
       "family": 5,
       "description": "Preserve, normalize, identify, and index a consulting meeting transcript for a confirmed client opportunity or engagement. Use when a transcript, call recording export, meeting notes file, VTT, or plain-text conversation must enter the Knowledge Hub. Do not use for call preparation, general meeting summarization, or unsupported promotion of an AI summary into canonical truth.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-transcript/SKILL.md",
       "sourceSha256": "66efabab693f766ad6c78d6ef3b58916d4abcdbffe12e8b04e9f4155b5a2e97d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/ingest-transcript/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/ingest-transcript/SKILL.md",
       "taskPackages": [],
-      "downloadPackages": [],
+      "downloadPackages": [
+        "assess-solution-delivery",
+        "build-deck",
+        "capture-knowledge",
+        "capture-requirements",
+        "compare-scope-options",
+        "design-process",
+        "load-project-context",
+        "manage-consulting-knowledge",
+        "manage-cutover-closeout",
+        "map-journey",
+        "prepare-delivery-handoff",
+        "prepare-sales-pursuit",
+        "reconcile-knowledge",
+        "scope-project",
+        "start-delivery",
+        "synthesize-discovery",
+        "track-delivery",
+        "validate-delivery",
+        "write-statement-of-work"
+      ],
       "guide": {
         "what": "Preserve and index a meeting transcript.",
         "when": "A transcript or recording export needs a durable project record.",
@@ -8338,7 +8366,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 6,
-        "packageFingerprint": "5ad0003dc389418ccebb9bb75ad9af44946f3a73d43eaaacd9de8161c3f240a4",
+        "packageFingerprint": "6a390bd6ac0b74f85d63d070adf79c9b12c994c41bb305ce20005148f852b2d5",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -8372,10 +8400,11 @@
         "agents": [],
         "plugins": [],
         "bundles": [
-          "evidence-core",
+          "evidence-core"
+        ],
+        "usedBy": [
           "manage-consulting-knowledge"
         ],
-        "usedBy": [],
         "calls": [
           "evidence-core"
         ],
@@ -8417,9 +8446,9 @@
       "resources": [
         {
           "path": "README.md",
-          "sha256": "8a81b78b82115b8a110d41198e4495dea282dd69928c2e0c1ba61306a294b03c",
-          "bytes": 879,
-          "gitBlob": "a48383f72ba9ace1f7708b587334ad43da1f0bc0"
+          "sha256": "25d3876229c56c1fc6ad2b3d31f93d0872f8eb5ec4291113b1940f856e39f10f",
+          "bytes": 835,
+          "gitBlob": "a165f9de1da2bcba92f7ed45ae6eb0c3a72bad06"
         },
         {
           "path": "SKILL.md",
@@ -8477,7 +8506,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/lay-out-sticker-sheets/SKILL.md",
       "sourceSha256": "4159e9acd36400d53067017e23c79e46047702f701b4117a941b168274102ab0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/lay-out-sticker-sheets/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/lay-out-sticker-sheets/SKILL.md",
       "taskPackages": [
         {
           "name": "lay-out-sticker-sheets",
@@ -8596,7 +8625,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/load-project-context/SKILL.md",
       "sourceSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/load-project-context/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/load-project-context/SKILL.md",
       "taskPackages": [
         {
           "name": "load-project-context",
@@ -8754,7 +8783,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-discovery-record/SKILL.md",
       "sourceSha256": "d69ade2e52d80c1a00e888d97b034fae57770495e5dd40517b80938f82a5bd56",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/maintain-discovery-record/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/maintain-discovery-record/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -9023,7 +9052,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-skills-estate/SKILL.md",
       "sourceSha256": "00a2bf8f0726d18b51e929cab355804e975529cde0f82e4d828172cbe84c6a09",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/maintain-skills-estate/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/maintain-skills-estate/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -9260,7 +9289,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-brand-profile/SKILL.md",
       "sourceSha256": "c2dd1b461b121606da88831fb29602ba6b26c57d394417bad9e905b5946ad7fb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-brand-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-brand-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-brand-profile",
@@ -9373,11 +9402,11 @@
       "title": "Manage color system",
       "family": 4,
       "description": "Assess, question, decide, propose and apply UI color systems in Material 3 role language. Audits token files (CSS or Design System tokens.json) and component CSS for contrast in WCAG and APCA, role coverage, palette drift, wrong ratio notes, off-system hex values and a stale compiled stylesheet; builds themed role tokens with standard and high-contrast levels from tonal palettes; reviews color changes before they ship. Use when colors, tokens, themes or a brand palette are created, changed or judged, or before publishing a page that sets its own colors. Not for a full WCAG audit of an interface (audit-accessibility), applying a confirmed brand to a deliverable (manage-brand-profile) or building a chart (build-editorial-chart).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/manage-color-system/SKILL.md",
       "sourceSha256": "e4aec053ca287c7437c88f2caf448f4524b3b1394a0c7e481192b35e2fa70993",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-color-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-color-system/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-color-system",
@@ -9581,11 +9610,11 @@
       "title": "Manage consulting knowledge",
       "family": 5,
       "description": "Resolve, retrieve, and safely update durable consulting knowledge across a client, its opportunities, and its engagements, and stand up or check the pursuit workspace inside the hub. Use when work needs bounded account, pursuit, delivery, evidence, transcript, outcome, or deliverable context from local files, Google Drive, or supplied files, or when ordinary client work introduces a finding, correction, decision, implementation result or changed work status that must update existing Markdown without a separate cleanup request, or a pursuit needs its workspace created, audited, repaired, or gated against the workspace standards.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/manage-consulting-knowledge/SKILL.md",
       "sourceSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-consulting-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-consulting-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-consulting-knowledge",
@@ -9603,19 +9632,14 @@
         "manage-consulting-knowledge",
         "manage-cutover-closeout",
         "map-journey",
-        "plan-sprint",
         "prepare-delivery-handoff",
         "prepare-sales-pursuit",
-        "prioritize-work",
         "reconcile-knowledge",
-        "refine-backlog",
-        "review-deal-economics",
         "scope-project",
         "start-delivery",
         "synthesize-discovery",
         "track-delivery",
         "validate-delivery",
-        "write-business-case",
         "write-statement-of-work"
       ],
       "guide": {
@@ -9647,7 +9671,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 26,
-        "packageFingerprint": "20646905b9a573fd3cd9b7f25eea3f2401dfb8e26f9c5d0de440205e1f6257c3",
+        "packageFingerprint": "d677a4d3a9906cb5ce61c9465b4a7f49bfcba9d29bb7b40a0fea6ea952142b2e",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -9689,7 +9713,10 @@
         "plugins": [
           "estate-quality"
         ],
-        "bundles": [],
+        "bundles": [
+          "evidence-core",
+          "ingest-transcript"
+        ],
         "usedBy": [
           "assess-solution-delivery",
           "build-deal-decision-deck",
@@ -9699,8 +9726,6 @@
           "delivery-orchestrator",
           "design-process",
           "estimate-project",
-          "evidence-core",
-          "ingest-transcript",
           "load-project-context",
           "maintain-discovery-record",
           "manage-cutover-closeout",
@@ -9714,7 +9739,10 @@
           "track-delivery",
           "write-statement-of-work"
         ],
-        "calls": [],
+        "calls": [
+          "evidence-core",
+          "ingest-transcript"
+        ],
         "dependsOn": [],
         "runtimes": [
           "generic-agent-skills",
@@ -9841,15 +9869,15 @@
         },
         {
           "path": "scripts/hub_workspace.py",
-          "sha256": "294fc7ce716c97ea0bc9bf93f86fae7594c524c0100ede2568a2cd3dd208c546",
-          "bytes": 31160,
-          "gitBlob": "78570af4ab19341daaf699f0d57333b690509d57"
+          "sha256": "fecfab82d978ce5b44309d2ae6b7bcad0728156321d80de2fd0b1d6cea0a4a5d",
+          "bytes": 33551,
+          "gitBlob": "565a505be65f72428f7996ea4f34730d376b78d4"
         },
         {
           "path": "scripts/hub_workspace_selftest.py",
-          "sha256": "e7b17a106ade2a8ea6b2da2bb777ee8dd8541776bcf193566c33991d2dca7de8",
-          "bytes": 13191,
-          "gitBlob": "75204353a99c620ee26ebb7edf4638723fe0ac1b"
+          "sha256": "431c41aeac0321c2abd6ce94c10ac599c4f8aad3127c473465a71665e1292d2f",
+          "bytes": 14766,
+          "gitBlob": "c45f4c3db7354e9e2cdf888218ebed0e98e30295"
         },
         {
           "path": "scripts/migration_report.py",
@@ -9865,9 +9893,9 @@
         },
         {
           "path": "skill.yaml",
-          "sha256": "3107ef3cc2de8f596f6de819acad6f655d1c0bd8a2305cdcb0cca134d5ef6ce3",
-          "bytes": 2654,
-          "gitBlob": "ec46fc47c0baef2eb3c6705da8b6efa447589072"
+          "sha256": "d700bf2e54fb3514ebcc19d8f3ef623246bb57d1f89cb865876cfcb2d516d553",
+          "bytes": 2687,
+          "gitBlob": "00a8387f42cdc95f7b87e8f4cc59d14b43630a0c"
         },
         {
           "path": "templates/00-CLIENT.md",
@@ -9931,7 +9959,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-cutover-closeout/SKILL.md",
       "sourceSha256": "7043a7667cfe45d5ce6a4086a16d4cd03e8aebd384f3ece76ca4a8bc74a39942",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-cutover-closeout/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-cutover-closeout/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-cutover-closeout",
@@ -10172,7 +10200,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-decision-register/SKILL.md",
       "sourceSha256": "92b9b4ae6f0caae9acdab6ae3232de84fa45206143831e12c881e48c6623c8b6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-decision-register/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-decision-register/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-decision-register",
@@ -10332,7 +10360,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-linked-task/SKILL.md",
       "sourceSha256": "ee0dc7d81e24355c6cd393033b9afef225c892d1aab2fab3a788e275ffff3531",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-linked-task/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-linked-task/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "load-project-context"
@@ -10442,7 +10470,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-salesforce-devops/SKILL.md",
       "sourceSha256": "696aa80506a1d04ca45ae7a9fa0e17f03c75790c9be441c5f537584e6082cc3f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-salesforce-devops/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-salesforce-devops/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -10611,7 +10639,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-service-offering/SKILL.md",
       "sourceSha256": "ec56839b7b17dc35c435396df2acbca286b6c7d5b961765e0e8f53a00ff741b3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-service-offering/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-service-offering/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -10790,7 +10818,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-writing-profile/SKILL.md",
       "sourceSha256": "1b9136350e56fe1c07816610cd033280fa8f89c85e78533c336fc53b2918791d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/manage-writing-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/manage-writing-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-writing-profile",
@@ -10969,11 +10997,11 @@
       "title": "Map journey",
       "family": 4,
       "description": "Build a customer or role journey map, service blueprint, and opportunity map from touchpoints, goals, thoughts, emotions, friction, and the systems underneath, with every claim sourced or labeled as a hypothesis. Use for a client deliverable, a product's user or seller journey, or an internal lifecycle map. Triggers on customer journey, journey map, service blueprint, user journey, experience map, touchpoint analysis, friction map, emotional curve, line of visibility, CX blueprint, and on teams that hold different mental models of one experience. Testing one screen is a usability test; generative research comes first when no map exists.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/map-journey/SKILL.md",
       "sourceSha256": "2b43a88c556f3e333b3c12837568aeaa88f093347ca8fcd83e62d444ff688b32",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/map-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/map-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-journey",
@@ -11012,7 +11040,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 10,
-        "packageFingerprint": "112a498ca545f168b347dbddace40cc0d14b3aedc5adb179929f4240c6afe2f4",
+        "packageFingerprint": "2711b5b4b146f4c9875152fbac4e892cad95a08250dc1243b173afa1618d3292",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -11099,9 +11127,9 @@
         },
         {
           "path": "assets/journey-map.html",
-          "sha256": "1e9c991b9f6395291420aba6974d5fd8913712c9d1604666151ec4e098f4fca4",
-          "bytes": 20066,
-          "gitBlob": "5bd81f2b43c999f648dfe1ac5bd3893995725ad3"
+          "sha256": "25bc5d74a314bc718a14a90fe31c6d5f760a797f1ba4ef584e5ca1368e2e556a",
+          "bytes": 20955,
+          "gitBlob": "3ecc25a25b9798d875186746cf5505dacfa2aa41"
         },
         {
           "path": "references/journey-map-template.md",
@@ -11123,9 +11151,9 @@
         },
         {
           "path": "scripts/build_journey_map.py",
-          "sha256": "3183eca9ddcf4299ef7a7a83c4f9adefaee3a1e8595e64c9761d38899a6c048b",
-          "bytes": 2125,
-          "gitBlob": "ae50d3a38d073e994e39858c4281379348aa192e"
+          "sha256": "d36e8b4975bbc427c12ce8601054603120f17e6bc1ab58c66816d8d21103d763",
+          "bytes": 3457,
+          "gitBlob": "3949490193190ac8fe5e47cee2078c90bf647285"
         },
         {
           "path": "scripts/journey_mapping_selftest.py",
@@ -11178,7 +11206,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-sales-process/SKILL.md",
       "sourceSha256": "b748025f77345184a86a61a941fe6eb2f60d9ca16542011ddd84be537156dcc3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/map-sales-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/map-sales-process/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -11315,7 +11343,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/operate-salesforce-pipeline/SKILL.md",
       "sourceSha256": "587104dba57206c015cde53ae40c19b7118448ad95c74e13ea31b37f2b0fdd13",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/operate-salesforce-pipeline/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/operate-salesforce-pipeline/SKILL.md",
       "taskPackages": [
         {
           "name": "operate-salesforce-pipeline",
@@ -11557,11 +11585,11 @@
       "title": "Plan offering artifacts",
       "family": 1,
       "description": "Orchestrates the full Estate playbook artifact suite. Knows what a complete playbook is, what order the artifacts get built in, which skill builds each one, and what has to pass before anything ships. Use whenever someone wants to build, complete, audit, conform, or publish an Estate playbook, or asks what is left on one. Trigger on \"build the playbook\", \"what''s left on PB-CPQ\", \"conform this playbook\", \"playbook artifacts\", \"is this playbook ready\", \"run the playbook suite\", or any PB-code paired with build, audit, gate, or ship. Do NOT trigger for a single artifact when the user named that artifact directly; call the owning skill instead.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/plan-offering-artifacts/SKILL.md",
       "sourceSha256": "f380891130127a111e675d1ed16eebbdc037caf8945d0e3aa7e59c92691fef65",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/plan-offering-artifacts/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/plan-offering-artifacts/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -11603,7 +11631,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 8,
-        "packageFingerprint": "9d3555b2782cfa627826e4167625cac700f130e0a19ad98d1f4dd95f640e7177",
+        "packageFingerprint": "efb28c46187eae2f70072806bc63a1a3e2fbfde8d04a140e522d182def87bbeb",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -11740,9 +11768,9 @@
         },
         {
           "path": "scripts/playbook_suite_selftest.py",
-          "sha256": "6274cda7e8058f9cb65c0929c64e5282370f59e7ab64c3efef4a72cf4d902983",
-          "bytes": 9656,
-          "gitBlob": "ac343bd7afeb5a100b46c0379c6225f9f969de89"
+          "sha256": "f21acdb1fb4340d5f33b138c4ba65035318723ecd66645dbef275b68ed50b65e",
+          "bytes": 10018,
+          "gitBlob": "da016da03b65e87f7de8c9aab8a1c4308090cd12"
         },
         {
           "path": "scripts/spec_shapes.py",
@@ -11776,7 +11804,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-sprint/SKILL.md",
       "sourceSha256": "0b50ea7d8e83def3c390367761fe01090d798185ab90a03fc7001a1eced1089d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/plan-sprint/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/plan-sprint/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-sprint",
@@ -12014,7 +12042,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-team-onboarding/SKILL.md",
       "sourceSha256": "b73d1f4928571601cee0296007b0184fe2c7c2dd2f132be301dacd641150b0ba",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/plan-team-onboarding/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/plan-team-onboarding/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-team-onboarding",
@@ -12195,11 +12223,11 @@
       "title": "Plan usability study",
       "family": 4,
       "description": "Plan usability sessions, write neutral task scripts, or synthesize supplied participant observations. Use for explicit usability research requests; ordinary QA, code fixes, and agent walkthroughs do not establish participant evidence.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/plan-usability-study/SKILL.md",
       "sourceSha256": "252bcb7ec74179de8eccd9a6d19f4c50b15262cf1fd7d084f7d73b593a07b6ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/plan-usability-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/plan-usability-study/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-usability-study",
@@ -12241,7 +12269,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 4,
-        "packageFingerprint": "f12d8242851b5b70c7090c630f055ff3a4594db0777557f4131f75753c28bb39",
+        "packageFingerprint": "74df7687ae6be9841a2d55b83b0ed0745000f81b34cd882b9b3ff13b800a1667",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -12301,9 +12329,9 @@
         },
         {
           "path": "references/session-design.md",
-          "sha256": "9510d756aa949f46c67381ebd9e6f60431744f6bc58225ea8bfb20597685e0e8",
-          "bytes": 3119,
-          "gitBlob": "cc3fdb6c1cad3908588bee487e5a7111ede259cf"
+          "sha256": "4938caf7b0d728af422ba8b912185990ae59bf57e1e6e8bbb290bbcf3c672f73",
+          "bytes": 4043,
+          "gitBlob": "1fb378cf105293887e31c68a39251068870dc781"
         }
       ],
       "examples": [
@@ -12331,7 +12359,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-delivery-handoff/SKILL.md",
       "sourceSha256": "7d5eaff9bc08793f6dee043f81f221f342d954ba34bcf6e66fd9c22c23bb3a07",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/prepare-delivery-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/prepare-delivery-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-delivery-handoff",
@@ -12625,7 +12653,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-job-application/SKILL.md",
       "sourceSha256": "b9205cd41f81dce7dd24a30fdfb57baff9d16bb4994f345616a89e22f195ac1f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/prepare-job-application/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/prepare-job-application/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -12808,11 +12836,11 @@
       "title": "Prepare sales pursuit",
       "family": 0,
       "description": "Plan a sales pursuit in two modes: maintain its canonical Pursuit Brief or prepare one upcoming call. Use for a pursuit overview, recommended call sequence, objective, attendee plan, agenda, tailored questions, talk track, negotiation preparation, or prospect, account, and competitor research before a sales conversation. Route post-call discovery and transcript ingestion to maintain-discovery-record, scope and pricing to scope-project, and signed work to delivery skills.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-sales-pursuit/SKILL.md",
       "sourceSha256": "7a4385d3600f7bfd6ef2536033e77da1ca443e7b7430ee0ec6cee9d54208f9cd",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/prepare-sales-pursuit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/prepare-sales-pursuit/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-sales-pursuit",
@@ -12851,7 +12879,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 20,
-        "packageFingerprint": "c8e7b5367db5fae59c96d014bbd1f2bf68b7ed9e0ed26a08c38c7333f5e13251",
+        "packageFingerprint": "43329a43470bdad7075dc0be5403a9549cd347601b8faaee4ee4c07a48434c45",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -13068,15 +13096,15 @@
         },
         {
           "path": "scripts/reconcile.py",
-          "sha256": "f6aed0a7365ddcf3895931b9becefaabafe13d2a7aa17eb3f1f140fdd8d34650",
-          "bytes": 7256,
-          "gitBlob": "90cf89ae3dd25d2f645c742b55502aef3b8af946"
+          "sha256": "3122f19f31ea287d899b44ef73371c238a1287cdd10f65c50e92329a5cbd04ef",
+          "bytes": 8325,
+          "gitBlob": "cde001d6f2866576766ca18fe93b12ed9ae99075"
         },
         {
           "path": "scripts/reconcile_selftest.py",
-          "sha256": "fce1d18e65d07b5af8b4769cc7704639a0ab468688d318b014e287bd11776ee2",
-          "bytes": 5911,
-          "gitBlob": "45715fad714e6f9f7bc3d1f5275db9e88e332091"
+          "sha256": "39cf93665bc30a454288a1cf1c47bc9f0ea0e9fc0200c4921d2a427b815e8484",
+          "bytes": 7861,
+          "gitBlob": "c97cfbe1d4c084ef5ab1e21546b37aa84a7b2cd9"
         },
         {
           "path": "skill.yaml",
@@ -13110,7 +13138,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-session-handoff/SKILL.md",
       "sourceSha256": "7331f35669f57a62e23cb84b2f179ecc09fd2afb4b57af4390b9e8e1039fe56b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/prepare-session-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/prepare-session-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-session-handoff",
@@ -13264,11 +13292,11 @@
       "title": "Prioritize work",
       "family": 4,
       "description": "Rank competing customer problems, jobs, desired outcomes, roadmap candidates or backlog items with one named scoring method (RICE, ICE, WSJF, ODI, Opportunity Score or a weighted decision matrix), write out each candidate's arithmetic and audit the source behind every input. Returns a ranked proposal for a named decision owner. Use when someone asks which scoring method fits, which outcomes are under-served, for RICE, ICE or WSJF scores, what to work on next, or to prioritize or rank a list. Roadmap layout belongs to build-roadmap, sprint commitment to plan-sprint, setting or editing MoSCoW classes on captured requirements to capture-requirements, and job-led discussion with no scoring to frame-jobs-to-be-done.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/prioritize-work/SKILL.md",
       "sourceSha256": "d24a5fa15a7dd0fcf30e9ba2c65d6b7cf810fca4adf3a42a2d1a1f1d5188ad6f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/prioritize-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/prioritize-work/SKILL.md",
       "taskPackages": [
         {
           "name": "prioritize-work",
@@ -13310,8 +13338,8 @@
         "references": [],
         "dependencyReferences": [],
         "sharedReferences": [],
-        "textFilesScanned": 18,
-        "packageFingerprint": "b9cd170a33b94d38af7a8058e2cf7751a14cb48ac00bbebca1c7fed61f95936d",
+        "textFilesScanned": 19,
+        "packageFingerprint": "fee9a51d3c9e99ea084ef33274cc895c4064adecea1fa113dd28d2ad59587040",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -13430,15 +13458,15 @@
         },
         {
           "path": "references/candidate-file.md",
-          "sha256": "46dd3e05495338622482d2f3746409ea5cfa59991fec348d964c03ce7f1c1c6a",
-          "bytes": 7480,
-          "gitBlob": "9bc6c7b77426a30c3919abe3957cfda1bf85cbf5"
+          "sha256": "fb97626e7d0a2ecba067e4c1e1151e186830b1a9ab0f518799ede2809f0f4610",
+          "bytes": 7492,
+          "gitBlob": "5b0760fd0c028c7b1fc3140f16630e931c7df0b7"
         },
         {
           "path": "references/choosing-a-method.md",
-          "sha256": "2e855be0b1804f694b2c1d02b03fe86d5e062834ad82c9c3b54d1a9ad01e5c78",
-          "bytes": 3160,
-          "gitBlob": "935f755ab8371613db9ddf161e0ff930dda8c56e"
+          "sha256": "3cde16ed99570729acf7d70e3aa5d229fce5818d3c721bdba1b6e7e29f2f5981",
+          "bytes": 3969,
+          "gitBlob": "f55756b355767e1684c81e63d1dafdb09c956601"
         },
         {
           "path": "references/scoring-methods.md",
@@ -13463,6 +13491,12 @@
           "sha256": "63eb3339bf88e0919421adbd920c20a2791d7b1436e32a4800ef59fa7b027361",
           "bytes": 514,
           "gitBlob": "8f5011b7fcdc167c5b894b4b2a2a1f13659fed56"
+        },
+        {
+          "path": "scripts/fixtures/ice_unsized_ease.json",
+          "sha256": "1881343e8a5ba903aa8bd1aaaadb11b206966f8b2f5781bf3f789f7dee7dd0a4",
+          "bytes": 418,
+          "gitBlob": "0ad08f571399d860d2ea9cbb27a38d5a963e9a9a"
         },
         {
           "path": "scripts/fixtures/items_under_wrong_key.json",
@@ -13520,15 +13554,15 @@
         },
         {
           "path": "scripts/priority_score.py",
-          "sha256": "031204765936d5acbb3c8cfcda2e5cb5e79af71ac2d92ff1947315d287cb425e",
-          "bytes": 20063,
-          "gitBlob": "75893e66e89415a5fe2b6ffd0d26b4fc6374dc81"
+          "sha256": "5bee8c37a89fa4c107cc862d22d1a942dfe2b7a1f063c76aead6e1814096731a",
+          "bytes": 20118,
+          "gitBlob": "f1fa6263f2bdfc16c08d9d003ab68fc4c62e4a93"
         },
         {
           "path": "scripts/priority_score_selftest.py",
-          "sha256": "18c6fe0a662d98c39a3dcbcfae4a44abd063757d39023f7e075ba75d7331f10d",
-          "bytes": 12816,
-          "gitBlob": "1371445674535f76c53edfbe1c7f5367350b1707"
+          "sha256": "7e98469f3ae98aeb07ffbd16b241685a36d08dc97338f62338023b636369c8f0",
+          "bytes": 13429,
+          "gitBlob": "be4c632e8f4f3382723521431a4ca7d1f0391840"
         }
       ],
       "examples": [
@@ -13556,7 +13590,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/promote-salesforce-changes/SKILL.md",
       "sourceSha256": "20ecc948c080ca2f890499ff1a554838259b2a9e3cbe7c14e0869e886c8780f0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/promote-salesforce-changes/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/promote-salesforce-changes/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -13785,7 +13819,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/publish-content/SKILL.md",
       "sourceSha256": "99b8df05f0c050b8415b8080b608c0da9ccde4b8d367bbb26f72f9ad3d135464",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/publish-content/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/publish-content/SKILL.md",
       "taskPackages": [
         {
           "name": "publish-content",
@@ -14087,7 +14121,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/reconcile-knowledge/SKILL.md",
       "sourceSha256": "b2eb4818675a45a54de6616941add8ba23b17138b59f696891a85be83c694ecc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/reconcile-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/reconcile-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "reconcile-knowledge",
@@ -14229,7 +14263,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/refine-backlog/SKILL.md",
       "sourceSha256": "0399e4c2285848419ce161faac7d05a6ee2341c7d3096ab60c0a61f6dce39bea",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/refine-backlog/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/refine-backlog/SKILL.md",
       "taskPackages": [
         {
           "name": "refine-backlog",
@@ -14459,7 +14493,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/release-skill-package/SKILL.md",
       "sourceSha256": "18ced08f63182be20b58bb29afb4cc38c690163f52e31e79962eed6cecb4c381",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/release-skill-package/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/release-skill-package/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -14614,11 +14648,11 @@
       "title": "Render offering brief",
       "family": 1,
       "description": "Render a defined offering into a two-page internal sales brief and one-page external PDF. Use for playbook handouts, sales enablement sheets, or a catalog of offering PDFs. Accepts structured Markdown or rich JSON with qualification criteria, talking tracks, delivery steps, and scope boundaries. Applies the project brand profile or neutral estate profile, checks actual PDF page counts and browser layout, and retains outputs for review.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/render-offering-brief/SKILL.md",
       "sourceSha256": "330d8401cb5b6dd94eecf71acb444773b91ce5087a615dcec8bc720c19ca8893",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/render-offering-brief/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/render-offering-brief/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -14666,7 +14700,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 15,
-        "packageFingerprint": "8ca430e220fa8a8e55e743f13f5218859782b1b511ccfa5fb344cacaa26d4e9d",
+        "packageFingerprint": "d838dd00f7989d664f2828637c9fc97f0c7b343dc544d2452695317616de4ff4",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -14751,9 +14785,9 @@
         },
         {
           "path": "assets/brand.css",
-          "sha256": "b97196efaacdabfc8995f87fd2e6959160a8c7e860c32e34968d24d08b22ca57",
-          "bytes": 6985,
-          "gitBlob": "04baaa4f3b15b4d7a95c9949772ec15ab6cd5217"
+          "sha256": "b7d72f6d8a7615f97aae1858d6c6f8e43e3235c96ff51b18bdfd47d7f9a2715d",
+          "bytes": 6993,
+          "gitBlob": "34873c79eec6b2670ce02f97a81589641ad5edf2"
         },
         {
           "path": "fixtures/synthetic-offering.json",
@@ -14811,9 +14845,9 @@
         },
         {
           "path": "scripts/render_playbook_selftest.py",
-          "sha256": "2b4921dff1ff7187aeacd0f6ecb1413e192dcb32faf0cd9f4254383960913b60",
-          "bytes": 3834,
-          "gitBlob": "63d73c3257870851a1fe75573884c3df8c2517d5"
+          "sha256": "8976e7e36e0b19141cea82f6a050508c9333a4fd0117773afeca4fbfe9f0a453",
+          "bytes": 4791,
+          "gitBlob": "c5d92c9114aada319043db747746326015c6d50d"
         },
         {
           "path": "scripts/setup.sh",
@@ -14823,15 +14857,15 @@
         },
         {
           "path": "templates/external_onepager.html",
-          "sha256": "ecc40fd9e66c2d294f3da26896fa05aa831901e28f03739077e1d97c242ff0a5",
-          "bytes": 1365,
-          "gitBlob": "3536afde4aca508fec01d172ca3230a38a1f2b63"
+          "sha256": "031617d7921988846d44ffcb540f0ba4b5140a26a6f781be6fcd12cd39dd6429",
+          "bytes": 1417,
+          "gitBlob": "6b5520b00c2177a34118533e86ed6ca3c6f289c8"
         },
         {
           "path": "templates/internal_brief.html",
-          "sha256": "faa668e2d32d9f0d49cc29aa4a04351ec55d4b8a80fde735442199439e0875ba",
-          "bytes": 3248,
-          "gitBlob": "8df89a8bee9804cc763afa318bfbd897b1bf11aa"
+          "sha256": "9a80c9f82723df100f24d4b5013866df7f05e989fe33bab89990e5ad085d2e17",
+          "bytes": 3300,
+          "gitBlob": "e576170092be81ef634caed90994396637f8d2a9"
         }
       ],
       "examples": [
@@ -14859,7 +14893,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-contract-scope/SKILL.md",
       "sourceSha256": "1b95f8078d91241d87e8ffe781cf40c9a543ce7c411c44dfe43a554efd3bfd55",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/review-contract-scope/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/review-contract-scope/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -15071,7 +15105,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deal-economics/SKILL.md",
       "sourceSha256": "fd5db542ec246356f96fc01210d5ef8562e86aac39eb50c1cc97920e496095db",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/review-deal-economics/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/review-deal-economics/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deal-economics",
@@ -15325,11 +15359,11 @@
       "title": "Review deliverable",
       "family": 9,
       "description": "Select and run the required artifact release controls before any Word document, PowerPoint deck, Excel workbook, PDF, HTML page, proposal, report, email, Slack message, or decision-bearing artifact is finalized. Use for every styled or client-facing output. Requires inspected evidence from the prose review (with a check.py record for final narrative artifacts) and, for styled output, from brand-renderer plus the rendered result, not a claim that another skill was mentioned. Blocks release when a required runtime, receipt, source support, or rendered output is absent.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/review-deliverable/SKILL.md",
       "sourceSha256": "61d4da985e8eec54f5422744148bc6d2a96e8a16668a9d0d91d696d255ca4a9f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/review-deliverable/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/review-deliverable/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deliverable",
@@ -15344,6 +15378,7 @@
         "build-moscow-story-map",
         "build-review-site",
         "build-roadmap",
+        "capture-knowledge",
         "capture-requirements",
         "compare-scope-options",
         "configure-salesforce-project",
@@ -15352,7 +15387,9 @@
         "develop-product",
         "frame-jobs-to-be-done",
         "import-tracker-export",
+        "load-project-context",
         "maintain-skills-estate",
+        "manage-consulting-knowledge",
         "manage-cutover-closeout",
         "manage-decision-register",
         "manage-service-offering",
@@ -15364,6 +15401,7 @@
         "prepare-sales-pursuit",
         "prepare-session-handoff",
         "prioritize-work",
+        "reconcile-knowledge",
         "refine-backlog",
         "review-deal-economics",
         "review-deliverable",
@@ -15405,7 +15443,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 5,
-        "packageFingerprint": "5fdd0ad803030499a5ccb34592b422fea6ecc3997962814cdb8d387cea7f5481",
+        "packageFingerprint": "9b4de1c0a9747f6b32e6eb57760cfb39b92ee56770f21acfd96cc8dc477ca447",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -15506,15 +15544,15 @@
         },
         {
           "path": "scripts/quality_gate.py",
-          "sha256": "44478b18d985be700fb4ac91a685ba01f5f3227e3355cf0243b9fbc0c811f8e5",
-          "bytes": 17051,
-          "gitBlob": "da808fd32bc52e11c40413a764cdf2b5e91bb21d"
+          "sha256": "7079d4d2cdf0fc367f00b2ac1f7cc312dd83dca5955e448c2fd88ea5dbcb2628",
+          "bytes": 18640,
+          "gitBlob": "54b0c285b5562a80abc26c80ca1ae5cf02e6fb41"
         },
         {
           "path": "scripts/quality_gate_selftest.py",
-          "sha256": "f921091e681cfa534a04193d74c478cd4057ae230ffe6d25f9f3854ebf695e26",
-          "bytes": 15997,
-          "gitBlob": "7b25a345694d244514f0da176ba55c2a52f55910"
+          "sha256": "446c51d7ba27f817c8764aaa46010456aaf41ca3802632825b4293a46885d9fb",
+          "bytes": 17281,
+          "gitBlob": "0a83df32ccd36d3d732e085ac0b527248ca47331"
         },
         {
           "path": "skill.yaml",
@@ -15548,7 +15586,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-sales-journey/SKILL.md",
       "sourceSha256": "2d8542e67dc50e8d0ebc086d7c60fddaabc8574a806fba340d1932727d3d3397",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/review-sales-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/review-sales-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -15698,7 +15736,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-site-runtime/SKILL.md",
       "sourceSha256": "bba06bf6d55a823144888d369961f2adca0233c050939b1c870e32ac3b54474b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/review-site-runtime/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/review-site-runtime/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "build-moscow-story-map",
@@ -16036,7 +16074,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/scope-project/SKILL.md",
       "sourceSha256": "77670e283438bd9fb51094060c58bd4f8a1e489f7ed8442086e1a391285d99d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/scope-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/scope-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -16243,7 +16281,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/simplify-code/SKILL.md",
       "sourceSha256": "156e04c98dbf3090b7e649c9a173bee3dfea52c8b524acbb220b76ac5f87e67a",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/simplify-code/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/simplify-code/SKILL.md",
       "taskPackages": [
         {
           "name": "simplify-code",
@@ -16364,7 +16402,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/specify-implementation/SKILL.md",
       "sourceSha256": "13949c4b2674594085edde691b1bbf48c62bef1cefe2e1e957e7e7a3556caee4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/specify-implementation/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/specify-implementation/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -16532,7 +16570,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/start-delivery/SKILL.md",
       "sourceSha256": "d3f00831833b286ed7c84a5074f65a4db996fb9f948ae3f690551bc7b4f3e687",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/start-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/start-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "start-delivery",
@@ -16830,7 +16868,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/synthesize-discovery/SKILL.md",
       "sourceSha256": "844c4bbd850f4fd34005b3e91249a60300a2171ec2e54e3d3af24c33351795b0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/synthesize-discovery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/synthesize-discovery/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -17033,7 +17071,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/tailor-resume/SKILL.md",
       "sourceSha256": "7196f28088267848beea335c415462881d282c4e0dbb770c06a68e393826311b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/tailor-resume/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/tailor-resume/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -17184,7 +17222,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/track-delivery/SKILL.md",
       "sourceSha256": "fa6263345d972b2f8038dd12449e65eac52aad9b725eea587cd9a64abac2f720",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/track-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/track-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "track-delivery",
@@ -17466,7 +17504,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/validate-delivery/SKILL.md",
       "sourceSha256": "e950159a5b6204a78aa8367d058e3e47802d90b7f78c4b6ce0ca0d28c0b08a53",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/validate-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/validate-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "validate-delivery",
@@ -17713,7 +17751,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-salesforce-org/SKILL.md",
       "sourceSha256": "ef7f119c9035f2562cc46ff755936355cb6fc0dd34439cca9a5f8f5f5d55fad5",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/verify-salesforce-org/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/verify-salesforce-org/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "deliver-salesforce-change"
@@ -17869,7 +17907,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-work-state/SKILL.md",
       "sourceSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/verify-work-state/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/verify-work-state/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-knowledge",
@@ -18043,7 +18081,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/work-in-github-repository/SKILL.md",
       "sourceSha256": "7d3edfe8b0755067d54fd27ee39e7dba685f8891d3b9ae0a38b4e4187778ee14",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/work-in-github-repository/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/work-in-github-repository/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -18146,7 +18184,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-architecture-reference/SKILL.md",
       "sourceSha256": "8c51d0237f7196f20d9203a9fef90d103d884903a0ea59b90836f8542dad2356",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/write-architecture-reference/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/write-architecture-reference/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -18363,7 +18401,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-business-case/SKILL.md",
       "sourceSha256": "a70e5b17a7bb9f189cf350d002bcbe45d28059d65e41321e6477764683febbbc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/write-business-case/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/write-business-case/SKILL.md",
       "taskPackages": [
         {
           "name": "write-business-case",
@@ -18593,7 +18631,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-feature-spec/SKILL.md",
       "sourceSha256": "37bec88975ff9246aa2e76451a73e6612f9835c0316634e6edb44b1cb0a7cbce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/write-feature-spec/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/write-feature-spec/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -18744,7 +18782,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-portfolio-case-study/SKILL.md",
       "sourceSha256": "e63724e6b513931e13fcb978f715160e8f52132db2136c51a1560413cca69874",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/write-portfolio-case-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/write-portfolio-case-study/SKILL.md",
       "taskPackages": [
         {
           "name": "write-portfolio-case-study",
@@ -18878,7 +18916,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-statement-of-work/SKILL.md",
       "sourceSha256": "bc6a84d0bfa86ed29f44f858b1ec94cef96e673d629db94701f530f378d86b62",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/write-statement-of-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/write-statement-of-work/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -19186,7 +19224,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/writing/SKILL.md",
       "sourceSha256": "e3d2cbc059f0c3302f13c81f96f1fdddeb76b5d4353ac1486c25a08edbee3943",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/77c709fcf24a632e59a22575ae6459c6cd4fca14/skills/writing/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/28e7c16d01bc2cca0eebccda592ee3150c302240/skills/writing/SKILL.md",
       "taskPackages": [
         {
           "name": "writing",
@@ -19752,8 +19790,8 @@
     }
   ],
   "counts": {
-    "github": 89,
-    "local-revision": 1,
+    "github": 73,
+    "local-revision": 17,
     "local-addition": 0,
     "canonical": 90,
     "total": 90,
