@@ -16,7 +16,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "f34a091264af984dd79811bf55bef12c6c99fb1d58fb35092625a29c1d8d795a",
+      "required_sha256": "84ba7bb84c4878de031dc59d3b2f18cfcce75a1f5b722a4cced9cbdb3a2af522",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -276,7 +276,7 @@
       "subject": "manage-brand-profile"
     },
     {
-      "required_sha256": "2b47498a340f2c68d1a0b19a881b1e7690a59872d602879cf5632c6e77eaeb4e",
+      "required_sha256": "73e12cb3429059a8392221331eabdee4f716d5c9d5db3aa0a57afa47d9c79d3a",
       "status": "review required",
       "subject": "manage-color-system"
     },
@@ -516,6 +516,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "86c4b676cd263e52b40041c15a25e5504fb6396441d527a47785cdd28b8452a7",
+  "source_sha256": "f73470fd97082d289d058fe6a2bacdd0b3ec37f4a8f6dea2e60574da9366ac90",
   "status": "owner-published"
 }

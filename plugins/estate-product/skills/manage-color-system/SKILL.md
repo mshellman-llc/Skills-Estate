@@ -91,7 +91,7 @@ Read the current brand profile first (estate-writing:manage-brand-profile for cl
 
 ## Output
 
-Substantial results go into an interactive, mobile-first page in the active brand: findings as rendered pairs, palettes as tone strips, proposals as a before and after the reader can toggle by theme and contrast level, and owner decisions as options to pick. The chat gets the outcome, the counts that matter and the one decision waiting.
+Substantial results go into an interactive page in the active brand: findings as rendered pairs, palettes as tone strips, proposals as a before and after the reader can toggle by theme and contrast level, and owner decisions as options to pick. The chat gets the outcome, the counts that matter and the one decision waiting.
 
 Deliver the recipe, the generated tokens.css and the audit JSON with any proposal. State the completion state exactly: proposed, generated, audited, applied to the system, published.
 
