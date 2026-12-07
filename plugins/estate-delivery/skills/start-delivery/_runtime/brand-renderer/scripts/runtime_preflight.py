@@ -74,7 +74,7 @@ def resolve() -> dict:
             report["missing"].append(name)
     if asset_resolver:
         proc = subprocess.run(
-            [sys.executable, str(asset_resolver), "--json"],
+            [sys.executable, "-B", str(asset_resolver), "--json"],
             capture_output=True, text=True)
         try:
             report["assets"] = json.loads(proc.stdout)

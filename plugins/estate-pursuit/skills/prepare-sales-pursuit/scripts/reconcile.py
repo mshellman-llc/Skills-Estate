@@ -4,7 +4,8 @@
 Fails the build on the failure modes that produce confident wrong briefs:
 (Structure of the ledger: ../assets/evidence.schema.json.)
   - a figure asserted with no source
-  - the same quantity carrying different values across sources
+  - the same quantity carrying different values across sources (counts and amounts match
+    within 2%; dates and years must match exactly)
   - a source too old to be load-bearing
   - a spoken line with no recorded basis
   - a sensitivity tag that would leak a `never` item into the artifact
@@ -26,7 +27,7 @@ def warn(code, detail): WARN.append({"code": code, "detail": detail})
 def parse_date(v):
     if not v:
         return None
-    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d %b %Y", "%B %d, %Y"):
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y"):
         try:
             return datetime.strptime(str(v).strip(), fmt).date()
         except ValueError:
@@ -38,11 +39,32 @@ NUM = re.compile(r"\$?\s*([\d,]+(?:\.\d+)?)\s*([KMB%]?)", re.I)
 MULT = {"": 1, "K": 1e3, "M": 1e6, "B": 1e9, "%": 1}
 
 
+MONTH = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?", re.I)
+ISO_DATE = re.compile(r"\b\d{4}[-/]\d{1,2}(?:[-/]\d{1,2})?\b")
+YEAR = re.compile(r"(?<![\d.,$\u20ac\u00a3])(?:19|20)\d{2}(?![\d,]|\.\d|\s*[KMB%])")
+
+
+def date_like(s):
+    """A month name, an ISO date or a bare year. These are compared exactly, not within a tolerance."""
+    return bool(MONTH.search(s) or ISO_DATE.search(s) or YEAR.search(s))
+
+
 def normalize(value):
-    """Return a comparable numeric tuple for a figure string, or None."""
+    """Return a comparable tuple for a figure string, or None.
+
+    A date or year becomes ("DATE", ...) and matches only an identical date; any other
+    figure is a tuple of numbers that close() compares within a tolerance.
+    """
     if value is None:
         return None
     s = str(value).replace("\u2013", "-").replace("\u2014", "-")
+    if date_like(s):
+        parsed = parse_date(s)
+        if parsed:
+            return ("DATE", parsed.toordinal())
+        months = tuple(sorted({m.group(1).lower() for m in MONTH.finditer(s)}))
+        nums = tuple(float(n.replace(",", "")) for n, _ in NUM.findall(s))
+        return ("DATE", months) + nums
     hits = NUM.findall(s)
     if not hits:
         return None
@@ -58,6 +80,8 @@ def normalize(value):
 def close(a, b, tol=0.02):
     if a is None or b is None or len(a) != len(b):
         return False
+    if "DATE" in a or "DATE" in b:
+        return a == b
     return all(abs(x - y) <= tol * max(abs(x), abs(y), 1) for x, y in zip(a, b))
 
 

@@ -5,9 +5,10 @@
   "meta": {
     "eyebrow": ["Feature timeline", "Jan–Jun 2027"],
     "title": "Tallyroom payments launch timeline",
+    "pageTitle": "Tallyroom payments launch, week by week",
     "subtitle": "Payments GA is fixed at 1 Jun 2027 for the partner conference. Red arrows mark the critical path.",
     "stats": [{ "label": "GA", "value": "1 Jun 2027" }, { "label": "Critical path", "value": "19 weeks" }, { "label": "Slack", "value": "1 week" }],
-    "source": "Example data. Replace with your inputs.",
+    "source": "Example data, to be replaced with your inputs",
     "updated": "2026-10-29"
   },
   "legend": {

@@ -12,6 +12,10 @@ financial figure, contract scope, approval status, or go/no-go conclusion has no
 passing check behind it. Stating the control's name is not running it, so a check
 that cites nothing is treated as not having run.
 
+An artifact may declare artifact.evidence_contract, the evidence-core artifact type it
+must pass (for example journey_map). The record then needs an evidence-core check whose
+artifact_type names that contract; a pass that ran another contract is rejected.
+
 Standard library only, Python 3.9 compatible.
 
     python3 quality_gate.py record.json
@@ -230,6 +234,24 @@ def validate(record: Any, base_dir: Optional[Path] = None) -> GateVerdict:
                   "artifact declares {} but no check ran {}".format(
                       flag, " or ".join(sorted(accepted))))
 
+    # An artifact that declares its evidence contract (evidence-core's artifact type, such as
+    # journey_map) needs an evidence-core check that ran that contract. A gate run on another
+    # artifact's contract does not check this artifact, so a pass on it is not a pass here.
+    contract = artifact.get("evidence_contract")
+    if contract is not None:
+        evidence = [c for c in checks if isinstance(c, dict) and c.get("control") == "evidence-core"]
+        if not isinstance(contract, str) or not contract.strip():
+            error("evidence-contract-shape", "artifact.evidence_contract must name an evidence-core artifact type")
+        elif not evidence or evidence[0].get("verdict") not in ("pass", "fail", "blocked"):
+            error("evidence-contract-missing",
+                  "artifact declares evidence contract {} but no evidence-core check ran".format(contract))
+            blockers.append("evidence-core: not run")
+        elif evidence[0]["verdict"] == "pass" and evidence[0].get("artifact_type") != contract:
+            error("evidence-contract-mismatch",
+                  "the evidence-core check ran contract {!r}, not {}; it did not check this artifact".format(
+                      evidence[0].get("artifact_type"), contract))
+            blockers.append("evidence-core: wrong contract")
+
     # A narrative artifact marked final needs the record check.py wrote for these
     # exact bytes, not a mention. check.py --verify-receipt rechecks that record: the
     # file and the pattern ledger are unchanged and the counts support the status.
@@ -276,7 +298,7 @@ def validate(record: Any, base_dir: Optional[Path] = None) -> GateVerdict:
                         checker = _writing_check(module)
                         if checker is None:
                             raise ValueError("bundled writing check.py is missing")
-                        result = subprocess.run([sys.executable, str(checker), "--verify-receipt", str(receipt_path)],
+                        result = subprocess.run([sys.executable, "-B", str(checker), "--verify-receipt", str(receipt_path)],
                                                 cwd=base_dir, capture_output=True, text=True, timeout=30)
                         if result.returncode:
                             detail = (result.stdout.strip() + "\n" + result.stderr.strip()).strip()[-600:] or "check.py returned exit {}".format(result.returncode)

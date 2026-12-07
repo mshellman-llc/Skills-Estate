@@ -14,6 +14,7 @@ import argparse
 import html
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -23,13 +24,32 @@ KIT = HERE.parent
 BLOCK_TYPES = {"board", "timeline", "matrix", "callouts", "meters", "table", "checklist", "text", "evidence"}
 
 
+# Inline citation marker in prose: "[[2]]" or "[[1, 4]]" after the sentence the source supports.
+CITE_MARK = re.compile(r"\[\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]\]")
+
+
+def _marked(value):
+    """Cite numbers in inline markers anywhere in a block's text."""
+    if isinstance(value, str):
+        for m in CITE_MARK.finditer(value):
+            yield from (int(n) for n in m.group(1).split(","))
+    elif isinstance(value, list):
+        for v in value:
+            yield from _marked(v)
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from _marked(v)
+
+
 def cited(plan):
-    """Every cite number on cards, callouts, table rows and timeline rows."""
-    found = set()
+    """Every cite number: the cite list on cards, callouts, table rows and timeline rows, and inline markers in text."""
+    found = set(_marked((plan.get("meta") or {}).get("subtitle")))
     for b in plan.get("blocks", []):
         if b.get("type") == "evidence":
             continue
+        found.update(_marked({k: v for k, v in b.items() if k not in ("cards", "items", "rows")}))
         for item in b.get("cards", []) + b.get("items", []) + b.get("rows", []):
+            found.update(_marked(item))
             if isinstance(item, dict) and item.get("cite") is not None:
                 found.update(item["cite"] if isinstance(item["cite"], list) else [item["cite"]])
     return found

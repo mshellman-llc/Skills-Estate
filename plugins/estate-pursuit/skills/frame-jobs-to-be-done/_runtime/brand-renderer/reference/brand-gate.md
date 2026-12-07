@@ -4,6 +4,50 @@ Visual values come from the selected Markdown profile. The estate neutral policy
 is packaged at `references/estate/brand.md`; a confirmed project profile can
 replace it through `SKILLS_BRAND_PROFILE` or the current project's `brand.md`.
 
+## Draft profiles
+
+A draft profile does not load by default. When the user authorizes it for one
+artifact, such as a preview page they will judge before confirming, pass
+`allow_draft=True` to `load_profile` (`allowDraft` in the Node loader) or set
+`SKILLS_BRAND_ALLOW_DRAFT=1` for that one run, so `tools/brand.py` and the
+checkers read it. Only `status: draft` qualifies. The CSS is marked as a draft
+and the token provenance records the status. Confirm the profile before reuse.
+
+## Pages whose script fills the template
+
+`parity_audit.py` reads the file as written. A page that fills its headings and
+text from a script (an interactive proposal, a roadmap) has an empty `h1` and
+none of its names in that file. Audit the page the reader sees instead:
+
+```bash
+layout=scripts/layout_check.cjs
+node $layout page.html --manifest manifest.json --dump-dom dom.html
+python3 scripts/parity_audit.py manifest.json dom.html --strict
+```
+
+`--dump-dom` writes the DOM after the scripts ran, as text, never an image. A
+page with several states, such as option tabs, names them in the manifest. Each
+state is selected by clicking its selector, measured for layout and contrast, and
+its DOM is written as `dom.<name>.html`:
+
+```json
+"states": [{"name": "version-C", "click": "#tab-C"}],
+"phraseStates": {"Also measure how quickly the team responds.": "version-C"}
+```
+
+A phrase listed in `phraseStates` is required only in that state: the layout check
+looks for it after selecting the state, and `parity_audit.py manifest.json
+dom.version-C.html --state version-C` checks it there. Other phrases are checked in
+the default state. A manifest phrase must be text the page prints; do not require a
+sentence the build never writes.
+
+The parity selector grammar has no attribute selectors. Give a source index
+`class="source-index"` so a manifest can name it.
+
+For a roadmap, gate the single-file page from `build-roadmap/scripts/rk_embed.py`.
+The four-file bundle fetches `plan.json`, which a file page cannot do, so it
+renders an error message instead of the roadmap.
+
 ## What the checker enforces
 
 Every literal palette color must resolve to the profile. Renderer compatibility

@@ -13,6 +13,8 @@ the returned internal/external dicts have the expected shape and content.
 
 Prints observed vs expected; exits nonzero on mismatch.
 """
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -108,6 +110,20 @@ check("external.what_you_get is list", isinstance(external["what_you_get"], list
 check("external.what_you_get count", len(external["what_you_get"]), 2)
 check_true("external.how (deliver)", "remote working session" in external["how"])
 check("external.columns count", len(external["columns"]), 2)
+
+# --- issue 139: the templates are parity- and brand-clean pages ---
+for name in ("internal_brief.html", "external_onepager.html"):
+    source = (HERE.parent / "templates" / name).read_text(encoding="utf-8")
+    check(f"{name} declares a language", bool(re.search(r"<html lang=\"[a-z-]+\"", source)), True)
+    check(f"{name} has a title from the offering", "<title>{{ title }}</title>" in source, True)
+    check(f"{name} wraps the page in main", "<main>" in source and "</main>" in source, True)
+brand_check = HERE.parents[1] / "brand-renderer" / "scripts" / "brand_check.py"
+if brand_check.is_file():
+    result = subprocess.run([sys.executable, "-B", str(brand_check), str(HERE.parent / "assets" / "brand.css")],
+                            capture_output=True, text=True, timeout=120)
+    check("brand.css passes the neutral brand check", result.returncode, 0)
+    if result.returncode:
+        print(result.stdout[-400:])
 
 if fail:
     print("\nSELFTEST FAILED")

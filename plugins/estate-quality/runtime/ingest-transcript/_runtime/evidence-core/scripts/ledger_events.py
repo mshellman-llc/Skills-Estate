@@ -17,8 +17,12 @@ Event types and the inline tag mapping:
   context    first line; clientId, clientName, scopeType, contextId
   source     SRC-###: sourceType, title, authority, observedAt, locator;
              sourceType commercial_policy (rate card, margin floor, approval
-             ladder) is capped at authority 85, as an approved design is
-  claim      CLM-###: statement, tag, sourceIds, asOf, loadBearing, domains
+             ladder) is capped at authority 85, as an approved design is;
+             `check` applies the same per-type authority caps as evidence_core.py
+  claim      CLM-###: statement, tag, sourceIds, asOf, loadBearing, domains;
+             optional sourceLocations, written "SRC-### place" or as a
+             {sourceId, location} record and always projected as records;
+             optional gapKind, stopRule and tracesTo (journey_map opportunities)
              tag STATED or OBSERVED -> Confirmed when a supporting source has
              authority 70 or higher, otherwise Inferred (the authority model
              in evidence_core.py decides, not the tag); INFERRED -> Inferred;
@@ -42,9 +46,13 @@ import re
 import sys
 from typing import Dict, List, Optional, Tuple
 
+# The gate's own authority table and source types, so `check` cannot pass a ledger
+# that evidence_core.py rejects.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from evidence_core import NON_EVIDENCE_TYPES, SOURCE_AUTHORITY_CAPS  # noqa: E402
+
 TAG_STATUS = {"STATED": "Confirmed", "OBSERVED": "Confirmed", "INFERRED": "Inferred", "ASSUMED": "Unknown"}
 CONFIRMED_AUTHORITY = 70
-NON_EVIDENCE_TYPES = {"generated_artifact", "worked_example"}
 
 
 def projected_status(tag: str, source_ids, sources: Dict[str, Dict]) -> str:
@@ -64,9 +72,7 @@ def projected_status(tag: str, source_ids, sources: Dict[str, Dict]) -> str:
                 and isinstance(source.get("authority"), int) and source["authority"] >= CONFIRMED_AUTHORITY:
             return "Confirmed"
     return "Inferred"
-SOURCE_TYPES = {"executed_contract", "current_sow", "current_quote", "crm_record", "approved_design", "commercial_policy",
-                "meeting_transcript", "client_document", "internal_model", "message",
-                "generated_artifact", "worked_example", "other"}
+SOURCE_TYPES = set(SOURCE_AUTHORITY_CAPS)
 REGISTERS = {"scope", "estimate", "decisions", "risks", "assumptions", "stakeholders", "timeline"}
 MATERIALITY = {"load_bearing", "material", "minor"}
 CONFLICT_STATUS = {"open", "resolved", "accepted_exception"}
@@ -77,12 +83,31 @@ CNF_ID = re.compile(r"^CNF-\d{3,}$")
 CLIENT_ID = re.compile(r"^client-[a-z0-9][a-z0-9-]*$")
 CLAIM_FIELDS = ("claimId", "statement", "status", "sourceIds", "asOf", "loadBearing", "domains",
                 "confidenceRationale", "closureCondition", "owner")
-OPTIONAL_CLAIM_FIELDS = ("sourceLocations", "gapKind", "stopRule")
+OPTIONAL_CLAIM_FIELDS = ("sourceLocations", "gapKind", "stopRule", "tracesTo")
 OPTIONAL_CONFLICT_FIELDS = ("affectedDomains", "stopRule")
 SOURCE_FIELDS = ("sourceId", "sourceType", "title", "authority", "observedAt", "effectiveAt",
                  "supersedes", "locator", "notes")
 CONFLICT_FIELDS = ("conflictId", "claimIds", "materiality", "status", "description",
                    "resolutionClaimId", "owner", "closureCondition")
+
+
+LOCATION_TEXT = re.compile(r"^(SRC-\d{3,})[\s:,;-]+(\S.*)$")
+
+
+def location_record(entry) -> Optional[Dict[str, str]]:
+    """One source location as the schema's record, or None when it is not one.
+
+    The log may write a location as text, "SRC-001 page 2", or as the record
+    {"sourceId": "SRC-001", "location": "page 2"}. The projection always writes
+    the record, which is what evidence_core.py reads.
+    """
+    if isinstance(entry, dict):
+        if isinstance(entry.get("sourceId"), str) and isinstance(entry.get("location"), str) \
+                and entry["location"].strip():
+            return {"sourceId": entry["sourceId"], "location": entry["location"]}
+        return None
+    match = LOCATION_TEXT.match(entry.strip()) if isinstance(entry, str) else None
+    return {"sourceId": match.group(1), "location": match.group(2).strip()} if match else None
 
 
 class ToolError(Exception):
@@ -153,6 +178,13 @@ def validate(events: List[Tuple[int, Dict]], findings: Findings) -> None:
                     findings.error("SOURCE-TYPE", "unknown sourceType {!r}".format(event["sourceType"]), line)
                 if not isinstance(event["authority"], int) or not 0 <= event["authority"] <= 100:
                     findings.error("SOURCE-AUTHORITY", "authority must be an integer from 0 to 100", line)
+                elif event["sourceType"] in SOURCE_AUTHORITY_CAPS:
+                    cap = SOURCE_AUTHORITY_CAPS[event["sourceType"]]
+                    if event["authority"] > cap:
+                        findings.error("SOURCE-AUTHORITY-CAP",
+                                       "{} authority cannot exceed {}".format(event["sourceType"], cap), line)
+                    if event["sourceType"] in NON_EVIDENCE_TYPES and event["authority"] != 0:
+                        findings.error("SOURCE-NON-EVIDENCE", "{} must have authority 0".format(event["sourceType"]), line)
                 for old in event.get("supersedes", []):
                     if old not in source_ids:
                         findings.error("SOURCE-SUPERSEDES", "supersedes unknown source {}".format(old), line)
@@ -183,6 +215,18 @@ def validate(events: List[Tuple[int, Dict]], findings: Findings) -> None:
                 for sid in event["sourceIds"]:
                     if sid not in source_ids:
                         findings.error("CLAIM-SOURCE", "unknown source {}".format(sid), line)
+                locations = event.get("sourceLocations", [])
+                if not isinstance(locations, list):
+                    findings.error("CLAIM-LOCATION", "sourceLocations must be a list", line)
+                else:
+                    for entry in locations:
+                        record = location_record(entry)
+                        if record is None:
+                            findings.error("CLAIM-LOCATION",
+                                           "source location {!r} must read 'SRC-### place' or be a sourceId and location record".format(entry), line)
+                        elif record["sourceId"] not in event["sourceIds"]:
+                            findings.error("CLAIM-LOCATION", "source location names {}, which the claim does not cite".format(
+                                record["sourceId"]), line)
                 if not isinstance(event["domains"], list) or not event["domains"]:
                     findings.error("CLAIM-DOMAIN", "domains must be a non-empty list", line)
                 if not isinstance(event["loadBearing"], bool):
@@ -267,6 +311,8 @@ def project(events: List[Tuple[int, Dict]], as_of: Optional[str] = None) -> Dict
         elif kind == "claim":
             row = {k: event.get(k) for k in CLAIM_FIELDS}
             row.update({k: event[k] for k in OPTIONAL_CLAIM_FIELDS if k in event})
+            if "sourceLocations" in row:
+                row["sourceLocations"] = [location_record(entry) for entry in row["sourceLocations"]]
             row["status"] = projected_status(event.get("tag"), event.get("sourceIds"), sources)
             claims[event["claimId"]] = row
         elif kind == "supersede":

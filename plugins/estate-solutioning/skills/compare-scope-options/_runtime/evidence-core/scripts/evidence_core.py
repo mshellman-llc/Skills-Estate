@@ -1,3 +1,16 @@
+"""Evaluate an evidence ledger against an Estate artifact contract.
+
+Contract keys in reference/artifact-registry.json beyond the required domains:
+
+  sourceLocationRequired  each claim gives a location for every source it cites
+  hypothesisKind          every claim in the contract's domains is sourced or carries
+                          gapKind set to this value, with its reasoning in
+                          confidenceRationale (journey_map). An Unknown claim is a
+                          named open item and follows the open-item rules
+  traceRules              claims in `domain` list in tracesTo a claim in one of
+                          tracesToDomains; a sourced claim traces to a sourced one
+  gapDomains, executedDomains, singleSourceLimit   see SKILL.md
+"""
 from __future__ import annotations
 
 import argparse
@@ -61,6 +74,17 @@ class EvidenceCore:
     def __init__(self, registry_path: str | Path):
         registry = json.loads(Path(registry_path).read_text(encoding="utf-8"))
         self.contracts = {item["artifactType"]: item for item in registry["artifacts"]}
+
+    @staticmethod
+    def _well_formed_location(entry: Any) -> bool:
+        return (isinstance(entry, dict) and isinstance(entry.get("sourceId"), str)
+                and isinstance(entry.get("location"), str) and bool(entry["location"].strip()))
+
+    @classmethod
+    def _locations(cls, claim: dict[str, Any]) -> list[dict[str, Any]]:
+        """The well-formed source locations of a claim; validate_ledger reports the rest."""
+        found = claim.get("sourceLocations", [])
+        return [entry for entry in found if cls._well_formed_location(entry)] if isinstance(found, list) else []
 
     @staticmethod
     def _index(items: Iterable[dict[str, Any]], key: str) -> dict[str, dict[str, Any]]:
@@ -147,9 +171,15 @@ class EvidenceCore:
                     findings.append(Finding("error", "LOAD_BEARING_OWNER", "Load-bearing Unknown or Contested claims need an owner", f"claims.{cid}.owner"))
             if not claim.get("domains"):
                 findings.append(Finding("error", "CLAIM_DOMAIN", "Every claim must map to at least one domain", f"claims.{cid}.domains"))
-            for entry in claim.get("sourceLocations", []):
-                if entry.get("sourceId") not in source_ids:
-                    findings.append(Finding("error", "CLAIM_LOCATION_SOURCE", f"Source location names {entry.get('sourceId')}, which the claim does not cite", f"claims.{cid}.sourceLocations"))
+            locations = claim.get("sourceLocations", [])
+            if not isinstance(locations, list):
+                findings.append(Finding("error", "CLAIM_LOCATION_MALFORMED", "sourceLocations must be a list of {sourceId, location} records", f"claims.{cid}.sourceLocations"))
+                locations = []
+            for entry in locations:
+                if not self._well_formed_location(entry):
+                    findings.append(Finding("error", "CLAIM_LOCATION_MALFORMED", f"Source location {entry!r} must be a {{sourceId, location}} record, not text", f"claims.{cid}.sourceLocations"))
+                elif entry["sourceId"] not in source_ids:
+                    findings.append(Finding("error", "CLAIM_LOCATION_SOURCE", f"Source location names {entry['sourceId']}, which the claim does not cite", f"claims.{cid}.sourceLocations"))
 
         conflict_ids: set[str] = set()
         for conflict in conflicts:
@@ -255,7 +285,7 @@ class EvidenceCore:
 
         if contract.get("sourceLocationRequired"):
             for claim in active:
-                located = {entry.get("sourceId") for entry in claim.get("sourceLocations", []) if entry.get("location")}
+                located = {entry["sourceId"] for entry in self._locations(claim)}
                 unlocated = [sid for sid in claim.get("sourceIds", []) if sid not in located]
                 if unlocated:
                     blockers.append({
@@ -264,6 +294,55 @@ class EvidenceCore:
                         "reason": f"{claim['claimId']} cites {', '.join(unlocated)} without a source location",
                         "owner": claim.get("owner"),
                         "closureCondition": "Record the timestamp, line, or section in the source that supports the claim",
+                    })
+
+        hypothesis_kind = contract.get("hypothesisKind")
+        if hypothesis_kind:
+            # Every entry is sourced or labeled a hypothesis with its reasoning. A hypothesis
+            # is a claim with gapKind set to the contract's hypothesisKind. An Unknown claim is a
+            # named open item and follows the open-item rules instead.
+            for claim in active:
+                labeled = claim.get("gapKind") == hypothesis_kind
+                reason = None
+                if labeled and not (isinstance(claim.get("confidenceRationale"), str) and claim["confidenceRationale"].strip()):
+                    reason = f"{claim['claimId']} is labeled a {hypothesis_kind} without the reasoning behind it"
+                elif not labeled and not claim.get("sourceIds") and claim.get("status") != "Unknown":
+                    reason = f"{claim['claimId']} cites no source and is not labeled a {hypothesis_kind}"
+                if reason:
+                    blockers.append({
+                        "domain": domain,
+                        "claimId": claim["claimId"],
+                        "reason": reason,
+                        "owner": claim.get("owner"),
+                        "closureCondition": f"Cite the source location, or set gapKind {hypothesis_kind} and state the reasoning in confidenceRationale",
+                    })
+
+        for rule in contract.get("traceRules", []):
+            if rule["domain"] != domain:
+                continue
+            # Each claim in this domain traces to a claim in one of the target domains. A sourced
+            # claim must trace to a sourced one; a labeled hypothesis may trace to a hypothesis.
+            by_id = {c.get("claimId"): c for c in claims}
+            targets = set(rule["tracesToDomains"])
+            for claim in active:
+                labeled = hypothesis_kind is not None and claim.get("gapKind") == hypothesis_kind
+                links = claim.get("tracesTo")
+                links = links if isinstance(links, list) else []
+                usable = []
+                for link in links:
+                    target = by_id.get(link)
+                    if not target or target.get("status") == "Superseded" or not targets.intersection(target.get("domains", [])):
+                        continue
+                    if not labeled and hypothesis_kind and target.get("gapKind") == hypothesis_kind:
+                        continue
+                    usable.append(link)
+                if not usable:
+                    blockers.append({
+                        "domain": domain,
+                        "claimId": claim["claimId"],
+                        "reason": f"{claim['claimId']} does not trace to a sourced claim in {' or '.join(rule['tracesToDomains'])}",
+                        "owner": claim.get("owner"),
+                        "closureCondition": f"List in tracesTo the {' or '.join(rule['tracesToDomains'])} claim this entry addresses, and source that claim",
                     })
 
         if domain in contract.get("gapDomains", []):

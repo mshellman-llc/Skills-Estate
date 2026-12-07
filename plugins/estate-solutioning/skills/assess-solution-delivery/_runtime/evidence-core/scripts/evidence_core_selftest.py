@@ -178,6 +178,11 @@ def contract_ledger(artifact_type: str) -> dict:
                    "sourceIds": [], "sourceLocations": [], "asOf": "2026-11-18T12:00:00Z", "loadBearing": True,
                    "domains": [domains[0]], "confidenceRationale": None, "owner": "synthetic owner",
                    "closureCondition": "synthetic closing step", "stopRule": "Hold the dependent work until it closes."})
+    for rule in core.contracts[artifact_type].get("traceRules", []):
+        targets = [c["claimId"] for c in claims if set(c["domains"]) & set(rule["tracesToDomains"])]
+        for claim in claims:
+            if rule["domain"] in claim["domains"]:
+                claim["tracesTo"] = targets
     return {"ledgerVersion": "0.1.0", "asOf": "2026-11-18T12:00:00Z",
             "context": {"clientId": "client-synthetic", "clientName": "Synthetic client", "scopeType": "opportunity",
                         "contextId": "opp-synthetic"},
@@ -290,6 +295,59 @@ with tempfile.TemporaryDirectory() as directory:
 cli_passed = exits == [0, 1]
 failed = failed or not cli_passed
 print(f"command line exit codes conditional/insufficient: observed={exits} pass={cli_passed}")
+
+# Issue 121: a journey map has its own contract. The fictional Riverbend Library (synthetic) renewal
+# map passes when each entry is located or labeled a hypothesis and each opportunity traces to a
+# sourced pain point. An opportunity with no pain point behind it, or an unlabeled unsourced
+# entry, stops the map; the discovery synthesis contract never checks either.
+journey = contract_ledger("journey_map")
+journey["claims"] = [c for c in journey["claims"] if c["claimId"] != "CLM-900"]
+gate_case("journey map, located entries and traced opportunity", journey, "journey_map", "Sufficient", "journey_map",
+          lambda r: not r.terminal)
+untraced = copy.deepcopy(journey)
+untraced["claims"][3].pop("tracesTo")
+gate_case("journey map, opportunity with no pain point behind it", untraced, "journey_map", "Insufficient",
+          "readiness_gap_memo", lambda r: any(b.get("claimId") == "CLM-004" and "trace" in b["reason"] for b in r.blockers))
+wrong_domain = copy.deepcopy(journey)
+wrong_domain["claims"][3]["tracesTo"] = ["CLM-001"]
+gate_case("journey map, opportunity traced to a lane entry, not a pain point", wrong_domain, "journey_map",
+          "Insufficient", "readiness_gap_memo", lambda r: r.terminal)
+hypothesis_pain = copy.deepcopy(journey)
+hypothesis_pain["claims"][1].update(status="Inferred", sourceIds=[], sourceLocations=[], gapKind="hypothesis",
+                                    confidenceRationale="Reasoned from the renewal desk's opening hours.")
+gate_case("journey map, sourced opportunity traced to a hypothesis pain point", hypothesis_pain, "journey_map",
+          "Insufficient", "readiness_gap_memo", lambda r: any(b.get("claimId") == "CLM-004" for b in r.blockers))
+hypothesis_pain["claims"][3].update(status="Inferred", sourceIds=[], sourceLocations=[], gapKind="hypothesis",
+                                    confidenceRationale="Reasoned from the same opening hours.")
+gate_case("journey map, hypothesis opportunity traced to a hypothesis pain point", hypothesis_pain, "journey_map",
+          "Conditional", "journey_map", lambda r: not r.terminal)
+unlabeled = copy.deepcopy(journey)
+unlabeled["claims"][0].update(status="Inferred", sourceIds=[], sourceLocations=[])
+gate_case("journey map, lane entry with no source and no hypothesis label", unlabeled, "journey_map",
+          "Insufficient", "readiness_gap_memo", lambda r: any(b.get("claimId") == "CLM-001" for b in r.blockers))
+unlocated_lane = copy.deepcopy(journey)
+unlocated_lane["claims"][2]["sourceLocations"] = []
+gate_case("journey map, blueprint step without a source location", unlocated_lane, "journey_map",
+          "Insufficient", "readiness_gap_memo", lambda r: any(b.get("claimId") == "CLM-003" for b in r.blockers))
+no_reason = copy.deepcopy(hypothesis_pain)
+no_reason["claims"][1]["confidenceRationale"] = None
+gate_case("journey map, hypothesis without its reasoning", no_reason, "journey_map",
+          "Insufficient", "readiness_gap_memo", lambda r: any(b.get("claimId") == "CLM-002" for b in r.blockers))
+# Issue 151: a source location written as text is a finding, not a crash.
+texty = copy.deepcopy(journey)
+texty["claims"][0]["sourceLocations"] = ["SRC-001 page 2"]
+for contract in ("journey_map", "business_case"):
+    try:
+        result = core.evaluate(texty, contract)
+        text_passed = any(item.code == "CLAIM_LOCATION_MALFORMED" for item in result.findings) and result.terminal
+    except AttributeError:
+        text_passed = False
+    failed = failed or not text_passed
+    print(f"source location as text is reported as a finding, not a crash ({contract}): pass={text_passed}")
+texty["claims"][0]["sourceLocations"] = "SRC-001 page 2"
+shape_passed = any(item.code == "CLAIM_LOCATION_MALFORMED" for item in core.evaluate(texty, "journey_map").findings)
+failed = failed or not shape_passed
+print(f"sourceLocations that is not a list is reported as a finding: pass={shape_passed}")
 
 opportunity = json.loads((ROOT / "fixtures" / "rich-solution-ledger.json").read_text(encoding="utf-8"))
 opportunity.pop("engagement")

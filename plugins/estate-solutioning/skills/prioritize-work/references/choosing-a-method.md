@@ -24,11 +24,16 @@ When a list holds only solutions, ask its owner which problem each item addresse
 | Problems, jobs or outcomes with customer ratings of importance and satisfaction on 0-10 | ODI opportunity algorithm | `odi` |
 | A list of that same kind, rated by a quick team estimate | Opportunity Score | `opportunity` |
 | A longer list (about 15 items or more) with reach data | RICE | `rice` |
+| Fifteen or more items and no data of any kind | Groups first, then ICE with a size caveat; see the section below | `ice` |
 | Initiatives carrying high uncertainty | Risk versus reward | Discussion only |
 | A few high-stakes options whose criteria the stakeholders must agree on | Weighted decision matrix | `weighted` |
 | Portfolio-level work sharing one team's capacity across several periods | WSJF | `wsjf` |
 
 [Scoring methods](scoring-methods.md) has the formula, scales and caveats for every row.
+
+## A long list with no data
+
+A list past the short-list size, with no reach figures, no customer ratings and no engineering sizes, fits no row in the table. Do not reach for a method outside this guide. Cut the list into groups first, for example by the job or problem each item serves, and set aside the groups nobody can defend. Then score each group with ICE and write one sentence in the proposal saying the list is past ICE's comfortable size, so the scores are rough. Mark every ease value as an estimate. The scorer flags ease that has no `sources.effort`, which holds publication until engineering sizes the items. Once reach or customer ratings arrive, move to RICE or ODI.
 
 ## One method per ranking
 

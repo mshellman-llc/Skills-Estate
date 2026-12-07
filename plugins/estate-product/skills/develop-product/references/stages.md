@@ -1,6 +1,6 @@
 # Stage execution and readiness
 
-Use the section for the requested stage and any unmet prerequisite. Required outputs describe content, not mandatory filenames. Link existing documents, workbooks, issues, and code that already supply that content. Split or combine artifacts to match project conventions.
+Use the section for the stage asked for and any unmet prerequisite. Required outputs describe content, not mandatory filenames. Link existing documents, workbooks, issues, and code that already supply that content. Split or combine artifacts to match project conventions.
 
 Each applicable stage needs a recorded boundary and output links in the product home. Record its gate evidence and unresolved work beside the next action. `Complete` means that stage's stated boundary passed; it does not mean the entire product is complete.
 
@@ -83,6 +83,8 @@ Review the applicable architecture views in the capture contract. They cover the
 
 **Next action:** design the selected journeys, resolve a named blocker, or perform the bounded architecture proof required for a decision.
 
+**Shared rendering:** when the brief or its page goes to readers other than the owner, such as an investor or a prospect, keep the Markdown as the full record with its IDs, source codes and decision states. Render a second, shared page from it that names each item in plain words and drops record IDs, source codes, internal decision and implementation labels, and the source index. State a decision as plain prose, such as "agreed for the pilot" or "still to be decided", and state what is built only in words the reader can check. The shared page says nothing the Markdown does not, and the owner's finished-copy writing rules apply to it. Name it like the Markdown file with `-shared.html` and link it from the product home next to the full page. The owner's page keeps the IDs and states.
+
 ## 6. Design complete applicable journeys
 
 **Sequence:** select the accepted journey → map interactions, state, permissions, and handoffs → prototype the uncertain interactions → specify observable scenarios and recovery → review against the outcome and existing design conventions.
@@ -101,7 +103,7 @@ Design initial setup and the first useful outcome to the depth the journey requi
 
 **Required outputs:** the implementation or linked repository change; acceptance-to-behavior trace; verification receipts; failed checks and residual risks; destination-specific completion state. For a release, add rollout, recovery, support, and release acceptance records to the extent required by that product.
 
-Trace `release item → capability → job/journey → source or current decision → design/architecture → implementation → acceptance evidence`. Check denial and malformed inputs when they can defeat the agreed outcome. Exercise applicable dependency failures, retries, and recovery. Keep a separate receipt for each verification layer defined in the capture contract.
+Trace `release item → capability → job/journey → source or current decision → design/architecture → implementation → acceptance evidence`. Check denial and malformed inputs when they can defeat the agreed outcome. Exercise applicable dependency failures, retries, and recovery. Keep a separate receipt for each verification layer that the capture contract defines.
 
 **Readiness:** the applicable accepted criteria pass against the intended version and environment; required gates and material residual risks have explicit dispositions. A local pass establishes local readiness. Release, installation, publication, and live verification each require evidence at their own destinations and the relevant authorization.
 

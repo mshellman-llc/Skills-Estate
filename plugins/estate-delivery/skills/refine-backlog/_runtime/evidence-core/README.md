@@ -7,6 +7,6 @@
 
 **Use it when.** Before creating or materially revising a client artifact whose factual claims must trace to governed sources. Owns source authority, atomic claims, confidence, staleness, conflicts, inline claim references, and evidence sufficiency; it does not own Hub storage or the consulting lifecycle layout.
 
-**Related.** Depends on [`manage-consulting-knowledge`](../manage-consulting-knowledge/README.md); Used by 20 skills.
+**Related.** Depends on `manage-consulting-knowledge`; Used by 20 skills.
 
 **Full trigger logic and boundaries:** [SKILL.md](WORKFLOW.md) · tier `core`

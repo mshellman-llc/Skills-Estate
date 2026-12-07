@@ -25,11 +25,15 @@ function resolveProfile(explicit, cwd = process.cwd(), anchor = __filename) {
   throw new Error("No brand policy found. Supply a profile or SKILLS_BRAND_PROFILE.");
 }
 
-function loadProfile(file) {
+// A draft applies only when the user authorized it for one artifact: pass allowDraft or set
+// SKILLS_BRAND_ALLOW_DRAFT=1 for that run.
+function loadProfile(file, allowDraft = process.env.SKILLS_BRAND_ALLOW_DRAFT === "1") {
   const blocks = [...fs.readFileSync(file, "utf8").matchAll(/```json\s*\n([\s\S]*?)\n```/g)];
   if (blocks.length !== 1) throw new Error("A profile needs exactly one JSON block");
   const p = JSON.parse(blocks[0][1]);
-  if (p.status !== "confirmed") throw new Error("This renderer requires a confirmed profile");
+  if (p.status !== "confirmed" && !(p.status === "draft" && allowDraft))
+    throw new Error("This renderer requires a confirmed profile. A draft applies to one artifact only " +
+      "when the user authorizes it: pass allowDraft or set SKILLS_BRAND_ALLOW_DRAFT=1");
   if (!p.name || !p.source) throw new Error("A profile needs a name and source");
   for (const role of ["background", "text", "muted", "border", "surface", "accent"])
     if (!/^#[0-9a-fA-F]{6}$/.test((p.colors || {})[role] || ""))
@@ -69,7 +73,7 @@ function compileTokens(p, file) {
   return {
     provenance: {source: fs.realpathSync(file),
       sourceSha256: crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
-      mode: "authoritative", guidelines: p.name},
+      mode: "authoritative", status: p.status, guidelines: p.name},
     colors, aliases: mapping.aliases,
     rules: {
       warmAccentsAllowed: true, warmSurfacesAllowed: [],

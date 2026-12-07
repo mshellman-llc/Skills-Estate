@@ -107,6 +107,46 @@ check("commercial_policy sourceType is accepted", "SOURCE-TYPE" not in codes_of(
 bogus_lines = [l.replace('"client_document"', '"commercial_polcy"') for l in lines]
 check("a misspelled sourceType is still refused", "SOURCE-TYPE" in codes_of("\n".join(bogus_lines) + "\n"))
 
+# --- issue 151: check agrees with the gate on authority caps and locations ---
+cap_lines = [json.dumps({**json.loads(l), "sourceType": "other", "authority": 60}) if '"SRC-001"' in l and '"event":"source"' in l.replace(" ", "") else l
+             for l in lines]
+check("a source above its type's authority cap is refused", "SOURCE-AUTHORITY-CAP" in codes_of("\n".join(cap_lines) + "\n"))
+check("a generated artifact above authority 0 is refused",
+      "SOURCE-NON-EVIDENCE" in codes_of("\n".join(
+          json.dumps({**json.loads(l), "sourceType": "generated_artifact", "authority": 5})
+          if json.loads(l).get("sourceId") == "SRC-001" and json.loads(l).get("event") == "source" else l
+          for l in lines) + "\n"))
+check("a source at its cap passes",
+      "SOURCE-AUTHORITY-CAP" not in codes_of("\n".join(
+          json.dumps({**json.loads(l), "sourceType": "other", "authority": 40})
+          if json.loads(l).get("sourceId") == "SRC-001" and json.loads(l).get("event") == "source" else l
+          for l in lines) + "\n"))
+riverbend = "\n".join([
+    '{"event":"context","clientId":"client-riverbend","clientName":"Riverbend Library (synthetic)","scopeType":"opportunity","contextId":"opp-1"}',
+    '{"event":"source","sourceId":"SRC-001","sourceType":"client_document","title":"Renewal note (synthetic)","authority":70,"observedAt":"2026-11-18T10:00:00Z","locator":"notes/renewal.md"}',
+    '{"event":"claim","claimId":"CLM-001","statement":"Patrons renew by phone.","tag":"STATED","sourceIds":["SRC-001"],"asOf":"2026-11-18T10:00:00Z","loadBearing":true,"domains":["findings"],"sourceLocations":["SRC-001 page 2"]}',
+]) + "\n"
+check("a location written as text passes check", not codes_of(riverbend) - {"TAG-AUTHORITY"})
+bad_places = {
+    "a location that names an uncited source": '["SRC-009 page 2"]',
+    "a location with no source id": '["page 2"]',
+    "a location record with no place": '[{"sourceId":"SRC-001"}]',
+    "sourceLocations that is not a list": '"SRC-001 page 2"',
+}
+for label, value in bad_places.items():
+    check(label + " is refused", "CLAIM-LOCATION" in codes_of(riverbend.replace('["SRC-001 page 2"]', value)))
+with tempfile.TemporaryDirectory() as directory:
+    log = pathlib.Path(directory) / "riverbend.jsonl"
+    log.write_text(riverbend)
+    output = pathlib.Path(directory) / "riverbend.json"
+    code, _ = run("project", str(log), "--output", str(output), "--as-of", "2026-11-18T12:00:00Z")
+    document = json.loads(output.read_text())
+    check("projection writes locations as records",
+          code == 0 and document["claims"][0]["sourceLocations"] == [{"sourceId": "SRC-001", "location": "page 2"}])
+    result = EvidenceCore(ROOT / "reference" / "artifact-registry.json").evaluate(document, "business_case")
+    check("the projection reaches the gate without a crash or a location finding",
+          not [f for f in result.findings if f.code.startswith("CLAIM_LOCATION")])
+
 # --- conditional-coverage fields carry through the projection ---------------
 with tempfile.TemporaryDirectory() as directory:
     ruled = pathlib.Path(directory) / "ruled.jsonl"

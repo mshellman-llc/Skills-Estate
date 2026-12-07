@@ -76,7 +76,7 @@
     if (m.logo && m.logo.src) h += '<div class="rk-brandrow">' + eb + '<img class="rk-logo" src="' + esc(m.logo.src) + '" alt="' + esc(m.logo.alt || "") + '"></div>';
     else if (m.eyebrow) h += eb;
     h += '<h1 class="rk-title">' + esc(m.title || "Roadmap") + "</h1>";
-    if (m.subtitle) h += '<p class="rk-sub">' + esc(m.subtitle) + "</p>";
+    if (m.subtitle) h += '<p class="rk-sub">' + this.prose(m.subtitle) + "</p>";
     if (m.northStar) h += '<div class="rk-northstar"><b>' + esc(m.northStar.label || "North star") + "</b><span>" + esc(m.northStar.value) + "</span></div>";
     if (m.stats && m.stats.length) {
       h += '<dl class="rk-stats">' + m.stats.map(function (s) {
@@ -114,7 +114,7 @@
     var lv = this.live[i], pill = "";
     if (lv) pill = ' <span class="rk-live"' + attr("data-tone", lv.tone) + ' role="status">' + esc(lv.text) + (lv.action ? ' <button type="button" data-live-act="' + i + '">' + esc(lv.action.label) + "</button>" : "") + "</span>";
     var t = (b.title || lv) ? '<h2 class="rk-h2">' + esc(b.title || "") + (b.kicker ? " <small>" + esc(b.kicker) + "</small>" : "") + pill + "</h2>" : "";
-    var n = b.note ? '<p class="rk-note">' + esc(b.note) + "</p>" : "";
+    var n = b.note ? '<p class="rk-note">' + this.prose(b.note) + "</p>" : "";
     return '<section class="rk-section" data-block="' + i + '" data-type="' + esc(b.type) + '">' + t + n + inner + "</section>";
   };
 
@@ -150,6 +150,14 @@
       return '<a class="rk-ref" href="' + esc(pre + n) + '" aria-label="Evidence ' + esc(n) + '">' + esc(n) + "</a>";
     }).join("") + "</sup>";
   };
+  // Prose with inline citations: "[[2]]" or "[[1, 4]]" after a sentence renders the same superscript links in place,
+  // so a paragraph shows which source supports which sentence. Text without markers renders as plain escaped text.
+  RK.prototype.prose = function (text) {
+    var self = this;
+    return String(text == null ? "" : text).split(/(\[\[\s*\d+(?:\s*,\s*\d+)*\s*\]\])/).map(function (part, k) {
+      return k % 2 ? self.cites(part.slice(2, -2).split(",").map(function (n) { return +n; })) : esc(part);
+    }).join("");
+  };
   RK.prototype.card = function (c, opts) {
     opts = opts || {};
     var g = this.groups[c.group], h = "";
@@ -163,7 +171,7 @@
     top += this.tags(c.tags).replace(/^<div class="rk-tags">|<\/div>$/g, "");
     if (top) h += '<div class="rk-card-top">' + top + "</div>";
     h += '<h3 class="rk-card-title">' + esc(c.title) + this.cites(c.cite) + "</h3>";
-    if (c.body) h += '<p class="rk-card-body">' + esc(c.body) + "</p>";
+    if (c.body) h += '<p class="rk-card-body">' + this.prose(c.body) + "</p>";
     h += this.fields(c.fields);
     var foot = (c.owner !== false ? this.owner(c.owner) : "") + (opts.drag ? '<span class="rk-move"><button type="button" data-mv="-1" aria-label="Move left">\u25c0</button><button type="button" data-mv="1" aria-label="Move right">\u25b6</button></span>' : "");
     if (foot) h += '<div class="rk-card-foot">' + foot + "</div>";
@@ -360,7 +368,7 @@
     var self = this;
     return '<div class="rk-callouts">' + b.items.map(function (it, k) {
       return '<div class="rk-callout"' + attr("data-tone", it.tone || "crit") + attr("data-ref", it.ref) + ' tabindex="0"><h4>' + (b.numbered !== false ? '<span class="rk-rank">' + (k + 1) + "</span>" : "") + esc(it.title) + self.cites(it.cite) + "</h4>" +
-        (it.body ? "<p>" + esc(it.body) + "</p>" : "") + (it.meta ? '<p class="rk-mono" style="font-size:12px">' + esc(it.meta) + "</p>" : "") + "</div>";
+        (it.body ? "<p>" + self.prose(it.body) + "</p>" : "") + (it.meta ? '<p class="rk-mono" style="font-size:12px">' + esc(it.meta) + "</p>" : "") + "</div>";
     }).join("") + "</div>";
   };
   RK.prototype.b_meters = function (b) {
@@ -380,8 +388,8 @@
         var v = r[c.key], cite = ci === 0 ? self.cites(r.cite) : "";
         if (c.key === "owner") return "<td>" + self.owner(v) + "</td>";
         if (v && typeof v === "object") return '<td><span class="rk-tag"' + attr("data-tone", v.tone) + ">" + esc(v.t) + "</span>" + cite + "</td>";
-        if (c.swatch && g) return '<td><span style="display:inline-flex;gap:6px;align-items:center"><span class="rk-sw"></span>' + esc(v) + cite + "</span></td>";
-        return "<td>" + esc(v) + cite + "</td>";
+        if (c.swatch && g) return '<td><span style="display:inline-flex;gap:6px;align-items:center"><span class="rk-sw"></span>' + self.prose(v) + cite + "</span></td>";
+        return "<td>" + self.prose(v) + cite + "</td>";
       }).join("") + "</tr>";
     });
     return h + "</tbody></table></div>";
@@ -400,7 +408,8 @@
     }).join("") + "</ol>";
   };
   RK.prototype.b_text = function (b) {
-    return [].concat(b.body).map(function (p) { return '<p class="rk-sub">' + esc(p) + "</p>"; }).join("");
+    var self = this;
+    return [].concat(b.body).map(function (p) { return '<p class="rk-sub">' + self.prose(p) + "</p>"; }).join("");
   };
 
   /* ---------- behaviour ---------- */

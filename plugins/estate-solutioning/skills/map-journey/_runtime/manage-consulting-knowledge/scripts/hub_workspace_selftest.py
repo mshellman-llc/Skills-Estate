@@ -233,6 +233,27 @@ with tempfile.TemporaryDirectory() as directory:
     else:
         skip("append-only ledger check (git not installed)")
 
+    # The evidence-core ledger gate must run, or the check must fail rather than skip it.
+    # Restore a clean ledger first so only the gate can block.
+    ledger.write_text(
+        '{"event":"context","clientId":"client-gate-co","clientName":"Gate Co","scopeType":"opportunity","contextId":"opp-1"}\n'
+        '{"event":"source","sourceId":"SRC-002","sourceType":"meeting_transcript","title":"Discovery call","authority":70,"observedAt":"2026-09-04T00:00:00Z","locator":"inputs/transcripts/call.md"}\n'
+        '{"event":"claim","claimId":"CLM-014","statement":"order API plus email","tag":"STATED","sourceIds":["SRC-002"],"asOf":"2026-09-04T00:00:00Z","loadBearing":true,"domains":["scope"]}\n')
+    real_finder = ws.find_ledger_gate
+    ws.find_ledger_gate = lambda: None
+    code, report = run("check", "--hub", str(hub))
+    check("a missing ledger gate is blocking, not silently skipped",
+          code == 1 and "LEDGER-GATE-UNAVAILABLE" in codes(report))
+    ws.find_ledger_gate = real_finder
+    gate = real_finder()
+    check("the ledger gate resolves from the skill layout", gate is not None and gate.name == "ledger_events.py")
+    code, report = run("check", "--hub", str(hub))
+    check("clean ledger passes with the gate present", code == 0 and "LEDGER-GATE-UNAVAILABLE" not in codes(report))
+    ledger.write_text(ledger.read_text().replace('"tag":"STATED"', '"tag":"BOGUS"'))
+    code, report = run("check", "--hub", str(hub))
+    check("a ledger the evidence-core gate rejects is blocking",
+          code == 1 and "LEDGER-GATE-FAILED" in codes(report))
+
     ledger.write_text("not json\n")
     code, report = run("check", "--hub", str(hub))
     check("a malformed ledger line is blocking", code == 1 and "LEDGER-JSON" in codes(report))

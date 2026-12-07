@@ -9,6 +9,7 @@
       "2-week sprints"
     ],
     "title": "Release 12 sprint plan",
+    "pageTitle": "Sprint plan for release 12",
     "subtitle": "Payments squad, velocity 30 points per sprint (last 4 sprints: 28, 31, 30, 32). Demo 26 Feb, code freeze 8 Mar, release 15 Mar.",
     "stats": [
       {
@@ -28,7 +29,7 @@
         "value": "8 pts"
       }
     ],
-    "source": "Example data. Replace with your inputs.",
+    "source": "Example data, to be replaced with your inputs",
     "updated": "2026-10-29"
   },
   "legend": {

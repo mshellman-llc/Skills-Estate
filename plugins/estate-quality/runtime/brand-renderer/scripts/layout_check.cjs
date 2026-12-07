@@ -1,9 +1,16 @@
 // Visual gate, deterministic half: read a rendered HTML artifact's layout from the DOM.
 // Usage: node layout_check.cjs artifact.html [--manifest parity.json] [--widths 1280,390] [--json out.json]
+//                              [--dump-dom dom.html]
 //        node layout_check.cjs --probe     (report the Playwright module, its version and the browser build)
 // Checks sideways scroll, text past the viewport, clipped text, text contrast from
 // computed colors, and text parity across widths and against the parity manifest.
-// It writes no image files: the only output is the JSON report.
+// A manifest can name page states: "states": [{"name": "version-C", "click": "#tab-C"}] and
+// "phraseStates": {"a phrase": "version-C"}. Each state is selected by clicking its selector, and
+// is measured too; a phrase with a state is checked only in that state, one without in the
+// default state. --dump-dom writes the page's DOM after its scripts ran (first width), as
+// dom.html for the default state and dom.<name>.html for each named state, so parity_audit.py
+// reads what the reader sees and not the template. It writes no image files: the only other
+// output is the JSON report.
 // Exit 0 pass, 1 failure, 2 browser unavailable or bad input.
 'use strict';
 const fs = require('node:fs');
@@ -17,6 +24,7 @@ function parseArgs(argv) {
     if (value === '--probe') args.probe = true;
     else if (value === '--manifest') args.manifest = argv[++i];
     else if (value === '--json') args.json = argv[++i];
+    else if (value === '--dump-dom') args.dumpDom = argv[++i];
     else if (value === '--widths') args.widths = argv[++i].split(',').map(Number);
     else if (!args.file) args.file = value;
     else throw new Error('Unexpected argument: ' + value);
@@ -65,6 +73,11 @@ function measure() {
   };
   const rgba = value => {
     const parts = (value.match(/[\d.]+/g) || []).map(Number);
+    // color(srgb r g b / a) carries channels as 0 to 1 fractions, not 0 to 255.
+    if (/^color\(\s*srgb\s/i.test(value)) {
+      const [r, g, b, a] = parts;
+      return {r: (r || 0) * 255, g: (g || 0) * 255, b: (b || 0) * 255, a: parts.length > 3 ? a : 1};
+    }
     return {r: parts[0] || 0, g: parts[1] || 0, b: parts[2] || 0, a: parts.length > 3 ? parts[3] : 1};
   };
   const background = el => {
@@ -119,6 +132,10 @@ function measure() {
   return facts;
 }
 
+// The page's DOM after its scripts ran, as a document a parser can read.
+const domSource = () => '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const phraseText = phrase => typeof phrase === 'string' ? phrase : phrase.text;
+
 async function main() {
   let args;
   try { args = parseArgs(process.argv.slice(2)); } catch (error) {
@@ -127,6 +144,13 @@ async function main() {
   }
   const file = args.file ? path.resolve(args.file) : null;
   const manifest = args.manifest ? JSON.parse(fs.readFileSync(args.manifest, 'utf8')) : {};
+  const phraseStates = manifest.phraseStates || {};
+  for (const [text, name] of Object.entries(phraseStates)) {
+    if (!(manifest.states || []).some(state => state.name === name)) {
+      console.error(`phraseStates names an unknown state for "${text}": ${name}`);
+      process.exit(2);
+    }
+  }
   let chromium;
   try {
     const pw = await import(process.env.PW_MODULE || 'playwright');
@@ -152,16 +176,43 @@ async function main() {
       await page.evaluate(() => document.fonts.ready);
       const facts = await page.evaluate(measure);
       report.widths[width] = facts;
-      if (facts.sidewaysScroll > 1) report.failures.push(`${width}px: page scrolls sideways by ${facts.sidewaysScroll}px`);
-      facts.offCanvas.forEach(item => report.failures.push(`${width}px: text past the viewport: ${item}`));
-      facts.clipped.forEach(item => report.failures.push(`${width}px: clipped text: ${item}`));
-      facts.lowContrast.forEach(item => report.failures.push(`${width}px: contrast below the floor: ${item}`));
-      for (const phrase of manifest.requiredPhrases || []) {
-        if (!facts.text.includes(phrase.replace(/\s+/g, ' ').trim())) report.failures.push(`${width}px: required phrase not visible: ${phrase}`);
+      const flag = (facts, label) => {
+        if (facts.sidewaysScroll > 1) report.failures.push(`${label}: page scrolls sideways by ${facts.sidewaysScroll}px`);
+        facts.offCanvas.forEach(item => report.failures.push(`${label}: text past the viewport: ${item}`));
+        facts.clipped.forEach(item => report.failures.push(`${label}: clipped text: ${item}`));
+        facts.lowContrast.forEach(item => report.failures.push(`${label}: contrast below the floor: ${item}`));
+      };
+      flag(facts, `${width}px`);
+      const phrases = manifest.requiredPhrases || [];
+      const inState = name => phrases.filter(phrase => phraseStates[phraseText(phrase)] === name);
+      for (const phrase of phrases) {
+        if (phraseStates[phraseText(phrase)]) continue;
+        if (!facts.text.includes(phraseText(phrase).replace(/\s+/g, ' ').trim())) report.failures.push(`${width}px: required phrase not visible: ${phraseText(phrase)}`);
       }
       for (const claim of manifest.protectedClaims || []) {
         for (const qualifier of claim.requiredQualifiers || []) {
           if (!facts.text.includes(qualifier)) report.failures.push(`${width}px: qualifier for ${claim.id} not visible: ${qualifier}`);
+        }
+      }
+      if (args.dumpDom && width === args.widths[0]) fs.writeFileSync(args.dumpDom, await page.evaluate(domSource));
+      for (const state of manifest.states || []) {
+        const label = `${width}px, state ${state.name}`;
+        try {
+          await page.click(state.click, {timeout: 5000});
+        } catch (error) {
+          report.failures.push(`${label}: could not select the state with ${state.click}`);
+          continue;
+        }
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await page.waitForTimeout(700);
+        const stateFacts = await page.evaluate(measure);
+        (report.states ??= {})[`${width}:${state.name}`] = {text: stateFacts.text};
+        flag(stateFacts, label);
+        for (const phrase of inState(state.name)) {
+          if (!stateFacts.text.includes(phraseText(phrase).replace(/\s+/g, ' ').trim())) report.failures.push(`${label}: required phrase not visible: ${phraseText(phrase)}`);
+        }
+        if (args.dumpDom && width === args.widths[0]) {
+          fs.writeFileSync(args.dumpDom.replace(/(\.[^./]*)?$/, `.${state.name}$1`), await page.evaluate(domSource));
         }
       }
       await page.close();

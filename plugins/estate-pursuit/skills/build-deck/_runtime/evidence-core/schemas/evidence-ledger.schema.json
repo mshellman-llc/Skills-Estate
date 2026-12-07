@@ -114,6 +114,7 @@
           }
         },
         "gapKind": {"type": ["string", "null"]},
+        "tracesTo": {"type": "array", "items": {"type": "string", "pattern": "^CLM-[0-9]{3,}$"}, "description": "For a journey map opportunity: the pain point or job statement claims it addresses."},
         "executed": {"type": "boolean", "description": "True only when the source is a signed, executed commitment. A domain the contract lists in executedDomains is covered only by a Confirmed claim with executed true that cites a source of type executed_contract."}
       }
     },

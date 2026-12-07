@@ -37,6 +37,12 @@ The new A and AA criteria are:
 
 These questions guide inspection; they do not replace the normative text. [W3C's overview of the additions](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) explains their purpose. Focus Appearance 2.4.13, Focus Not Obscured (Enhanced) 2.4.12, and Accessible Authentication (Enhanced) 3.3.9 are AAA. Parsing 4.1.1 was removed from WCAG 2.2; use the requested version when reviewing older targets.
 
+## Check each repair against recorded decisions
+
+Before proposing a repair, read the product's recorded decisions and security rules, such as a decision log, an architecture or security note, or the owner's answer when none is written down. A repair that fixes the barrier but reverses a deliberate decision is not a repair. For example, a product may return the same generic error for a wrong password and an unknown account so that attackers cannot tell which accounts exist. Telling the user the account does not exist would fix an error-identification finding and break that decision.
+
+When a repair conflicts with a recorded decision, the finding names that decision. Then do one of two things: offer a compliant alternative that keeps the decision (here, a retry form shown for both cases, with the same message and a clear way to try again or reset the password), or flag the decision for its owner to amend, with the barrier it causes. Do not drop the finding because of the conflict. When no decisions or security rules were available to read, say so in the coverage record.
+
 ## Report a finding and its coverage
 
-Explain the barrier and the affected user task. Record the environment and reproduction, with an exact evidence location. Cite the relevant criterion. Propose a correction and describe the verification it needs. Retain a concise coverage record of each check and its outcome; a pass is specific to the tested state. Mark untested areas explicitly. Separate a plausible issue awaiting interaction from an observed failure. State whether a retest examined local code, a preview, or the live destination.
+Explain the barrier and the affected user task. Record the environment and reproduction, with an exact evidence location. Cite the relevant criterion. Propose a correction that respects those decisions and describe the verification it needs. Retain a concise coverage record of each check and its outcome; a pass is specific to the tested state. Mark untested areas explicitly. Separate a plausible issue awaiting interaction from an observed failure. State whether a retest examined local code, a preview, or the live destination.

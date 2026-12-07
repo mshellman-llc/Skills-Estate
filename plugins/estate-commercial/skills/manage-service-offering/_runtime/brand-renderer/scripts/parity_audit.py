@@ -2,7 +2,12 @@
 """Lexical and structural support audit for branded artifact parity.
 
 Usage:
-  python3 parity_audit.py manifest.json rendered.html [--json report.json] [--strict]
+  python3 parity_audit.py manifest.json rendered.html [--json report.json] [--strict] [--state NAME]
+
+Audit the rendered DOM, not the template, of a page whose script fills it:
+`layout_check.cjs page.html --dump-dom dom.html` writes the DOM after the scripts ran
+(dom.html, plus dom.NAME.html for each state in the manifest's "states"). A manifest
+phrase listed in "phraseStates" is checked only in that state's document (--state NAME).
 
 Exit codes:
   0  lexical/structural checks passed (warnings may remain)
@@ -39,8 +44,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from html_dom import Node, SelectorError, parse_html  # noqa: E402
 
 SUPPORTED_MANIFEST_MAJOR = "1"
-ALLOWED_KEYS = {"manifestVersion", "artifactId", "decisionJob", "requiredPhrases", "forbiddenPhrases", "requiredEvidenceReferences", "protectedClaims", "requiredSelectors", "requiredViews"}
-LIST_KEYS = {"requiredPhrases", "forbiddenPhrases", "requiredEvidenceReferences", "protectedClaims", "requiredSelectors", "requiredViews"}
+ALLOWED_KEYS = {"manifestVersion", "artifactId", "decisionJob", "requiredPhrases", "forbiddenPhrases", "requiredEvidenceReferences", "protectedClaims", "requiredSelectors", "requiredViews", "states", "phraseStates"}
+LIST_KEYS = {"requiredPhrases", "forbiddenPhrases", "requiredEvidenceReferences", "protectedClaims", "requiredSelectors", "requiredViews", "states"}
 NON_CONTENT_TAGS = {"script", "style", "template", "noscript"}
 ARIA_IDREF_ATTRS = ("aria-labelledby", "aria-describedby", "aria-controls", "aria-owns")
 INLINE_HIDDEN = re.compile(r"(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:[;\s]|$)|font-size\s*:\s*0(?:px|rem|em|pt|%|[;\s]))", re.I)
@@ -152,6 +157,21 @@ def validate_manifest(manifest: Any) -> dict[str, Any]:
         for index, item in enumerate(manifest.get(key, [])):
             if not isinstance(item, str) or not item.strip():
                 raise ManifestError(f"{key}[{index}] must be a nonempty string")
+    state_names: set[str] = set()
+    for index, item in enumerate(manifest.get("states", [])):
+        if not isinstance(item, dict) or set(item) != {"name", "click"}:
+            raise ManifestError(f"states[{index}] must be an object with name and click")
+        if not all(isinstance(item[k], str) and item[k].strip() for k in ("name", "click")):
+            raise ManifestError(f"states[{index}] name and click must be nonempty strings")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", item["name"]) or item["name"] in state_names:
+            raise ManifestError(f"states[{index}].name must be unique letters, digits, hyphens or underscores")
+        state_names.add(item["name"])
+    phrase_states = manifest.get("phraseStates", {})
+    if not isinstance(phrase_states, dict):
+        raise ManifestError("phraseStates must be an object of phrase to state name")
+    for text, name in phrase_states.items():
+        if name not in state_names:
+            raise ManifestError(f"phraseStates names an unknown state for {text!r}: {name!r}")
     claim_ids: set[str] = set()
     allowed_claim_keys = {"id", "text", "requiredQualifiers", "selector"}
     for index, item in enumerate(manifest.get("protectedClaims", [])):
@@ -176,7 +196,13 @@ def validate_manifest(manifest: Any) -> dict[str, Any]:
     return manifest
 
 
-def audit(manifest: dict[str, Any], html_path: Path) -> dict[str, Any]:
+def audit(manifest: dict[str, Any], html_path: Path, state: str | None = None) -> dict[str, Any]:
+    """Audit one rendered document. A phrase the manifest ties to a page state (phraseStates)
+    is checked only when that state's document is audited with state=NAME (which checks
+    only those phrases); the default document skips it, so a manifest can cover every version of a stateful page."""
+    phrase_states = manifest.get("phraseStates", {})
+    if state is not None and state not in {s["name"] for s in manifest.get("states", [])}:
+        raise ManifestError(f"--state {state!r} is not a state in the manifest")
     html = html_path.read_text(encoding="utf-8", errors="replace")
     soup = parse_html(html)
     all_text = content_text(soup, exclude_inline_hidden=False)
@@ -187,6 +213,8 @@ def audit(manifest: dict[str, Any], html_path: Path) -> dict[str, Any]:
     for item in manifest.get("requiredPhrases", []):
         value = phrase(item)
         if not value:
+            continue
+        if phrase_states.get(value) != state:
             continue
         if norm(value) in nlex:
             result["passedChecks"].append({"code": "REQUIRED_TEXT_LEXICALLY_PRESENT", "detail": value})
@@ -299,11 +327,12 @@ def main() -> int:
     parser.add_argument("manifest", type=Path)
     parser.add_argument("artifact", type=Path)
     parser.add_argument("--json", dest="json_path", type=Path)
+    parser.add_argument("--state", help="audit the document of this manifest state (layout_check.cjs --dump-dom writes one per state)")
     parser.add_argument("--strict", action="store_true", help="Return exit 1 when any warning remains")
     args = parser.parse_args()
     try:
         manifest = validate_manifest(json.loads(args.manifest.read_text(encoding="utf-8")))
-        result = audit(manifest, args.artifact)
+        result = audit(manifest, args.artifact, args.state)
         exit_code = 0 if result["summary"]["lexicalStructuralPass"] else 1
         if args.strict and result["summary"]["warningCount"]:
             exit_code = 1

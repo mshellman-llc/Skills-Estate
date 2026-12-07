@@ -181,7 +181,24 @@ def main() -> int:
             encoding="utf-8",
         )
 
+        # Issue 144: a phrase tied to a page state is checked in that state's document only.
+        state_manifest = root / "state.json"
+        state_manifest.write_text(json.dumps({
+            "manifestVersion": "1.0", "requiredPhrases": ["Option A", "Option B adds a report"],
+            "states": [{"name": "option-b", "click": "#tab-b"}],
+            "phraseStates": {"Option B adds a report": "option-b"}}), encoding="utf-8")
+        page = '<!doctype html><html lang="en"><body><main><h1>Riverbend Library (synthetic)</h1><p>{}</p></main></body></html>'
+        state_a, state_b = root / "state-a.html", root / "state-b.html"
+        state_a.write_text(page.format("Option A"), encoding="utf-8")
+        state_b.write_text(page.format("Option B adds a report"), encoding="utf-8")
+        state_b_run = subprocess.run([sys.executable, str(script), str(state_manifest), str(state_b), "--state", "option-b"],
+                                     capture_output=True, text=True, check=False).returncode
+        unknown_state = subprocess.run([sys.executable, str(script), str(state_manifest), str(state_b), "--state", "nope"],
+                                       capture_output=True, text=True, check=False).returncode
         observed = {
+            "state_default_document": run(script, state_manifest, state_a),
+            "state_document": state_b_run,
+            "state_unknown": unknown_state,
             "positive": run(script, manifest, good),
             "selector_grammar": run(script, selector_manifest, selector_html),
             "unsupported_selector": run(script, unsupported_selector, good),
@@ -196,6 +213,9 @@ def main() -> int:
         }
         observed.update({f"ancestor_{name}": run(script, scoped_manifest, path) for name, path in ancestor_files.items()})
         expected = {
+            "state_default_document": 0,
+            "state_document": 0,
+            "state_unknown": 2,
             "positive": 0,
             "selector_grammar": 0,
             "unsupported_selector": 2,

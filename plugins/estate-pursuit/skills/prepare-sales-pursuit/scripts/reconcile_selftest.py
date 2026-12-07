@@ -137,6 +137,50 @@ def _():
     assert "FIGURE_CONFLICT_ACKNOWLEDGED" in [w["code"] for w in out["warnings"]]
 
 
+def dates(first, second, landmines=False):
+    figures = [
+        {"key": "founded", "label": "Founding date", "value": first, "source": "Synthetic notes A",
+         "meaning": "when the firm began", "flag": True},
+        {"key": "founded", "label": "Founding date", "value": second, "source": "Synthetic notes B",
+         "meaning": "when the firm began", "flag": True}]
+    payload = {"meeting": MEETING, "figures": figures}
+    if landmines:
+        payload["landmines"] = [{"title": "Two founding dates", "body": "Verify", "do": "Ask"}]
+    return run(payload)
+
+
+@case("nearby years are different figures, as nearby counts are not")
+def _():
+    out = dates("March 2019", "March 2021")
+    assert "FIGURE_CONFLICT" in [e["code"] for e in out["errors"]], out
+    assert not out["pass"]
+    seats = run({"meeting": MEETING, "figures": [
+        {"key": "seats", "label": "Seats", "value": "50", "source": "A", "meaning": "m", "flag": True},
+        {"key": "seats", "label": "Seats", "value": "80", "source": "B", "meaning": "m", "flag": True}]})
+    assert not seats["pass"]
+
+
+@case("a date conflict with a landmine is acknowledged, not silent")
+def _():
+    out = dates("May 2025", "May 2026", landmines=True)
+    assert out["pass"] and "FIGURE_CONFLICT_ACKNOWLEDGED" in [w["code"] for w in out["warnings"]], out
+
+
+@case("the same date written two ways is one figure, and other months differ")
+def _():
+    assert dates("March 2019", "2019 March")["pass"]
+    assert dates("2019-03-05", "5 March 2019")["pass"]
+    assert not dates("March 2019", "April 2019")["pass"]
+
+
+@case("near counts and amounts still match within the tolerance")
+def _():
+    out = run({"meeting": MEETING, "figures": [
+        {"key": "k", "label": "Fee", "value": "$1.2M", "source": "A", "meaning": "m", "flag": True},
+        {"key": "k", "label": "Fee", "value": "$1,210,000", "source": "B", "meaning": "m", "flag": True}]})
+    assert out["pass"], out["errors"]
+
+
 @case("a stale source warns without failing")
 def _():
     out = run({"meeting": MEETING, "figures": [

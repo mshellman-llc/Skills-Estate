@@ -302,6 +302,25 @@ record["checks"] = [{"control": "writing", "verdict": "pass", "citation": "scan"
 record["assertions"] = []
 check("declared contract scope requires a scope control", "unrouted-control" in codes(record), True)
 
+# Issue 121: a journey map declares its evidence contract. An evidence-core pass on another
+# artifact's contract, such as the discovery ledger's, does not check the map.
+record = copy.deepcopy(GOOD)
+record["artifact"]["evidence_contract"] = "journey_map"
+record["controls_selected"].append("evidence-core")
+record["checks"].append({"control": "evidence-core", "verdict": "pass", "citation": "gate-report.json",
+                         "artifact_type": "discovery_synthesis"})
+check("evidence-core run on another contract is rejected", "evidence-contract-mismatch" in codes(record), True)
+check("and the record does not release", validate(record).released, False)
+record["checks"][-1]["artifact_type"] = "journey_map"
+check("evidence-core run on the declared contract releases", validate(record).released, True)
+del record["checks"][-1]["artifact_type"]
+check("a pass that names no contract is rejected", "evidence-contract-mismatch" in codes(record), True)
+record["checks"].pop()
+record["controls_selected"].remove("evidence-core")
+check("a declared contract needs an evidence-core check", "evidence-contract-missing" in codes(record), True)
+record["artifact"]["evidence_contract"] = " "
+check("a blank contract name is rejected", "evidence-contract-shape" in codes(record), True)
+
 # Structural refusals.
 check("non-object record is rejected", "shape" in codes([]), True)
 record = copy.deepcopy(GOOD)

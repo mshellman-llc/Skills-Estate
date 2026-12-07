@@ -5,6 +5,7 @@
   "meta": {
     "eyebrow": ["Delivery timeline", "Live from Google Sheets"],
     "title": "Payments delivery tracker",
+    "pageTitle": "Payments delivery tracker, live view",
     "subtitle": "Rows come from the team's planning sheet. Edit dates in the sheet and this timeline follows within 5 minutes.",
     "stats": [{ "label": "GA", "value": "1 Jun 2027" }],
     "source": "Example data.",

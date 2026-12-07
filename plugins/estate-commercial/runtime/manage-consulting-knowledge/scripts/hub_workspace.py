@@ -563,6 +563,36 @@ def read_ledger_lines(path: pathlib.Path, report: Report, rel: str) -> List[Dict
     return events
 
 
+# `check` runs evidence-core's ledger_events.py on every ledger it finds. The script is looked
+# up at _runtime/evidence-core/scripts/ inside an installed skill package, at
+# ../evidence-core/scripts/ beside the skill (source tree or plugin), and in the plugin's
+# shared runtime/ folder. If none exists, LEDGER-GATE-UNAVAILABLE is blocking, so a missing
+# gate is never read as a pass. A ledger the gate rejects reports LEDGER-GATE-FAILED.
+# ingest-transcript, which owns meeting evidence, ships beside it at _runtime/ingest-transcript/.
+def find_ledger_gate() -> Optional[pathlib.Path]:
+    """Locate evidence-core's ledger_events.py: bundled, a sibling skill, or the plugin runtime."""
+    for base in (SKILL / "_runtime", SKILL.parent, SKILL.parent.parent / "runtime"):
+        candidate = base / "evidence-core" / "scripts" / "ledger_events.py"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def run_ledger_gate(gate: pathlib.Path, hub: pathlib.Path, ledger: pathlib.Path, report: Report) -> None:
+    rel = str(ledger.relative_to(hub))
+    try:
+        proc = subprocess.run([sys.executable, str(gate), "check", str(ledger)],
+                              capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as exc:
+        report.block("LEDGER-GATE-UNAVAILABLE", "evidence-core ledger check could not run: {}".format(exc), rel)
+        return
+    if proc.returncode != 0:
+        detail = (proc.stdout + proc.stderr).strip().splitlines()
+        report.block("LEDGER-GATE-FAILED",
+                     "evidence-core ledger_events.py check exited {}{}".format(
+                         proc.returncode, ": " + detail[0] if detail else ""), rel)
+
+
 def check_ledger(hub: pathlib.Path, ledger: pathlib.Path, report: Report) -> Tuple[set, set]:
     rel = str(ledger.relative_to(hub))
     events = read_ledger_lines(ledger, report, rel)
@@ -622,6 +652,8 @@ def cmd_check(args: argparse.Namespace) -> Report:
         raise ToolError("hub root does not exist: {}".format(hub))
 
     ledgers: Dict[pathlib.Path, Tuple[set, set]] = {}
+    gate = find_ledger_gate()
+    gate_missing_reported = False
     for root_name in CONTEXT_ROOTS:
         root = hub / root_name
         if not root.is_dir():
@@ -630,6 +662,15 @@ def cmd_check(args: argparse.Namespace) -> Report:
             ledger = context / "evidence" / LEDGER_NAME
             if ledger.exists():
                 ledgers[context] = check_ledger(hub, ledger, report)
+                if gate is None:
+                    if not gate_missing_reported:
+                        report.block("LEDGER-GATE-UNAVAILABLE",
+                                     "evidence-core's ledger_events.py is not installed with this skill, "
+                                     "so claim discipline in the ledger was not checked; install the "
+                                     "bundle that carries evidence-core", str(ledger.relative_to(hub)))
+                        gate_missing_reported = True
+                else:
+                    run_ledger_gate(gate, hub, ledger, report)
             else:
                 register = context / "evidence" / "source-register.md"
                 ids = set(SRC_REF.findall(register.read_text(encoding="utf-8"))) if register.exists() else set()

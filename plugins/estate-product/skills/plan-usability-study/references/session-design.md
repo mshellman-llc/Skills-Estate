@@ -8,6 +8,12 @@ A participant task might say: “You need this order by Friday. Find out whether
 
 Choose tasks that cover the decision without exhausting the participant. Use a safe test environment for checkout or account changes. Identify the stopping point before a charge, submission, or irreversible action.
 
+## Reset the product between participants
+
+Every participant starts from the same product state. Write a per-session reset into the plan: restore the seeded data, clear the browser profile, cookies and sessions, and sign out of any test account. A task that changes state, such as cancelling an appointment, leaves nothing for the next participant unless the reset puts it back. Run the reset before each session and confirm it by looking at the screen, not by assuming it worked.
+
+Check the task scripts against the seeded state before the first session. Dates, names and counts in the script must match what the screen shows. If a task says "last week's visit", the seed data must hold a visit dated last week, not today. If it says "your two appointments", the seed must hold two. Set seed dates relative to the session day, or reseed on the day. Record the seed version with the product version in the evidence record.
+
 ## Moderate without teaching
 
 Explain the study's purpose and the right to stop. Let the participant choose whether to be recorded under the approved study process. State that the interface is being tested. Confirm consent before recording.
