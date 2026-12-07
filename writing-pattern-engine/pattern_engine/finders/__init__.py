@@ -1,0 +1,1 @@
+"""Deterministic prose pattern finders."""

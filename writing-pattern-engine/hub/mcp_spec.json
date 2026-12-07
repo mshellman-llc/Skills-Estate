@@ -1,0 +1,48 @@
+{
+  "tools": [
+    {
+      "name": "check_writing",
+      "description": "Runs the local BeastMode Writing Pattern Engine on draft text and returns hits, judge units, and describe reminders.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Reader-facing Markdown or prose text to evaluate."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "Logical filename for session keep tracking."
+          },
+          "app": {
+            "type": "string",
+            "default": "claude-ai"
+          }
+        },
+        "required": ["text"]
+      }
+    },
+    {
+      "name": "flag_pattern",
+      "description": "Records an owner-flagged line into the BeastMode Git patterns repo and runs voice-sample regression.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string",
+            "description": "Exact line flagged by the owner."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "Kebab-case pattern identifier."
+          },
+          "fix": {
+            "type": "string",
+            "description": "Accepted replacement or 'cut'."
+          }
+        },
+        "required": ["line", "pattern"]
+      }
+    }
+  ]
+}
