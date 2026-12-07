@@ -55,7 +55,18 @@ The design fails, even if its code works, when any of these happen:
 
 ## Pattern entries
 
-Each pattern is one Markdown file in the owner's rules folder on her drive, under `writing/patterns/`. Entries hold her examples and stay out of this public repository. The repository holds synthetic fixture entries for tests. The patterns folder is a git repository of its own on the drive, so every change to an entry is a dated commit that can be reverted.
+Entries live in their own private git repository on the owner's drive at `05-ai-context/writing/patterns/`, apart from this public repository, which holds only synthetic fixture entries for tests. Every change to an entry is a dated commit that can be reverted. The owner set this layout:
+
+```
+05-ai-context/writing/patterns/
+  README.md          what the repository is for
+  corrections.md     the log of every flagged line
+  samples/           her own writing: articles.md, proposals.md, notes.md
+  prose/             one file per prose pattern
+  formatting/        one file per formatting pattern
+```
+
+Her log and samples move here from their current homes, and `sync_corrections.py` and `writing_system.py` follow them.
 
 An entry has a short header of `key: value` lines, then four fixed sections:
 
@@ -63,7 +74,7 @@ An entry has a short header of `key: value` lines, then four fixed sections:
 name: tagline-sentence
 group: prose
 level: flag
-finder: closing-verdict
+finder: closing_verdict
 finder_args: max_words=8
 added: 2026-11-17
 
@@ -86,13 +97,13 @@ The description and the allowed-when line are what the model reads to understand
 
 ## Finders
 
-Finders are named functions in the engine's code, each with tests. An entry chooses a finder and sets its arguments. Examples of finder kinds: `phrase` (a word-boundary regular expression the entry supplies), `closing-verdict` (a paragraph's short last sentence with a linking verb and no name, number or date), `triad` (three parallel items in one sentence), `contrast-reframe` (a negation followed by a correction), `trailing-ing` (a sentence ending in a participle clause), `title-tail` (a heading with a comma followed by a short phrase), `question-close` (a paragraph or piece ending on a question).
+Finders are named functions in the engine's code, each with tests. An entry chooses a finder and sets its arguments. Examples of finder kinds: `phrase` (a word-boundary regular expression the entry supplies), `closing_verdict` (a paragraph's short last sentence with a linking verb and no name, number or date), `triad` (three parallel items in one sentence), `contrast_reframe` (a negation followed by a correction), `trailing_ing` (a sentence ending in a participle clause), `title_tail` (a heading with a comma followed by a short phrase), `question_close` (a paragraph or piece ending on a question).
 
 A new finder kind is code and arrives through a pull request with its tests. Choosing a finder and its arguments for an entry is data, kept on the drive.
 
 ## Checking a draft
 
-`pattern_check.py check FILE` (or text on standard input) runs in under a second with the standard library only. It:
+`pattern_check.py check FILE` (or text on standard input) runs with the standard library only. It:
 
 1. Reads Markdown directly. HTML, decks and workbooks go through the existing `extract_review_text.py` first, so the check reads the reader-facing text.
 2. Splits the text into units: headings, paragraphs, list items and sentences, each with its line number. Code blocks, block quotes and quoted passages are skipped.
@@ -103,11 +114,11 @@ A new finder kind is code and arrives through a pull request with its tests. Cho
 
 ### What the writer does with a hit
 
-The writer that drafted the text reads the hit and either rewrites the line or keeps it. Keeping it means running `pattern_check.py keep` with that line, its pattern and one sentence naming the allowed-when case it meets. A piece may keep one line per pattern; a second keep for the same pattern in the same piece is refused. Keeps are held in a session file outside the drive and expire after a day. Then the writer runs the check again. After two rewrites of the same line the check stops blocking it and names it in its output. A loop cannot run forever.
+The writer that drafted the text reads the hit and either rewrites the line or keeps it. A rewrite replaces only the flagged sentence and leaves the rest of the paragraph alone. It keeps every name, number and claim the sentence held, since a broad pass asking for more human prose drifts from the meaning. Keeping it means running `pattern_check.py keep` with that line, its pattern and one sentence naming the allowed-when case it meets. A piece may keep one line per pattern; a second keep for the same pattern in the same piece is refused. Keeps are held in a session file outside the drive and expire after a day. Then the writer runs the check again. After two rewrites of the same line the check stops blocking it and names it in its output. A loop cannot run forever.
 
 ### Where the check runs
 
-- In Claude Code and Codex, a hook runs the check after a prose file is written or edited, and before an artifact is published, and hands the result back to the model. Chat replies are not checked.
+- In Claude Code and Codex, a hook runs the check after a prose file is written or edited, and before an artifact is published, and hands the result back to the model through each app's documented hook fields. Chat replies are not checked.
 - Cowork runs the script through its device shell, which has the drive mounted.
 - Claude.ai cannot run local scripts. The Hub gains a `check_writing` tool that runs the same script where the Hub runs and returns the same result. The loaded instructions tell the model to call it before it makes a file or artifact. Nothing can force the call there.
 - Sessions without the drive, such as cloud sessions, use the Hub tools for both the check and flags.
@@ -115,7 +126,7 @@ The writer that drafted the text reads the hit and either rewrites the line or k
 
 ### Loaded instructions
 
-`writing_system.py build` adds a patterns block to the text every AI loads (the home instruction files and the core file Claude.ai reads through the Hub). It holds one line per entry, with its allowed-when case and one example, for the twelve entries flagged most recently. The block stays under 250 words. Every other entry is still checked by code. This block replaces the current "corrections she made" section, which pairs her notes with old rule text and has no before and after lines.
+`writing_system.py build` adds a patterns block to the text every AI loads (the home instruction files and the core file Claude.ai reads through the Hub). It holds one line per entry, with its allowed-when case and one example. Entries are ranked by their hits and flags over the last 90 days and the block takes the top twelve. Ranking by hits as well as flags puts first the patterns the writer keeps producing. The block stays under 250 words. Every other entry is still checked by code. This block replaces the current "corrections she made" section, which pairs her notes with old rule text and has no before and after lines.
 
 ## The self-operating loop
 
@@ -132,7 +143,7 @@ Claude.ai cannot report files it made without calling the Hub, so the monitor se
 These changes happen without the owner, each as a commit in the patterns folder:
 
 - A finder that matches anything in her writing samples, including samples added later, drops to `describe` until a new finder passes `test`.
-- An entry nobody has flagged in 90 days leaves the loaded block. It stays in the check.
+- An entry with no hits and no flags in 90 days leaves the loaded block. It stays in the check.
 - A line she flags under a pattern whose finder should have caught it is added to the entry's examples, and `test` runs again. If the finder now fails, it is not loosened by hand; the entry is marked as missing that case and listed in the report.
 - A rewrite loop on one line stops after two tries, as above.
 
@@ -204,13 +215,23 @@ Models read the check's output and the report, so both are digests: hits with th
 
 The repository requires a self-test for every script, run in CI. The new engine adds more, on its own files only:
 
-- Python 3.12, standard library only, type hints on every function.
-- Ruff for linting and formatting, and a type checker, both run in CI on the engine's files.
-- Tests written before the code for each behaviour, using synthetic fixture entries and text.
-- One module per job: reading units, finders, entries, counts, the command line. No function over about 40 lines.
+- Python 3.12, standard library only. No language-processing libraries, so the check stays fast and has nothing to install.
+- Type hints on every function, checked with `mypy --strict` in CI.
+- `ruff check` and `ruff format` in CI, with a complexity limit of 7 per function.
+- No file over 300 lines and no function over 40.
+- Tests written before the code. Every finder has tests for a match, a non-match and the boundary between them, all on synthetic fixtures.
+- One module per job, in a package beside the existing scripts: the command line, the text splitter, the entry reader, the finders grouped by kind, keeps, counts and the policy gate.
 - `pattern_check.py regress` runs the engine against the private correction log and samples on the owner's Mac, reports what it caught and missed, and writes nothing. CI cannot run it, since the repository is public.
 
 `policies/skill-standard.md` says checker changes may add checks and must never relax one. That rule is rewritten in the same work, since this design removes the old phrase checks.
+
+## Naming
+
+- Pattern names are lowercase with hyphens, such as `tagline-sentence`, and match the entry's file name.
+- Finder functions use lowercase with underscores, such as `closing_verdict`.
+- The command line has six subcommands, each a verb: `check`, `keep`, `flag`, `test`, `report` and `regress`.
+- Commits in the patterns repository start with their kind, then the pattern name and the reason: `pattern(add)`, `pattern(flag)`, `pattern(demote)`, `pattern(retire)`, `pattern(missing)` or `pattern(revert)`.
+- Entries change only through `flag`, `test` and the heal step, never by hand. Examples are appended as single lines at the end of their section, so two sessions can add examples to one entry without a conflict.
 
 ## What is removed
 
@@ -238,7 +259,13 @@ Kept: the correction log, the voice samples, `sync_corrections.py`, `extract_rev
 2. Run `regress` on the owner's correction log and voice samples and report hits on rejected lines and on her own lines.
 3. The owner judges one piece she needs, written with the engine in place.
 
-The second run must show no hits on her own sentences, since that is an anti-goal. The catch rate on rejected lines is reported without a pass mark; her judgment of the third step decides.
+The engine is ready to replace the old system when:
+
+- a check on a 10,000-word document finishes in under a second;
+- `flag`-level finders produce no hits on her finished writing samples, while device counts on her first-draft notes are measured to set the device window rather than banned;
+- both runs above have been made and their caught and missed lines reported, with no pass mark set before the first run;
+- CI passes with `mypy --strict`, Ruff and the full test suite;
+- the owner has judged the piece in the third step.
 
 ## Delivery
 
