@@ -16,8 +16,8 @@ Evidence rules applied while scoring:
   Confidence in ice or rice may be a fraction or a percent. Anything above 1
   is divided by 100. A value no higher than 10 is flagged as well, since it
   looks like a rating. Unsourced confidence above 0.5 is scored as 0.5.
-  Effort and job size without a source in sources.effort are flagged as not
-  ready to publish. For odi and opportunity, importance needs a customer
+  Effort, ICE ease and job size without a source in sources.effort are flagged
+  as not ready to publish. For odi and opportunity, importance needs a customer
   source; without one the score is a hypothesis.
   Satisfaction above 1 for opportunity is treated as a rating and divided by 10.
   Any item naming neither a job nor a problem is flagged.
@@ -266,6 +266,7 @@ def compute(framework, values, criteria, sources, flags):
     if framework == 'ice':
         impact, ease = values['impact'], values['ease']
         confidence = confidence_used(values['confidence'], sources, flags)
+        flag_unsized('ease', sources, flags)
         return impact * confidence * ease, f'{fmt(impact)} * {fmt(confidence)} * {fmt(ease)}', impact
     if framework == 'rice':
         reach, impact, effort = values['reach'], values['impact'], values['effort']

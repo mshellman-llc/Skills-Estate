@@ -1,0 +1,20 @@
+[
+  {
+    "id": "FRY-041",
+    "title": "Deck seat map",
+    "job": "Pick a calm seat before boarding",
+    "impact": 7,
+    "confidence": 0.5,
+    "ease": 9,
+    "sources": {"effort": ""}
+  },
+  {
+    "id": "FRY-042",
+    "title": "Timetable widget",
+    "job": "Check the next sailing",
+    "impact": 5,
+    "confidence": 0.5,
+    "ease": 4,
+    "sources": {"effort": "engineering sizing meeting (synthetic)"}
+  }
+]
