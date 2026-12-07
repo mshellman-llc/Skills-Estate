@@ -9,7 +9,7 @@ Run them. Do not narrate them. Report the result and the dispositions.
 ## Why the gate wiring is spelled out here
 
 `writing` owns the prose review. Its `../writing/scripts/check.py` checks the page against the
-owner's writing rules, and this skill's `scripts/rewrite_scan.py --tie-out` reconciles figures.
+owner's writing rules, and this skill's figure tie-out reconciles figures.
 Do not keep a local word list; the owner's rules folder is the one home for writing rules.
 
 ## Gate 1: parity
@@ -18,10 +18,19 @@ Every number, name, source reference, and protected caveat that must survive the
 in a manifest, and the gate proves it survived. Write the manifest before the HTML. Deciding what
 must survive is a scoping act, and doing it first changes what you build.
 
+The page's script writes its headings and text, so the audit reads the DOM after the script ran.
+`layout_check.cjs --dump-dom` writes it, one document per named state:
+
 ```bash
-S=../brand-renderer/scripts   # parity_audit lives in the brand-renderer sibling skill
-python3 $S/parity_audit.py manifest.json page.html --strict
+S=../brand-renderer/scripts   # both scripts live in the brand-renderer sibling skill
+node $S/layout_check.cjs page.html --manifest manifest.json --dump-dom dom.html
+AUDIT="python3 $S/parity_audit.py"
+$AUDIT manifest.json dom.html --strict
+$AUDIT manifest.json dom.version-C.html --state version-C --strict
 ```
+
+A phrase that shows only after a version is selected goes in `phraseStates`, keyed to a state named
+in `states` (see `brand-renderer/reference/brand-gate.md`); the manifest below carries one.
 
 Manifest shape, per `brand-renderer` schema 1.0:
 
@@ -30,11 +39,13 @@ Manifest shape, per `brand-renderer` schema 1.0:
   "manifestVersion": "1.0",
   "artifactId": "synthetic-scope-explorer",
   "decisionJob": "interactive_proposal",
-  "requiredPhrases": ["28", "33", "35", "No pricing on this page"],
+  "requiredPhrases": ["28", "33", "35", "Inputs still needed"],
   "forbiddenPhrases": ["$"],
   "requiredEvidenceReferences": ["REQ-EXAMPLE-001"],
   "requiredSelectors": ["main", "h1"],
-  "requiredViews": ["hero-default", "hero-last-version", "scope-excluded", "sources-open"]
+  "requiredViews": ["hero-default", "hero-last-version", "scope-excluded", "sources-open"],
+  "states": [{"name": "version-C", "click": "#tab-C"}],
+  "phraseStates": {"35": "version-C"}
 }
 ```
 
@@ -99,7 +110,7 @@ with sync_playwright() as pw:
     pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
     pg.wait_for_timeout(400); views["sources-open"] = pg.evaluate(LAYOUT)
     pg.pdf(path="print-test.pdf", format="Letter", print_background=True)
-    pg.set_viewport_size({"width": 390, "height": 900}); pg.wait_for_timeout(400)
+    pg.set_viewport_size({"width": 390, "height": 900}); pg.wait_for_timeout(450)
     views["mobile"] = pg.evaluate(LAYOUT)
     b.close()
 ```
@@ -122,7 +133,7 @@ Record which views you read. `requiredViews` raises the reminder; your dispositi
 
 ```bash
 python3 ../writing/scripts/check.py --file page.html --json --receipt-dir receipts
-python3 scripts/rewrite_scan.py page.html --quiet
+python3 -B scripts/rewrite_scan.py page.html --quiet
 ```
 
 `check.py` reads the built page as the client sees it: the page text and its embedded data, with

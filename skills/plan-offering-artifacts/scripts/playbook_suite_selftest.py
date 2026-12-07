@@ -44,8 +44,10 @@ def _resolves(rel: str) -> bool:
     card). Those are real promises and must be checked, but they do not live
     under this skill, so a same-dir-only lookup reports them missing.
     """
+    # An installed copy sits in <skill>/_runtime/<name>/ beside <skill>/_shared/.
     for cand in (SKILL / rel, SKILL / "scripts" / rel, SKILL / "references" / rel,
-                 SKILL.parent / rel):
+                 SKILL.parent / rel, SKILL.parent / "_shared" / Path(rel).name,
+                 SKILL.parent.parent / "_shared" / Path(rel).name):
         if cand.exists():
             return True
     name = Path(rel).name
@@ -209,7 +211,9 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # --- integrity ---------------------------------------------------------------
 print()
-text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+# An installed runtime copy carries the entry file as WORKFLOW.md.
+entry_file = next((SKILL / n for n in ("SKILL.md", "WORKFLOW.md") if (SKILL / n).is_file()), SKILL / "SKILL.md")
+text = entry_file.read_text(encoding="utf-8")
 promised = set(re.findall(r"`([A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:md|py|json))`", text))
 # The caller supplies these; they are inputs to the scripts, not skill files.
 INPUTS = {"manifest.json", "qualifier.json", "catalog.json", "registry.json"}

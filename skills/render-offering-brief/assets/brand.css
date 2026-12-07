@@ -87,7 +87,7 @@ h3.sh{ font-size:15px; font-weight:800; color:var(--deep-navy); margin:0 0 11px;
 .col .lbl{ font-size:8.5px; font-weight:700; letter-spacing:.14em; color:var(--teal); text-transform:uppercase; margin-bottom:7px; }
 .col .t{ font-size:10px; line-height:1.5; color:var(--brand-text); }
 .center-note{ text-align:center; font-size:10px; font-weight:700; color:var(--deep-navy); margin-top:12px; line-height:1.4; }
-.how{ background:var(--sand); border-left:3px solid var(--teal); border-radius:var(--radius); padding:14px 17px; font-size:10.4px; line-height:1.55; color:var(--brand-text); }
+.how{ background:var(--sand); border-left:1px solid var(--brand-border); border-radius:var(--radius); padding:14px 17px; font-size:10.4px; line-height:1.55; color:var(--brand-text); }
 
 :root{--line:var(--brand-border);--chip:var(--brand-surface);--playbook-body:var(--brand-body-min-pt);}
 .tracks-lbl{color:var(--brand-accent);}

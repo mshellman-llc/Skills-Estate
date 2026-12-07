@@ -298,7 +298,7 @@ def validate(record: Any, base_dir: Optional[Path] = None) -> GateVerdict:
                         checker = _writing_check(module)
                         if checker is None:
                             raise ValueError("bundled writing check.py is missing")
-                        result = subprocess.run([sys.executable, str(checker), "--verify-receipt", str(receipt_path)],
+                        result = subprocess.run([sys.executable, "-B", str(checker), "--verify-receipt", str(receipt_path)],
                                                 cwd=base_dir, capture_output=True, text=True, timeout=30)
                         if result.returncode:
                             detail = (result.stdout.strip() + "\n" + result.stderr.strip()).strip()[-600:] or "check.py returned exit {}".format(result.returncode)
