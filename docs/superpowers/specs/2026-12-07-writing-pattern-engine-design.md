@@ -35,7 +35,7 @@ The design fails, even if its code works, when any of these happen:
 - A finder is written from one corrected line and only ever matches that line. This is how the current phrase list failed.
 - A finder fires on the owner's own writing samples.
 - A second agent or model pass is added to check writing.
-- A run leaves a receipt, a hit log or a Hub record behind.
+- A run leaves a receipt, a copy of the text or a Hub record behind. The one counts file described under self-monitoring is the only thing a run writes.
 - The instructions every AI loads grow until models stop reading them.
 
 ## Approaches considered
@@ -120,6 +120,20 @@ The model in the conversation:
 3. A new entry starts at `describe`. When a second flag lands on the same entry, the model proposes a finder and arguments from the existing kinds.
 4. `pattern_check.py test` runs before any finder is saved. The finder must match every example in its entry and must match nothing in the owner's writing samples. A finder that fails is not saved and the entry stays at `describe`.
 5. The entry is live from the next check. The model shows the owner the entry in its reply, where she can reject it.
+
+## Self-monitoring
+
+The engine watches its own results, so the owner does not have to find its failures by reading output.
+
+Each check appends one line to a local counts file on the machine that ran it: the date, the app, the file type, and for each hit its pattern and whether the writer rewrote or kept it. The line holds no text from the piece. Lines older than 90 days are dropped when the file is next written.
+
+`pattern_check.py report` reads that file with the correction log and prints a short summary when asked. The engine acts on the same reading without being asked:
+
+- A finder whose hits the writer keeps more often than it rewrites is lowered one level, from `flag` to `judge` or from `judge` to `describe`, and the change is shown to the owner the next time a line is flagged.
+- When she flags a line under a pattern whose finder should have caught it, the line is added to the entry's examples, and `test` must then pass with it. A finder that cannot catch it without firing on her samples stays as it is and the entry is marked as missing that case.
+- An app that has produced files but no checks in a week is named in the report, since it means a hook or instruction is not working there.
+
+The report is the only place these changes are listed. No message, record or receipt is sent when they happen.
 
 ## Code standards
 
