@@ -33,7 +33,9 @@ connectors:
   optional:
   - google-drive
 depends_on: []
-calls: []
+calls:
+- evidence-core
+- ingest-transcript
 knowledge_hub:
   requirement: required
   reads:

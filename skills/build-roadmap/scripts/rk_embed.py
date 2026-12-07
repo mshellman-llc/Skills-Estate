@@ -12,6 +12,20 @@ width.
     python3 scripts/rk_embed.py page plan.json --output roadmap.html [--profile brand.md]
     python3 scripts/rk_embed.py css > rk-estate.css
 
+Plan fields this module adds to the kit schema (references/schema.md):
+
+    meta.pageTitle   Name of the browser tab. Give it a name that is not the heading word for word,
+                     or the prose check counts the repeat as recycled wording. It is left out of the
+                     embedded plan, so the page carries the name once.
+    [[2]], [[1, 4]]  Inline citation after the sentence a source supports. It works in card and callout
+                     bodies, table cells, text blocks, block notes and meta.subtitle, and renders as
+                     the same superscript links as `cite`. `cite` stays as the per-item list. Marker
+                     numbers need entries in the evidence block, as `cite` numbers do.
+
+Check a built page with `tools/house-writing/scripts/writing_check.py --rendered`. It reads the page
+text and data the reader sees and skips the kit's script and styles, so the kit's own code comments
+and error strings are not counted as prose.
+
 Host builders call `assets()` and place the CSS and JS in their own template.
 """
 import argparse
@@ -181,11 +195,19 @@ def build_page(plan, profile=None):
     html_profile, brand_profile = brand_runtime()
     colors = brand_profile.load_profile(brand_profile.resolve_profile(str(profile) if profile else None))["colors"]
     kit = assets(colors)
-    title = html.escape(str(plan.get("meta", {}).get("title", "Roadmap")), quote=False)
+    meta = plan.get("meta", {})
+    # The page title is a separate field so the tab name need not repeat the h1 word for word.
+    title = html.escape(str(meta.get("pageTitle") or meta.get("title", "Roadmap")), quote=False)
+    # pageTitle names the tab only. Left out of the embedded plan so the page does not carry the name twice.
+    shown = dict(plan, meta={k: v for k, v in meta.items() if k != "pageTitle"})
+    notes = status_report(colors)
+    if not meta.get("pageTitle"):
+        notes.append("meta.pageTitle is not set; the page title repeats the heading, which the prose check counts as recycled wording. "
+                     "Give the tab a different name, such as the heading plus the period.")
     document = (PAGE.replace("__TITLE__", title).replace("__RK_CSS__", kit["css"])
-                .replace("__PLAN__", script_json(plan)).replace("__RK_JS__", kit["js"]))
+                .replace("__PLAN__", script_json(shown)).replace("__RK_JS__", kit["js"]))
     document, resource = html_profile.apply_profile(document, str(profile) if profile else None)
-    return document, resource, status_report(colors)
+    return document, resource, notes
 
 
 def main():

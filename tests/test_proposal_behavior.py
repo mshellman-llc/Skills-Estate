@@ -175,4 +175,19 @@ class ProposalTests(unittest.TestCase):
         card='Route requests into one queue with a named owner.\n\nSource: '
         self.assertIn(card+'Example scope workshop',texts['C']);self.assertIn(card+'Example requirements',texts['B'])
 
+    @integration('browser')
+    def test_explorer_passes_parity_on_its_rendered_dom_in_every_state(self):
+        # Issue 144: the audit reads the page after its script ran, one document per version.
+        result,out=self.build(self.per_version_sources(),name='dom')
+        self.assertEqual(0,result.returncode,result.stderr)
+        brand=self.package/'_runtime/brand-renderer/scripts'
+        manifest=self.package/'references/synthetic-scope-explorer.manifest.json'
+        layout=subprocess.run([os.environ['ESTATE_NODE'],str(brand/'layout_check.cjs'),str(out),'--manifest',str(manifest),
+                               '--dump-dom',str(self.folder/'dom.html')],capture_output=True,text=True,timeout=300)
+        self.assertEqual(0,layout.returncode,layout.stdout+layout.stderr)
+        for artifact,extra in (('dom.html',[]),('dom.version-C.html',['--state','version-C'])):
+            audit=subprocess.run([sys.executable,'-B',str(brand/'parity_audit.py'),str(manifest),str(self.folder/artifact),*extra],
+                                 capture_output=True,text=True)
+            self.assertEqual([],json.loads(audit.stdout)['errors'],artifact)
+
 if __name__=='__main__':unittest.main()

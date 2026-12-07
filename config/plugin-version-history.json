@@ -388,6 +388,10 @@
     "0.4.97": {
       "content_sha256": "f49507a11ae83ade200c2ab5270881576747efe6f17feacdffd4554fd0c4ab0e",
       "note": "manage-color-system: the output page is described as interactive, with the mobile-first wording removed"
+    },
+    "0.4.98": {
+      "content_sha256": "a6c942d76a624ee7dabfdc52a477303ce985ab4ab13dd70d368744bfc370bfb2",
+      "note": "Fix 19 open proof-run defects from stages 2 to 5: roadmap kit, journey map and evidence-core contracts, develop-product guidance, prioritization and research guidance, render and release-gate checks, offering fit and consulting knowledge bundling"
     }
   },
   "source_conflicts": [

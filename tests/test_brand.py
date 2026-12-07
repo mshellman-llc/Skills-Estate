@@ -29,6 +29,29 @@ class BrandTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'font'):
                 brand.load_profile(file)
 
+    def test_draft_applies_only_with_the_users_authorization(self):
+        # Issue 123: a preview of a draft profile goes through the named tool, for one artifact.
+        import os
+        p = brand.load_profile(ROOT / 'policies/brand.md')
+        p['status'] = 'draft'; p['name'] = 'Harbor Lane Bakery (synthetic)'
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / 'brand.md'
+            file.write_text('```json\n' + json.dumps(p) + '\n```')
+            with self.assertRaisesRegex(ValueError, 'SKILLS_BRAND_ALLOW_DRAFT'):
+                brand.load_profile(file)
+            loaded = brand.load_profile(file, allow_draft=True)
+            self.assertIn('draft profile', brand.css(loaded))
+            self.assertEqual(brand.compile_tokens(loaded, file)['provenance']['status'], 'draft')
+            os.environ['SKILLS_BRAND_ALLOW_DRAFT'] = '1'
+            try:
+                self.assertEqual(brand.load_profile(file)['status'], 'draft')
+                p['status'] = 'retired'
+                file.write_text('```json\n' + json.dumps(p) + '\n```')
+                with self.assertRaisesRegex(ValueError, 'confirmed'):
+                    brand.load_profile(file)
+            finally:
+                del os.environ['SKILLS_BRAND_ALLOW_DRAFT']
+
 
 if __name__ == '__main__':
     unittest.main()

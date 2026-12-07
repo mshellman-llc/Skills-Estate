@@ -140,6 +140,17 @@ def ice_concentration(results, folder):
                   not any(TOP_IMPACT_PHRASE in note for note in report['notes']), str(report['notes']))
 
 
+def ice_unsized_ease(results, folder):
+    code, report, stderr = scored(FIXTURES / 'ice_unsized_ease.json', 'ice')
+    by_id = rows(report)
+    results.check('unsized ICE exits 0', code == 0, stderr)
+    results.check('unsized ease keeps its arithmetic',
+                  by_id.get('FRY-041', {}).get('formula') == '7 * 0.5 * 9 = 31.5')
+    results.check('unsized ease flagged', flagged(by_id.get('FRY-041', {'flags': []}), 'engineering'),
+                  str(by_id.get('FRY-041', {}).get('flags')))
+    results.check('sourced ease unflagged', by_id.get('FRY-042', {}).get('flags') == [])
+
+
 def odi(results, folder):
     code, report, stderr = scored(FIXTURES / 'odi_outcomes.json', 'odi')
     by_id = rows(report)
@@ -226,7 +237,7 @@ def markdown(results, folder):
 
 def main():
     results = Results()
-    cases = (rice_with_sources, rice_evidence_rules, rejections, ice_concentration, odi,
+    cases = (rice_with_sources, rice_evidence_rules, rejections, ice_concentration, ice_unsized_ease, odi,
              opportunity, wsjf, weighted, unusable_input, ties, markdown)
     with tempfile.TemporaryDirectory() as temp:
         for case in cases:

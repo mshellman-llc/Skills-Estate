@@ -77,7 +77,7 @@ These items are still scored, with a value adjusted or a flag attached:
 | `confidence` (ice, rice) above 1 | Read as a percent and divided by 100 |
 | `confidence` above 1 and no higher than 10 | An extra flag: the value was probably a 0-10 rating, which belongs in the file as a fraction |
 | `confidence` above 0.5 with an empty `sources.confidence` | Scored as 0.5; the flag quotes the value as entered |
-| RICE `effort` or WSJF `job_size` with an empty `sources.effort` | Flagged as not sized by engineering; do not publish the ranking yet |
+| ICE `ease`, RICE `effort` or WSJF `job_size` with an empty `sources.effort` | Flagged as not sized by engineering; do not publish the ranking yet |
 | RICE `impact` that is not one of the allowed scale values | Flagged |
 | Opportunity Score `satisfaction` above 1 | Divided by 10 and flagged as converted |
 | ODI or Opportunity Score `importance` with an empty `sources.importance` | Flagged as a hypothesis resting on internal estimates |

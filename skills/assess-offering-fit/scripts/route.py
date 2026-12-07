@@ -17,6 +17,21 @@ judgment:
 
 It does not price, does not pick a tier band, and does not write artifacts.
 
+Scorer behaviour a runner should know:
+
+- Order does not matter. Each tag is credited once, from the strongest non-negated signal
+  that mentions it. A ruled-out mention is listed under negated_tag_hits and the scan
+  continues, so a later positive client statement still counts. Disqualifiers work the same.
+- Unknown evidence classes are rejected: the run exits 2 and names the signal.
+- With more tags than tag_denominator_cap, only the strongest credits up to the cap count.
+- A disqualifier may carry optional `tags` or `terms` lists next to its `condition`. A signal
+  matches on the condition text or on any listed term.
+- Invalid JSON in one qualifier file is listed under coverage.skipped; the rest is scored.
+- With no qualifier files the run still writes the --out record, with coverage 0 of 0 and
+  complete false, and routes to paid scoping. When the offering has no qualifier yet, a
+  qualifier drafted from the offering's description may be run from a scratch folder. Label
+  every result from it diagnostic until the offering's owner approves the qualifier.
+
 Three behaviours here are calibration hypotheses, not settled law, and each is tunable:
 the component weights, the tag denominator cap, and the negation cue list. None of them
 should be treated as authoritative until they are checked against real closed deals.
@@ -103,20 +118,39 @@ def validate_weights(w):
 
 
 def is_negated(text_n, tag_n):
-    """Flag a tag occurrence that the source ruled out.
+    """Flag a tag whose every occurrence in the source was ruled out.
 
     A bounded cue check, not sentence parsing. It is here to stop a ruled-out capability
     from scoring as present. It will miss some negations, so a flagged hit is reported for
-    a human rather than silently dropped from the record.
+    a human rather than silently dropped from the record. A text that rules the tag out in
+    one place and affirms it in another is not flagged.
     """
-    idx = text_n.find(tag_n)
-    if idx < 0:
-        return False
-    before = text_n[max(0, idx - NEG_WINDOW):idx]
-    after = text_n[idx + len(tag_n): idx + len(tag_n) + NEG_WINDOW]
-    if any(cue in before for cue in NEGATION_BEFORE):
-        return True
-    return any(cue in after for cue in NEGATION_AFTER)
+    start, seen = 0, False
+    while True:
+        idx = text_n.find(tag_n, start)
+        if idx < 0:
+            return seen
+        seen = True
+        before = text_n[max(0, idx - NEG_WINDOW):idx]
+        after = text_n[idx + len(tag_n): idx + len(tag_n) + NEG_WINDOW]
+        if not (any(cue in before for cue in NEGATION_BEFORE)
+                or any(cue in after for cue in NEGATION_AFTER)):
+            return False
+        start = idx + 1
+
+
+def validate_signals(signals, answers):
+    """An unknown evidence class would silently score 0.0. Reject it instead."""
+    problems = []
+    for i, sig in enumerate(signals):
+        cls = sig.get("evidence", "not_evidenced")
+        if cls not in EVIDENCE_ORDER:
+            problems.append(f"signals[{i}] has unknown evidence class '{cls}'")
+    for gid, a in answers.items():
+        cls = (a or {}).get("evidence", "not_evidenced")
+        if cls not in EVIDENCE_ORDER:
+            problems.append(f"gate_answers['{gid}'] has unknown evidence class '{cls}'")
+    return problems
 
 
 def signal_weight(sig, weights):
@@ -136,10 +170,11 @@ def score_tags(pb, signals, weights, negation_guard=True):
     if not wanted:
         return 0.0, [], [], 0
 
-    hits, negated, total = [], [], 0.0
+    hits, negated, credits = [], [], []
     for group, tag in wanted:
         if not tag:
             continue
+        best, best_w = None, 0.0
         for sig in signals:
             text_n = norm(sig.get("text", ""))
             if tag not in text_n:
@@ -151,13 +186,20 @@ def score_tags(pb, signals, weights, negation_guard=True):
                 negated.append({"tag": tag, "group": group, "evidence": cls,
                                 "source": sig.get("source"), "quote": sig.get("text"),
                                 "note": "source appears to rule this out; excluded from score"})
-                break
-            total += w
-            hits.append({"tag": tag, "group": group, "evidence": cls,
-                         "source": sig.get("source"), "quote": sig.get("text")})
-            break
+                continue
+            # Best class wins, so the score does not depend on the order of the signals.
+            if w > best_w:
+                best, best_w = {"tag": tag, "group": group, "evidence": cls,
+                                "source": sig.get("source"), "quote": sig.get("text")}, w
+        if best:
+            hits.append(best)
+            credits.append(best_w)
 
+    # Cap the number of tags that can count, keeping the strongest credits, so a verbose
+    # qualifier is not diluted and weaker evidence still scores below stronger evidence.
     denom = min(len(wanted), int(weights["tag_denominator_cap"]))
+    credits.sort(reverse=True)
+    total = sum(credits[:denom])
     score = min(total / denom, 1.0) if denom else 0.0
     return score, hits, negated, len(wanted)
 
@@ -194,14 +236,16 @@ def score_tiers(pb, signals, weights):
             continue
         total, hits = 0.0, []
         for s in sigs:
+            best, best_w = None, 0.0
             for sig in signals:
                 if norm(s) in norm(sig.get("text", "")):
                     w, cls, skip = signal_weight(sig, weights)
-                    if w == 0.0:
-                        continue
-                    total += w
-                    hits.append({"signal": s, "evidence": cls, "source": sig.get("source")})
-                    break
+                    if w > best_w:
+                        best, best_w = {"signal": s, "evidence": cls,
+                                        "source": sig.get("source")}, w
+            if best:
+                total += best_w
+                hits.append(best)
         sc = total / len(sigs)
         if sc > best_score:
             best, best_score, evidence = tier.get("name"), sc, hits
@@ -209,28 +253,47 @@ def score_tiers(pb, signals, weights):
 
 
 def check_disqualifiers(pb, signals, negation_guard=True):
-    """Split by evidence class. Only a witnessed condition can reject a playbook."""
+    """Split by evidence class. Only a witnessed condition can reject a playbook.
+
+    A disqualifier matches on its condition text or on any of its optional `tags` or
+    `terms`, so a signal need not repeat the condition word for word. Every signal is
+    scanned: a negated mention does not hide a later one, and the strongest class wins.
+    """
     terminal, flagged = [], []
     for d in pb.get("disqualifiers", []) or []:
-        cond = norm((d or {}).get("condition", ""))
-        if not cond:
+        d = d or {}
+        needles = [norm(d.get("condition", ""))]
+        for key in ("tags", "terms"):
+            vals = d.get(key) or []
+            needles += [norm(v) for v in (vals if isinstance(vals, list) else [vals])]
+        needles = [n for n in needles if n]
+        if not needles:
             continue
+        best, best_rank = None, None
         for sig in signals:
             text_n = norm(sig.get("text", ""))
-            if cond not in text_n or not sig.get("source"):
+            if not sig.get("source"):
                 continue
-            if negation_guard and is_negated(text_n, cond):
-                break
-            row = {"condition": d["condition"], "route_to": d.get("route_to"),
-                   "source": sig.get("source"), "evidence": sig.get("evidence"),
-                   "quote": sig.get("text")}
-            if sig.get("evidence") in DISQUALIFYING_CLASSES:
-                terminal.append(row)
-            else:
-                row["note"] = ("disqualifier matched on an unverified signal; "
-                               "confirm with the client before ruling this playbook out")
-                flagged.append(row)
-            break
+            matched = [n for n in needles if n in text_n
+                       and not (negation_guard and is_negated(text_n, n))]
+            if not matched:
+                continue
+            cls = sig.get("evidence")
+            rank = EVIDENCE_ORDER.index(cls) if cls in EVIDENCE_ORDER else len(EVIDENCE_ORDER)
+            if best is None or rank < best_rank:
+                best, best_rank = (sig, matched[0]), rank
+        if not best:
+            continue
+        sig, term = best
+        row = {"condition": d.get("condition"), "matched_on": term,
+               "route_to": d.get("route_to"), "source": sig.get("source"),
+               "evidence": sig.get("evidence"), "quote": sig.get("text")}
+        if sig.get("evidence") in DISQUALIFYING_CLASSES:
+            terminal.append(row)
+        else:
+            row["note"] = ("disqualifier matched on an unverified signal; "
+                           "confirm with the client before ruling this playbook out")
+            flagged.append(row)
     return terminal, flagged
 
 
@@ -332,19 +395,22 @@ def main():
     src = load_json(args.signals)
     signals = src.get("signals", [])
     answers = src.get("gate_answers", {})
+    problems = validate_signals(signals, answers)
+    if problems:
+        print(json.dumps({"error": "invalid signals", "problems": problems}, indent=2))
+        return 2
 
     files = sorted(glob.glob(os.path.join(args.qualifiers, "*.json")))
-    if not files:
-        print(json.dumps({"error": f"no qualifier files in {args.qualifiers}"}, indent=2))
-        return 2
 
     results, skipped = [], []
     negation_guard = not args.no_negation_guard
     for f in files:
-        pb = load_json(f)
         try:
+            pb = load_json(f)
+            if not isinstance(pb, dict):
+                raise QualifierError("qualifier is not a JSON object")
             results.append(score_one(pb, signals, answers, weights, negation_guard))
-        except QualifierError as e:
+        except (QualifierError, ValueError, OSError) as e:
             skipped.append({"file": os.path.basename(f), "reason": str(e)})
 
     results.sort(key=lambda r: (r["fit"] == "disqualified", -r["score"]))
@@ -352,10 +418,14 @@ def main():
     viable = [r for r in top if r["fit"] in ("strong", "possible")]
 
     coverage = {"files_found": len(files), "scored": len(results),
-                "skipped": skipped, "complete": not skipped}
+                "skipped": skipped, "complete": bool(files) and not skipped}
 
     notes = ["Qualifier JSON Schema validation was not performed; decision use requires validation against the caller-supplied approved schema."]
-    if not viable:
+    if not files:
+        notes.append(f"No qualifier files in {args.qualifiers}: coverage is 0 of 0 and nothing "
+                     "was scored. Any draft qualifier built from the offering is diagnostic "
+                     "until the owner approves it.")
+    elif not viable:
         notes.append("No playbook scored above the possible threshold. Route to paid "
                      "scoping rather than forcing the nearest match.")
     else:

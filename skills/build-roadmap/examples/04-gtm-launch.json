@@ -5,10 +5,11 @@
   "meta": {
     "eyebrow": ["GTM roadmap", "Tier 1 launch", "L-Day 1 Jun 2027"],
     "title": "Tallyroom Payments launch plan",
+    "pageTitle": "Go-to-market plan for Tallyroom Payments",
     "subtitle": "Agency owners who chase late invoices by email.",
     "northStar": { "label": "Promise", "value": "Get paid in days, not weeks, from the invoice you already send." },
     "stats": [{ "label": "Success metric", "value": "1,200 accounts with pay link on", "target": "by L+30" }, { "label": "Launch tier", "value": "Tier 1" }],
-    "source": "Example data. Replace with your inputs.",
+    "source": "Example data, to be replaced with your inputs",
     "updated": "2026-10-29"
   },
   "legend": {

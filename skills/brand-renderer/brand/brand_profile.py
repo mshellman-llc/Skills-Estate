@@ -31,14 +31,26 @@ def resolve_profile(explicit=None, *, cwd=None, anchor=None):
     raise ValueError("No brand policy found. Supply --profile or SKILLS_BRAND_PROFILE.")
 
 
-def load_profile(path):
+def draft_allowed(allow_draft=None):
+    """A draft profile applies only when the caller passes the user's authorization.
+
+    The user authorizes one artifact. The caller passes allow_draft=True, or sets
+    SKILLS_BRAND_ALLOW_DRAFT=1 for that one run (tools/brand.py has no flag of its own).
+    """
+    if allow_draft is None:
+        return os.environ.get("SKILLS_BRAND_ALLOW_DRAFT") == "1"
+    return bool(allow_draft)
+
+
+def load_profile(path, allow_draft=None):
     text = Path(path).read_text(encoding="utf-8")
     blocks = re.findall(r"```json\s*\n(.*?)\n```", text, re.S)
     if len(blocks) != 1:
         raise ValueError("A profile needs exactly one JSON block")
     profile = json.loads(blocks[0])
-    if profile.get("status") != "confirmed":
-        raise ValueError("This renderer requires a confirmed profile")
+    if profile.get("status") != "confirmed" and not (profile.get("status") == "draft" and draft_allowed(allow_draft)):
+        raise ValueError("This renderer requires a confirmed profile. A draft applies to one artifact only "
+                         "when the user authorizes it: pass allow_draft=True or set SKILLS_BRAND_ALLOW_DRAFT=1")
     if not profile.get("name") or not profile.get("source"):
         raise ValueError("A profile needs a name and source")
     colors = profile.get("colors", {})
@@ -114,7 +126,7 @@ def compile_tokens(profile, path, *, mapping_path=None):
         "provenance": {
             "source": str(Path(path).resolve()),
             "sourceSha256": hashlib.sha256(Path(path).read_bytes()).hexdigest(),
-            "mode": "authoritative", "guidelines": profile["name"],
+            "mode": "authoritative", "status": profile.get("status"), "guidelines": profile["name"],
         },
         "colors": colors, "aliases": mapping["aliases"], "rules": rules,
         "type": {**profile["type"], "family": profile["type"]["body"],
@@ -131,4 +143,5 @@ def selected_tokens(explicit=None, **kwargs):
 def css(profile):
     values = [f"  --brand-{role}: {value};" for role, value in profile["colors"].items()]
     values += [f'  --brand-font-{role}: {profile["type"][role]};' for role in ("body", "headings")]
-    return ":root {\n" + "\n".join(values) + "\n}\n"
+    note = "/* draft profile, applied on the user's authorization for one artifact */\n" if profile.get("status") == "draft" else ""
+    return note + ":root {\n" + "\n".join(values) + "\n}\n"

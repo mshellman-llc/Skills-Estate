@@ -5,9 +5,10 @@
   "meta": {
     "eyebrow": ["Risk-aware roadmap", "Feb–Jul 2027"],
     "title": "Billing migration RAID plan",
+    "pageTitle": "RAID plan for the billing migration",
     "subtitle": "Move 4,100 accounts from the legacy billing engine to Stripe Billing with no double charges.",
     "stats": [{ "label": "Phases", "value": "4" }, { "label": "Open RAID items", "value": "6" }, { "label": "Riskiest phase", "value": "Cutover", "tone": "crit" }],
-    "source": "Example data. Replace with your inputs.",
+    "source": "Example data, to be replaced with your inputs",
     "updated": "2026-10-29"
   },
   "legend": {

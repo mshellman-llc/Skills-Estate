@@ -4,8 +4,9 @@
   "decisionJob": "interactive_proposal",
   "requiredPhrases": [
     "Example Manufacturing",
-    "No pricing appears on this page",
-    "REQ-EXAMPLE-001"
+    "Inputs still needed",
+    "REQ-EXAMPLE-001",
+    "Also measure how quickly the team responds."
   ],
   "forbiddenPhrases": [
     "$"
@@ -24,5 +25,14 @@
     "sources-open",
     "mobile",
     "print"
-  ]
+  ],
+  "states": [
+    {
+      "name": "version-C",
+      "click": "#tab-C"
+    }
+  ],
+  "phraseStates": {
+    "Also measure how quickly the team responds.": "version-C"
+  }
 }

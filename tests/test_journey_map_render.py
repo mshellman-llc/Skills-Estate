@@ -118,12 +118,21 @@ const {chromium} = require('playwright');
   assert.deepEqual(goalRefs,[1], 'A hypothesis row carries one reference on its label');
   assert.equal(await page.locator('.cell').first().evaluate(n=>getComputedStyle(n).fontSize),'16px');
   results.push({case:'unknown-visibility-and-empty-opportunity',passed:true});
+  // Issue 122: a hypothesis in the unknown-visibility row reaches the evidence list, with its reasoning.
+  await render('unknown-visibility-hypothesis','MAP.visibilityUnknown=[{text:"Reminder email sent",basis:"hypothesis",source:"Inferred from the renewal flow; no mail log was read"},"Warehouse scan",null,null,null];');
+  assert.equal(await page.locator('[role=alert]').count(),0);
+  assert.match(await page.locator('#evidence').innerText(),/Visibility not captured, phase 01: Hypothesis · Inferred from the renewal flow; no mail log was read/);
+  assert.equal(await page.locator('#grid .cell .ref').count(),1,'Only the object cell carries a reference');
+  assert.equal(await page.getByText('Warehouse scan',{exact:true}).count(),1);
+  results.push({case:'unknown-visibility-hypothesis',passed:true});
   await render('uncaptured-opportunities','MAP.rows[4].basis="not captured"; MAP.rows[4].cells=Array(5).fill(null); MAP.visibilityUnknown=Array(5).fill(null);');
   assert.equal(await page.getByText('None proposed',{exact:true}).count(),0);
   assert.equal(await page.getByText('Visibility not captured',{exact:true}).count(),0);
   results.push({case:'uncaptured-opportunities',passed:true});
   for (const [name,mutation,expected] of [
    ['unknown-visibility-shape','MAP.visibilityUnknown=[4,null,null,null,null];','Unknown visibility'],
+   ['unknown-visibility-object-without-basis','MAP.visibilityUnknown=[{text:"Reminder email sent"},null,null,null,null];','Unknown visibility'],
+   ['unknown-visibility-object-blank-source','MAP.visibilityUnknown=[{text:"Reminder email sent",basis:"hypothesis",source:" "},null,null,null,null];','Unknown visibility'],
    ['invalid-emotion-basis','MAP.emotionBasis="guessed";','evidence basis'],
    ['blank-basis-note','MAP.basisNote=" ";','evidence-basis note'],
    ['missing-basis-note','delete MAP.basisNote;','evidence-basis note'],
@@ -176,7 +185,8 @@ const {chromium} = require('playwright');
         self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
         cases = json.loads(result.stdout)
         self.assertEqual(len({case['case'] for case in cases}), len(cases))
-        expected = {'normal', 'mobile-scroll', 'evidence', 'unknown', 'unknown-visibility-and-empty-opportunity', 'qualitative-without-scores',
+        expected = {'normal', 'mobile-scroll', 'evidence', 'unknown', 'unknown-visibility-and-empty-opportunity', 'unknown-visibility-hypothesis',
+                    'unknown-visibility-object-without-basis', 'unknown-visibility-object-blank-source', 'qualitative-without-scores',
                     'feeling-text-escaped', 'boundaries', 'short-feelings', 'long-feelings',
                     'null-feelings', 'nonobject-feeling', 'blank-feeling-source', 'unbased-feeling',
                     'blank-feeling', 'invalid-feeling-basis', 'short-row', 'long-row', 'out-of-range',

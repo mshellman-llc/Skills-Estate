@@ -22,6 +22,7 @@ class ScopeTests(unittest.TestCase):
   p=subprocess.run([sys.executable,str(self.pkg/'scripts/build_scope.py'),str(a),str(b),str(out),*extra],capture_output=True,text=True,cwd=self.base);(attempt/'result.json').write_text(json.dumps({'exit':p.returncode,'stdout':p.stdout,'stderr':p.stderr},indent=2));return p,out
  def test_packaged_comparison_ties_out(self):
   p,out=self.build();self.assertEqual(p.returncode,0,p.stderr);doc=Markup();doc.feed(out.read_text())
+  self.assertIn('Selected in this quote.',out.read_text());self.assertIn('<title>'+self.plan['title']+'</title>',out.read_text())
   self.assertEqual(sum('data-item' in a for t,a in doc.tags),8);self.assertEqual(sum('data-snapshot' in a for t,a in doc.tags),6)
   self.assertIn('USD 34,950.25',doc.text);self.assertNotIn('999,999',out.read_text())
   for item in self.plan['matrix']:self.assertIn(item['name'],doc.text);self.assertIn(item['description'],doc.text)
@@ -89,6 +90,8 @@ class HoursOnlyTests(unittest.TestCase):
   for value in self.source['missing_inputs'].values():self.assertIn(value,text)
   self.assertIn('Inputs still needed',text);self.assertFalse(any(a.get('class')=='plans' for t,a in doc.tags))
   self.assertNotRegex(text,r'\b0 h\b|\bweeks\b|staffing hours|\bUSD\b|Active plan')
+  # Issue 144: an unpriced page names itself and its estimate, not a quote.
+  self.assertIn('<title>'+self.plan['title']+'</title>',html);self.assertIn('Selected in this estimate.',text);self.assertNotIn('Selected in this quote.',text)
  def test_unpriced_and_unestimated_corruption_prevents_output(self):
   cases={
    'zero-hours':lambda s,p:p['matrix'][4]['cells']['Q-HOURS-002'].update(hours=0,status='estimated'),
