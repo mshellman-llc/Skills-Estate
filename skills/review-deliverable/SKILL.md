@@ -1,6 +1,6 @@
 ---
 name: review-deliverable
-description: 'Select and run the required artifact release controls before any Word document, PowerPoint deck, Excel workbook, PDF, HTML page, proposal, report, email, Slack message, or decision-bearing artifact is finalized. Use for every styled or client-facing output. Requires inspected evidence from the prose review (with a check.py record for final narrative artifacts) and, for styled output, from brand-renderer plus the rendered result, not a claim that another skill was mentioned. Blocks release when a required runtime, receipt, source support, or rendered output is absent.'
+description: 'Select and run the required artifact release controls before any Word document, PowerPoint deck, Excel workbook, PDF, HTML page, proposal, report, email, Slack message, or decision-bearing artifact is finalized. Use for every styled or client-facing output. Requires inspected evidence from the prose review and, for styled output, from brand-renderer plus the rendered result, not a claim that another skill was mentioned. Blocks release when a required runtime, check, source support, or rendered output is absent.'
 ---
 
 
@@ -43,21 +43,10 @@ absent report is a `blocked` verdict, never a `pass`.
    instructions, labels and internal records. Read the complete result and
    repair actual defects; sound prose does not need arbitrary edits. The quality
    record names this check `writing`, the control `quality_gate.py` looks for.
-   Run `writing/scripts/check.py` on saved files; it reports only detectable
-   patterns, so a clean scan does not show that the prose was read.
-   For a final narrative artifact, run `check.py --file DOC --json
-   --receipt-dir DIR`, and put the record's path in
-   the check's `receipt` field and the document path in `artifact.path`.
-   `quality_gate.py` validates the receipt against that document's current bytes
-   and reruns its prose check. A bundled gate uses the prose validator inside its
-   containing package, including a shared `_runtime` folder. It refuses an
-   external sibling or a validator symlink that leaves that package. Relative
-   paths resolve from the quality record's directory; newly emitted receipts
-   store an absolute artifact path. Regenerate an older receipt with a relative
-   artifact path before final release. A blocked prose check can record the
-   missing receipt while
-   withholding release. Sound prose may pass unchanged only with a justified
-   no-change assessment in the receipt.
+   Check saved text with the owner's pattern engine through `writing`; it
+   reports only the habits its patterns name, so a clean check does not show
+   that the prose was read. A final narrative artifact needs a cited `writing`
+   check that passed, or a `fail` or `blocked` verdict that withholds release.
 2. For styled output, cite `brand-renderer` evidence: the preflight report
    and the `brand_check.py` result, by path. Then render the actual file and
    check every page, slide or screen through its DOM and extracted text for
@@ -87,14 +76,13 @@ absent report is a `blocked` verdict, never a `pass`.
    destination and state the layer reached: prepared locally, committed,
    published, or verified in the destination.
 
-Prose-pass receipts apply to narrative artifacts: briefs, proposals, SOWs,
+The required writing check applies to narrative artifacts: briefs, proposals, SOWs,
 decks, readouts, one-pagers, decision documents. Raw evidence, transcripts,
 ledgers, and machine-readable files keep their exact source spans unchanged and
 take accuracy checks instead of a voice rewrite. Any summary, label or comment
 written around those spans is authored prose and is reviewed under item 1.
 
-Ordinary email and Slack take a reading pass against the writing standard, no
-receipt. They arrive here only once the message carries a consequential figure,
+Ordinary email and Slack take a reading pass against the writing standard. They arrive here only once the message carries a consequential figure,
 an approval, scope, a commitment, or a decision. A short message about a number
 gets the same source check as a document about one.
 

@@ -1,7 +1,6 @@
 """Exercise quality-record refusals through the packaged command."""
 import copy
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -98,39 +97,12 @@ class QualityRecordTests(unittest.TestCase):
         self.assertFalse(verdict['released'])
         self.assertIn('uncited-pass', {f['code'] for f in verdict['findings']})
 
-    def checker(self):
-        return self.package / '_runtime/writing/scripts/check.py'
-
-    def run_check(self, target, cwd=None):
-        """Write a check.py record for TARGET with a one-rule fixture rules folder."""
-        rules = self.base / 'rules'
-        if not rules.is_dir():
-            rules.mkdir()
-            (rules / 'rules.md').write_text('Fixture rules file.\n', encoding='utf-8')
-            (rules / 'patterns.json').write_text(json.dumps({'version': 1, 'config': {}, 'rules': [
-                {'id': 'fixture-residue', 'class': 'chat', 'scope': 'general', 'status': 'active',
-                 'weight': 3, 'repair': 'Delete it.', 'pattern': r'\bI hope this helps\b'}]}), encoding='utf-8')
-        out = self.base / 'receipts'
-        before = set(out.glob('*.json')) if out.is_dir() else set()
-        result = subprocess.run([sys.executable, str(self.checker()), '--file', str(target), '--json',
-                                 '--rules-dir', str(rules), '--receipt-dir', str(out)],
-                                cwd=cwd, capture_output=True, text=True,
-                                env=dict(os.environ, WRITING_AGENT_HOME=str(self.base / 'agent-home')))
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        made = sorted(set(out.glob('*.json')) - before) or sorted(out.glob('*.json'))
-        self.assertTrue(made, result.stdout)
-        return made[-1]
-
     def final_narrative(self):
-        artifact = self.base / 'memo.md'
-        artifact.write_text('Support Operations owns the routing queue.\n', encoding='utf-8')
-        receipt = self.run_check(artifact)
         record = copy.deepcopy(self.record)
         record['artifact'].update(path='memo.md', client_prose=True, narrative_final=True)
         record['controls_selected'] = ['writing']
-        record['checks'] = [{'control': 'writing', 'verdict': 'pass',
-                             'citation': 'Synthetic memo', 'receipt': str(receipt.relative_to(self.base))}]
-        return record, artifact, receipt
+        record['checks'] = [{'control': 'writing', 'verdict': 'pass', 'citation': 'Synthetic memo, every line'}]
+        return record
 
     def test_unknown_assertion_kinds_are_refused_before_release(self):
         for kind in ['approval', 'financial-figure', 'approval_status ', 'unsupported']:
@@ -166,146 +138,32 @@ class QualityRecordTests(unittest.TestCase):
                 result, verdict = self.invoke(record)
                 self.assertTrue(verdict['released'], verdict)
 
-    def test_final_receipt_is_validated_and_bound_to_current_artifact(self):
-        record, artifact, receipt = self.final_narrative()
-        result, verdict = self.invoke(record)
-        self.assertEqual(result.returncode, 0)
+    def test_final_narrative_needs_a_writing_check_that_ran(self):
+        result, verdict = self.invoke(self.final_narrative())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue(verdict['released'])
-        for label, payload in [('malformed', b'{'), ('array', b'[]'), ('empty', b'{}')]:
-            with self.subTest(label=label):
-                record, artifact, receipt = self.final_narrative()
-                receipt.write_bytes(payload)
-                result, verdict = self.invoke(record)
-                self.assertEqual(result.returncode, 1)
-                self.assertFalse(verdict['released'])
-                self.assertIn('prose-receipt-invalid', {f['code'] for f in verdict['findings']})
-        for label in ['stale', 'different', 'missing', 'relative-receipt-artifact', 'missing-artifact-path', 'deleted-artifact']:
-            with self.subTest(label=label):
-                record, artifact, receipt = self.final_narrative()
-                if label == 'stale':
-                    artifact.write_text('Support Operations owns the assignment queue.\n', encoding='utf-8')
-                    expected = 'file changed'
-                elif label == 'different':
-                    other = self.base / 'other-memo.md'
-                    other.write_text('Another document.\n', encoding='utf-8')
-                    record['artifact']['path'] = 'other-memo.md'
-                    expected = 'different artifact'
-                elif label == 'missing':
-                    receipt.unlink()
-                    expected = receipt.name
-                elif label == 'relative-receipt-artifact':
-                    data = json.loads(receipt.read_text())
-                    data['file'] = 'memo.md'
-                    receipt.write_text(json.dumps(data))
-                    expected = 'relative'
-                elif label == 'missing-artifact-path':
-                    del record['artifact']['path']
-                    expected = 'artifact.path'
-                else:
-                    artifact.unlink()
-                    expected = 'memo.md'
-                result, verdict = self.invoke(record)
-                self.assertEqual(result.returncode, 1)
-                self.assertFalse(verdict['released'])
-                errors = [f for f in verdict['findings'] if f['code'] == ('prose-artifact-missing' if label == 'missing-artifact-path' else 'prose-receipt-invalid')]
-                self.assertTrue(errors)
-                self.assertIn(expected, errors[0]['message'])
-
-    def test_final_receipt_cannot_be_waived_or_run_without_its_validator(self):
-        record, artifact, receipt = self.final_narrative()
-        record['checks'][0]['verdict'] = 'not_applicable'
-        record['artifact']['client_prose'] = False
+        record = self.final_narrative()
+        record['checks'][0] = {'control': 'writing', 'verdict': 'not_applicable'}
         result, verdict = self.invoke(record)
         self.assertFalse(verdict['released'])
-        record['checks'][0]['verdict'] = 'blocked'
-        record['checks'][0].pop('receipt')
-        record['release']['released'] = False
-        result, verdict = self.invoke(record)
-        self.assertEqual(result.returncode, 0)
-        self.assertTrue(verdict['valid'])
-        self.assertFalse(verdict['released'])
-        record['checks'][0].update(verdict='pass', receipt=str(receipt.relative_to(self.base)))
-        record['release']['released'] = True
-        self.checker().unlink()
-        sibling = self.base / 'writing/scripts/check.py'
-        sibling.parent.mkdir(parents=True)
-        sibling.write_text('raise SystemExit(0)\n')
+        self.assertIn('prose-check-missing', {f['code'] for f in verdict['findings']})
+        record['checks'][0] = {'control': 'writing', 'verdict': 'blocked', 'citation': 'engine unreachable'}
+        record['release'] = {'released': False}
         result, verdict = self.invoke(record)
         self.assertFalse(verdict['released'])
-        self.assertIn('prose-receipt-invalid', {f['code'] for f in verdict['findings']})
+        self.assertNotIn('prose-check-missing', {f['code'] for f in verdict['findings']})
 
-    def test_relative_run_and_malformed_record_fields(self):
-        record, artifact, _ = self.final_narrative()
-        receipt = self.run_check('memo.md', cwd=self.base)
-        record['checks'][0]['receipt'] = str(receipt.relative_to(self.base))
-        original = json.loads(receipt.read_text())
-        self.assertTrue(Path(original['file']).is_absolute())
-        self.assertTrue(Path(original['file']).samefile(artifact))
-        result, verdict = self.invoke(record)
-        self.assertTrue(verdict['released'])
-        for field, value in [('file', []), ('status', 'fail'), ('coverage', {}), ('steps', 'reviewed'),
-                             ('findings', [{'rule': 'fixture-residue'}]), ('sha256', '0' * 64)]:
-            with self.subTest(field=field, value=value):
-                malformed = copy.deepcopy(original)
-                malformed[field] = value
-                receipt.write_text(json.dumps(malformed))
-                result, verdict = self.invoke(record)
-                self.assertEqual(result.returncode, 1)
-                self.assertFalse(verdict['released'])
-                validation = subprocess.run([sys.executable, str(self.checker()), '--verify-receipt', str(receipt)],
-                                            capture_output=True, text=True)
-                if field != 'status':
-                    self.assertNotEqual(validation.returncode, 0)
-                self.assertNotIn('Traceback', validation.stderr)
-
-    def test_unreadable_standalone_record_returns_input_error(self):
-        record, artifact, receipt = self.final_narrative()
-        for payload in [b'\xff\xfe', b'[' * 2000 + b']' * 2000]:
-            with self.subTest(payload_size=len(payload)):
-                receipt.write_bytes(payload)
-                result = subprocess.run([sys.executable, str(self.checker()), '--verify-receipt', str(receipt)],
-                                        capture_output=True, text=True)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertNotIn('Traceback', result.stderr)
-
-    def test_nested_quality_runtime_uses_only_the_containing_package(self):
+    def test_nested_quality_runtime_releases_a_final_narrative(self):
         self.package = self.base / 'map-journey'
         assemble(ROOT, 'map-journey', self.package, [])
-        record, artifact, receipt = self.final_narrative()
         gate = self.package / '_runtime/review-deliverable/scripts/quality_gate.py'
         record_path = self.base / 'nested-record.json'
-        record_path.write_text(json.dumps(record))
-        def invoke_nested():
-            result = subprocess.run([sys.executable,str(gate),str(record_path),'--json'],
-                                    capture_output=True,text=True,cwd=self.base)
-            self.assertNotIn('Traceback',result.stderr)
-            return result,json.loads(result.stdout)
-        result,verdict=invoke_nested()
-        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-        self.assertTrue(verdict['released'])
-        validator=self.package/'_runtime/writing/scripts/check.py'
-        validator.unlink()
-        external=self.base/'writing/scripts/check.py'
-        external.parent.mkdir(parents=True)
-        marker=self.base/'external-was-run'
-        external.write_text('from pathlib import Path\nPath('+repr(str(marker))+').touch()\nraise SystemExit(0)\n')
-        result,verdict=invoke_nested()
-        self.assertEqual(result.returncode,1)
-        self.assertFalse(verdict['released'])
-        self.assertIn('bundled writing check.py is missing',str(verdict))
-        self.assertFalse(marker.exists())
-        validator.symlink_to(external)
-        result,verdict=invoke_nested()
-        self.assertEqual(result.returncode,1)
-        self.assertFalse(verdict['released'])
-        self.assertFalse(marker.exists())
-        (self.package/'references/estate/writing.md').unlink()
-        (self.package/'_runtime/review-deliverable/references/estate/writing.md').unlink()
-        result,verdict=invoke_nested()
-        self.assertEqual(result.returncode,1)
-        self.assertFalse(verdict['released'])
-        self.assertFalse(marker.exists())
-
+        record_path.write_text(json.dumps(self.final_narrative()))
+        result = subprocess.run([sys.executable, str(gate), str(record_path), '--json'],
+                                capture_output=True, text=True, cwd=self.base)
+        self.assertNotIn('Traceback', result.stderr)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(json.loads(result.stdout)['released'])
 
 if __name__ == '__main__':
     unittest.main()

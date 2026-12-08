@@ -24,9 +24,10 @@ class DevelopProductGuidance(unittest.TestCase):
         for phrase in ('record IDs', 'source codes', 'decision and implementation labels', 'Markdown as the full record'):
             self.assertIn(phrase, shared)
 
-    def test_writing_gate_routes_to_check_py_not_retired_checker(self):
+    def test_writing_gate_routes_to_the_writing_skill_not_retired_checkers(self):
         skill = text('SKILL.md')
-        self.assertIn('`check.py`', skill)
+        self.assertIn('Apply `writing`', skill)
+        self.assertNotIn('check.py', skill)
         self.assertNotIn('writing-diagnostics', skill)
         self.assertNotIn('review-writing', skill)
 

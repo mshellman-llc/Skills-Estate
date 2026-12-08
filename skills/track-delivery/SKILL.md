@@ -100,7 +100,7 @@ python3 scripts/status_check.py STATUS.md --raid-log RAID.md --decision-log DECI
 
 The gate is blocking. It verifies: the period is stated in the header; every stable ID referenced in the report exists in the corresponding log file; the scope-drift section is present and is either "None observed" or candidates each carrying at least one evidence citation; the hours-and-burn section names a source or a named gap; and no unfilled placeholders remain. Exit 0 passes; nonzero blocks issue. Report the counts it prints and write a one-line disposition.
 
-Review the report with `writing` and run its `check.py`. If the check is unavailable, state the manual checks actually performed.
+Review the report with `writing`. If its check cannot run, state the manual checks actually performed.
 
 ## Worked example, end to end
 
@@ -165,8 +165,8 @@ Before you deliver, run the gate. Run it yourself; a later review does not
 replace it. Full spec in
 [`release-gate.md`](../_shared/release-gate.md).
 
-1. Apply `writing` to the prose. Use the bundled diagnostic tools to check saved writing. For
-   a final artifact it emits a receipt the quality gate requires.
+1. Apply `writing` to the prose. It checks saved writing with the owner's pattern
+   engine.
 2. Run brand-renderer on the branded artifact: palette, borders, radii, logo,
    footer.
 3. Run review-deliverable before you call it final.

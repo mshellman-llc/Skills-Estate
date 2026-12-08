@@ -11,12 +11,6 @@ failing on a missing pptxgenjs or docx module. It never installs, promotes or
 records a plugin version; when the version record is stale it prints the
 command to run.
 
-The last step runs tools/writing_gate.py against origin/main, as CI does for a
-pull request. It holds Markdown under skills/, agents/, policies/ and docs/ to
-the house `writing_check.py` in tools/house-writing, the repository's Markdown
-check, and fails on any finding a receipt does not cover. The gate's
-docstring and policies/skill-standard.md explain receipts and older findings.
-
 Exit codes: 0 every step passed, 1 a step failed, 2 the checkout cannot be checked.
 """
 import argparse
@@ -76,30 +70,6 @@ def steps(args, env):
     return plan
 
 
-CHECKER = 'tools/house-writing/scripts/writing_check.py'
-
-
-def writing_step(env):
-    base = map_baseline(env)
-    row = {'step': 'writing gate (changed Markdown)'}
-    if not base:
-        row.update(ok=False, output='No origin/main ref to compare with.', hint=HINTS['rebuild skills map'])
-        return row
-    done = subprocess.run([sys.executable, 'tools/writing_gate.py', '--json', '--base', base],
-                          cwd=ROOT, env=env, capture_output=True, text=True)
-    try:
-        report = json.loads(done.stdout)
-    except json.JSONDecodeError:
-        row.update(ok=False, output=(done.stdout + done.stderr).strip()[-3000:])
-        return row
-    failed = [entry for entry in report if not entry['passed']]
-    row.update(ok=done.returncode == 0 and not failed, files=len(report), failed=len(failed))
-    if failed:
-        row['output'] = '\n'.join(entry['path'] + ': ' + entry['note'] for entry in failed)
-        row['hint'] = f'Run python3 {CHECKER} --config tools/house-writing/house.json <file>, then rewrite those sentences.'
-    return row
-
-
 HINTS = {
     'plugin version recorded': 'Bump "version" in config/plugin-bundles.json, then run '
                                'python3 tools/plugin_version.py --record "<change note>".',
@@ -114,7 +84,6 @@ def main(argv=None):
     parser.add_argument('--all-integrations', action='store_true')
     parser.add_argument('--integration', action='append', default=[])
     parser.add_argument('--json', action='store_true')
-    parser.add_argument('--strict-writing', action='store_true', help=argparse.SUPPRESS)  # the gate is always strict now
     args = parser.parse_args(argv)
     if not (ROOT / 'tools/estate.py').is_file():
         print('error: not a Skills Estate checkout', file=sys.stderr)
@@ -137,7 +106,6 @@ def main(argv=None):
                 row['tests'] = {key: summary.get(key) for key in
                                 ('executed', 'passed', 'failures', 'errors', 'deferred_count', 'status')}
         results.append(row)
-    results.append(writing_step(env))
     ok = all(row['ok'] for row in results)
     if args.json:
         print(json.dumps({'ok': ok, 'steps': results}, indent=2))

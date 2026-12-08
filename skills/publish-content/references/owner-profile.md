@@ -22,7 +22,7 @@ voice_profile: ""         # path or pasted text; required for owner-voice pieces
 brand_rules: ""           # client brand, if any
 high_stakes_reviewer: ""  # required for health, money or legal topics
 banned_topics: []
-writing_rules: ""        # folder holding rules.md, patterns.json, registers.md, voice-profile.md, corrections.md; a host without the folder uses the owner's bundled rules skill
+writing_rules: ""        # the owner's writing rules folder: pattern files, voice-profile.md, corrections.md
 ai_use_policy_url: ""     # the site-wide AI-use statement
 disclosure_mode: "site_statement"   # site_statement | per_piece
 reviewer_weekly_cap: 0

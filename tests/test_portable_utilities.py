@@ -77,13 +77,13 @@ class PortableUtilityTests(unittest.TestCase):
         preflight = load('portable_preflight', ROOT / 'skills/brand-renderer/scripts/runtime_preflight.py')
         with tempfile.TemporaryDirectory() as directory:
             missing = str(Path(directory) / 'missing-runtime')
-            with patch.dict(os.environ, {'ESTATE_PROSE_RUNTIME': missing}), patch.object(preflight.subprocess, 'run') as run:
+            with patch.dict(os.environ, {'ESTATE_QUALITY_RUNTIME': missing}), patch.object(preflight.subprocess, 'run') as run:
                 run.return_value = subprocess.CompletedProcess([], 0, '{"ok": true}', '')
                 report = preflight.resolve()
             self.assertFalse(report['ok'])
-            self.assertIsNone(report['prose_check'])
-            self.assertIn('prose_check', report['missing'])
-        with patch.dict(os.environ, {'ESTATE_PROSE_RUNTIME': 'relative-path'}):
+            self.assertIsNone(report['quality_gate'])
+            self.assertIn('quality_gate', report['missing'])
+        with patch.dict(os.environ, {'ESTATE_QUALITY_RUNTIME': 'relative-path'}):
             with self.assertRaisesRegex(ValueError, 'absolute runtime directory'):
                 preflight.resolve()
 

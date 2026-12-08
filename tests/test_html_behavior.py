@@ -65,7 +65,7 @@ class HtmlBehaviorTests(unittest.TestCase):
         preflight=self.command(package/'_runtime/brand-renderer/scripts/runtime_preflight.py','--json')
         self.assertEqual(0,preflight.returncode,preflight.stdout+preflight.stderr)
         report=json.loads(preflight.stdout)
-        for key in ('prose_check','prose_receipt','quality_gate','brand_check','asset_resolver'):
+        for key in ('quality_gate','brand_check','asset_resolver'):
             self.assertTrue(Path(report[key]).is_relative_to(package),report[key])
 
     def test_declared_logo_embedded_and_missing_asset_rejected(self):

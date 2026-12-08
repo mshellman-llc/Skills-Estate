@@ -71,7 +71,7 @@ Then build and check again. Tell the user what changed in the tracker, which sto
 - `D1`: every reference resolves.
 - `D2`: the rendered data equals a fresh computation.
 - `D3`: every status matches the export.
-- `W1`: the writing checker on every authored string. A FAIL blocks publishing. Read each WARN and fix the text when the finding is real.
+- `W1`: the owner's pattern engine on every authored string, when `PATTERN_ENGINE_DIR` names its folder. A blocking hit stops publishing; with no engine, W1 is pending and you read every string.
 - `R-*`: the browser rules in [the review rules](../review-site-runtime/references/review-rules.md).
 
 Browser checks need Playwright's bundled Chromium. The estate launch policy applies, and an unavailable browser reports `pending`, not a pass. After the gates pass, open each page at desktop and phone width and read it; a passing check does not replace reading the page.

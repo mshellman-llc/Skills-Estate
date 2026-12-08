@@ -19,25 +19,30 @@ from rsk import cli, decisions, gate, render, stories, tracker, validate  # noqa
 from test_capabilities import integration  # noqa: E402
 
 
+FAKE_ENGINE = """import json, re, sys
+text = open(sys.argv[-1], encoding='utf-8').read()
+hits = [{'line': n, 'pattern': 'fixture-vocabulary', 'level': 'flag', 'text': line, 'matched': line,
+         'what_it_is': 'vocabulary the fixture blocks', 'allowed_when': 'never'}
+        for n, line in enumerate(text.splitlines(), 1) if re.search(r'\\b(robust|seamlessly)\\b', line)]
+print(json.dumps({'checked': True, 'passed': not hits, 'hit_count': len(hits), 'hits': hits}))
+sys.exit(1 if hits else 0)
+"""
+
+
 def setUpModule():
-    """W1 runs the writing skill's check.py, which reads an owner's rules folder.
-    CI has none, so the tests supply a fixture folder with one vocabulary rule."""
+    """W1 runs the owner's pattern engine, which CI does not have. The tests supply a
+    stand-in pattern_check.py that blocks two fixture words."""
     import os
-    folder = Path(tempfile.mkdtemp(prefix='review-site-rules-'))
-    (folder / 'rules.md').write_text('Fixture rules file.\n')
-    (folder / 'patterns.json').write_text(json.dumps({'version': 1, 'config': {}, 'rules': [
-        {'id': 'fixture-vocabulary', 'class': 'vocabulary', 'scope': 'general', 'status': 'active',
-         'weight': 3, 'repair': 'Use the plain word.', 'terms': ['robust', 'seamlessly'], 'inflect': True}]}))
-    saved = {key: os.environ.get(key) for key in ('WRITING_HOME', 'WRITING_AGENT_HOME')}
-    os.environ['WRITING_HOME'] = str(folder)
-    os.environ['WRITING_AGENT_HOME'] = str(folder / 'agent-home')
+    folder = Path(tempfile.mkdtemp(prefix='review-site-engine-'))
+    (folder / 'pattern_check.py').write_text(FAKE_ENGINE)
+    saved = os.environ.get('PATTERN_ENGINE_DIR')
+    os.environ['PATTERN_ENGINE_DIR'] = str(folder)
 
     def restore():
-        for key, value in saved.items():
-            if value is None:
-                os.environ.pop(key, None)
-            else:
-                os.environ[key] = value
+        if saved is None:
+            os.environ.pop('PATTERN_ENGINE_DIR', None)
+        else:
+            os.environ['PATTERN_ENGINE_DIR'] = saved
         shutil.rmtree(folder, ignore_errors=True)
     unittest.addModuleCleanup(restore)
 
@@ -501,7 +506,7 @@ class RenderAndGateTests(unittest.TestCase):
         self.assertEqual(result['status'], 'failed')
         self.assertTrue(any('NW-999' in p for p in result['problems']))
 
-    def test_writing_gate_fails_banned_vocabulary(self):
+    def test_writing_gate_fails_blocked_vocabulary(self):
         path = self.project.paths['content'] / 'stories.json'
         doc = json.loads(path.read_text())
         doc['stories'][0]['what'] = 'It is important to note that this robust form seamlessly leverages every request.'
@@ -596,7 +601,7 @@ class PortabilityTests(unittest.TestCase):
         item = catalog.entries(ROOT)['build-review-site']
         assemble(ROOT, item['source'], package, catalog.dependencies(ROOT, item, runtime_closure))
         catalog.apply_entrypoint(package, 'build-review-site', item)
-        for needed in ('_runtime/review-site-runtime/lib/rsk/render.py', '_runtime/writing/scripts/check.py',
+        for needed in ('_runtime/review-site-runtime/lib/rsk/render.py', '_runtime/writing/WORKFLOW.md',
                        '_runtime/brand-renderer/scripts/browser_launch_policy.cjs', 'references/estate/brand.md'):
             self.assertTrue((package / needed).is_file(), needed)
         project = Project(self, script=package / 'scripts/review_site.py')

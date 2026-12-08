@@ -84,7 +84,7 @@ Keep one JSON ledger per piece and update it after every step:
 
 13. No photorealistic AI depiction of a real person, place, event, product or screen, and no AI image offered as evidence that something happened. This rule keeps the site-wide AI-use statement sufficient; an exception needs the owner's written approval and a visible label on the item itself. [S124; S125; S127]
 14. Nothing a reader needs to decide or act sits behind an interaction: findings, prices, scope, exclusions, warnings and a calculator's default result stay visible without a click and in print. [S91; S92]
-15. Review allocation. Drafts and internal work get the in-line writing review in the main session. Only copy leaving the owner's hands gets an independent reviewer: one reviewer, at most two rounds, with accepted verdicts retained. After round two, report the remaining errors and stop.
+15. Review allocation. Writing review runs in the main session with the owner's pattern engine. Do not start reviewer agents for prose.
 
 ## Defect log format
 

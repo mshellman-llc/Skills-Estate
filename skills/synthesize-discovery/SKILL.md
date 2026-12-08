@@ -80,10 +80,8 @@ A local save does not upload a file to NotebookLM or a Claude Project. Upload on
 Run the gate before you deliver. The full
 spec is in [`release-gate.md`](../_shared/release-gate.md).
 
-1. Apply `writing` to the prose in both files. Review the page on its extracted text with
-   `writing`'s file review procedure, and run `check.py` on the
-   Markdown and on the page. For a final artifact, `--receipt-dir` writes the record the quality
-   gate requires.
+1. Apply `writing` to the prose in both files: the Markdown, and the text a reader sees on the
+   page.
 2. Run brand-renderer's parity, brand and visual gates on the page. List the Markdown's findings,
    severities and quotes in the parity manifest, then read the page against the Markdown for
    anything it adds.

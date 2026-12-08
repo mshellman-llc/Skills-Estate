@@ -121,7 +121,8 @@ class RetiredRoutingTests(unittest.TestCase):
         assemble(ROOT, 'writing', package, runtime_closure(ROOT, 'writing'))
         self.assertEqual([p.relative_to(package).as_posix() for p in package.rglob('SKILL.md')], ['SKILL.md'])
         self.assertFalse((package / '_runtime/writing-diagnostics').exists())
-        self.assertTrue((package / 'scripts/check.py').is_file())
+        self.assertTrue((package / 'scripts/route_check.py').is_file())
+        self.assertFalse((package / 'scripts/check.py').exists())
         before = self.root / 'before.md'
         before.write_text('The contract covers 12 accounts.\n')
         draft = self.root / 'draft.md'

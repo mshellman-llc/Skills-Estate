@@ -98,7 +98,7 @@ class CatalogBuildTests(unittest.TestCase):
         self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
         self.assertIn('SELFTEST PASSED', checked.stdout)
         for resource in ['brand-renderer/scripts/palette_selftest.py',
-                         'writing/scripts/check_selftest.py']:
+                         'writing/scripts/writing_system_selftest.py']:
             checked = subprocess.run([sys.executable, str(package / '_runtime' / resource)],
                                      cwd=self.root, capture_output=True, text=True)
             self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
