@@ -21,7 +21,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "1bcb46e47b27bf80489ab79c1904d47909e3aa7077d58d01e4fe6b611b8f59ac",
+      "required_sha256": "209afef324fd1d5da75f552b1df53e54820363cd49e8c11acafe97973b5dbe0b",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -86,7 +86,7 @@
       "subject": "assess-offering-fit"
     },
     {
-      "required_sha256": "cbe442c390770d10cde927c3e64fe202eaa761ac4646338c4f68bc18b542447c",
+      "required_sha256": "bee89dbbd27f98fabaf33b09c630681d7a8c8649d14a60690f9a75a160d4e585",
       "status": "review required",
       "subject": "assess-solution-delivery"
     },
@@ -101,12 +101,12 @@
       "subject": "author-estate-skill"
     },
     {
-      "required_sha256": "b021d480759a09e788d8951a697ce069754e773d6ef6a3c9f6be82912abce737",
+      "required_sha256": "0d949e2046d94d89e08b165535cbe965c467cf3bd3cbc4e3300d771c2d7b5e28",
       "status": "review required",
       "subject": "brand-renderer"
     },
     {
-      "required_sha256": "a2c53f9803f9fc4e247576a4bc47ae6b0807fb83a431919171048e45c13945c3",
+      "required_sha256": "9d831f93d165dceeaa16b2678aaaff6e42b5af3b885c3d3caf862e648a12b9b6",
       "status": "review required",
       "subject": "build-deal-decision-deck"
     },
@@ -166,7 +166,7 @@
       "subject": "check-knowledge-hub"
     },
     {
-      "required_sha256": "0707d9001adbb9d725ca2af6d2b99d0e44df0dda4cbadf152eca62c25ae93c47",
+      "required_sha256": "a01e62f7589df28a8aebfe203f40cfdebaee7f7e42569f56776a2eef2fadcdc7",
       "status": "review required",
       "subject": "compare-scope-options"
     },
@@ -466,7 +466,7 @@
       "subject": "tailor-resume"
     },
     {
-      "required_sha256": "d959eb12ee77dd7e4b3de736682b6e0f27a52de486a834b7f18f209ae1cee957",
+      "required_sha256": "ba8616b2973a4fdd2ea681ddfec1cd039f646372b92e6514db163715dde3e5f0",
       "status": "review required",
       "subject": "track-delivery"
     },
@@ -491,12 +491,12 @@
       "subject": "work-in-github-repository"
     },
     {
-      "required_sha256": "089301d4758c03911d3e63998f31bf280daf8032e4043a253cb2a2d19336362a",
+      "required_sha256": "e96bdb848ec8f336695910630816165d87994d997a40fcf2ca1036768030f4f9",
       "status": "review required",
       "subject": "write-architecture-reference"
     },
     {
-      "required_sha256": "12b2863a6393ec2dbe9f668625f338d1f94bceede3dda7ab08de621509a28769",
+      "required_sha256": "7fe4efb916379487baff542135edaffb3a5d3961ac99de67e6b343b2eb617e67",
       "status": "review required",
       "subject": "write-business-case"
     },
@@ -521,6 +521,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "9905bb9d9286ebdeb5b80b33da55b458813d5a9b69df8588e928602cae7d5d8d",
+  "source_sha256": "c7f7ed181f2b705a225cb91eee27ce985a81e0e25ca8654a57b214535e88f688",
   "status": "owner-published"
 }

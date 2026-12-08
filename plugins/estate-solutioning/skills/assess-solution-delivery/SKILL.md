@@ -88,7 +88,7 @@ python3 scripts/solution_graph.py path/to/solution-graph.json --output graph-rep
    ordered exchanges and failure branches, an ADR preserves alternatives and
    rationale, staffing remains an allocation, and financials remain a
    reconciliation.
-10. Use `brand-renderer` for brand, parity, visual, and prose gates.
+10. Use `brand-renderer` for brand, parity and visual gates, and `writing` for the prose.
     Never route all components through a generic card loop.
 
 ## Approval mode

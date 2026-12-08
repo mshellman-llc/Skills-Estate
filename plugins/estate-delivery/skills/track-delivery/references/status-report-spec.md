@@ -75,5 +75,5 @@ Only what moved: artifacts delivered or versioned, gates met or signed, with dat
 - Counts, not adjectives. "On track" is only writable next to the evidence that shows it.
 - Direct client quotes are attributed by speaker and date.
 - Lead with names. The client tracks RAID entries and decisions by ID, so each keeps its ID beside a plain name; no sentence opens with an ID.
-- No em dashes, sentence-case headings, no meta-signposting, no significance inflation. Run the prose gate.
+- No em dashes, sentence-case headings, no meta-signposting, no significance inflation. Check it with the `writing` skill.
 - The report reads top-down in two minutes: flags, outcomes, then detail. A reader who stops after section 2 has the truth, just less of it.
