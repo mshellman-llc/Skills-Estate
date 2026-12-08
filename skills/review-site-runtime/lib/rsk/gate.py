@@ -5,7 +5,6 @@ references/review-rules.md that it enforces.
 """
 import json
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -70,31 +69,30 @@ def authored_strings(config, content):
 
 
 def writing(config, content):
+    """W1: the owner's pattern engine on every authored string, when the engine is on this machine."""
     checker = paths.writing_checker()
     strings = authored_strings(config, content)
     if not checker:
-        return {'rule': 'W1', 'status': 'pending', 'detail': 'writing checker missing; read every authored string instead'}
+        return {'rule': 'W1', 'status': 'pending',
+                'detail': 'pattern engine not found (set PATTERN_ENGINE_DIR); read every authored string instead'}
     with tempfile.TemporaryDirectory() as tmp:
         doc = Path(tmp) / 'authored.md'
         doc.write_text('\n\n'.join(text for _, text in strings) + '\n')
-        command = [sys.executable, str(checker), '--file', str(doc), '--json',
-                   '--receipt-dir', str(Path(tmp) / 'receipts')]
-        result = subprocess.run(command, capture_output=True, text=True)
-        try:
-            report = json.loads(result.stdout)
-            status = report['status']
-        except (ValueError, KeyError, TypeError):
-            return {'rule': 'W1', 'status': 'failed', 'detail': 'checker output unreadable: ' + result.stderr[-400:]}
-    if status == 'incomplete':
-        return {'rule': 'W1', 'status': 'pending', 'detail': 'writing check incomplete: ' + str(report.get('reason', ''))}
+        result = subprocess.run([paths.writing_python(), str(checker), 'check', '--json', str(doc)],
+                                capture_output=True, text=True)
+    try:
+        report = json.loads(result.stdout)
+        hits = report['hits']
+    except (ValueError, KeyError, TypeError):
+        return {'rule': 'W1', 'status': 'pending', 'detail': 'pattern engine did not run: ' + result.stderr[-400:]}
     findings = []
-    for item in report.get('findings', []):
+    for item in hits:
         sample = str(item.get('text', '')).strip()
         located = [where for where, text in strings if sample and sample[:60] in text]
-        findings.append({'rule': item.get('rule'), 'severity': 'FAIL', 'message': item.get('fix', ''),
+        findings.append({'rule': item.get('pattern'), 'severity': 'FAIL', 'message': item.get('what_it_is', ''),
                          'samples': [sample] if sample else [], 'fields': sorted(set(located))})
     return {'rule': 'W1', 'status': 'failed' if findings else 'passed', 'strings': len(strings),
-            'findings': findings, 'read': 'flagged lines and judgment rules need a reading pass before publishing'}
+            'findings': findings, 'read': 'read every authored string before publishing; the engine checks named patterns only'}
 
 
 def data(config_path, content_dir, tickets_path, dist):

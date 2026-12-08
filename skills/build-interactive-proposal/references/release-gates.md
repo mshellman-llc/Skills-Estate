@@ -8,8 +8,8 @@ Run them. Do not narrate them. Report the result and the dispositions.
 
 ## Why the gate wiring is spelled out here
 
-`writing` owns the prose review. Its `../writing/scripts/check.py` checks the page against the
-owner's writing rules, and this skill's figure tie-out reconciles figures.
+`writing` owns the prose review. It checks the page's text with the owner's pattern engine, and
+this skill's figure tie-out reconciles figures.
 Do not keep a local word list; the owner's rules folder is the one home for writing rules.
 
 ## Gate 1: parity
@@ -131,26 +131,22 @@ Record which views you read. `requiredViews` raises the reminder; your dispositi
 
 ## Gate 3: prose
 
+Check the text the client sees with the `writing` skill, then run the rewrite scan:
+
 ```bash
-python3 ../writing/scripts/check.py --file page.html --json --receipt-dir receipts
 python3 -B scripts/rewrite_scan.py page.html --quiet
 ```
 
-`check.py` reads the built page as the client sees it: the page text and its embedded data, with
-script code, styles and comments left to the checks on their source files. A shared scope item that
-appears in each version's data, or an identical cell across a comparison row, counts once for
-repetition. Run the checker without the flag on the template and any authored script.
+A blocking pattern means a rewrite. A deliberate use, such as a field list of three, gets a
+written reason. The habits this page type shows most, and how to think about them:
 
-Strong tells block. Review flags each need a written disposition. The flags this page type raises
-most, and how to think about them:
-
-- **RULE_OF_THREE.** A real field list is a real field list. "Project name, project type, delivery
+- A list of three: a real field list is a real field list. "Project name, project type, delivery
   address" is enumeration. "Fast, scalable, and reliable" is rhetoric. Cut the second kind only.
-- **RHETORICAL_QUESTION.** Decision headings phrased as the question the client must answer are
+- A question heading: decision headings phrased as the question the client must answer are
   load-bearing and stay. Questions used as transitions go.
-- **ABSOLUTE_OVERSTATEMENT.** Confirm each is literally true. "Zero currency on the page" is true
+- An absolute claim: confirm each is literally true. "Zero currency on the page" is true
   and provable by the parity gate. "Every requirement covered" needs the count behind it.
-- **VAGUE_THIS_OPENER.** Name the subject. On a page a prospect skims, "This means" costs you the
+- A vague "This" opener: name the subject. On a page a prospect skims, "This means" costs you the
   sentence.
 
 Then read it. The scanner cannot see genericity, and genericity is what loses. Every sentence

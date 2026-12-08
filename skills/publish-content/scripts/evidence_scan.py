@@ -54,7 +54,7 @@ def strip_sequence_labels(text):
 
 
 def per_line(text):
-    """Treat each line as its own paragraph, for text extracted one element per line by check.py --prepare."""
+    """Treat each line as its own paragraph, for text extracted one element per line."""
     out = []
     for line in text.splitlines():
         line = REVIEW_PREFIX.sub("", line).strip()
@@ -133,7 +133,7 @@ def main(argv=None):
     ap.add_argument("--file", required=True)
     ap.add_argument("--data-piece", action="store_true", help="numbers are the subject; skip density limits")
     ap.add_argument("--internal", action="store_true", help="internal document; skip the production-vocabulary check")
-    ap.add_argument("--per-line", action="store_true", help="each line is a paragraph, as in check.py --prepare parts")
+    ap.add_argument("--per-line", action="store_true", help="each line is a paragraph, as in text extracted one element per line")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:

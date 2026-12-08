@@ -193,8 +193,8 @@ spec in [`release-gate.md`](../_shared/release-gate.md).
 
 For written files:
 
-1. Apply `writing` to the prose. Use the bundled diagnostic tools to check saved writing. For
-   a final artifact it emits a receipt the quality gate requires.
+1. Apply `writing` to the prose. It checks saved writing with the owner's pattern
+   engine.
 2. Run review-deliverable before you call it final.
 
 Do not present a written file as finished until both checks have passed.

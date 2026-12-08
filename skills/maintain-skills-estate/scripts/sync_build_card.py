@@ -25,7 +25,7 @@ def validate(skills: Path) -> list[str]:
             errors.append(f"missing build-card reference: {ref}")
     for rel in ("brand-renderer/scripts/runtime_preflight.py",
                 "brand-renderer/brand/brand_profile.py",
-                "writing/scripts/check.py", "review-deliverable/scripts/quality_gate.py"):
+                "writing/SKILL.md", "review-deliverable/scripts/quality_gate.py"):
         if not (skills / rel).is_file():
             errors.append(f"missing build runtime: {rel}")
     return errors

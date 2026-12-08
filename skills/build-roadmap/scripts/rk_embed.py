@@ -15,16 +15,15 @@ width.
 Plan fields this module adds to the kit schema (references/schema.md):
 
     meta.pageTitle   Name of the browser tab. Give it a name that is not the heading word for word,
-                     or the prose check counts the repeat as recycled wording. It is left out of the
+                     or the page repeats the name. It is left out of the
                      embedded plan, so the page carries the name once.
     [[2]], [[1, 4]]  Inline citation after the sentence a source supports. It works in card and callout
                      bodies, table cells, text blocks, block notes and meta.subtitle, and renders as
                      the same superscript links as `cite`. `cite` stays as the per-item list. Marker
                      numbers need entries in the evidence block, as `cite` numbers do.
 
-Check a built page with `tools/house-writing/scripts/writing_check.py --rendered`. It reads the page
-text and data the reader sees and skips the kit's script and styles, so the kit's own code comments
-and error strings are not counted as prose.
+Check a built page's reader text with the writing skill. The kit's script and styles are code, so its
+own comments and error strings are not prose to check.
 
 Host builders call `assets()` and place the CSS and JS in their own template.
 """

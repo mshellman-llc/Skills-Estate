@@ -6,13 +6,12 @@
     keep_current.py status   [--state FILE]
 
 run refreshes a shallow clone of main that this tool owns (default ~/.agents/estate-main)
-and brings three things up to that version, touching only what lags:
+and brings two things up to that version, touching only what lags:
 
-- the writing hooks and gate in ~/.agents/writing/bin, through the writing skill's install_local.py
 - the Skills Estate plugins installed in Claude Code, with `claude plugin update`
 - the Skills Estate plugins installed in Codex, with `codex plugin marketplace upgrade`
 
-It writes what it found and did to ~/.agents/writing/state/keep-current.json and exits 1
+It writes what it found and did to ~/.agents/estate/keep-current.json and exits 1
 when anything is still behind or a step failed. --dry reports without changing anything.
 
 install writes a LaunchAgent that runs `run` from the clone at login and every hour, so the
@@ -37,8 +36,7 @@ MARKETPLACE = 'skills-estate'
 LABEL = 'com.mshellman.estate-keep-current'
 HOME = Path.home()
 DEFAULT_SOURCE = HOME / '.agents' / 'estate-main'
-DEFAULT_STATE = HOME / '.agents' / 'writing' / 'state' / 'keep-current.json'
-HOOKS = HOME / '.agents' / 'writing' / 'bin'
+DEFAULT_STATE = HOME / '.agents' / 'estate' / 'keep-current.json'
 PATH_DIRS = [str(HOME / '.local' / 'bin'), '/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', '/bin']
 
 
@@ -66,13 +64,6 @@ def refresh_source(source):
     _, commit, _ = sh(['git', 'rev-parse', 'HEAD'], cwd=source)
     version = json.loads((source / 'config' / 'plugin-bundles.json').read_text(encoding='utf-8'))['version']
     return commit, version
-
-
-def hooks_commit(hooks=HOOKS):
-    try:
-        return json.loads((hooks / 'MANIFEST.json').read_text(encoding='utf-8')).get('commit')
-    except (OSError, ValueError):
-        return None
 
 
 def claude_plugins(text):
@@ -162,18 +153,6 @@ def keep_codex(version, report, dry):
     entry['behind'] = [p for p, _ in lagging(found, version)]
 
 
-def keep_hooks(source, commit, report, dry, hooks=HOOKS):
-    entry = report['hooks'] = {'before': hooks_commit(hooks)}
-    if entry['before'] != commit and not dry:
-        code, out, err = sh([sys.executable, str(source / 'skills' / 'writing' / 'scripts' / 'install_local.py')])
-        if code:
-            report['errors'].append('install_local.py: ' + (err or out)[-400:])
-        else:
-            report['actions'].append('Writing hooks reinstalled from main')
-    entry['after'] = hooks_commit(hooks)
-    entry['behind'] = entry['after'] != commit
-
-
 def write_state(state, report):
     state.parent.mkdir(parents=True, exist_ok=True)
     state.write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
@@ -193,10 +172,9 @@ def run_once(source, state, dry=False):
     report.update(main_commit=commit, main_version=version,
                   published_version=published(source, 'estate-writing@' + MARKETPLACE))
     target = lambda plugin_id: published(source, plugin_id)  # noqa: E731
-    keep_hooks(source, commit, report, dry)
     keep_claude(target, report, dry)
     keep_codex(target, report, dry)
-    report['current'] = (not report['errors'] and not report['hooks']['behind']
+    report['current'] = (not report['errors']
                          and not report['claude_code'].get('behind') and not report['codex'].get('behind'))
     write_state(state, report)
     print(json.dumps(report, indent=1))

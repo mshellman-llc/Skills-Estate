@@ -44,7 +44,7 @@ For retries and redelivery, distinguish sequential recovery from concurrent dupl
 2. Select the requested document or set. Outline the relevant sections and source each before drafting. Explain the system in ordinary language before expanding its technical views.
 3. Frame design choices as proposals with their rationale and trade-offs. Report consequential open decisions to the user. Include an unresolved condition in the document when readers need it to make or implement the decision.
 4. Read [the build card](../_shared/build-card.md) to resolve the runtime and apply the selected brand profile during the build. Use its available assets and configured runtime. If HTML is requested, embed the required styles and assets and reject unresolved template placeholders.
-5. Review all prose, including interface labels and captions. Run the bundled `writing` check (`check.py`) where applicable, and read the result for meaning. A scanner result does not select the author's voice.
+5. Review all prose, including interface labels and captions. Check it with `writing` and read the result for meaning. A clean check does not select the author's voice.
 6. For styled artifacts, run the configured `brand-renderer` checks. Use `review-deliverable` to assess the completed content and applicable review records.
 7. Render every page or view and inspect it through its DOM and extracted text, not screenshots. Check diagrams, tables, source locators, accessible contrast and technical content against the source. Exercise interactions when present.
 8. Cascade changed figures and accepted decisions through the document set. Deliver the requested editable source and exported format with their actual validation state.

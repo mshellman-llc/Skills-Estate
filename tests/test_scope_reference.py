@@ -119,11 +119,6 @@ class HoursOnlyTests(unittest.TestCase):
    else:t['missing_inputs']={'price':'a','staffing':'b','timeline':'c'}
    result,out=self.build(source=t,plan=p);self.assertEqual(result.returncode,2,kind);self.assertFalse(out.exists(),kind)
    if kind=='unestimated':self.assertIn('only an unpriced comparison',result.stderr)
- def test_rendered_prose_gate_reads_the_matrix_as_cells(self):
-  p,out=self.build();self.assertEqual(p.returncode,0,p.stderr)
-  checker=ROOT/'tools/house-writing/scripts/writing_check.py'
-  result=subprocess.run([sys.executable,str(checker),'--rendered','--json',str(out)],capture_output=True,text=True)
-  self.assertEqual(result.returncode,0,result.stdout+result.stderr)
  @integration('browser')
  def test_browser_check_and_pdf_text_keep_hours_as_digits(self):
   from pypdf import PdfReader

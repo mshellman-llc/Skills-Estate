@@ -2,7 +2,6 @@
 
 Each test reproduces a fictional case from issues 129, 131, 132, 133, 135 and 136.
 """
-import json
 from pathlib import Path
 import subprocess
 import sys
@@ -11,66 +10,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / 'tools/house-writing/scripts'
 BRAND_CHECK = ROOT / 'skills/brand-renderer/scripts/brand_check.py'
-sys.path.insert(0, str(SCRIPTS))
-from prose_check import check  # noqa: E402
-from record_ids import RULE as RECORD_ID_RULE  # noqa: E402
-from writing_check import authored_text  # noqa: E402
-
-CAPS = 'all-caps-block'
-REPEAT = 'C12-verbatim-recycling'
-
-
-def rules_of(path):
-    return {finding.rule for finding in check(authored_text(path))[0]}
-
-
-class WritingCheckerOwnerRules(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix='owner-rules-')
-        self.addCleanup(self.temp.cleanup)
-        self.base = Path(self.temp.name)
-
-    def write(self, name, text):
-        path = self.base / name
-        path.write_text(text, encoding='utf-8')
-        return path
-
-    def test_identifier_only_html_cell_is_not_all_caps_prose(self):
-        # Issue 129: a bakery pickup plan's Source cell lists only IDs.
-        html = self.write('plan.html', '<h1>Pickup measures</h1><table><tr><th>Decision</th><th>Source</th></tr>'
-                          '<tr><td>Track pickup wait time</td><td>KPI-01; RQ-02, ACC-03</td></tr></table>')
-        markdown = self.write('plan.md', '# Pickup measures\n\n| Decision | Source |\n| --- | --- |\n'
-                              '| Track pickup wait time | KPI-01; RQ-02, ACC-03 |\n')
-        self.assertNotIn(CAPS, rules_of(html))
-        self.assertNotIn(CAPS, rules_of(markdown))
-
-    def test_id_shaped_tokens_are_not_all_caps_but_shouting_still_is(self):
-        # Issue 133: a field guide's cells list requirement IDs.
-        html = self.write('guide.html', '<table><tr><td>Stock list</td><td>SKU-01, SKU-02, SKU-03</td></tr></table>')
-        markdown = self.write('guide.md', 'Stock list requirements:\n\n- SKU-01, SKU-02, SKU-03\n')
-        self.assertNotIn(CAPS, rules_of(html))
-        self.assertNotIn(CAPS, rules_of(markdown))
-        self.assertIn(CAPS, {f.rule for f in check('READ THIS NOTICE BEFORE YOU ORDER')[0]})
-        # C28 still sees the cluster of IDs a reader has to decode.
-        self.assertIn(RECORD_ID_RULE, rules_of(html))
-
-    def test_second_person_fact_is_not_deference(self):
-        self.assertNotIn('C10-deference', {f.rule for f in check(
-            'The guide summarises your two interviews with the shop staff.')[0]})
-        self.assertIn('C10-deference', {f.rule for f in check(
-            'Here are answers to your three questions about pickup.')[0]})
-
-    def test_quoted_question_is_not_an_authored_quantifier(self):
-        quoted = 'The interviewer asked "How many visits do most customers make each week?" and recorded the answer.'
-        self.assertNotIn('C15-unsourced-quantifier', {f.rule for f in check(quoted)[0]})
-        self.assertIn('C15-unsourced-quantifier', {f.rule for f in check(
-            'Most customers make two visits each week.')[0]})
-        # Quoting new wording does not hide it from the vocabulary rules.
-        self.assertIn('house-banned-term', {f.rule for f in check(
-            'The team said "we leverage the pickup data" in the review.',
-            {**__import__('prose_check').DEFAULT_CONFIG, 'banned_terms': ['leverage']})[0]})
 
 def brand_check(path):
     # Run outside the checkout so the packaged neutral profile applies.

@@ -392,6 +392,10 @@
     "0.4.98": {
       "content_sha256": "a6c942d76a624ee7dabfdc52a477303ce985ab4ab13dd70d368744bfc370bfb2",
       "note": "Fix 19 open proof-run defects from stages 2 to 5: roadmap kit, journey map and evidence-core contracts, develop-product guidance, prioritization and research guidance, render and release-gate checks, offering fit and consulting knowledge bundling"
+    },
+    "0.4.99": {
+      "content_sha256": "32320258ebda8465555b0aeaae3faf6ba64b5ab6a21093241887cefccf7dbd6b",
+      "note": "Retire the old writing system: remove check.py and its receipts, the reviewer agent, the hooks, the repository prose gate and the house checker. The writing skill now points at the owner's pattern engine, and every skill that required a check.py receipt now asks for a writing check."
     }
   },
   "source_conflicts": [

@@ -52,25 +52,6 @@ class KeepCurrent(unittest.TestCase):
             self.assertEqual(keep_current.lagging([('estate-writing@skills-estate', '0.4.30')], target),
                              [('estate-writing@skills-estate', '0.4.30')])
 
-    def test_hooks_commit_reads_the_manifest(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            hooks = Path(tmp)
-            self.assertIsNone(keep_current.hooks_commit(hooks))
-            (hooks / 'MANIFEST.json').write_text(json.dumps({'commit': 'abc123', 'files': {}}))
-            self.assertEqual(keep_current.hooks_commit(hooks), 'abc123')
-
-    def test_a_dry_run_on_current_hooks_changes_nothing(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            hooks = Path(tmp)
-            (hooks / 'MANIFEST.json').write_text(json.dumps({'commit': 'abc123'}))
-            report = {'actions': [], 'errors': []}
-            keep_current.keep_hooks(Path(tmp), 'abc123', report, dry=True, hooks=hooks)
-            self.assertEqual(report['actions'], [])
-            self.assertFalse(report['hooks']['behind'])
-            keep_current.keep_hooks(Path(tmp), 'def456', report, dry=True, hooks=hooks)
-            self.assertTrue(report['hooks']['behind'])
-            self.assertEqual(report['actions'], [])
-
 
 if __name__ == '__main__':
     unittest.main()

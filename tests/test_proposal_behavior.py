@@ -135,15 +135,6 @@ class ProposalTests(unittest.TestCase):
         result,out=self.build(proposal,name='priced-missing',quote=json.loads((self.examples/'quote.json').read_text()))
         self.assertNotEqual(0,result.returncode);self.assertIn('missing_inputs belongs to explorer mode',result.stderr)
 
-    def test_rendered_prose_gate_reads_the_page_not_its_code(self):
-        result,out=self.build(json.loads((self.examples/'explorer.json').read_text()),name='prose')
-        self.assertEqual(0,result.returncode,result.stderr)
-        checker=ROOT/'tools/house-writing/scripts/writing_check.py'
-        rendered=subprocess.run([sys.executable,str(checker),'--rendered','--json',str(out)],capture_output=True,text=True)
-        self.assertEqual(0,rendered.returncode,rendered.stdout+rendered.stderr)
-        source=subprocess.run([sys.executable,str(checker),'--json',str(out)],capture_output=True,text=True)
-        self.assertIn('Roadmap Kit v2 renderer',source.stdout)
-
     def test_browser_wrapper_runs_its_script_in_place(self):
         # A stand-in for Node records the script path; no browser starts.
         fake=self.folder/'fake-node';modules=self.folder/'modules/playwright';modules.mkdir(parents=True)

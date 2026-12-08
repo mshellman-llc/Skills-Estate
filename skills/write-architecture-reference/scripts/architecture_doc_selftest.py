@@ -122,17 +122,16 @@ else:
 # --- the gates it cites are real ---------------------------------------------
 print()
 GATES = {
-    "brand-renderer": "scripts/brand_check.py",
-    "writing": "scripts/check.py",
+    "brand-renderer": ("scripts/brand_check.py",),
+    "writing": ("SKILL.md", "WORKFLOW.md"),  # a bundled runtime keeps its SKILL.md as WORKFLOW.md
 }
-for skill_name, rel in GATES.items():
+for skill_name, rels in GATES.items():
     cited = skill_name in text
     expect(f"cites {skill_name}", cited, True)
-    target = SKILLS_ROOT / skill_name / rel
     if not SKILLS_ROOT.joinpath(skill_name).exists():
         fail.append(f"required diagnostic runtime missing: {skill_name}")
         continue
-    expect(f"  {rel} exists", target.exists(), True)
+    expect(f"  {rels[0]} exists", any((SKILLS_ROOT / skill_name / rel).exists() for rel in rels), True)
 
 # --- integrity ----------------------------------------------------------------
 promised = set(re.findall(r"`([A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:md|py|json|html|css))`", text))
