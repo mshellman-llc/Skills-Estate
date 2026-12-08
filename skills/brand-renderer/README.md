@@ -1,6 +1,6 @@
 # Brand Renderer
 
-> Renders and release-gates the requested branded document, deck, workbook, PDF, webpage, email, Slack message, and piece of UI copy after proving the bundled brand and prose runtimes are present.
+> Renders and release-gates the requested branded document, deck, workbook, PDF, webpage, email, Slack message, and piece of UI copy after proving the bundled brand and release runtimes are present.
 
 **What it does.** Applies a confirmed brand profile, or the shared neutral policy, and runs the release gates on the result.
 

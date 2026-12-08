@@ -5,7 +5,7 @@
       "id": 1,
       "name": "explicit-multi-quote-request",
       "prompt": "Build me a scope reference for Northwind comparing Q-000101 (Starter), Q-000102 (Growth), and Q-000103 (Enterprise). Client-facing.",
-      "expected_output": "Static branded HTML: 3 option cards + one line-item matrix with hours anchor, states validated 1:1 against the three live quotes, prices from timeline snapshots, no per-item dollars, prose gate passed.",
+      "expected_output": "Static branded HTML: 3 option cards + one line-item matrix with hours anchor, states validated 1:1 against the three live quotes, prices from timeline snapshots, no per-item dollars, writing check passed.",
       "files": []
     },
     {

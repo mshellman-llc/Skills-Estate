@@ -91,8 +91,8 @@ module's directory and run:
 python3 scripts/runtime_preflight.py --json
 ```
 
-The preflight resolves packaged or sibling runtimes. For an external runtime, supply its inspected absolute directory through `ESTATE_PROSE_RUNTIME` or `ESTATE_QUALITY_RUNTIME`; it does not search account-specific mount paths. Use the absolute paths in that report for the logo, fonts, prose checker, prose
-receipt tool, brand checker, and release validator. A failed preflight blocks
+The preflight resolves packaged or sibling runtimes. For an external runtime, supply its inspected absolute directory through `ESTATE_QUALITY_RUNTIME`; it does not search account-specific mount paths. Use the absolute paths in that report for the logo, fonts, brand checker and release
+validator. A failed preflight blocks
 the affected rendering operation. A logo or font file is required only when
 the selected profile specifies it. A neutral artifact can use system fonts.
 A checker run with no receipt cannot release a final artifact.
@@ -272,5 +272,5 @@ discipline.
 
 `SKILL.md`, `scripts/`, `brand/`, `_shared/`, and `_runtime/` load into Console
 Managed Agents and the Agent SDK skill loader unchanged. The cloud bundle carries
-the prose runtime and brand assets it needs. Install `scripts/requirements.txt`
+the brand assets and release runtime it needs. Install `scripts/requirements.txt`
 in environments that do not already provide the declared libraries.

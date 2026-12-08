@@ -194,7 +194,7 @@ Every real decision gets a row. The point is that each choice names what it gave
 
 1. Build the document with the selected profile's stylesheet and available assets. A neutral profile requires no logo placeholders.
 2. If a template uses placeholders, inject only the selected profile's declared values and reject unresolved placeholders.
-3. Run the configured brand and prose checks. Review findings in context and preserve required technical meaning.
+3. Run the configured brand checks and the `writing` check. Review findings in context and preserve required technical meaning.
 4. Render and inspect the output. Compare every diagram, table, source locator and substantive claim with the editable source.
 
 Supplemental styles for code blocks and labels use the selected profile. Inspect readable contrast and layout in the requested export format.

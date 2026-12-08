@@ -117,7 +117,7 @@ any rendering.
 
 Phases 0 and 3 need a human. On a scheduled or headless run, do not simulate the approvals.
 
-Do this instead: build the manifest, run `--check` and the prose gate, and stop with the findings and the unresolved flags. Say plainly that copy approval is outstanding. Never render a client-facing deck on an unattended run, and never record an approval nobody gave.
+Do this instead: build the manifest, run `--check` and the `writing` check, and stop with the findings and the unresolved flags. Say plainly that copy approval is outstanding. Never render a client-facing deck on an unattended run, and never record an approval nobody gave.
 
 ## Files
 

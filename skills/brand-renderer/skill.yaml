@@ -3,7 +3,7 @@ name: brand-renderer
 display_name: Brand Renderer
 summary: 'Renders and release-gates the requested branded document, deck,
   workbook, PDF, webpage, email, Slack message, and piece of UI copy after proving
-  the bundled brand and prose runtimes are present.'
+  the bundled brand and release runtimes are present.'
 status: active
 tier: core
 version: 1.3.0
