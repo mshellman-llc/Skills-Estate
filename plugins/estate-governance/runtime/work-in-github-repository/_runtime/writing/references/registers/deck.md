@@ -8,4 +8,4 @@ A subtitle earns its place by adding an explanation or condition. Remove it when
 
 Review every diagram label and table cell. Follow the direction of each arrow, read each branch condition and check that the words match the proposed behavior. Do not replace technical detail with a vague claim about confidence or readiness.
 
-Run the writing checker and reconcile figures against their sources. Keep its settings unchanged. Then inspect every rendered slide for readable text and complete content. If the copy does not fit, revise the layout or wording without losing the condition or figure the reader needs.
+Check the slide text with the writing skill and reconcile figures against their sources. Then inspect every rendered slide for readable text and complete content. If the copy does not fit, revise the layout or wording without losing the condition or figure the reader needs.

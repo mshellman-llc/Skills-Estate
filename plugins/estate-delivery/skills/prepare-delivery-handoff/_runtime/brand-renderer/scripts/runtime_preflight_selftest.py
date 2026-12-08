@@ -12,7 +12,6 @@ import runtime_preflight  # noqa: E402
 report = runtime_preflight.resolve()
 print("runtime ok={}".format(report["ok"]))
 print("asset resolver={}".format(report["asset_resolver"]))
-print("prose checker={}".format(report["prose_check"]))
 print("brand checker={}".format(report["brand_check"]))
 print("release validator={}".format(report["quality_gate"]))
 # Issue 186: the preflight names the layout check's browser. Where Playwright is absent the

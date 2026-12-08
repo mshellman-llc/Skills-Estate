@@ -213,7 +213,7 @@ For any paragraph with a substance or rhetoric finding, generate three rewrites 
 
 **Layer 5. Residue.**
 - Chat leftovers: "Certainly!", "I hope this helps", "Let me know if", "As of my knowledge cutoff". Cut all.
-- Rigor talk and engine vocabulary from Evidence rules 6. Cut the sentence or restate the fact plainly. Run both lists as a deterministic scan; the owner's patterns.json carries them as rigor-claim and pipeline-vocab-leak.
+- Rigor talk and engine vocabulary from Evidence rules 6. Cut the sentence or restate the fact plainly. The owner's pattern engine carries them as patterns, so the writing skill's check catches both.
 - Placeholder text, unfilled brackets, model disclaimers.
 
 **Layer 6. Meaning and voice drift (run after every revision).**

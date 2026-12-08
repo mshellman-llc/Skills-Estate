@@ -20,24 +20,11 @@ The authoring intake records the job and its boundaries, the input and output co
 
 ## Writing integrity
 
-The gate covers every authored word a change touches: `SKILL.md` and its references, policies, READMEs and browse sources, agent routers, template copy, code comments, text fields in `config/`, the version note, commit messages and pull request descriptions. On Hyperagent it also covers each skill's description, when-to-use text and documentation.
-
-For each changed file:
-
-1. Run `python3 tools/house-writing/scripts/writing_check.py --config tools/house-writing/house.json FILE`.
-2. Fix each finding in the text, then run the check again.
-3. Read the complete file for meaning, structure and the facts it must keep.
-4. For a substantive rewrite, keep the earlier version, reconcile figures with `rewrite_scan.py --tie-out`, and record the result with `check.py --receipt-dir`.
-
-A file passes when the check exits 0. The checker gives no exemption to Markdown quotes or code, so a file can also pass with a receipt at `.writing-receipts/<path>.json`. The receipt quotes each piece of protected text exactly and gives its kind and a reason. The kinds are an exact source quotation, executable syntax, a required identifier and a quoted example in a file that teaches writing patterns. The gate masks that text and checks the file again. Afterwards, only a C24 to C27 candidate may remain, retained in the receipt with a reason and a source. No other finding can be waived. Third-party license text stays verbatim. Never rename a file, mark your own prose as protected or lower a budget to obtain a pass. Changes to the checker, its word lists or `house.json` need positive and valid examples. They may add checks and must never relax an existing one.
-
-Some files predate the gate and still have findings. Editing prose in one of them means bringing the whole file to a pass in the same pull request. A change limited to code, identifiers or paths may leave older findings in place, but it cannot add one, and the file joins the clean-up list. Each skill is cleaned in full before its first Hyperagent build, so the ingest clears the backlog one skill at a time.
-
-Agents run the gate before they propose a change. Three layers then enforce it with `tools/writing_gate.py`, which covers Markdown under `skills/`, `agents/`, `policies/` and `docs/`. The pre-commit hook in `.githooks` checks staged files and blocks a commit with a new or unaccounted finding; enable it once per clone with `git config core.hooksPath .githooks`. CI checks every file a pull request changes and fails the pull request on any such finding. The Hyperagent build runs the same check before a skill card goes to the owner.
+Every authored word a change touches follows the [writing standard](writing.md): `SKILL.md` and its references, policies, READMEs, agent routers, template copy, text fields in `config/`, the version note, commit messages and pull request descriptions. Check changed prose with the writing skill before proposing the change, and read each changed file in full for meaning, structure and the facts it must keep. The owner's pattern engine runs outside this repository, so CI does not check prose.
 
 ## Separation
 
-No file, identifier, commit or pull request may carry the name, abbreviation, prefix, logo, template or sample data of a former employer or a client. Names to keep out belong in a private terms file outside the repository, passed through `ESTATE_PRIVATE_TERMS_FILE`. The skill guide applies that list to each skill's files and the shared policies. `tools/private_terms.py` applies it to every tracked file outside `plugins/`, so a removed name cannot return. The pre-commit hook and the test suite run it wherever the list is configured. In CI it reads the list from the `ESTATE_PRIVATE_TERMS` repository secret and runs before any step regenerates files. A match is reported by path, line and position in the list, never by the name.
+No file, identifier, commit or pull request may carry the name, abbreviation, prefix, logo, template or sample data of a former employer or a client. Names to keep out belong in a private terms file outside the repository, passed through `ESTATE_PRIVATE_TERMS_FILE`. The skill guide applies that list to each skill's files and the shared policies. `tools/private_terms.py` applies it to every tracked file outside `plugins/`, so a removed name cannot return. The pre-commit hook and the test suite run it wherever the list is configured; enable the hook once per clone with `git config core.hooksPath .githooks`. In CI it reads the list from the `ESTATE_PRIVATE_TERMS` repository secret and runs before any step regenerates files. A match is reported by path, line and position in the list, never by the name.
 
 ## Licenses and provenance
 
@@ -61,7 +48,7 @@ Claude Code and Codex install from the plugin marketplace and the updater. Hyper
 
 | Check | Required evidence |
 |---|---|
-| Writing | Every changed file passes the writing check and has been read in full. A substantive rewrite carries a validated receipt. |
+| Writing | Every changed file has been checked with the writing skill and read in full. |
 | Separation | The private terms check passes on the whole tree. |
 | Resources | Every promised local file and executable dependency exists in an isolated package. |
 | Behavior | A representative task produces the intended result, and meaningful failure cases behave as described. Retain inputs with their outputs and keep the errors from each attempt. |

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Resolve brand assets, the writing check and the release validator.
+"""Resolve brand assets, the brand check and the release validator.
 
 brand-renderer is the entry point for every branded surface, so it is the skill
-that has to prove the runtime before anything is drafted. It resolves the writing skill's
-check.py for prose and review-deliverable for the release decision. The direction is one way:
-neither of those resolves brand-renderer, which is what keeps a bundle from
+that has to prove the runtime before anything is drafted. It resolves its own brand
+check and review-deliverable for the release decision. The direction is one way:
+review-deliverable does not resolve brand-renderer, which is what keeps a bundle from
 carrying a second copy of the skill that carried it.
 """
 from __future__ import annotations
@@ -33,43 +33,29 @@ def first_file(candidates: list[Path]) -> Path | None:
 
 def resolve() -> dict:
     asset_resolver = first_file([ROOT / "scripts" / "resolve_assets.py"])
-    prose_root_candidates = [
-        ROOT / "_runtime" / "writing",
-        ROOT.parent / "writing",
-        ROOT.parent / "_runtime" / "writing",
-    ]
     quality_root_candidates = [
         ROOT / "_runtime" / "review-deliverable",
         ROOT.parent / "review-deliverable",
         ROOT.parent / "_runtime" / "review-deliverable",
     ]
-    for key, candidates in (("ESTATE_PROSE_RUNTIME", prose_root_candidates),
-                            ("ESTATE_QUALITY_RUNTIME", quality_root_candidates)):
+    for key, candidates in (("ESTATE_QUALITY_RUNTIME", quality_root_candidates),):
         if os.environ.get(key):
             path = Path(os.environ[key]).expanduser()
             if not path.is_absolute():
                 raise ValueError(key + " must name an explicitly selected absolute runtime directory")
             candidates[:] = [path]
-    # check.py both scans the prose and, with --verify-receipt, rechecks the record it wrote.
-    prose_check = first_file([p / "scripts" / "check.py"
-                              for p in prose_root_candidates])
-    prose_receipt = prose_check
     quality_gate = first_file([p / "scripts" / "quality_gate.py"
                                for p in quality_root_candidates])
     brand_check = first_file([ROOT / "scripts" / "brand_check.py"])
     report = {
-        "ok": all((asset_resolver, prose_check, prose_receipt, quality_gate,
-                   brand_check)),
+        "ok": all((asset_resolver, quality_gate, brand_check)),
         "brand_renderer_root": str(ROOT.resolve()),
         "asset_resolver": str(asset_resolver) if asset_resolver else None,
         "brand_check": str(brand_check) if brand_check else None,
-        "prose_check": str(prose_check) if prose_check else None,
-        "prose_receipt": str(prose_receipt) if prose_receipt else None,
         "quality_gate": str(quality_gate) if quality_gate else None,
         "missing": [],
     }
-    for name in ("asset_resolver", "brand_check", "prose_check", "prose_receipt",
-                 "quality_gate"):
+    for name in ("asset_resolver", "brand_check", "quality_gate"):
         if not report[name]:
             report["missing"].append(name)
     if asset_resolver:
@@ -119,7 +105,6 @@ def main() -> int:
     elif report["ok"]:
         print("release runtime: PASS")
         print("assets: {}".format(report["assets"]["brand_root"]))
-        print("prose: {}".format(report["prose_check"]))
         print("brand: {}".format(report["brand_check"]))
         print("release: {}".format(report["quality_gate"]))
         browser = report["layout_browser"]

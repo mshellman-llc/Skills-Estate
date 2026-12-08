@@ -158,11 +158,7 @@ owners and dates, muted severity tags with no red/green fills. Density is
 visual where it earns it; prose carries judgment.
 
 All four of the renderer's release gates (parity, visual, prose, brand) need a
-written disposition before delivery. The prose gate runs the writing check:
-
-```bash
-python3 _runtime/writing/scripts/check.py --file case.md --json
-```
+written disposition before delivery. The prose gate checks `case.md` with the `writing` skill.
 
 A clean tool run is not a release authorization. Write a one-line disposition
 per gate.

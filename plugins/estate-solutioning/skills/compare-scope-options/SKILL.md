@@ -74,7 +74,7 @@ Keep assumptions and exclusions that affect the client's choice visible. An unre
 
 ## Inspect and deliver
 
-Run brand preflight and the applicable writing checks through the packaged runtime. Check the built page with `writing_check.py --rendered`, which reads what the reader sees and counts an item's identical cells across options once. Read the complete output against the quote records. Inspect the matrix at desktop and narrow widths, and check every exported PDF page for missing rows or split labels. A clean numeric reconcile does not validate the option summaries.
+Run brand preflight, and check the text a reader sees on the built page with the `writing` skill. Read the complete output against the quote records. Inspect the matrix at desktop and narrow widths, and check every exported PDF page for missing rows or split labels. A clean numeric reconcile does not validate the option summaries.
 
 Follow [the release gate](_shared/release-gate.md). Keep failed attempts and the actual output alongside the source hashes and review record. Deliver the HTML and requested PDF with the quoted source date. Record any authorized knowledge-hub update separately; creating a local reference does not update the quote or publish it.
 

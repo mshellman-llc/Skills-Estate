@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import copy
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -37,34 +36,10 @@ def codes(record):
     return {f.code for f in validate(record).findings}
 
 
-# Use a real artifact and a record written by check.py for the passing case. The
-# rules folder is a one-rule fixture, so the test does not depend on the owner's rules.
 TEMP = tempfile.TemporaryDirectory()
 ROOT = Path(TEMP.name)
 ARTIFACT = ROOT / "memo.md"
 ARTIFACT.write_text("Support Operations owns the routing queue.\n", encoding="utf-8")
-RULES = ROOT / "rules"
-RULES.mkdir()
-(RULES / "rules.md").write_text("Fixture rules file.\n", encoding="utf-8")
-(RULES / "patterns.json").write_text(json.dumps({
-    "version": 1, "config": {},
-    "rules": [{"id": "fixture-residue", "class": "chat", "scope": "general", "status": "active",
-               "weight": 3, "repair": "Delete it.", "pattern": r"\bI hope this helps\b"}]}), encoding="utf-8")
-MODULE = HERE.parent
-CHECKER = next((p for p in [MODULE / "_runtime/writing/scripts/check.py",
-                            MODULE.parent / "writing/scripts/check.py"] if p.is_file()), None)
-if CHECKER is None:
-    print("SELFTEST FAILED: the writing check.py is missing")
-    sys.exit(1)
-ENV = dict(os.environ, WRITING_AGENT_HOME=str(ROOT / "agent-home"))
-setup = subprocess.run([sys.executable, str(CHECKER), "--file", str(ARTIFACT), "--json",
-                        "--rules-dir", str(RULES), "--receipt-dir", str(ROOT / "receipts")],
-                       capture_output=True, text=True, env=ENV)
-records = sorted((ROOT / "receipts").glob("*.json")) if (ROOT / "receipts").is_dir() else []
-if setup.returncode or len(records) != 1:
-    print("SELFTEST FAILED: check.py record setup\n" + setup.stdout + setup.stderr)
-    sys.exit(1)
-RECEIPT = records[0]
 
 # A complete, releasable record. Every other case is a mutation of this one, so a
 # failure points at the mutation rather than at incidental shape problems.
@@ -81,8 +56,7 @@ GOOD = {
     },
     "controls_selected": ["writing", "review-contract-scope"],
     "checks": [
-        {"control": "writing", "verdict": "pass", "citation": "section 3, lines 40-58",
-         "receipt": str(RECEIPT)},
+        {"control": "writing", "verdict": "pass", "citation": "section 3, lines 40-58"},
         {"control": "review-contract-scope", "verdict": "pass", "citation": "scope table, rows 1-9"},
         {"control": "deal-desk-tieout", "verdict": "pass", "citation": "quote Q-000181, role rollup"},
         {"control": "brand-renderer", "verdict": "not_applicable"},
@@ -99,35 +73,6 @@ verdict = validate(GOOD)
 check("complete record is valid", verdict.ok, True)
 check("complete record releases", verdict.released, True)
 check("complete record has no blockers", verdict.blockers, [])
-relative_record = copy.deepcopy(GOOD)
-relative_record["checks"][0]["receipt"] = str(RECEIPT.relative_to(ROOT))
-check("library relative paths require an explicit base",
-      "prose-path-base" in codes(relative_record), True)
-check("library resolves a receipt with an explicit base",
-      validate(relative_record, Path(TEMP.name)).released, True)
-
-# The check.py record must cover this artifact's current bytes with a passing status.
-OTHER = ROOT / "other.md"
-OTHER.write_text("A different memo.\n", encoding="utf-8")
-record = copy.deepcopy(GOOD)
-record["artifact"]["path"] = str(OTHER)
-check("a record for another file is rejected", "prose-receipt-invalid" in codes(record), True)
-failing = json.loads(RECEIPT.read_text(encoding="utf-8"))
-failing["status"] = "fail"
-FAILING = ROOT / "failing-record.json"
-FAILING.write_text(json.dumps(failing), encoding="utf-8")
-record = copy.deepcopy(GOOD)
-record["checks"][0]["receipt"] = str(FAILING)
-check("a failing check.py record is rejected", "prose-receipt-invalid" in codes(record), True)
-forged = json.loads(RECEIPT.read_text(encoding="utf-8"))
-forged["sha256"] = "0" * 64
-FORGED = ROOT / "forged-record.json"
-FORGED.write_text(json.dumps(forged), encoding="utf-8")
-record = copy.deepcopy(GOOD)
-record["checks"][0]["receipt"] = str(FORGED)
-check("a record whose hash does not match the file is rejected",
-      "prose-receipt-invalid" in codes(record), True)
-check("and it does not release", validate(record).released, False)
 
 # Required fields.
 for field in ("artifact", "controls_selected", "checks", "release", "hub_update"):
@@ -164,24 +109,26 @@ record["checks"] = [c for c in record["checks"] if c["control"] != "writing"]
 record["artifact"]["client_prose"] = False
 record["assertions"] = []
 check("narrative final without writing is rejected",
-      "prose-receipt-missing" in codes(record), True)
+      "prose-check-missing" in codes(record), True)
 check("and does not release", validate(record).released, False)
 
-# The mention-is-not-enforcement regression: writing ran but left no receipt.
+# A writing check that never ran does not count.
 record = copy.deepcopy(GOOD)
-del record["checks"][0]["receipt"]
-check("writing without a receipt is rejected",
-      "prose-receipt-missing" in codes(record), True)
-record = copy.deepcopy(GOOD)
-record["checks"][0]["receipt"] = "   "
-check("whitespace receipt is rejected",
-      "prose-receipt-missing" in codes(record), True)
+record["checks"][0] = {"control": "writing", "verdict": "not_applicable"}
+check("writing marked not applicable is rejected for a final narrative",
+      "prose-check-missing" in codes(record), True)
 
-# A non-final draft does not need the receipt yet.
+# A writing check that held the release is an honest record.
+record = copy.deepcopy(GOOD)
+record["checks"][0] = {"control": "writing", "verdict": "blocked", "citation": "engine unreachable"}
+check("blocked writing check is accepted", "prose-check-missing" in codes(record), False)
+
+# A non-final draft does not need the writing check yet.
 record = copy.deepcopy(GOOD)
 record["artifact"]["narrative_final"] = False
-del record["checks"][0]["receipt"]
-check("draft without receipt is accepted", validate(record).ok, True)
+record["checks"] = [c for c in record["checks"] if c["control"] != "writing"]
+record["controls_selected"] = ["review-contract-scope"]
+check("draft without writing check is accepted", "prose-check-missing" in codes(record), False)
 
 # Fail-closed: a financial figure with nothing behind it.
 record = copy.deepcopy(GOOD)

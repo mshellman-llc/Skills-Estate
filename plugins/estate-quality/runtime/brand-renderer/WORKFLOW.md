@@ -63,9 +63,7 @@ Weight follows consequence, not file format. Email and Slack get the voice rules
 and a reading pass by default. They escalate to the full release gates when the
 message carries a figure, an approval, scope, a commitment, or a decision. That
 is the same trigger set the release validator fails closed on. The register is
-[`email-slack.md`](_runtime/writing/references/registers/email-slack.md); the
-escalation rule is in
-[`surface-policy.md`](_runtime/writing/references/surface-policy.md).
+[`email-slack.md`](_runtime/writing/references/registers/email-slack.md).
 
 ## Controls provided to the producing workflow
 
@@ -77,7 +75,7 @@ producing workflow -> brand-renderer -> visual profile and rendering checks
 producing workflow -> review-deliverable -> assembled deliverable review
 ```
 
-`writing` owns writing review and its `check.py` is the writing check; the confirmed
+`writing` owns writing review through the owner's pattern engine; the confirmed
 author profile supplies voice.
 `review-deliverable` owns the release decision. It fails closed on an unsupported
 figure, scope, approval, or go or no-go.
@@ -123,9 +121,8 @@ pass authorizes release.
    image files. For a deck or PDF, use its extracted text and the layout
    checks its renderer provides. A `requiredViews` list raises this reminder;
    the flag is not a substitute.
-3. **Prose gate** (the bundled `writing` check plus a reading pass). Run `check.py`
-   at the absolute `prose_check` path returned by runtime preflight with
-   `--file FILE --json --receipt-dir DIR`. It reads the owner's rules folder.
+3. **Prose gate** (the `writing` skill plus a reading pass). Check the
+   artifact's text with the owner's pattern engine through the `writing` skill.
    The reading pass catches the cadence a matcher cannot. See "Voice" below.
 4. **Brand gate** (`scripts/brand_check.py`). Palette, borders, radii, type,
    assets, and the accessibility floor. Reads colors from the selected profile through `brand/tokens.py`,
@@ -136,7 +133,7 @@ pass authorizes release.
 
 Release note discipline: record a disposition for every parity or brand warning
 and every visual review flag before shipping. Prose findings cannot be disposed.
-Repair supported scanner findings, then read the complete result using Writing Integrity. A clean scan does not establish editorial quality.
+Repair what the pattern engine reports, then read the complete result. A clean check does not establish editorial quality.
 
 ## Workflow
 
@@ -149,9 +146,8 @@ Repair supported scanner findings, then read the complete result using Writing I
 4. Parity gate:
    `python3 scripts/parity_audit.py manifest.json artifact.html --strict`. Fix
    any error.
-5. Prose gate: run `check.py` at the `prose_check` path from runtime preflight
-   with `--file artifact.html --json --receipt-dir DIR`.
-   Fix every finding and rerun until the checker reports clean.
+5. Prose gate: check the artifact's text through the `writing` skill.
+   Rewrite every reported line and check again.
 6. Brand gate: `python3 scripts/brand_check.py artifact.html`. Fix every failure.
 7. Visual gate: `node scripts/layout_check.cjs artifact.html --manifest manifest.json`.
    Fix every failure, read its extracted text, then do the voice reading
@@ -261,7 +257,7 @@ that the renderer applied them correctly.
 
 ## Voice and money
 
-`writing` governs prose review with its `check.py`; this rendering library
+`writing` governs prose review; this rendering library
 supplies no competing voice.
 Construction patterns expose the tell. The catalog covers em dashes, buzzword
 vocabulary, the `not just X, but Y` flip, trailing "-ing" benefit clauses,

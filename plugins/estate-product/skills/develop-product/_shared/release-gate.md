@@ -13,8 +13,8 @@ job. Packaging checks and a completion report do not establish that behavior.
    sources. Separate assumptions from confirmed information. Never infer
    authorization, publication, installation, or deployment from a generated file.
 3. **Prose:** review all authored writing, including instructions and indexes,
-   for meaning and the applicable writing policy. Read every title with its body and remove abstract instructions that leave the actual task unstated. For narrative artifacts, run
-   `writing/scripts/check.py` with `--receipt-dir` when the producer's workflow requires a record.
+   for meaning and the applicable writing policy. Read every title with its body and remove abstract instructions that leave the actual task unstated. Check the text with the
+   `writing` skill.
    Machine schemas and raw quoted evidence need structural and accuracy checks.
 4. **Brand and presentation:** resolve the selected canonical brand profile and
    run `brand-renderer` for styled artifacts. Its colors, typography, assets, and
@@ -23,9 +23,9 @@ job. Packaging checks and a completion report do not establish that behavior.
    desktop and phone widths; a literal-color scan cannot establish legibility,
    layout, or completeness. Never take screenshots or save PNG or other raster
    captures to verify an artifact.
-5. **Quality:** use `review-deliverable` to check the assembled evidence and applicable
-   receipts. Resolve failures in the artifact or implementation before release.
-   A passing receipt cannot override a visibly broken or incomplete result.
+5. **Quality:** use `review-deliverable` to check the assembled evidence.
+   Resolve failures in the artifact or implementation before release.
+   A passing check cannot override a visibly broken or incomplete result.
 
 ## Run the checks explicitly
 
@@ -50,4 +50,4 @@ dependencies and repeat the task.
 Release claims must name the surface actually exercised. A local test of a
 connector adapter does not prove that its live service accepted an operation.
 
-`writing` owns writing review. Its `check.py` is the one writing check; `writing-diagnostics` and Prose Pass are retired.
+`writing` owns writing review.

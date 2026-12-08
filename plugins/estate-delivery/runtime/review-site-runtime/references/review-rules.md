@@ -21,7 +21,7 @@ When a reviewer's comment changes how a page should look or read, add a dated ro
 | R-SECT-1 | A section stays only when it helps someone classify, decide or build. Sections that list work outside the release, repeat another page, or explain the page itself are removed. | reading | 2026-11-04 |
 | R-ID-1 | Ticket keys and internal IDs appear in the critical path and in the tracker link targets, not in titles or running text. | reading | 2026-11-03 |
 | R-LABEL-1 | Filter and tab labels use the client's own role and team names, without added qualifiers. | reading | 2026-11-03 |
-| W1 | Every authored string passes the estate writing checker. FAIL findings block publishing; WARN findings get a reading pass. Tracker text and recorded client answers are source text and are not rewritten. | writing | 2026-11-04 |
+| W1 | Every authored string passes the owner's pattern engine, found through `PATTERN_ENGINE_DIR`. A blocking hit stops publishing; with no engine the rule is pending and every string gets a reading pass. Tracker text and recorded client answers are source text and are not rewritten. | writing | 2026-11-04 |
 | D1 | Every referenced story, question, group, step, role and ticket exists. Ids are unique and use only letters, digits and `_ . ~ : @ + -`. No two stories share a primary ticket. Blocks cycles are reported. | data | 2026-11-04 |
 | D2 | The whole rendered data file equals a fresh computation from the sources. | data | 2026-11-04 |
 | D3 | Each story's status equals its primary ticket's tracker status. | data | 2026-11-04 |

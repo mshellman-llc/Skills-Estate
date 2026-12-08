@@ -24,7 +24,7 @@ Short-form, high-frequency, and the register where perceived AI costs the most p
 
 ## Quick pass default
 
-This register almost always takes the quick pass: scanner, fix hits, apply the rules above, return the rewrite with a one-line note. Reserve the 4-section audit for when someone asks for it.
+This register almost always takes the quick pass: check with the writing skill, fix what it reports, apply the rules above and return the rewrite with a one-line note.
 
 ## Worked example
 

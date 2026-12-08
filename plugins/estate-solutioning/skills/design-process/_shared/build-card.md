@@ -61,16 +61,15 @@ Read the applicable register for the format:
 
 ## Check the finished result
 
-Follow [the release gate](release-gate.md). Run applicable validators using the
-paths returned by preflight:
+Follow [the release gate](release-gate.md). Check the finished text with the
+`writing` skill, which runs the owner's pattern engine, and run the brand check at the
+path returned by preflight:
 
 ```bash
-python3 <writing>/scripts/check.py --file FILE --json --receipt-dir RECEIPTS
 python3 <brand-renderer>/scripts/brand_check.py FILE
 ```
 
-The `--receipt-dir` run writes the check.py record that `review-deliverable` requires
-for a final narrative artifact. Review meaning and evidence as well as mechanical results.
+Review meaning and evidence as well as mechanical results.
 Open or render the artifact, inspect every page or slide through its DOM and
 extracted text, and exercise its interactions. Never take screenshots or save
 raster captures to check it. Fix missing content, clipping, illegible contrast, wrong figures,
@@ -79,4 +78,4 @@ and broken controls before delivery.
 A hook is available only when its installation and invocation were verified.
 Run the finished-output checks explicitly regardless of hook configuration.
 
-`writing` owns writing review. Its `check.py` is the one writing check; `writing-diagnostics` and Prose Pass are retired.
+`writing` owns writing review.

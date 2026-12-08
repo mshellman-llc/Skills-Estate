@@ -141,8 +141,7 @@ Hand rendering to **brand-renderer**: it owns the palette, type, logo, layout
 tokens, and the parity, visual, and brand release gates. Do not inline hex values here or in
 the artifact build notes. Brand applies during the build, not after.
 
-Run the `writing` check (`check.py`) on every prose surface of the artifact and on this skill's own
-output. Apply `writing` and the confirmed author profile. Preserve material
+Check every prose surface of the artifact and this skill's own output with `writing`. Apply the confirmed author profile. Preserve material
 uncertainty in the claim. Review the rendered result after the diagnostic checks.
 
 Fallback: if a governor is not installed on the current surface, state the check it would
@@ -196,8 +195,8 @@ Before you deliver, run the gate. This step is required, and it runs
 before a reviewer sees the work. Full spec in
 [`release-gate.md`](../../_shared/release-gate.md).
 
-1. Apply `writing` to the prose. Use the bundled diagnostic tools to check saved writing. For
-   a final artifact it emits a receipt the quality gate requires.
+1. Apply `writing` to the prose. It checks saved writing with the owner's pattern
+   engine.
 2. Run brand-renderer on the branded artifact: palette, borders, radii, logo,
    footer.
 3. Run review-deliverable before you call it final.

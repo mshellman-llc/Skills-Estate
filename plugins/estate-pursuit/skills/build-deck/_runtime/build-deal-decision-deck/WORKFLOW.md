@@ -53,11 +53,7 @@ This catches structural problems (missing slides, option count, evidence classes
 
 ## Phase 2: diagnostic scan
 
-Run the prose gate over the manifest's authored text. `writing` owns this review. Its bundled runtime provides `check.py`; resolve that runtime and run its script:
-
-```bash
-python3 ../writing/scripts/check.py --file extracted.txt --json
-```
+Check the manifest's authored text with the `writing` skill, which runs the owner's pattern engine on `extracted.txt`.
 
 Report the status and finding count the check prints, never an adjective. "Clean" is not a finding; "0 fail, 2 warn" is.
 
@@ -143,8 +139,6 @@ The **gate** needs Node only. `build_ddoc.js --check` runs with no third-party p
 
 The **renderer** needs `pptxgenjs` (`npm install pptxgenjs`). Where the npm registry is unreachable (for example an install that returns 403), the renderer cannot run and `--check` is the only usable path; build the PPTX in an environment with registry access.
 
-The writing check is `check.py` in the bundled `writing` runtime. `writing-diagnostics` and Prose Pass are retired; do not install them.
-
 PPTX validation for the visual gate reads the file itself. Use `extract_slide_text.py --layout` and the host's presentation skill for structural validation (for example, the Claude `pptx` skill or the Codex `presentations` skill), and skip any thumbnail or rasterize step those skills offer. The layout check estimates text fit from font size and frame geometry; record a likely overflow as a finding to fix or dispose. Do not claim the visual gate passed without naming the checks that ran.
 
 ## Release gate (required)
@@ -152,8 +146,8 @@ PPTX validation for the visual gate reads the file itself. Use `extract_slide_te
 Before you deliver, run the gate. It is required. Full spec in
 [`release-gate.md`](../../_shared/release-gate.md).
 
-1. Apply `writing` to the prose. Use the bundled diagnostic tools to check saved writing. For
-   a final artifact it emits a receipt the quality gate requires.
+1. Apply `writing` to the prose. It checks saved writing with the owner's pattern
+   engine.
 2. Run brand-renderer on the branded artifact: palette, borders, radii, logo,
    footer.
 3. Run review-deliverable before you call it final.

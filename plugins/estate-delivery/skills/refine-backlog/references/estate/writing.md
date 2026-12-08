@@ -26,13 +26,13 @@ Anything a person reads names the thing in plain words instead: a page, brief, p
 
 Where a reader needs to find the record, give its ID once beside the name, or put the ID in a source index, a tooltip or a link target. Never make an ID the subject of a sentence or a table's only label.
 
-A requirement or ticket ID that the client's own process requires stays in the deliverable, beside a plain name. A test script traced to requirement IDs is one case; a RAID entry cited in a status report the client tracks by ID is another. The checker flags reader prose crowded with IDs.
+A requirement or ticket ID that the client's own process requires stays in the deliverable, beside a plain name. A test script traced to requirement IDs is one case; a RAID entry cited in a status report the client tracks by ID is another.
 
 ## Check every output
 
-Review every authored sentence before returning it. For saved text, run the bundled `writing_check.py` checker, then read the finished result. Inside a Skills Estate checkout that checker is the authority; another scanner's verdict on an estate file does not override it. The checker reports detectable patterns; a passing command does not replace reading.
+Review every authored sentence before returning it. For saved text, run the owner's pattern engine through the writing skill, then read the finished result. The engine reports the habits its patterns name; a clean result does not replace reading.
 
-Fix a finding in the text and rerun the check. Do not dismiss it because the file is internal, technical, AI-facing, temporary, machine-readable, or allegedly outside an audience. Do not rename the file, reformat the same prose, lower a budget, or mark your own text as quoted to obtain a pass. Missing scanner support requires an explicit reading pass; it never means the writing passed.
+Fix a finding by rewriting the sentence and check again. Do not dismiss it because the file is internal, technical, AI-facing or temporary. Do not rename the file, reformat the same prose or mark your own text as quoted to get a clean result. When the engine cannot run, read the text against the rules and say the check did not run.
 
 A literal source span can be preserved when its exact wording is required. Identify the source and exact span in the internal review record; continue reviewing all surrounding authored text. Do not use a source-span record to excuse a writing pattern you introduced. Keep source review records out of the delivered text unless the reader needs them.
 
@@ -46,8 +46,8 @@ In a reconciliation test plan, a useful instruction is “Check whether the ledg
 
 Remove a subtitle that only repeats its heading. Do not add a sentence merely because the template has a subtitle field. Review the whole document for recurring formulas, including repeated instructions to collect evidence or confirm a boundary without saying what must be checked.
 
-Record the passages actually read and the corrections made. A scanner result supports only the patterns it checks. Do not turn a clean scan or a completed receipt into a claim that an editorial review passed.
+A clean engine result covers only the patterns it checks. Do not present it as an editorial review.
 
 ## Review allocation
 
-Keep internal work, chat replies and drafts in the main session with an in-line review. Only copy leaving the owner gets one independent reviewer for all passes. Do not split work among agents or require another model family. Use at most two rounds with that same reviewer, retain accepted verdicts, and stop with remaining errors after the final round. A full review still needs source checks; the reduced reviewer count does not waive factual or publication checks.
+Review in the main session. Do not start reviewer agents, a second model or extra review rounds for writing. A full piece still needs its source and publication checks.

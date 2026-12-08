@@ -17,7 +17,6 @@ Why this exists:
   Run order for a deck:
     python3 extract_pptx.py deck.pptx --html deck.extracted.html
     python3 parity_audit.py manifest.json deck.extracted.html --strict
-    python3 check.py --file deck.extracted.html --json
 
 Exit codes:
   0  extraction succeeded

@@ -19,7 +19,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "990439ef9a502459ba7e844415e8a02b975087cd15d50b510d435e28129934af",
+      "required_sha256": "1bcb46e47b27bf80489ab79c1904d47909e3aa7077d58d01e4fe6b611b8f59ac",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -49,7 +49,7 @@
       "subject": "pursuit-router"
     },
     {
-      "required_sha256": "19dccce4577dd3c602a5c6e5793cb3c09e655eb62d4207858700d1d8f01fa7fe",
+      "required_sha256": "f3e347ad7d83d442d2a5a89d7080bf3a4a51589b74252f2fa3b01504bf11f9c5",
       "status": "review required",
       "subject": "quality-router"
     },
@@ -64,7 +64,7 @@
       "subject": "solutioning-router"
     },
     {
-      "required_sha256": "7ebe842e6efa991d3c9715094908f784e2ea0ebb97cdd26e33ae87d5f7c909c3",
+      "required_sha256": "a8e3a59eacc717d7090c2e84df12d9e05c7b8b299066928230d87b9f4f0e6891",
       "status": "review required",
       "subject": "writing-router"
     },
@@ -84,7 +84,7 @@
       "subject": "assess-offering-fit"
     },
     {
-      "required_sha256": "5a6ea986ed1c777d585b5f9c8011fa90063beef7be9ec164b582b7f4dafd17fb",
+      "required_sha256": "cbe442c390770d10cde927c3e64fe202eaa761ac4646338c4f68bc18b542447c",
       "status": "review required",
       "subject": "assess-solution-delivery"
     },
@@ -99,17 +99,17 @@
       "subject": "author-estate-skill"
     },
     {
-      "required_sha256": "e3926738c77c9b48c76b2c09d379f89a2627e66c74351ab44232c1fa86496652",
+      "required_sha256": "b021d480759a09e788d8951a697ce069754e773d6ef6a3c9f6be82912abce737",
       "status": "review required",
       "subject": "brand-renderer"
     },
     {
-      "required_sha256": "048056785ace56416c02fdfef5d842db22247cf57574c16a192b270be79ea667",
+      "required_sha256": "a2c53f9803f9fc4e247576a4bc47ae6b0807fb83a431919171048e45c13945c3",
       "status": "review required",
       "subject": "build-deal-decision-deck"
     },
     {
-      "required_sha256": "1a89abb000416dbadd8651b442fc243cbbd4c41de782b3b745dd886aafa3de58",
+      "required_sha256": "c0efbd0d8370bee79bbc3a4dec297010ffd5496a76384c040185e13be48e3b4a",
       "status": "review required",
       "subject": "build-deck"
     },
@@ -119,12 +119,12 @@
       "subject": "build-editorial-chart"
     },
     {
-      "required_sha256": "e3f20b14c6d0923e3537b50f3b50b6dd39ace98fd001ef515fc6b6af5fa439fc",
+      "required_sha256": "57be8e6218a874735ebe2aed47fb97e445d35c509cb4aabf87a97a24d32809c0",
       "status": "review required",
       "subject": "build-interactive-explorer"
     },
     {
-      "required_sha256": "c343a18d1d5c0f3102be1990befccda100a334f9fee53632c4c3fe934f72349d",
+      "required_sha256": "fce24e01881b550924e2368cc55f203d86cdb2bb845ac28098035658b14842c1",
       "status": "review required",
       "subject": "build-interactive-proposal"
     },
@@ -134,12 +134,12 @@
       "subject": "build-moscow-story-map"
     },
     {
-      "required_sha256": "0ed9b792fe07b7a77c8e394de9e355782b0f522ddda18a4f8df7551584928907",
+      "required_sha256": "2daa371789586e90cc029c31f6ff593cb51deeff8c7ca3da6076fbe4b6d9fdbf",
       "status": "review required",
       "subject": "build-review-site"
     },
     {
-      "required_sha256": "a8bffd717173ab021e339f62f8c8c974f72d1dae01ccd17c9f810fe61d034f5e",
+      "required_sha256": "3ac4c264b5b9ca05644f114891bc507b10dfba0f73d28849e3f9100c3fcf02df",
       "status": "review required",
       "subject": "build-roadmap"
     },
@@ -149,7 +149,7 @@
       "subject": "capture-knowledge"
     },
     {
-      "required_sha256": "40aac608028d65ed4c1e7bc5307add65bc9b7ef5d6a7ca17645ca2ff25cafb10",
+      "required_sha256": "4bf14ea230a3540e15b79ea3ebca1a4146492629d651f7e10c7beaa03cc9a896",
       "status": "review required",
       "subject": "capture-requirements"
     },
@@ -164,7 +164,7 @@
       "subject": "check-knowledge-hub"
     },
     {
-      "required_sha256": "58e910cb303b3821f73c3466eac2aab1585646b5b72ce10d38f9450b6ae7dab4",
+      "required_sha256": "0707d9001adbb9d725ca2af6d2b99d0e44df0dda4cbadf152eca62c25ae93c47",
       "status": "review required",
       "subject": "compare-scope-options"
     },
@@ -194,12 +194,12 @@
       "subject": "design-information-architecture"
     },
     {
-      "required_sha256": "dbfe52e0460e10d65310d48f1561e74428f9ab78cdb3574b8bc686858064cadb",
+      "required_sha256": "84061c73d1f7546692ed38e90f90b6005cca65cb57f011f3a81205b1208eaaca",
       "status": "review required",
       "subject": "design-process"
     },
     {
-      "required_sha256": "7167e6d291c98aab40af33b78d16bce2864b4bf72b75c44c3126d8af129ea836",
+      "required_sha256": "f938c29a6359f6c83488752f1fb31ce42ca67af575c0d84cf7b9d5ed959cf4ce",
       "status": "review required",
       "subject": "design-software-system"
     },
@@ -214,7 +214,7 @@
       "subject": "develop-independent-product"
     },
     {
-      "required_sha256": "f711ceb187f29c15cbb07ade5160c5bc7066b338398e9341830ae7f21f70d7a3",
+      "required_sha256": "14831ee7424084595717405cf077b749fe4de4397a24d76d80dc84927d45f4dc",
       "status": "review required",
       "subject": "develop-product"
     },
@@ -224,7 +224,7 @@
       "subject": "draft-application-materials"
     },
     {
-      "required_sha256": "f89b336a5dca700b9abc1eca4609a3cedc27e6087bf0442f442899d0b9b2032b",
+      "required_sha256": "0f1a6d6306b2ca2f6d653df75ee4f3dc676e6f6c5841ed383cde0bd8ce3d4a20",
       "status": "review required",
       "subject": "estimate-project"
     },
@@ -234,7 +234,7 @@
       "subject": "evidence-core"
     },
     {
-      "required_sha256": "26fe5cecc3f6348121b54bbfe1dfd28ef4334c9643abf47f2c45af009ad69812",
+      "required_sha256": "64eb281fb6cbe84f159c27ee6e9fcd8446a9331c5efb4401e17e8ac3b9040b72",
       "status": "review required",
       "subject": "frame-jobs-to-be-done"
     },
@@ -269,7 +269,7 @@
       "subject": "maintain-discovery-record"
     },
     {
-      "required_sha256": "22a0a5d177263823f8ac36a30815afbc7784b35d355c0ff4e457614a12217dab",
+      "required_sha256": "094afc702732de168c83420c5acbcbefa6367d0e1d45c363bea460566267e1d7",
       "status": "review required",
       "subject": "maintain-skills-estate"
     },
@@ -344,7 +344,7 @@
       "subject": "plan-sprint"
     },
     {
-      "required_sha256": "dd664a6712ed906ad148c62fbbd5a3c9ffee15396175f35488baa06a7ea1f263",
+      "required_sha256": "abbc9419d6f5462b179d2981b71290569715702221792959f7e77e70398b828b",
       "status": "review required",
       "subject": "plan-team-onboarding"
     },
@@ -354,7 +354,7 @@
       "subject": "plan-usability-study"
     },
     {
-      "required_sha256": "54112949aa793a34242e69ef51f547ec1d0e18ded6201f3da8c9136c560c0f64",
+      "required_sha256": "cd4587a8bc8a5b50a3d5fdbf63d8f73bea77a6e934f374ee77276d8a4a16964a",
       "status": "review required",
       "subject": "prepare-delivery-handoff"
     },
@@ -364,7 +364,7 @@
       "subject": "prepare-job-application"
     },
     {
-      "required_sha256": "50d37097f4b322802d68f034f20f8b53f489dc0c372f198f298646526ad4ae04",
+      "required_sha256": "8450fb401b8c7d268c5bded31a55f4c56357a28cd23b97ff0fde89bdb5e432d4",
       "status": "review required",
       "subject": "prepare-sales-pursuit"
     },
@@ -374,7 +374,7 @@
       "subject": "prepare-session-handoff"
     },
     {
-      "required_sha256": "573667a4cddb6aee5261ac7b928dd9a5b0ff8bccec59d51d75a99ff65bc26615",
+      "required_sha256": "87ffefbd78f714d1b25bfb5b2d1bd6a154c19a41c36f64084e1d498fd4b18f5c",
       "status": "review required",
       "subject": "prioritize-work"
     },
@@ -384,7 +384,7 @@
       "subject": "promote-salesforce-changes"
     },
     {
-      "required_sha256": "e92d67f8a2867ff34b3995f45e0cd83c55b8535fdd258b510d40797634055789",
+      "required_sha256": "27761b5e7626f546a509b7465512d1a8fc5f63dce16044129a13fb3802a57698",
       "status": "review required",
       "subject": "publish-content"
     },
@@ -419,7 +419,7 @@
       "subject": "review-deal-economics"
     },
     {
-      "required_sha256": "7e734d56dd5a3e5104bd37e80acd28dab33ab09140dd1c40ec6ab4b9fb2459dd",
+      "required_sha256": "67dc474bd343fb52fad0eac8ee974abb7338bfbe3eabf8a47107235d246ab9d3",
       "status": "review required",
       "subject": "review-deliverable"
     },
@@ -429,7 +429,7 @@
       "subject": "review-sales-journey"
     },
     {
-      "required_sha256": "74c92352bb3386555834eba1e5b4b96d4bf543e36affde56db8f13726387394a",
+      "required_sha256": "246bcaf5604fec1eba0946158255bfdb3d0c6827ce7db983f29da6ea2634e55e",
       "status": "review required",
       "subject": "review-site-runtime"
     },
@@ -454,7 +454,7 @@
       "subject": "start-delivery"
     },
     {
-      "required_sha256": "bc063edd4b0d7d5119b2b4576931488d784c843692f85c077699681420e92995",
+      "required_sha256": "9e061964a80c59042243baf067c67f712f8d2ea2ca8d0d263fb1c33a771fa3ec",
       "status": "review required",
       "subject": "synthesize-discovery"
     },
@@ -464,7 +464,7 @@
       "subject": "tailor-resume"
     },
     {
-      "required_sha256": "adb19133cf42c11d1415dfc2cb5223877f4d6485a3223ac02c0b23714bacc962",
+      "required_sha256": "d959eb12ee77dd7e4b3de736682b6e0f27a52de486a834b7f18f209ae1cee957",
       "status": "review required",
       "subject": "track-delivery"
     },
@@ -489,12 +489,12 @@
       "subject": "work-in-github-repository"
     },
     {
-      "required_sha256": "2a849b649a8f3874975ee59ca8bdeaac80405c3d749d75427e352b165099c8d1",
+      "required_sha256": "089301d4758c03911d3e63998f31bf280daf8032e4043a253cb2a2d19336362a",
       "status": "review required",
       "subject": "write-architecture-reference"
     },
     {
-      "required_sha256": "9d401fe1a13126d2516cf007049750525d324706fe83be396b03975666de28eb",
+      "required_sha256": "12b2863a6393ec2dbe9f668625f338d1f94bceede3dda7ab08de621509a28769",
       "status": "review required",
       "subject": "write-business-case"
     },
@@ -509,16 +509,16 @@
       "subject": "write-portfolio-case-study"
     },
     {
-      "required_sha256": "8bef356969f2a076369d78bc86e1f32a639e38580885e7fc0d0b6f2785e14734",
+      "required_sha256": "466deeb5295105c503dc2f273295178b0b7e8f87278f26c85e83a49285cadbc0",
       "status": "review required",
       "subject": "write-statement-of-work"
     },
     {
-      "required_sha256": "6dea9060a42c9d5678809b587f01bf38621f2ed7cf8471eceba51728ac8d0902",
+      "required_sha256": "eeaa10dc6a63f3a7de8623b9fe3a16b528c3a9b5e7bdf56880687d16b4adb9b9",
       "status": "review required",
       "subject": "writing"
     }
   ],
-  "source_sha256": "09453655ba9907f15338e5776d9d2531454fa86dcef3b3e7c6f81905ab6c6dc6",
+  "source_sha256": "9905bb9d9286ebdeb5b80b33da55b458813d5a9b69df8588e928602cae7d5d8d",
   "status": "owner-published"
 }

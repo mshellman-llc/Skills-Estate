@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -104,34 +103,7 @@ def _cited(check: Dict[str, Any]) -> bool:
     return isinstance(citation, str) and citation.strip() != ""
 
 
-def _writing_check(module: Path) -> Optional[Path]:
-    """Find check.py from the writing skill: the package's own runtime copy, or the
-    sibling skill in a source checkout. A packaged gate never reaches outside its package."""
-    outer = module.parent.parent
-    nested = (module.parent.name == '_runtime'
-              and (outer / 'references/estate/writing.md').is_file())
-    packaged = module.parent.name == '_runtime' or (module / 'references/estate/writing.md').is_file()
-    package_root = outer if nested else module
-    candidates = [module / '_runtime/writing/scripts/check.py']
-    if nested:
-        candidates.append(outer / '_runtime/writing/scripts/check.py')
-    elif not packaged:
-        candidates.append(module.parent / 'writing/scripts/check.py')
-    for candidate in candidates:
-        if not candidate.is_file():
-            continue
-        if packaged:
-            try:
-                candidate.resolve().relative_to(package_root.resolve())
-            except ValueError:
-                continue
-        return candidate
-    return None
-
-
 def validate(record: Any, base_dir: Optional[Path] = None) -> GateVerdict:
-    explicit_base = base_dir is not None
-    base_dir = Path(base_dir or Path.cwd()).resolve()
     findings: List[Finding] = []
     blockers: List[str] = []
 
@@ -252,62 +224,15 @@ def validate(record: Any, base_dir: Optional[Path] = None) -> GateVerdict:
                       evidence[0].get("artifact_type"), contract))
             blockers.append("evidence-core: wrong contract")
 
-    # A narrative artifact marked final needs the record check.py wrote for these
-    # exact bytes, not a mention. check.py --verify-receipt rechecks that record: the
-    # file and the pattern ledger are unchanged and the counts support the status.
-    # This gate refuses a record that claims finality without one.
+    # A narrative artifact marked final needs a writing check that ran: a cited pass,
+    # or a fail or blocked verdict that holds the release.
     if artifact.get("narrative_final"):
         prose_checks = [c for c in checks if isinstance(c, dict)
                         and c.get("control") == "writing"]
-        if not prose_checks:
-            error("prose-receipt-missing",
-                  "artifact is narrative and final but no writing check ran")
-            blockers.append("writing: no check.py record")
-        elif prose_checks[0].get("verdict") == "pass":
-            receipt = prose_checks[0].get("receipt")
-            if not (isinstance(receipt, str) and receipt.strip()):
-                error("prose-receipt-missing",
-                      "writing check carries no check.py record; a pass without one "
-                      "is a mention, not enforcement")
-                blockers.append("writing: no check.py record")
-            else:
-                artifact_path = artifact.get("path")
-                if not isinstance(artifact_path, str) or not artifact_path.strip():
-                    error("prose-artifact-missing", "final narrative needs artifact.path to bind its check.py record")
-                elif not explicit_base and (not Path(receipt).is_absolute() or not Path(artifact_path).is_absolute()):
-                    error("prose-path-base", "validate(record) needs base_dir when artifact or record paths are relative")
-                else:
-                    try:
-                        receipt_path = (base_dir / receipt).resolve()
-                        receipt_data = json.loads(receipt_path.read_text(encoding="utf-8"))
-                        covered = receipt_data.get("file") if isinstance(receipt_data, dict) else None
-                        if not isinstance(covered, str) or not covered.strip():
-                            raise ValueError("check.py record names no file")
-                        if not Path(covered).is_absolute():
-                            raise ValueError("check.py record file path is relative")
-                        if not Path(covered).samefile(base_dir / artifact_path):
-                            raise ValueError("check.py record covers a different artifact")
-                        # Temporary: scan-pass is accepted for final client prose only until the
-                        # writing skill's judgment read ships. A scan catches 6 of the 90 rejected
-                        # lines in the corrections regression set (2026-11-30). When the judgment
-                        # read ships, this check requires "pass". Behavior is unchanged for now.
-                        if receipt_data.get("status") not in ("pass", "scan-pass"):
-                            raise ValueError("check.py record status is {!r}, not pass or scan-pass".format(
-                                receipt_data.get("status")))
-                        module = Path(__file__).resolve().parents[1]
-                        checker = _writing_check(module)
-                        if checker is None:
-                            raise ValueError("bundled writing check.py is missing")
-                        result = subprocess.run([sys.executable, "-B", str(checker), "--verify-receipt", str(receipt_path)],
-                                                cwd=base_dir, capture_output=True, text=True, timeout=30)
-                        if result.returncode:
-                            detail = (result.stdout.strip() + "\n" + result.stderr.strip()).strip()[-600:] or "check.py returned exit {}".format(result.returncode)
-                            raise ValueError("check.py record failed verification: " + detail)
-                    except (OSError, ValueError, RecursionError, subprocess.SubprocessError) as exc:
-                        error("prose-receipt-invalid", str(exc))
-                        blockers.append("writing: invalid check.py record")
-        elif prose_checks[0].get("verdict") not in ("fail", "blocked"):
-            error("prose-receipt-missing", "a final narrative requires a passing writing check or an explicit blocker")
+        if not prose_checks or prose_checks[0].get("verdict") not in ("pass", "fail", "blocked"):
+            error("prose-check-missing",
+                  "a final narrative requires a writing check that ran, or an explicit blocker")
+            blockers.append("writing: not run")
 
     # The fail-closed rule.
     for assertion in assertions:
