@@ -158,7 +158,7 @@ owners and dates, muted severity tags with no red/green fills. Density is
 visual where it earns it; prose carries judgment.
 
 All four of the renderer's release gates (parity, visual, prose, brand) need a
-written disposition before delivery. The prose gate checks `case.md` with the `writing` skill.
+written disposition before delivery. Check `case.md` with the `writing` skill.
 
 A clean tool run is not a release authorization. Write a one-line disposition
 per gate.
@@ -189,7 +189,7 @@ against, the source tokens, the shown arithmetic, or `case_gate.py`.
 
 Phases 3 and 6 need a human for the judgment forks. On a scheduled or headless
 run: build the ledger, run the evidence gate, draft, run `case_gate.py` and
-the prose checker, and stop with the findings and open forks stated plainly.
+the `writing` check, and stop with the findings and open forks stated plainly.
 Never ship a funding document to a client on an unattended run.
 
 ## Boundaries

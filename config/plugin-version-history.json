@@ -396,6 +396,10 @@
     "0.4.99": {
       "content_sha256": "32320258ebda8465555b0aeaae3faf6ba64b5ab6a21093241887cefccf7dbd6b",
       "note": "Retire the old writing system: remove check.py and its receipts, the reviewer agent, the hooks, the repository prose gate and the house checker. The writing skill now points at the owner's pattern engine, and every skill that required a check.py receipt now asks for a writing check."
+    },
+    "0.4.100": {
+      "content_sha256": "5935c109423e901a2ee820b11860b938525c14c75564cab3aed10cada406dbb6",
+      "note": "Point leftover prose-gate wording at the writing skill; brand-renderer drops the unused prose runtime variable"
     }
   },
   "source_conflicts": [
