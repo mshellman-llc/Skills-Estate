@@ -404,6 +404,10 @@
     "0.4.101": {
       "content_sha256": "0b04bd75d64bcfc7d825fa06dbcc85d45c189003f9bde51c659e3756672b423b",
       "note": "build-moscow-story-map proposes each story's class with three questions and records why; the map panel and class-review export show the reason"
+    },
+    "0.4.102": {
+      "content_sha256": "0084371cb087a73233d7b4f3b1b36ab45a3509d6f4433bdb83fd5ac104bbf773",
+      "note": "Story panel: plain readiness labels, no workaround row on finished stories, sprint filter in sprint order"
     }
   },
   "source_conflicts": [
