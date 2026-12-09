@@ -110,7 +110,7 @@ def export_markdown(questions_doc, saved):
 def export_reviews(stories, reviews):
     buffer = io.StringIO()
     writer = csv.writer(buffer)
-    writer.writerow(['Story id', 'Story', 'Issue key', 'Class on the map', 'Class decided', 'Note', 'Updated'])
+    writer.writerow(['Story id', 'Story', 'Issue key', 'Class on the map', 'Class decided', 'Note', 'Updated', 'Why this class'])
     for s in stories:
         r = reviews.get(s['id'])
         if not r:
@@ -118,5 +118,5 @@ def export_reviews(stories, reviews):
         decided = r.get('class') or s['class']
         for key in s.get('tickets') or ['']:
             writer.writerow([s['id'], s['label'], key, CLASS_NAMES[s['class']],
-                             CLASS_NAMES.get(decided, decided), r.get('note', ''), r.get('at', '')])
+                             CLASS_NAMES.get(decided, decided), r.get('note', ''), r.get('at', ''), s.get('class_reason', '')])
     return buffer.getvalue()

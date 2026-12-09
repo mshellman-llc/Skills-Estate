@@ -39,7 +39,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "209afef324fd1d5da75f552b1df53e54820363cd49e8c11acafe97973b5dbe0b",
+      "required_sha256": "a41df8bf2e8fdb614ced15a76041fe93ff1c88369e29989ae51a982ec442e24f",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -149,12 +149,12 @@
       "subject": "build-interactive-proposal"
     },
     {
-      "required_sha256": "0ddda0bfd0483e71bbff75255edd438fd3945618c19668febd4904c0d2e53066",
+      "required_sha256": "0513f6df6f37200c2ba4902b71a9cfcb193a38244c1076680503abb161c1e466",
       "status": "review required",
       "subject": "build-moscow-story-map"
     },
     {
-      "required_sha256": "2daa371789586e90cc029c31f6ff593cb51deeff8c7ca3da6076fbe4b6d9fdbf",
+      "required_sha256": "f47e0af451d62b0532b2d57194b259852789448e1b98716b5da10344a28fe985",
       "status": "review required",
       "subject": "build-review-site"
     },
@@ -449,7 +449,7 @@
       "subject": "review-sales-journey"
     },
     {
-      "required_sha256": "246bcaf5604fec1eba0946158255bfdb3d0c6827ce7db983f29da6ea2634e55e",
+      "required_sha256": "a4197c276acc033279fa3ce92f1508c9b6f3abbdc1c8bbfba9d3dc23a1f37a17",
       "status": "review required",
       "subject": "review-site-runtime"
     },
@@ -539,6 +539,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "c7f7ed181f2b705a225cb91eee27ce985a81e0e25ca8654a57b214535e88f688",
+  "source_sha256": "e34232269c54ecd9c5e6faa29d26383fbee134902384f8f458519f267b5e386a",
   "status": "owner-published"
 }
