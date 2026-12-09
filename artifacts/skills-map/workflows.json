@@ -234,7 +234,7 @@
     "steps": [
       {
         "skill": "scope-project",
-        "why": "Build each option’s scope items with effort and staffing estimates, leaving work with no effort basis unestimated."
+        "why": "Build each option’s scope items with effort and staffing estimates. Work with nothing to base an effort on is left without an estimate."
       },
       {
         "skill": "compare-scope-options",

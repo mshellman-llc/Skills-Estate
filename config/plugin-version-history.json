@@ -408,6 +408,10 @@
     "0.4.102": {
       "content_sha256": "0084371cb087a73233d7b4f3b1b36ab45a3509d6f4433bdb83fd5ac104bbf773",
       "note": "Story panel: plain readiness labels, no workaround row on finished stories, sprint filter in sprint order"
+    },
+    "0.4.103": {
+      "content_sha256": "48d5583e5d02885957072139af7a4668b450996e78a1392eea9a78bc93ab92e9",
+      "note": "Rewrite five skill map lines the writing engine flagged"
     }
   },
   "source_conflicts": [
