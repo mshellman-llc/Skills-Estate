@@ -29,7 +29,7 @@ python3 scripts/review_site.py init --project <engagement>/build-review-site
 
 - the title, pages and roles;
 - the tracker adapter, browse URL and status map;
-- the class definitions in the client's words;
+- the class definitions, in the client's words when the client has them;
 - the release epics and readiness rules;
 - page leads, next actions and sources;
 - mockup files and the brand profile path.
@@ -58,7 +58,7 @@ python3 scripts/review_site.py refresh --project <dir> --input <export> --origin
 `refresh` records the intake, writes `tracker/review-queue.md` and rebuilds. Work through the queue:
 
 - **Stories whose tickets changed:** statuses, sprints, estimates and acceptance criteria update by themselves. Revise a story's `what` or `interim` only when the change makes it wrong.
-- **New tickets:** map each one to a story, add a story with a class the client gave, or leave it in Not yet classed.
+- **New tickets:** map each one to a story, or add a story and propose its class with `build-moscow-story-map`'s three questions. Leave a ticket in Not yet classed only when its place in the work is unclear.
 - **Removed tickets:** find out whether each was moved, merged or deleted before you remove it from a story.
 - **Questions:** update a question's status or answer only from a source that records the decision.
 

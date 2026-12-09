@@ -1711,14 +1711,14 @@
       "inputs": "content/stories.json, canonical tickets and, after an export, delta.json.",
       "outputs": "A summary with readiness, Must share, unclassed tickets and the critical path, plus a review queue and class-review exports.",
       "example": "Which Must stories are not ready to build, and what blocks them?",
-      "reviewedEntrypointSha256": "5282c7d0a825456bf1421b92cf96da86c67bd791fbf365520d288b24493d744b",
-      "expect": "It reads the release's tickets and the client's workflow steps, asks you to supply the client's own class definitions, and writes the judgment fields of the story map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export, and class changes go through review instead of silent edits.",
-      "requires": "Needs an engagement project folder with tracker/tickets.json from a tracker export, config/site.json holding the client's class definitions, and Python 3.",
-      "overview": "It reads the release's tickets and the client's workflow steps, asks you to supply the client's own class definitions, and writes the judgment fields of the story map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export, and class changes go through review instead of silent edits.",
+      "reviewedEntrypointSha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
+      "expect": "It reads the release's tickets and the steps of the work, proposes a class for each story by testing it against the release goal, and records why. The team confirms or changes each class on the map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export.",
+      "requires": "Needs an engagement project folder with tracker/tickets.json from a tracker export, config/site.json, and Python 3.",
+      "overview": "It reads the release's tickets and the steps of the work, proposes a class for each story by testing it against the release goal, and records why. The team confirms or changes each class on the map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export.",
       "value": "Show how release work maps to the client's workflow, which Must items are not ready and what blocks the critical path. It calculates readiness from the tracker snapshot while keeping classification judgments reviewable.",
       "preparation": {
-        "where": "Use canonical tracker/tickets.json, content/stories.json and config/site.json in the review-site engagement folder. Import tracker export prepares the ticket snapshot. Site configuration holds the client's own MoSCoW class definitions; the stories file holds the workflow mapping.",
-        "missing": "Missing class definitions must come from the client; they are not invented by renaming generic priorities. Missing tickets require an import first. Classification changes enter a review queue instead of silently altering tracker data."
+        "where": "Use canonical tracker/tickets.json, content/stories.json and config/site.json in the review-site engagement folder. Import tracker export prepares the ticket snapshot. Site configuration holds the class definitions, in the team's words when it has them; the stories file holds the workflow mapping and each story's proposed class with its reason.",
+        "missing": "When the team has no class definitions, the skill uses its own meanings for Must, Should, Could and Won't. Missing tickets require an import first. A class the team has confirmed changes only through the class review, never silently."
       },
       "preparationSkills": [
         {
@@ -1755,7 +1755,7 @@
       "inputs": "An engagement folder with site.json, content files and tracker exports, plus the brand profile when one is confirmed.",
       "outputs": "A gated, rendered site published as a private artifact, comment replies, and CSV exports for the tracker.",
       "example": "Refresh the review site with the new Jira export and republish it.",
-      "reviewedEntrypointSha256": "3f8c0e43fadcce992ca15b082bd48463f8d662414666593c99d4f1e9d561a7a8",
+      "reviewedEntrypointSha256": "9ade876b4216428a2cda54eacd0fcd0d36f3c9a47236a9e462567592091605be",
       "expect": "It builds or refreshes a multi-page review site from a tracker export and content files in an engagement folder. Gates check references, data and writing and a failing writing gate blocks publishing; after they pass you are expected to read each page, and publishing needs a live-artifact check so another writer's changes are not overwritten.",
       "requires": "Needs an engagement folder with a tracker export and Python 3; browser checks need Playwright's Chromium, and publishing needs the artifact tools with the shared database capability.",
       "overview": "It builds or refreshes a multi-page review site from a tracker export and content files in an engagement folder. Gates check references, data and writing and a failing writing gate blocks publishing; after they pass you are expected to read each page, and publishing needs a live-artifact check so another writer's changes are not overwritten.",

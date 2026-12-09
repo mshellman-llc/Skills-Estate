@@ -36,6 +36,7 @@ def authored_strings(config, content):
         add(f'stories.{s["id"]}.label', s['label'])
         add(f'stories.{s["id"]}.what', s.get('what'))
         add(f'stories.{s["id"]}.interim', s.get('interim'))
+        add(f'stories.{s["id"]}.class_reason', s.get('class_reason'))
     for g in content.get('questions', {}).get('groups', []):
         add(f'groups.{g["id"]}.label', g['label'])
     for q in content.get('questions', {}).get('questions', []):

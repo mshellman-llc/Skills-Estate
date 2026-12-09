@@ -400,6 +400,10 @@
     "0.4.100": {
       "content_sha256": "5935c109423e901a2ee820b11860b938525c14c75564cab3aed10cada406dbb6",
       "note": "Point leftover prose-gate wording at the writing skill; brand-renderer drops the unused prose runtime variable"
+    },
+    "0.4.101": {
+      "content_sha256": "0b04bd75d64bcfc7d825fa06dbcc85d45c189003f9bde51c659e3756672b423b",
+      "note": "build-moscow-story-map proposes each story's class with three questions and records why; the map panel and class-review export show the reason"
     }
   },
   "source_conflicts": [

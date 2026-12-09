@@ -27,7 +27,7 @@ An adapter keeps the fields the pages need and drops the rest. Comment text, ass
 
 ## Stories
 
-Authored fields: `id`, `label`, `step`, `class`, `tickets`, `planned_in`, `roles`, `what`, `interim`, `acceptance`, `depends_on`. The first ticket in `tickets` is the primary ticket; its status, sprint and estimate represent the story. A story with no tickets is not in the tracker yet; set `planned_in` to the epic that plans it.
+Authored fields: `id`, `label`, `step`, `class`, `class_reason`, `tickets`, `planned_in`, `roles`, `what`, `interim`, `acceptance`, `depends_on`. `class_reason` says in one sentence why the story has its class; the story panel shows it beside the class review. The first ticket in `tickets` is the primary ticket; its status, sprint and estimate represent the story. A story with no tickets is not in the tracker yet; set `planned_in` to the epic that plans it.
 
 The renderer adds computed fields under `computed` and never writes them back to `content/stories.json`:
 
