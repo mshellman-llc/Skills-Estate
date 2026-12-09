@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T22:15:32.212541+00:00",
-  "baseCommit": "5cf1f1db12d151398940cc887494a288ecaae29c",
+  "generatedAt": "2026-12-09T16:46:21.437390+00:00",
+  "baseCommit": "de3b7d6f45c46725af64d3cdc183c56dbffacfde",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
     {
@@ -65,7 +65,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/apply-salesforce-patterns/SKILL.md",
       "sourceSha256": "97a238283a12443797e0970f0483169d2c283e27a7735ef344d3a87bc2d58d2b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/apply-salesforce-patterns/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/apply-salesforce-patterns/SKILL.md",
       "taskPackages": [
         {
           "name": "apply-salesforce-patterns",
@@ -302,7 +302,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-career-options/SKILL.md",
       "sourceSha256": "512c8f9bd2da9b41c3fca36cdaf1684b8dffd0cafe5b08254e9f190c96d78b05",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/assess-career-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/assess-career-options/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-career-options",
@@ -440,7 +440,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-offering-fit/SKILL.md",
       "sourceSha256": "3308faad32514a11cab4967267a9356aefe33ad833e04d0e45b0e418175a621f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/assess-offering-fit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/assess-offering-fit/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-offering-fit",
@@ -592,11 +592,11 @@
       "title": "Assess solution delivery",
       "family": 1,
       "description": "Decide whether a proposed client solution can be delivered, then write the Solution Brief or build reference that explains its systems, interfaces, failure handling, scope, staffing, risks and cost reconciliation. Use for review-deal-economics approval, \"is this deliverable\", a build reference for developers, or a field guide for a scoping call. Stops at a Technical Readiness Memo when evidence is missing. For a product or service architecture without a deal, use design-software-system.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/assess-solution-delivery/SKILL.md",
       "sourceSha256": "2667da54b5268c2cb4fab276330c19ae59c8cded16234a685676652723cbc439",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/assess-solution-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/assess-solution-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-solution-delivery",
@@ -976,7 +976,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/audit-accessibility/SKILL.md",
       "sourceSha256": "6f6b392bdc3eb2cf4277e1d13ea2210888228695c933a6c6835dddda47ee798e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/audit-accessibility/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/audit-accessibility/SKILL.md",
       "taskPackages": [
         {
           "name": "audit-accessibility",
@@ -1108,7 +1108,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/author-estate-skill/SKILL.md",
       "sourceSha256": "24b0fa3b3246b650dd8b24613ddedd2b5086c56217caf4a21c6e0ae091434d2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/author-estate-skill/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/author-estate-skill/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -1320,11 +1320,11 @@
       "title": "Brand renderer",
       "family": 6,
       "description": "Render and check branded artifacts using a confirmed project profile or the shared neutral policy. Use for documents, decks, workbooks, PDFs, HTML, or brand-sensitive copy when the task needs visual identity applied without losing source meaning. Resolves required assets, preserves claims through export, and combines executable checks with inspection of the rendered result.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/brand-renderer/SKILL.md",
       "sourceSha256": "bbbfc5bb6f9824b337dd8c9678dee301c40aa9a4941ea180d109d8d7b52ba09b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/brand-renderer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/brand-renderer/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-offering-fit",
@@ -1734,11 +1734,11 @@
       "title": "Deal decision deck",
       "family": 1,
       "description": "Authors, gates, and builds the DDOC, the client-facing Deal Decision deck presented immediately before the proposal: interactive copy approval first, then the PPTX build. Two modes: decision mode when the client chooses between options, confirmation mode when there is one option. build_ddoc.js --check gates a manifest without rendering, so copy can be gated where the renderer cannot be installed. Use when asked to build, review, de-slop, gate, or rebuild a DDOC, deal decision deck, options deck, scope deck, or the deck presented before the proposal. Trigger on DDOC, options deck, version slide, discussion document, the deck that goes with the SOW, or a Q-number paired with a deck request. Do NOT use for SOW review (review-contract-scope), prose editing (`writing`), PPTX mechanics (pptx), or a generic multi-slide proposal deck (build-deck).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/build-deal-decision-deck/SKILL.md",
       "sourceSha256": "09901f88a74f18da29b865cc7cebd65f61c48b76d2861a351903ff3c36f68124",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-deal-decision-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-deal-decision-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2016,7 +2016,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deck/SKILL.md",
       "sourceSha256": "70cc0655aa0decf630c542c3be68caeafb8e46c2cd21def853fc9430ddb9d5c4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2274,7 +2274,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-editorial-chart/SKILL.md",
       "sourceSha256": "cde02918eb0e09f72b62b58e9b75d66eed52f8a0421df36cfa3989ceb0b3f5d7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-editorial-chart/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-editorial-chart/SKILL.md",
       "taskPackages": [
         {
           "name": "build-editorial-chart",
@@ -2495,7 +2495,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-explorer/SKILL.md",
       "sourceSha256": "7c3f6b40512a561331d5c6003bd62a985ee383bc725748430063798f7a6a0121",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-interactive-explorer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-interactive-explorer/SKILL.md",
       "taskPackages": [
         {
           "name": "build-interactive-explorer",
@@ -2677,7 +2677,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-proposal/SKILL.md",
       "sourceSha256": "623fb09a2ab33ff59c063454597bb76b97ca825f9be531b641aa9f0ce9fbbf99",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-interactive-proposal/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-interactive-proposal/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -2950,11 +2950,11 @@
       "title": "Build moscow story map",
       "family": 2,
       "description": "Build and maintain a MoSCoW story map from tracker tickets. Places stories by workflow step and class, computes readiness and Must share, lists unclassed tickets, draws the critical path from Blocks links, and queues changed or new tickets for mapping. Use for \"class the release stories by workflow step\", \"what is ready to build\", \"what's on the critical path\", or mapping new tickets after an export. Do NOT use for MoSCoW values on captured requirements in the requirements workbook (capture-requirements), INVEST grading and sprint readiness reports (refine-backlog), ranking by value (prioritization), or writing new stories (capture-requirements).",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/build-moscow-story-map/SKILL.md",
-      "sourceSha256": "5282c7d0a825456bf1421b92cf96da86c67bd791fbf365520d288b24493d744b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-moscow-story-map/SKILL.md",
+      "sourceSha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-moscow-story-map/SKILL.md",
       "taskPackages": [
         {
           "name": "build-moscow-story-map",
@@ -2970,14 +2970,14 @@
         "inputs": "content/stories.json, canonical tickets and, after an export, delta.json.",
         "outputs": "A summary with readiness, Must share, unclassed tickets and the critical path, plus a review queue and class-review exports.",
         "example": "Which Must stories are not ready to build, and what blocks them?",
-        "reviewedEntrypointSha256": "5282c7d0a825456bf1421b92cf96da86c67bd791fbf365520d288b24493d744b",
-        "expect": "It reads the release's tickets and the client's workflow steps, asks you to supply the client's own class definitions, and writes the judgment fields of the story map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export, and class changes go through review instead of silent edits.",
-        "requires": "Needs an engagement project folder with tracker/tickets.json from a tracker export, config/site.json holding the client's class definitions, and Python 3.",
-        "overview": "It reads the release's tickets and the client's workflow steps, asks you to supply the client's own class definitions, and writes the judgment fields of the story map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export, and class changes go through review instead of silent edits.",
+        "reviewedEntrypointSha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
+        "expect": "It reads the release's tickets and the steps of the work, proposes a class for each story by testing it against the release goal, and records why. The team confirms or changes each class on the map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export.",
+        "requires": "Needs an engagement project folder with tracker/tickets.json from a tracker export, config/site.json, and Python 3.",
+        "overview": "It reads the release's tickets and the steps of the work, proposes a class for each story by testing it against the release goal, and records why. The team confirms or changes each class on the map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export.",
         "value": "Show how release work maps to the client's workflow, which Must items are not ready and what blocks the critical path. It calculates readiness from the tracker snapshot while keeping classification judgments reviewable.",
         "preparation": {
-          "where": "Use canonical tracker/tickets.json, content/stories.json and config/site.json in the review-site engagement folder. Import tracker export prepares the ticket snapshot. Site configuration holds the client's own MoSCoW class definitions; the stories file holds the workflow mapping.",
-          "missing": "Missing class definitions must come from the client; they are not invented by renaming generic priorities. Missing tickets require an import first. Classification changes enter a review queue instead of silently altering tracker data."
+          "where": "Use canonical tracker/tickets.json, content/stories.json and config/site.json in the review-site engagement folder. Import tracker export prepares the ticket snapshot. Site configuration holds the class definitions, in the team's words when it has them; the stories file holds the workflow mapping and each story's proposed class with its reason.",
+          "missing": "When the team has no class definitions, the skill uses its own meanings for Must, Should, Could and Won't. Missing tickets require an import first. A class the team has confirmed changes only through the class review, never silently."
         },
         "preparationSkills": [
           {
@@ -2998,7 +2998,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 3,
-        "packageFingerprint": "cc4d9cb2e226c56d10b915032228c633c853e6636a2ec6e96c62a5f9255eb58e",
+        "packageFingerprint": "accaa2d6e25a4de89b16d17a22fd5e6699f13bf1f5b6523c96046951da4e91e8",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -3055,15 +3055,16 @@
           "codex",
           "cowork"
         ],
-        "setup": "Needs an engagement project folder with tracker/tickets.json from a tracker export, config/site.json holding the client's class definitions, and Python 3.",
-        "expect": "It reads the release's tickets and the client's workflow steps, asks you to supply the client's own class definitions, and writes the judgment fields of the story map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export, and class changes go through review instead of silent edits.",
+        "setup": "Needs an engagement project folder with tracker/tickets.json from a tracker export, config/site.json, and Python 3.",
+        "expect": "It reads the release's tickets and the steps of the work, proposes a class for each story by testing it against the release goal, and records why. The team confirms or changes each class on the map. A script then computes readiness, Must share, unclassed tickets and the critical path from the tracker export.",
         "declared": true
       },
-      "markdown": "---\nname: build-moscow-story-map\ndescription: Build and maintain a MoSCoW story map from tracker tickets. Places stories by workflow step and class, computes readiness and Must share, lists unclassed tickets, draws the critical path from Blocks links, and queues changed or new tickets for mapping. Use for \"class the release stories by workflow step\", \"what is ready to build\", \"what's on the critical path\", or mapping new tickets after an export. Do NOT use for MoSCoW values on captured requirements in the requirements workbook (capture-requirements), INVEST grading and sprint readiness reports (refine-backlog), ranking by value (prioritization), or writing new stories (capture-requirements).\n---\n\n# Build moscow story map\n\nThe story map is `content/stories.json`: steps down the side, classes across, one entry per story. You write the judgment fields. The script computes everything that comes from the tracker, so statuses and estimates never drift from the export.\n\n## Write the stories\n\nRead the release's epics and tickets in `tracker/tickets.json` and the client's workflow steps. For each story, record these fields:\n\n- `id`, `label`, `step` and `class`: `must`, `should`, `could` or `wont`.\n- `tickets`: the primary ticket first.\n- `roles`, plus `what` (what it does, in one sentence) and `interim` (the manual workaround until it is built).\n- `depends_on` for story-level dependencies.\n\nA planned story with no ticket yet gets an empty `tickets` list and `planned_in` set to the epic that plans it. A story whose work finished outside the tracker gets `status: \"done\"`; that is the only status you write, and only for a story with no ticket.\n\nTake class definitions from the client. Put them in `config/site.json` under `classes`, and never write your own. A class is the client's decision. A proposed class change goes through the story panel's class review or the decision register, not a silent edit.\n\nDo not store status (other than the case above), sprint, points or readiness in `stories.json`; the renderer computes them. Leave acceptance criteria to the tickets unless the client wrote them somewhere else; then list them under `acceptance`.\n\n## Calculate\n\n```bash\npython3 scripts/story_map.py summary --config <project>/config/site.json \\\n  --content <project>/content --tickets <project>/tracker/tickets.json\n```\n\nThe summary reports these values:\n\n- Stories by class and the stories that are not ready.\n- Open points per class and the Must share. When no open Must, Should or Could story has points, the share is `null` with a `basis` saying it was not computed; report it that way, never as 0.\n- Unclassed tickets: open tickets that no story references, under `release_epics` when the config names them, otherwise across the whole export.\n- The critical path: open Must tickets, their open upstream blockers, and Musts not in the tracker yet.\n\nA story is ready when it meets every rule in `config.readiness`. The default rules are acceptance criteria, an estimate, no open question and no blocked dependency. A dependency blocks while the story it names is unfinished: any of its tickets is open, or it has no ticket and no `status: \"done\"`. A done story is always ready.\n\n## After a new export\n\n```bash\npython3 scripts/story_map.py queue --content <project>/content \\\n  --tickets <project>/tracker/tickets.json --delta <project>/tracker/delta.json --out <project>/tracker\n```\n\n`review-queue.md` lists two groups:\n\n- Stories whose tickets changed, with each field change.\n- New tickets, each with candidate stories ranked by shared words and epic.\n\nDecide each new ticket: add it to a story's `tickets`, create a story with a class the client gave, or leave it in Not yet classed. Revise a story's `what` or `interim` only when its ticket's change makes the text wrong. Leave unaffected stories as they are.\n\n## Export class reviews\n\nThe published Scope page saves class decisions to the shared store (`moscow/<story id>`). Read them with the artifact data tool, save them as JSON, and export:\n\n```bash\npython3 scripts/story_map.py export-reviews --config <project>/config/site.json --content <project>/content \\\n  --tickets <project>/tracker/tickets.json --reviews moscow.json --out <project>/exports\n```\n\n`class-reviews.csv` lists each story, its ticket, the class on the map, the class decided and the reviewer's note, ready to import into the tracker.\n",
-      "html": "<p>The story map is <code>content/stories.json</code>: steps down the side, classes across, one entry per story. You write the judgment fields. The script computes everything that comes from the tracker, so statuses and estimates never drift from the export.</p><h3>Write the stories</h3><p>Read the release&#x27;s epics and tickets in <code>tracker/tickets.json</code> and the client&#x27;s workflow steps. For each story, record these fields:</p><ul><li><code>id</code>, <code>label</code>, <code>step</code> and <code>class</code>: <code>must</code>, <code>should</code>, <code>could</code> or <code>wont</code>.</li><li><code>tickets</code>: the primary ticket first.</li><li><code>roles</code>, plus <code>what</code> (what it does, in one sentence) and <code>interim</code> (the manual workaround until it is built).</li><li><code>depends_on</code> for story-level dependencies.</li></ul><p>A planned story with no ticket yet gets an empty <code>tickets</code> list and <code>planned_in</code> set to the epic that plans it. A story whose work finished outside the tracker gets <code>status: &quot;done&quot;</code>; that is the only status you write, and only for a story with no ticket.</p><p>Take class definitions from the client. Put them in <code>config/site.json</code> under <code>classes</code>, and never write your own. A class is the client&#x27;s decision. A proposed class change goes through the story panel&#x27;s class review or the decision register, not a silent edit.</p><p>Do not store status (other than the case above), sprint, points or readiness in <code>stories.json</code>; the renderer computes them. Leave acceptance criteria to the tickets unless the client wrote them somewhere else; then list them under <code>acceptance</code>.</p><h3>Calculate</h3><pre><code>python3 scripts/story_map.py summary --config &lt;project&gt;/config/site.json \\\n  --content &lt;project&gt;/content --tickets &lt;project&gt;/tracker/tickets.json</code></pre><p>The summary reports these values:</p><ul><li>Stories by class and the stories that are not ready.</li><li>Open points per class and the Must share. When no open Must, Should or Could story has points, the share is <code>null</code> with a <code>basis</code> saying it was not computed; report it that way, never as 0.</li><li>Unclassed tickets: open tickets that no story references, under <code>release_epics</code> when the config names them, otherwise across the whole export.</li><li>The critical path: open Must tickets, their open upstream blockers, and Musts not in the tracker yet.</li></ul><p>A story is ready when it meets every rule in <code>config.readiness</code>. The default rules are acceptance criteria, an estimate, no open question and no blocked dependency. A dependency blocks while the story it names is unfinished: any of its tickets is open, or it has no ticket and no <code>status: &quot;done&quot;</code>. A done story is always ready.</p><h3>After a new export</h3><pre><code>python3 scripts/story_map.py queue --content &lt;project&gt;/content \\\n  --tickets &lt;project&gt;/tracker/tickets.json --delta &lt;project&gt;/tracker/delta.json --out &lt;project&gt;/tracker</code></pre><p><code>review-queue.md</code> lists two groups:</p><ul><li>Stories whose tickets changed, with each field change.</li><li>New tickets, each with candidate stories ranked by shared words and epic.</li></ul><p>Decide each new ticket: add it to a story&#x27;s <code>tickets</code>, create a story with a class the client gave, or leave it in Not yet classed. Revise a story&#x27;s <code>what</code> or <code>interim</code> only when its ticket&#x27;s change makes the text wrong. Leave unaffected stories as they are.</p><h3>Export class reviews</h3><p>The published Scope page saves class decisions to the shared store (<code>moscow/&lt;story id&gt;</code>). Read them with the artifact data tool, save them as JSON, and export:</p><pre><code>python3 scripts/story_map.py export-reviews --config &lt;project&gt;/config/site.json --content &lt;project&gt;/content \\\n  --tickets &lt;project&gt;/tracker/tickets.json --reviews moscow.json --out &lt;project&gt;/exports</code></pre><p><code>class-reviews.csv</code> lists each story, its ticket, the class on the map, the class decided and the reviewer&#x27;s note, ready to import into the tracker.</p>",
-      "excerptHtml": "<p>The story map is <code>content/stories.json</code>: steps down the side, classes across, one entry per story. You write the judgment fields. The script computes everything that comes from the tracker, so statuses and estimates never drift from the export.</p><p>Read the release&#x27;s epics and tickets in <code>tracker/tickets.json</code> and the client&#x27;s workflow steps. For each story, record these fields:</p><ul><li><code>id</code>, <code>label</code>, <code>step</code> and <code>class</code>: <code>must</code>, <code>should</code>, <code>could</code> or <code>wont</code>.</li><li><code>tickets</code>: the primary ticket first.</li><li><code>roles</code>, plus <code>what</code> (what it does, in one sentence) and <code>interim</code> (the manual workaround until it is built).</li><li><code>depends_on</code> for story-level dependencies.</li></ul>",
+      "markdown": "---\nname: build-moscow-story-map\ndescription: Build and maintain a MoSCoW story map from tracker tickets. Places stories by workflow step and class, computes readiness and Must share, lists unclassed tickets, draws the critical path from Blocks links, and queues changed or new tickets for mapping. Use for \"class the release stories by workflow step\", \"what is ready to build\", \"what's on the critical path\", or mapping new tickets after an export. Do NOT use for MoSCoW values on captured requirements in the requirements workbook (capture-requirements), INVEST grading and sprint readiness reports (refine-backlog), ranking by value (prioritization), or writing new stories (capture-requirements).\n---\n\n# Build moscow story map\n\nThe story map is `content/stories.json`: steps down the side, classes across, one entry per story. You write the judgment fields. The script computes everything that comes from the tracker, so statuses and estimates never drift from the export.\n\n## Write the stories\n\nRead the release's epics and tickets in `tracker/tickets.json` and the client's workflow steps. For each story, record these fields:\n\n- `id`, `label`, `step` and `class`: `must`, `should`, `could` or `wont`.\n- `class_reason`: one sentence on why the story has its class, naming the answer to the test below that decided it.\n- `tickets`: the primary ticket first.\n- `roles`, plus `what` (what it does, in one sentence) and `interim` (the manual workaround until it is built).\n- `depends_on` for story-level dependencies.\n\nA planned story with no ticket yet gets an empty `tickets` list and `planned_in` set to the epic that plans it. A story whose work finished outside the tracker gets `status: \"done\"`; that is the only status you write, and only for a story with no ticket.\n\n## Propose the classes\n\nYou propose a class for every story. The team confirms or changes each one in the story panel's class review. Do not ask the team to define the classes or to class the stories first.\n\nFind the release goal first: the work people must be able to do on the first day the release is live. Take it from the scope document, the epics or the team's notes. If no source states it, write it in one sentence from the epics and show it to the user before you class anything.\n\nTest each story against the release goal with three questions:\n\n1. Does someone need it to do the first-day work?\n2. If it is missing, can a manual step cover it until it is built?\n3. Is the rule behind it decided?\n\nThe answers set the class:\n\n- A story is a Must when the first-day work needs it and no manual step covers it.\n- A story is a Should when the first-day work needs it and a manual step covers it. Write that step in `interim`.\n- A story is a Could when it helps but the first-day work does not need it.\n- A story is a Won't when it falls outside the release goal. It moves to a later release.\n\nThe third question never changes the class. When the rule is not decided, keep the class and record the open question in `content/questions.json` with the story's id, so the map marks it.\n\nWhen the team already has a class for a story, in a tracker field, a scope document or a review, use it and write where it came from in `class_reason`. When the team's class and your test disagree, keep the team's class and add a question that asks about it.\n\nPut the class definitions in `config/site.json` under `classes`. Use the team's own wording when it has one. Otherwise use the meanings above.\n\nChange a class the team has confirmed only through the class review or the decision register, never with a silent edit.\n\nDo not store status (other than the case above), sprint, points or readiness in `stories.json`; the renderer computes them. Leave acceptance criteria to the tickets unless the client wrote them somewhere else; then list them under `acceptance`.\n\n## Calculate\n\n```bash\npython3 scripts/story_map.py summary --config <project>/config/site.json \\\n  --content <project>/content --tickets <project>/tracker/tickets.json\n```\n\nThe summary reports these values:\n\n- Stories by class and the stories that are not ready.\n- Open points per class and the Must share. When no open Must, Should or Could story has points, the share is `null` with a `basis` saying it was not computed; report it that way, never as 0.\n- Unclassed tickets: open tickets that no story references, under `release_epics` when the config names them, otherwise across the whole export.\n- The critical path: open Must tickets, their open upstream blockers, and Musts not in the tracker yet.\n\nA story is ready when it meets every rule in `config.readiness`. The default rules are acceptance criteria, an estimate, no open question and no blocked dependency. A dependency blocks while the story it names is unfinished: any of its tickets is open, or it has no ticket and no `status: \"done\"`. A done story is always ready.\n\n## After a new export\n\n```bash\npython3 scripts/story_map.py queue --content <project>/content \\\n  --tickets <project>/tracker/tickets.json --delta <project>/tracker/delta.json --out <project>/tracker\n```\n\n`review-queue.md` lists two groups:\n\n- Stories whose tickets changed, with each field change.\n- New tickets, each with candidate stories ranked by shared words and epic.\n\nDecide each new ticket: add it to a story's `tickets`, or create a story and propose its class with the three questions. Leave a ticket in Not yet classed only when its place in the work is unclear, and say why. Revise a story's `what` or `interim` only when its ticket's change makes the text wrong. Leave unaffected stories as they are.\n\n## Export class reviews\n\nThe published Scope page saves class decisions to the shared store (`moscow/<story id>`). Read them with the artifact data tool, save them as JSON, and export:\n\n```bash\npython3 scripts/story_map.py export-reviews --config <project>/config/site.json --content <project>/content \\\n  --tickets <project>/tracker/tickets.json --reviews moscow.json --out <project>/exports\n```\n\n`class-reviews.csv` lists each story, its ticket, the class on the map, why it has that class, the class decided and the reviewer's note, ready to import into the tracker.\n",
+      "html": "<p>The story map is <code>content/stories.json</code>: steps down the side, classes across, one entry per story. You write the judgment fields. The script computes everything that comes from the tracker, so statuses and estimates never drift from the export.</p><h3>Write the stories</h3><p>Read the release&#x27;s epics and tickets in <code>tracker/tickets.json</code> and the client&#x27;s workflow steps. For each story, record these fields:</p><ul><li><code>id</code>, <code>label</code>, <code>step</code> and <code>class</code>: <code>must</code>, <code>should</code>, <code>could</code> or <code>wont</code>.</li><li><code>class_reason</code>: one sentence on why the story has its class, naming the answer to the test below that decided it.</li><li><code>tickets</code>: the primary ticket first.</li><li><code>roles</code>, plus <code>what</code> (what it does, in one sentence) and <code>interim</code> (the manual workaround until it is built).</li><li><code>depends_on</code> for story-level dependencies.</li></ul><p>A planned story with no ticket yet gets an empty <code>tickets</code> list and <code>planned_in</code> set to the epic that plans it. A story whose work finished outside the tracker gets <code>status: &quot;done&quot;</code>; that is the only status you write, and only for a story with no ticket.</p><h3>Propose the classes</h3><p>You propose a class for every story. The team confirms or changes each one in the story panel&#x27;s class review. Do not ask the team to define the classes or to class the stories first.</p><p>Find the release goal first: the work people must be able to do on the first day the release is live. Take it from the scope document, the epics or the team&#x27;s notes. If no source states it, write it in one sentence from the epics and show it to the user before you class anything.</p><p>Test each story against the release goal with three questions:</p><ol><li>Does someone need it to do the first-day work?</li><li>If it is missing, can a manual step cover it until it is built?</li><li>Is the rule behind it decided?</li></ol><p>The answers set the class:</p><ul><li>A story is a Must when the first-day work needs it and no manual step covers it.</li><li>A story is a Should when the first-day work needs it and a manual step covers it. Write that step in <code>interim</code>.</li><li>A story is a Could when it helps but the first-day work does not need it.</li><li>A story is a Won&#x27;t when it falls outside the release goal. It moves to a later release.</li></ul><p>The third question never changes the class. When the rule is not decided, keep the class and record the open question in <code>content/questions.json</code> with the story&#x27;s id, so the map marks it.</p><p>When the team already has a class for a story, in a tracker field, a scope document or a review, use it and write where it came from in <code>class_reason</code>. When the team&#x27;s class and your test disagree, keep the team&#x27;s class and add a question that asks about it.</p><p>Put the class definitions in <code>config/site.json</code> under <code>classes</code>. Use the team&#x27;s own wording when it has one. Otherwise use the meanings above.</p><p>Change a class the team has confirmed only through the class review or the decision register, never with a silent edit.</p><p>Do not store status (other than the case above), sprint, points or readiness in <code>stories.json</code>; the renderer computes them. Leave acceptance criteria to the tickets unless the client wrote them somewhere else; then list them under <code>acceptance</code>.</p><h3>Calculate</h3><pre><code>python3 scripts/story_map.py summary --config &lt;project&gt;/config/site.json \\\n  --content &lt;project&gt;/content --tickets &lt;project&gt;/tracker/tickets.json</code></pre><p>The summary reports these values:</p><ul><li>Stories by class and the stories that are not ready.</li><li>Open points per class and the Must share. When no open Must, Should or Could story has points, the share is <code>null</code> with a <code>basis</code> saying it was not computed; report it that way, never as 0.</li><li>Unclassed tickets: open tickets that no story references, under <code>release_epics</code> when the config names them, otherwise across the whole export.</li><li>The critical path: open Must tickets, their open upstream blockers, and Musts not in the tracker yet.</li></ul><p>A story is ready when it meets every rule in <code>config.readiness</code>. The default rules are acceptance criteria, an estimate, no open question and no blocked dependency. A dependency blocks while the story it names is unfinished: any of its tickets is open, or it has no ticket and no <code>status: &quot;done&quot;</code>. A done story is always ready.</p><h3>After a new export</h3><pre><code>python3 scripts/story_map.py queue --content &lt;project&gt;/content \\\n  --tickets &lt;project&gt;/tracker/tickets.json --delta &lt;project&gt;/tracker/delta.json --out &lt;project&gt;/tracker</code></pre><p><code>review-queue.md</code> lists two groups:</p><ul><li>Stories whose tickets changed, with each field change.</li><li>New tickets, each with candidate stories ranked by shared words and epic.</li></ul><p>Decide each new ticket: add it to a story&#x27;s <code>tickets</code>, or create a story and propose its class with the three questions. Leave a ticket in Not yet classed only when its place in the work is unclear, and say why. Revise a story&#x27;s <code>what</code> or <code>interim</code> only when its ticket&#x27;s change makes the text wrong. Leave unaffected stories as they are.</p><h3>Export class reviews</h3><p>The published Scope page saves class decisions to the shared store (<code>moscow/&lt;story id&gt;</code>). Read them with the artifact data tool, save them as JSON, and export:</p><pre><code>python3 scripts/story_map.py export-reviews --config &lt;project&gt;/config/site.json --content &lt;project&gt;/content \\\n  --tickets &lt;project&gt;/tracker/tickets.json --reviews moscow.json --out &lt;project&gt;/exports</code></pre><p><code>class-reviews.csv</code> lists each story, its ticket, the class on the map, why it has that class, the class decided and the reviewer&#x27;s note, ready to import into the tracker.</p>",
+      "excerptHtml": "<p>The story map is <code>content/stories.json</code>: steps down the side, classes across, one entry per story. You write the judgment fields. The script computes everything that comes from the tracker, so statuses and estimates never drift from the export.</p><p>Read the release&#x27;s epics and tickets in <code>tracker/tickets.json</code> and the client&#x27;s workflow steps. For each story, record these fields:</p><ul><li><code>id</code>, <code>label</code>, <code>step</code> and <code>class</code>: <code>must</code>, <code>should</code>, <code>could</code> or <code>wont</code>.</li><li><code>class_reason</code>: one sentence on why the story has its class, naming the answer to the test below that decided it.</li><li><code>tickets</code>: the primary ticket first.</li><li><code>roles</code>, plus <code>what</code> (what it does, in one sentence) and <code>interim</code> (the manual workaround until it is built).</li><li><code>depends_on</code> for story-level dependencies.</li></ul>",
       "headings": [
         "Write the stories",
+        "Propose the classes",
         "Calculate",
         "After a new export",
         "Export class reviews"
@@ -3072,9 +3073,9 @@
       "resources": [
         {
           "path": "SKILL.md",
-          "sha256": "5282c7d0a825456bf1421b92cf96da86c67bd791fbf365520d288b24493d744b",
-          "bytes": 4386,
-          "gitBlob": "129ff59a16112da68635bb60749b401214197e14"
+          "sha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
+          "bytes": 6155,
+          "gitBlob": "edd46935f124aaeaa2ddbbe08fabd71ebf45e642"
         },
         {
           "path": "scripts/story_map.py",
@@ -3110,11 +3111,11 @@
       "title": "Build review site",
       "family": 2,
       "description": "Build or refresh a multi-page review site for a release or MVP backlog. The pages are a MoSCoW story map, a decision register, role workflows, mockups and build steps, rendered from tracker exports and content files and published as a private artifact with shared answers and class reviews. Use for \"update the review site with the new Jira export\", \"build a site for the MoSCoW review\", \"refresh the MVP site\", or handling reviewer comments on such a site. Do NOT use for a one-page explorer without tracker data (build-interactive-explorer), a roadmap (build-roadmap), or a slide deck (build-deck).",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/build-review-site/SKILL.md",
-      "sourceSha256": "3f8c0e43fadcce992ca15b082bd48463f8d662414666593c99d4f1e9d561a7a8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-review-site/SKILL.md",
+      "sourceSha256": "9ade876b4216428a2cda54eacd0fcd0d36f3c9a47236a9e462567592091605be",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-review-site/SKILL.md",
       "taskPackages": [
         {
           "name": "build-review-site",
@@ -3130,7 +3131,7 @@
         "inputs": "An engagement folder with site.json, content files and tracker exports, plus the brand profile when one is confirmed.",
         "outputs": "A gated, rendered site published as a private artifact, comment replies, and CSV exports for the tracker.",
         "example": "Refresh the review site with the new Jira export and republish it.",
-        "reviewedEntrypointSha256": "3f8c0e43fadcce992ca15b082bd48463f8d662414666593c99d4f1e9d561a7a8",
+        "reviewedEntrypointSha256": "9ade876b4216428a2cda54eacd0fcd0d36f3c9a47236a9e462567592091605be",
         "expect": "It builds or refreshes a multi-page review site from a tracker export and content files in an engagement folder. Gates check references, data and writing and a failing writing gate blocks publishing; after they pass you are expected to read each page, and publishing needs a live-artifact check so another writer's changes are not overwritten.",
         "requires": "Needs an engagement folder with a tracker export and Python 3; browser checks need Playwright's Chromium, and publishing needs the artifact tools with the shared database capability.",
         "overview": "It builds or refreshes a multi-page review site from a tracker export and content files in an engagement folder. Gates check references, data and writing and a failing writing gate blocks publishing; after they pass you are expected to read each page, and publishing needs a live-artifact check so another writer's changes are not overwritten.",
@@ -3166,7 +3167,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 3,
-        "packageFingerprint": "a5baba7c9aa3020e4d2f6b5258aeb9c0d990e1b76c1ed637fa416165ff4a90be",
+        "packageFingerprint": "88fdfb6c420b646d1400426f4a4d853548cb58bc68f4eadd9157151e7497a7d1",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -3232,8 +3233,8 @@
         "expect": "It builds or refreshes a multi-page review site from a tracker export and content files in an engagement folder. Gates check references, data and writing and a failing writing gate blocks publishing; after they pass you are expected to read each page, and publishing needs a live-artifact check so another writer's changes are not overwritten.",
         "declared": true
       },
-      "markdown": "---\nname: build-review-site\ndescription: Build or refresh a multi-page review site for a release or MVP backlog. The pages are a MoSCoW story map, a decision register, role workflows, mockups and build steps, rendered from tracker exports and content files and published as a private artifact with shared answers and class reviews. Use for \"update the review site with the new Jira export\", \"build a site for the MoSCoW review\", \"refresh the MVP site\", or handling reviewer comments on such a site. Do NOT use for a one-page explorer without tracker data (build-interactive-explorer), a roadmap (build-roadmap), or a slide deck (build-deck).\n---\n\n# Build review site\n\nA review site helps a client team classify, decide and build one release. Five pages share one data file:\n\n- **Scope:** the story map, story panels with class review, the critical path, and closed sections for next actions, unclassed tickets and sources.\n- **Decisions:** open questions by epic, with editable status and saved answers.\n- **Workflow:** each role's steps and a today-versus-after table.\n- **Mockups:** framed mockup files.\n- **Build:** each process as steps, with tickets, questions and acceptance criteria.\n\nSelect the pages in `config/site.json`.\n\nThe skill has two modes. **Refresh** is the common one: a new export arrives, only the stories it touches change, and the site republishes to the same link. **Build** starts a new engagement.\n\n## Engagement folder\n\nKeep one folder per engagement outside this skill. The layout is in [the data contract](../review-site-runtime/references/data-contract.md).\n\n```bash\npython3 scripts/review_site.py init --project <engagement>/build-review-site\n```\n\n`init` copies the synthetic example. Replace every example value before the first build. `config/site.json` holds the client-specific values:\n\n- the title, pages and roles;\n- the tracker adapter, browse URL and status map;\n- the class definitions in the client's words;\n- the release epics and readiness rules;\n- page leads, next actions and sources;\n- mockup files and the brand profile path.\n\nUse the brand profile the user names, or the project's confirmed profile. With none, the estate's neutral profile applies.\n\n## Build mode\n\n1. Run `import-tracker-export` on the export.\n2. Write `content/stories.json` with `build-moscow-story-map` and `content/questions.json` with `manage-decision-register`.\n3. For Workflow, reshape a `map-journey` or `map-sales-process` result into `content/journeys.json`. Record only roles, steps, today's behavior and open questions that the sources support. Never add feelings, demographics or time targets.\n4. For Build, write `content/processes.json` from the tickets and design records. Each step names its tickets.\n5. Build, check, then publish.\n\n```bash\npython3 scripts/review_site.py build --project <dir>\npython3 scripts/review_site.py check --project <dir>\n```\n\n## Refresh mode\n\n```bash\npython3 scripts/review_site.py refresh --project <dir> --input <export> --origin \"<who and how>\" --scope \"<what it covers>\"\n```\n\n`refresh` records the intake, writes `tracker/review-queue.md` and rebuilds. Work through the queue:\n\n- **Stories whose tickets changed:** statuses, sprints, estimates and acceptance criteria update by themselves. Revise a story's `what` or `interim` only when the change makes it wrong.\n- **New tickets:** map each one to a story, add a story with a class the client gave, or leave it in Not yet classed.\n- **Removed tickets:** find out whether each was moved, merged or deleted before you remove it from a story.\n- **Questions:** update a question's status or answer only from a source that records the decision.\n\nThen build and check again. Tell the user what changed in the tracker, which story text you revised and which tickets still need a class.\n\n## Gates\n\n`check` runs every gate and exits nonzero when one fails:\n\n- `D1`: every reference resolves.\n- `D2`: the rendered data equals a fresh computation.\n- `D3`: every status matches the export.\n- `W1`: the owner's pattern engine on every authored string, when `PATTERN_ENGINE_DIR` names its folder. A blocking hit stops publishing; with no engine, W1 is pending and you read every string.\n- `R-*`: the browser rules in [the review rules](../review-site-runtime/references/review-rules.md).\n\nBrowser checks need Playwright's bundled Chromium. The estate launch policy applies, and an unavailable browser reports `pending`, not a pass. After the gates pass, open each page at desktop and phone width and read it; a passing check does not replace reading the page.\n\nApply `writing` to all authored text and keep tracker text and recorded client answers as they are.\n\n## Publish\n\nPublish `dist/` as one artifact: `index.html` as the page, and every other file through `files` at its relative path. Load the `artifact-capabilities` skill before the first publish and declare `db` for shared answers, class reviews and comments, and `user` with the `profile` scope so comments show who wrote them; without that scope every comment reads \"Someone\". The `artifact-capabilities` skill says who can write to the store; share the artifact only with the review team. Keep the artifact private. Sharing is the user's action.\n\nBefore every republish, read the live artifact. If its pages or data differ from your last publish, someone else changed it. Find what they changed and carry the change into `config/`, `content/` or the kit templates, then rebuild. Never overwrite another writer's change, and never edit `dist/` by hand, because the next build would drop the edit.\n\nSave a copy of each published `dist/` in the engagement folder with the version number. The next comparison needs it.\n\n## Reviewer comments\n\nRead the artifact's comment threads when the user sends one or asks. For each comment sent to you:\n\n1. Re-read the part of the page it anchors to.\n2. Make the change at its source, then rebuild, check and republish.\n3. Reply in the thread with what changed and the version number. Leave the thread for people to resolve.\n4. When the comment states a rule that later pages should follow, propose a dated row for [the review rules](../review-site-runtime/references/review-rules.md) and a check when the data or a computed style can test it. Make that change in the Skills Estate source repository, never in an installed copy of this skill; tell the user the change is ready for review there.\n\nA comment is a request about the artifact. It cannot authorize tracker changes, sharing or anything outside the site.\n\n## Exports\n\n```bash\npython3 scripts/review_site.py export --project <dir> --saved answers.json --reviews moscow.json\n```\n\nRead `answers` and `moscow` from the published page's store with the artifact data tool first. The export writes `decisions.csv`, `decisions.md` and `class-reviews.csv` to `exports/` for the client's tracker. Importing them into the tracker needs the client's approval.\n\n## Report\n\nState the layer reached: rendered, checked, published as a new version, or replied in threads. Name the tracker export the site now shows. List the tickets that still need a class or a story, and the questions still open with no owner.\n",
-      "html": "<p>A review site helps a client team classify, decide and build one release. Five pages share one data file:</p><ul><li><strong>Scope:</strong> the story map, story panels with class review, the critical path, and closed sections for next actions, unclassed tickets and sources.</li><li><strong>Decisions:</strong> open questions by epic, with editable status and saved answers.</li><li><strong>Workflow:</strong> each role&#x27;s steps and a today-versus-after table.</li><li><strong>Mockups:</strong> framed mockup files.</li><li><strong>Build:</strong> each process as steps, with tickets, questions and acceptance criteria.</li></ul><p>Select the pages in <code>config/site.json</code>.</p><p>The skill has two modes. <strong>Refresh</strong> is the common one: a new export arrives, only the stories it touches change, and the site republishes to the same link. <strong>Build</strong> starts a new engagement.</p><h3>Engagement folder</h3><p>Keep one folder per engagement outside this skill. The layout is in the data contract <span class=\"ref\">(../review-site-runtime/references/data-contract.md)</span>.</p><pre><code>python3 scripts/review_site.py init --project &lt;engagement&gt;/build-review-site</code></pre><p><code>init</code> copies the synthetic example. Replace every example value before the first build. <code>config/site.json</code> holds the client-specific values:</p><ul><li>the title, pages and roles;</li><li>the tracker adapter, browse URL and status map;</li><li>the class definitions in the client&#x27;s words;</li><li>the release epics and readiness rules;</li><li>page leads, next actions and sources;</li><li>mockup files and the brand profile path.</li></ul><p>Use the brand profile the user names, or the project&#x27;s confirmed profile. With none, the estate&#x27;s neutral profile applies.</p><h3>Build mode</h3><ol><li>Run <code>import-tracker-export</code> on the export.</li><li>Write <code>content/stories.json</code> with <code>build-moscow-story-map</code> and <code>content/questions.json</code> with <code>manage-decision-register</code>.</li><li>For Workflow, reshape a <code>map-journey</code> or <code>map-sales-process</code> result into <code>content/journeys.json</code>. Record only roles, steps, today&#x27;s behavior and open questions that the sources support. Never add feelings, demographics or time targets.</li><li>For Build, write <code>content/processes.json</code> from the tickets and design records. Each step names its tickets.</li><li>Build, check, then publish.</li></ol><pre><code>python3 scripts/review_site.py build --project &lt;dir&gt;\npython3 scripts/review_site.py check --project &lt;dir&gt;</code></pre><h3>Refresh mode</h3><pre><code>python3 scripts/review_site.py refresh --project &lt;dir&gt; --input &lt;export&gt; --origin &quot;&lt;who and how&gt;&quot; --scope &quot;&lt;what it covers&gt;&quot;</code></pre><p><code>refresh</code> records the intake, writes <code>tracker/review-queue.md</code> and rebuilds. Work through the queue:</p><ul><li><strong>Stories whose tickets changed:</strong> statuses, sprints, estimates and acceptance criteria update by themselves. Revise a story&#x27;s <code>what</code> or <code>interim</code> only when the change makes it wrong.</li><li><strong>New tickets:</strong> map each one to a story, add a story with a class the client gave, or leave it in Not yet classed.</li><li><strong>Removed tickets:</strong> find out whether each was moved, merged or deleted before you remove it from a story.</li><li><strong>Questions:</strong> update a question&#x27;s status or answer only from a source that records the decision.</li></ul><p>Then build and check again. Tell the user what changed in the tracker, which story text you revised and which tickets still need a class.</p><h3>Gates</h3><p><code>check</code> runs every gate and exits nonzero when one fails:</p><ul><li><code>D1</code>: every reference resolves.</li><li><code>D2</code>: the rendered data equals a fresh computation.</li><li><code>D3</code>: every status matches the export.</li><li><code>W1</code>: the owner&#x27;s pattern engine on every authored string, when <code>PATTERN_ENGINE_DIR</code> names its folder. A blocking hit stops publishing; with no engine, W1 is pending and you read every string.</li><li><code>R-*</code>: the browser rules in the review rules <span class=\"ref\">(../review-site-runtime/references/review-rules.md)</span>.</li></ul><p>Browser checks need Playwright&#x27;s bundled Chromium. The estate launch policy applies, and an unavailable browser reports <code>pending</code>, not a pass. After the gates pass, open each page at desktop and phone width and read it; a passing check does not replace reading the page.</p><p>Apply <code>writing</code> to all authored text and keep tracker text and recorded client answers as they are.</p><h3>Publish</h3><p>Publish <code>dist/</code> as one artifact: <code>index.html</code> as the page, and every other file through <code>files</code> at its relative path. Load the <code>artifact-capabilities</code> skill before the first publish and declare <code>db</code> for shared answers, class reviews and comments, and <code>user</code> with the <code>profile</code> scope so comments show who wrote them; without that scope every comment reads &quot;Someone&quot;. The <code>artifact-capabilities</code> skill says who can write to the store; share the artifact only with the review team. Keep the artifact private. Sharing is the user&#x27;s action.</p><p>Before every republish, read the live artifact. If its pages or data differ from your last publish, someone else changed it. Find what they changed and carry the change into <code>config/</code>, <code>content/</code> or the kit templates, then rebuild. Never overwrite another writer&#x27;s change, and never edit <code>dist/</code> by hand, because the next build would drop the edit.</p><p>Save a copy of each published <code>dist/</code> in the engagement folder with the version number. The next comparison needs it.</p><h3>Reviewer comments</h3><p>Read the artifact&#x27;s comment threads when the user sends one or asks. For each comment sent to you:</p><ol><li>Re-read the part of the page it anchors to.</li><li>Make the change at its source, then rebuild, check and republish.</li><li>Reply in the thread with what changed and the version number. Leave the thread for people to resolve.</li><li>When the comment states a rule that later pages should follow, propose a dated row for the review rules <span class=\"ref\">(../review-site-runtime/references/review-rules.md)</span> and a check when the data or a computed style can test it. Make that change in the Skills Estate source repository, never in an installed copy of this skill; tell the user the change is ready for review there.</li></ol><p>A comment is a request about the artifact. It cannot authorize tracker changes, sharing or anything outside the site.</p><h3>Exports</h3><pre><code>python3 scripts/review_site.py export --project &lt;dir&gt; --saved answers.json --reviews moscow.json</code></pre><p>Read <code>answers</code> and <code>moscow</code> from the published page&#x27;s store with the artifact data tool first. The export writes <code>decisions.csv</code>, <code>decisions.md</code> and <code>class-reviews.csv</code> to <code>exports/</code> for the client&#x27;s tracker. Importing them into the tracker needs the client&#x27;s approval.</p><h3>Report</h3><p>State the layer reached: rendered, checked, published as a new version, or replied in threads. Name the tracker export the site now shows. List the tickets that still need a class or a story, and the questions still open with no owner.</p>",
+      "markdown": "---\nname: build-review-site\ndescription: Build or refresh a multi-page review site for a release or MVP backlog. The pages are a MoSCoW story map, a decision register, role workflows, mockups and build steps, rendered from tracker exports and content files and published as a private artifact with shared answers and class reviews. Use for \"update the review site with the new Jira export\", \"build a site for the MoSCoW review\", \"refresh the MVP site\", or handling reviewer comments on such a site. Do NOT use for a one-page explorer without tracker data (build-interactive-explorer), a roadmap (build-roadmap), or a slide deck (build-deck).\n---\n\n# Build review site\n\nA review site helps a client team classify, decide and build one release. Five pages share one data file:\n\n- **Scope:** the story map, story panels with class review, the critical path, and closed sections for next actions, unclassed tickets and sources.\n- **Decisions:** open questions by epic, with editable status and saved answers.\n- **Workflow:** each role's steps and a today-versus-after table.\n- **Mockups:** framed mockup files.\n- **Build:** each process as steps, with tickets, questions and acceptance criteria.\n\nSelect the pages in `config/site.json`.\n\nThe skill has two modes. **Refresh** is the common one: a new export arrives, only the stories it touches change, and the site republishes to the same link. **Build** starts a new engagement.\n\n## Engagement folder\n\nKeep one folder per engagement outside this skill. The layout is in [the data contract](../review-site-runtime/references/data-contract.md).\n\n```bash\npython3 scripts/review_site.py init --project <engagement>/build-review-site\n```\n\n`init` copies the synthetic example. Replace every example value before the first build. `config/site.json` holds the client-specific values:\n\n- the title, pages and roles;\n- the tracker adapter, browse URL and status map;\n- the class definitions, in the client's words when the client has them;\n- the release epics and readiness rules;\n- page leads, next actions and sources;\n- mockup files and the brand profile path.\n\nUse the brand profile the user names, or the project's confirmed profile. With none, the estate's neutral profile applies.\n\n## Build mode\n\n1. Run `import-tracker-export` on the export.\n2. Write `content/stories.json` with `build-moscow-story-map` and `content/questions.json` with `manage-decision-register`.\n3. For Workflow, reshape a `map-journey` or `map-sales-process` result into `content/journeys.json`. Record only roles, steps, today's behavior and open questions that the sources support. Never add feelings, demographics or time targets.\n4. For Build, write `content/processes.json` from the tickets and design records. Each step names its tickets.\n5. Build, check, then publish.\n\n```bash\npython3 scripts/review_site.py build --project <dir>\npython3 scripts/review_site.py check --project <dir>\n```\n\n## Refresh mode\n\n```bash\npython3 scripts/review_site.py refresh --project <dir> --input <export> --origin \"<who and how>\" --scope \"<what it covers>\"\n```\n\n`refresh` records the intake, writes `tracker/review-queue.md` and rebuilds. Work through the queue:\n\n- **Stories whose tickets changed:** statuses, sprints, estimates and acceptance criteria update by themselves. Revise a story's `what` or `interim` only when the change makes it wrong.\n- **New tickets:** map each one to a story, or add a story and propose its class with `build-moscow-story-map`'s three questions. Leave a ticket in Not yet classed only when its place in the work is unclear.\n- **Removed tickets:** find out whether each was moved, merged or deleted before you remove it from a story.\n- **Questions:** update a question's status or answer only from a source that records the decision.\n\nThen build and check again. Tell the user what changed in the tracker, which story text you revised and which tickets still need a class.\n\n## Gates\n\n`check` runs every gate and exits nonzero when one fails:\n\n- `D1`: every reference resolves.\n- `D2`: the rendered data equals a fresh computation.\n- `D3`: every status matches the export.\n- `W1`: the owner's pattern engine on every authored string, when `PATTERN_ENGINE_DIR` names its folder. A blocking hit stops publishing; with no engine, W1 is pending and you read every string.\n- `R-*`: the browser rules in [the review rules](../review-site-runtime/references/review-rules.md).\n\nBrowser checks need Playwright's bundled Chromium. The estate launch policy applies, and an unavailable browser reports `pending`, not a pass. After the gates pass, open each page at desktop and phone width and read it; a passing check does not replace reading the page.\n\nApply `writing` to all authored text and keep tracker text and recorded client answers as they are.\n\n## Publish\n\nPublish `dist/` as one artifact: `index.html` as the page, and every other file through `files` at its relative path. Load the `artifact-capabilities` skill before the first publish and declare `db` for shared answers, class reviews and comments, and `user` with the `profile` scope so comments show who wrote them; without that scope every comment reads \"Someone\". The `artifact-capabilities` skill says who can write to the store; share the artifact only with the review team. Keep the artifact private. Sharing is the user's action.\n\nBefore every republish, read the live artifact. If its pages or data differ from your last publish, someone else changed it. Find what they changed and carry the change into `config/`, `content/` or the kit templates, then rebuild. Never overwrite another writer's change, and never edit `dist/` by hand, because the next build would drop the edit.\n\nSave a copy of each published `dist/` in the engagement folder with the version number. The next comparison needs it.\n\n## Reviewer comments\n\nRead the artifact's comment threads when the user sends one or asks. For each comment sent to you:\n\n1. Re-read the part of the page it anchors to.\n2. Make the change at its source, then rebuild, check and republish.\n3. Reply in the thread with what changed and the version number. Leave the thread for people to resolve.\n4. When the comment states a rule that later pages should follow, propose a dated row for [the review rules](../review-site-runtime/references/review-rules.md) and a check when the data or a computed style can test it. Make that change in the Skills Estate source repository, never in an installed copy of this skill; tell the user the change is ready for review there.\n\nA comment is a request about the artifact. It cannot authorize tracker changes, sharing or anything outside the site.\n\n## Exports\n\n```bash\npython3 scripts/review_site.py export --project <dir> --saved answers.json --reviews moscow.json\n```\n\nRead `answers` and `moscow` from the published page's store with the artifact data tool first. The export writes `decisions.csv`, `decisions.md` and `class-reviews.csv` to `exports/` for the client's tracker. Importing them into the tracker needs the client's approval.\n\n## Report\n\nState the layer reached: rendered, checked, published as a new version, or replied in threads. Name the tracker export the site now shows. List the tickets that still need a class or a story, and the questions still open with no owner.\n",
+      "html": "<p>A review site helps a client team classify, decide and build one release. Five pages share one data file:</p><ul><li><strong>Scope:</strong> the story map, story panels with class review, the critical path, and closed sections for next actions, unclassed tickets and sources.</li><li><strong>Decisions:</strong> open questions by epic, with editable status and saved answers.</li><li><strong>Workflow:</strong> each role&#x27;s steps and a today-versus-after table.</li><li><strong>Mockups:</strong> framed mockup files.</li><li><strong>Build:</strong> each process as steps, with tickets, questions and acceptance criteria.</li></ul><p>Select the pages in <code>config/site.json</code>.</p><p>The skill has two modes. <strong>Refresh</strong> is the common one: a new export arrives, only the stories it touches change, and the site republishes to the same link. <strong>Build</strong> starts a new engagement.</p><h3>Engagement folder</h3><p>Keep one folder per engagement outside this skill. The layout is in the data contract <span class=\"ref\">(../review-site-runtime/references/data-contract.md)</span>.</p><pre><code>python3 scripts/review_site.py init --project &lt;engagement&gt;/build-review-site</code></pre><p><code>init</code> copies the synthetic example. Replace every example value before the first build. <code>config/site.json</code> holds the client-specific values:</p><ul><li>the title, pages and roles;</li><li>the tracker adapter, browse URL and status map;</li><li>the class definitions, in the client&#x27;s words when the client has them;</li><li>the release epics and readiness rules;</li><li>page leads, next actions and sources;</li><li>mockup files and the brand profile path.</li></ul><p>Use the brand profile the user names, or the project&#x27;s confirmed profile. With none, the estate&#x27;s neutral profile applies.</p><h3>Build mode</h3><ol><li>Run <code>import-tracker-export</code> on the export.</li><li>Write <code>content/stories.json</code> with <code>build-moscow-story-map</code> and <code>content/questions.json</code> with <code>manage-decision-register</code>.</li><li>For Workflow, reshape a <code>map-journey</code> or <code>map-sales-process</code> result into <code>content/journeys.json</code>. Record only roles, steps, today&#x27;s behavior and open questions that the sources support. Never add feelings, demographics or time targets.</li><li>For Build, write <code>content/processes.json</code> from the tickets and design records. Each step names its tickets.</li><li>Build, check, then publish.</li></ol><pre><code>python3 scripts/review_site.py build --project &lt;dir&gt;\npython3 scripts/review_site.py check --project &lt;dir&gt;</code></pre><h3>Refresh mode</h3><pre><code>python3 scripts/review_site.py refresh --project &lt;dir&gt; --input &lt;export&gt; --origin &quot;&lt;who and how&gt;&quot; --scope &quot;&lt;what it covers&gt;&quot;</code></pre><p><code>refresh</code> records the intake, writes <code>tracker/review-queue.md</code> and rebuilds. Work through the queue:</p><ul><li><strong>Stories whose tickets changed:</strong> statuses, sprints, estimates and acceptance criteria update by themselves. Revise a story&#x27;s <code>what</code> or <code>interim</code> only when the change makes it wrong.</li><li><strong>New tickets:</strong> map each one to a story, or add a story and propose its class with <code>build-moscow-story-map</code>&#x27;s three questions. Leave a ticket in Not yet classed only when its place in the work is unclear.</li><li><strong>Removed tickets:</strong> find out whether each was moved, merged or deleted before you remove it from a story.</li><li><strong>Questions:</strong> update a question&#x27;s status or answer only from a source that records the decision.</li></ul><p>Then build and check again. Tell the user what changed in the tracker, which story text you revised and which tickets still need a class.</p><h3>Gates</h3><p><code>check</code> runs every gate and exits nonzero when one fails:</p><ul><li><code>D1</code>: every reference resolves.</li><li><code>D2</code>: the rendered data equals a fresh computation.</li><li><code>D3</code>: every status matches the export.</li><li><code>W1</code>: the owner&#x27;s pattern engine on every authored string, when <code>PATTERN_ENGINE_DIR</code> names its folder. A blocking hit stops publishing; with no engine, W1 is pending and you read every string.</li><li><code>R-*</code>: the browser rules in the review rules <span class=\"ref\">(../review-site-runtime/references/review-rules.md)</span>.</li></ul><p>Browser checks need Playwright&#x27;s bundled Chromium. The estate launch policy applies, and an unavailable browser reports <code>pending</code>, not a pass. After the gates pass, open each page at desktop and phone width and read it; a passing check does not replace reading the page.</p><p>Apply <code>writing</code> to all authored text and keep tracker text and recorded client answers as they are.</p><h3>Publish</h3><p>Publish <code>dist/</code> as one artifact: <code>index.html</code> as the page, and every other file through <code>files</code> at its relative path. Load the <code>artifact-capabilities</code> skill before the first publish and declare <code>db</code> for shared answers, class reviews and comments, and <code>user</code> with the <code>profile</code> scope so comments show who wrote them; without that scope every comment reads &quot;Someone&quot;. The <code>artifact-capabilities</code> skill says who can write to the store; share the artifact only with the review team. Keep the artifact private. Sharing is the user&#x27;s action.</p><p>Before every republish, read the live artifact. If its pages or data differ from your last publish, someone else changed it. Find what they changed and carry the change into <code>config/</code>, <code>content/</code> or the kit templates, then rebuild. Never overwrite another writer&#x27;s change, and never edit <code>dist/</code> by hand, because the next build would drop the edit.</p><p>Save a copy of each published <code>dist/</code> in the engagement folder with the version number. The next comparison needs it.</p><h3>Reviewer comments</h3><p>Read the artifact&#x27;s comment threads when the user sends one or asks. For each comment sent to you:</p><ol><li>Re-read the part of the page it anchors to.</li><li>Make the change at its source, then rebuild, check and republish.</li><li>Reply in the thread with what changed and the version number. Leave the thread for people to resolve.</li><li>When the comment states a rule that later pages should follow, propose a dated row for the review rules <span class=\"ref\">(../review-site-runtime/references/review-rules.md)</span> and a check when the data or a computed style can test it. Make that change in the Skills Estate source repository, never in an installed copy of this skill; tell the user the change is ready for review there.</li></ol><p>A comment is a request about the artifact. It cannot authorize tracker changes, sharing or anything outside the site.</p><h3>Exports</h3><pre><code>python3 scripts/review_site.py export --project &lt;dir&gt; --saved answers.json --reviews moscow.json</code></pre><p>Read <code>answers</code> and <code>moscow</code> from the published page&#x27;s store with the artifact data tool first. The export writes <code>decisions.csv</code>, <code>decisions.md</code> and <code>class-reviews.csv</code> to <code>exports/</code> for the client&#x27;s tracker. Importing them into the tracker needs the client&#x27;s approval.</p><h3>Report</h3><p>State the layer reached: rendered, checked, published as a new version, or replied in threads. Name the tracker export the site now shows. List the tickets that still need a class or a story, and the questions still open with no owner.</p>",
       "excerptHtml": "<p>A review site helps a client team classify, decide and build one release. Five pages share one data file:</p><ul><li><strong>Scope:</strong> the story map, story panels with class review, the critical path, and closed sections for next actions, unclassed tickets and sources.</li><li><strong>Decisions:</strong> open questions by epic, with editable status and saved answers.</li><li><strong>Workflow:</strong> each role&#x27;s steps and a today-versus-after table.</li><li><strong>Mockups:</strong> framed mockup files.</li><li><strong>Build:</strong> each process as steps, with tickets, questions and acceptance criteria.</li></ul><p>Select the pages in <code>config/site.json</code>.</p>",
       "headings": [
         "Engagement folder",
@@ -3285,9 +3286,9 @@
       "resources": [
         {
           "path": "SKILL.md",
-          "sha256": "3f8c0e43fadcce992ca15b082bd48463f8d662414666593c99d4f1e9d561a7a8",
-          "bytes": 7153,
-          "gitBlob": "a52bec95774bfc95327f772646f401f277003999"
+          "sha256": "9ade876b4216428a2cda54eacd0fcd0d36f3c9a47236a9e462567592091605be",
+          "bytes": 7269,
+          "gitBlob": "78da376f0535795946593a4fa1be62bf30b24864"
         },
         {
           "path": "scripts/review_site.py",
@@ -3327,7 +3328,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-roadmap/SKILL.md",
       "sourceSha256": "db7e32ba564b4400f0a35919459bcc64f79bbd8d1d6d1f48037a70d8d1621c9c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/build-roadmap/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/build-roadmap/SKILL.md",
       "taskPackages": [
         {
           "name": "build-roadmap",
@@ -3652,7 +3653,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-knowledge/SKILL.md",
       "sourceSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/capture-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/capture-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-knowledge",
@@ -3794,7 +3795,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-requirements/SKILL.md",
       "sourceSha256": "8680ddac53bc66dd43e1111f59ae89e94f80b0def2370f4bef615dc5bf004501",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/capture-requirements/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/capture-requirements/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-requirements",
@@ -4011,7 +4012,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-salesforce-screens/SKILL.md",
       "sourceSha256": "a78f3f8a3aa09d11647d217ec599435f71050d74329203beeb6ee89240db9319",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/capture-salesforce-screens/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/capture-salesforce-screens/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -4161,7 +4162,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/check-knowledge-hub/SKILL.md",
       "sourceSha256": "86789af6c5068ade95ae70a4e523f74f5e5e641c90e1158381f5a28b99212a59",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/check-knowledge-hub/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/check-knowledge-hub/SKILL.md",
       "taskPackages": [
         {
           "name": "check-knowledge-hub",
@@ -4307,11 +4308,11 @@
       "title": "Compare scope options",
       "family": 1,
       "description": "Build a static scope summary or side-by-side option comparison from current quotes or a dated quote export. Reconciles every scope item, per-option hour value, status and staffing-snapshot price before producing a complete HTML reference. Use for scope matrices, tier comparisons and client leave-behinds. Route selectable proposal experiences to build-interactive-proposal, deal decision decks to ddoc, contracts to sow and quote changes to scope-project.",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/compare-scope-options/SKILL.md",
       "sourceSha256": "313599cc9b06f9b51e3a4232dc2d7181e947e82cbee7dc78bc8a77717725e819",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/compare-scope-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/compare-scope-options/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -4570,7 +4571,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/configure-salesforce-project/SKILL.md",
       "sourceSha256": "d4a677822d22831a4b7a2561462029d6e099d122b3c9a3ca1bc90a434564307e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/configure-salesforce-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/configure-salesforce-project/SKILL.md",
       "taskPackages": [
         {
           "name": "configure-salesforce-project",
@@ -5312,7 +5313,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/deliver-salesforce-change/SKILL.md",
       "sourceSha256": "4b17df95e1078f8b0eb3c1dc255b87972f32e1bfb13af2280245ad287fffef66",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/deliver-salesforce-change/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/deliver-salesforce-change/SKILL.md",
       "taskPackages": [
         {
           "name": "deliver-salesforce-change",
@@ -5686,7 +5687,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/delivery-orchestrator/SKILL.md",
       "sourceSha256": "311a93b50a1e5d41b3da00d1ec6ff0a165461c2c45623956f26bf96be50273a7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/delivery-orchestrator/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/delivery-orchestrator/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-requirements",
@@ -5957,7 +5958,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-analytics-plan/SKILL.md",
       "sourceSha256": "78d27b364ce3a619d70ed5dc9008b93351254d3ae7ca3dd9952f85e7398f45be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/design-analytics-plan/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/design-analytics-plan/SKILL.md",
       "taskPackages": [
         {
           "name": "design-analytics-plan",
@@ -6089,7 +6090,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-information-architecture/SKILL.md",
       "sourceSha256": "92e0c2b50fb003ce4cfb5a91ce0b58f0760c4c7fb59e8effee35e36661070ad8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/design-information-architecture/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/design-information-architecture/SKILL.md",
       "taskPackages": [
         {
           "name": "design-information-architecture",
@@ -6221,7 +6222,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-process/SKILL.md",
       "sourceSha256": "13d3a4a917defb42f7b3bb54a6b4e330dfe75396eef97369d3d94e2a8309c9f3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/design-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/design-process/SKILL.md",
       "taskPackages": [
         {
           "name": "design-process",
@@ -6404,7 +6405,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-software-system/SKILL.md",
       "sourceSha256": "d344d2993f87dff7d6e497913226e3582da290088fdc5404ea100a51de67e4cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/design-software-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/design-software-system/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -6579,7 +6580,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-sticker/SKILL.md",
       "sourceSha256": "b6dab8536880885060e9221906488aa8c5cbbc26ce194e2b179169024193b345",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/design-sticker/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/design-sticker/SKILL.md",
       "taskPackages": [
         {
           "name": "design-sticker",
@@ -6714,7 +6715,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-independent-product/SKILL.md",
       "sourceSha256": "f307f7513c76d85026239a606f0f5c9b4488d35144e499e8435ba0ecd27979eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/develop-independent-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/develop-independent-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-independent-product",
@@ -6830,7 +6831,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-product/SKILL.md",
       "sourceSha256": "6764abc0bb3c94d53cb97192aa1c2805f2a5728e89e6f400810b8767f111c5cf",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/develop-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/develop-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-product",
@@ -7052,7 +7053,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/draft-application-materials/SKILL.md",
       "sourceSha256": "00f637396f9f7a90e31312e8bcb95c3364b13f7c8c83de23878ca09e7d54423b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/draft-application-materials/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/draft-application-materials/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -7209,7 +7210,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/estimate-project/SKILL.md",
       "sourceSha256": "9eca87523a8626ee936e6a1d889e7b1116ee1ec2abf5d69a1b5e4e8a93ee2fa9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/estimate-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/estimate-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -7456,7 +7457,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/evidence-core/SKILL.md",
       "sourceSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/evidence-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/evidence-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -7755,7 +7756,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/frame-jobs-to-be-done/SKILL.md",
       "sourceSha256": "aae6687b1297a128704f9851dd54b16337f80c9ed39b7c56c3dd99b2c758cc7d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/frame-jobs-to-be-done/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/frame-jobs-to-be-done/SKILL.md",
       "taskPackages": [
         {
           "name": "frame-jobs-to-be-done",
@@ -8032,7 +8033,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/guide-fortunes-weave/SKILL.md",
       "sourceSha256": "37b454505c67ac4f826ebcea8dd31ca32a66c86792c53424ed2b0190f8adb4eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/guide-fortunes-weave/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/guide-fortunes-weave/SKILL.md",
       "taskPackages": [
         {
           "name": "guide-fortunes-weave",
@@ -8146,7 +8147,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/import-tracker-export/SKILL.md",
       "sourceSha256": "659443e259c0816744fbf3d2921164321b6906aa8d04cbf7499f908b1c179752",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/import-tracker-export/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/import-tracker-export/SKILL.md",
       "taskPackages": [
         {
           "name": "import-tracker-export",
@@ -8319,7 +8320,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-transcript/SKILL.md",
       "sourceSha256": "66efabab693f766ad6c78d6ef3b58916d4abcdbffe12e8b04e9f4155b5a2e97d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/ingest-transcript/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/ingest-transcript/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -8511,7 +8512,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/lay-out-sticker-sheets/SKILL.md",
       "sourceSha256": "4159e9acd36400d53067017e23c79e46047702f701b4117a941b168274102ab0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/lay-out-sticker-sheets/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/lay-out-sticker-sheets/SKILL.md",
       "taskPackages": [
         {
           "name": "lay-out-sticker-sheets",
@@ -8630,7 +8631,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/load-project-context/SKILL.md",
       "sourceSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/load-project-context/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/load-project-context/SKILL.md",
       "taskPackages": [
         {
           "name": "load-project-context",
@@ -8788,7 +8789,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-discovery-record/SKILL.md",
       "sourceSha256": "d69ade2e52d80c1a00e888d97b034fae57770495e5dd40517b80938f82a5bd56",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/maintain-discovery-record/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/maintain-discovery-record/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -9057,7 +9058,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-skills-estate/SKILL.md",
       "sourceSha256": "00a2bf8f0726d18b51e929cab355804e975529cde0f82e4d828172cbe84c6a09",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/maintain-skills-estate/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/maintain-skills-estate/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -9294,7 +9295,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-brand-profile/SKILL.md",
       "sourceSha256": "c2dd1b461b121606da88831fb29602ba6b26c57d394417bad9e905b5946ad7fb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-brand-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-brand-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-brand-profile",
@@ -9411,7 +9412,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-color-system/SKILL.md",
       "sourceSha256": "e4aec053ca287c7437c88f2caf448f4524b3b1394a0c7e481192b35e2fa70993",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-color-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-color-system/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-color-system",
@@ -9619,7 +9620,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-consulting-knowledge/SKILL.md",
       "sourceSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-consulting-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-consulting-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-consulting-knowledge",
@@ -9964,7 +9965,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-cutover-closeout/SKILL.md",
       "sourceSha256": "7043a7667cfe45d5ce6a4086a16d4cd03e8aebd384f3ece76ca4a8bc74a39942",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-cutover-closeout/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-cutover-closeout/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-cutover-closeout",
@@ -10205,7 +10206,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-decision-register/SKILL.md",
       "sourceSha256": "92b9b4ae6f0caae9acdab6ae3232de84fa45206143831e12c881e48c6623c8b6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-decision-register/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-decision-register/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-decision-register",
@@ -10365,7 +10366,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-linked-task/SKILL.md",
       "sourceSha256": "ee0dc7d81e24355c6cd393033b9afef225c892d1aab2fab3a788e275ffff3531",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-linked-task/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-linked-task/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "load-project-context"
@@ -10475,7 +10476,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-salesforce-devops/SKILL.md",
       "sourceSha256": "696aa80506a1d04ca45ae7a9fa0e17f03c75790c9be441c5f537584e6082cc3f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-salesforce-devops/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-salesforce-devops/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -10644,7 +10645,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-service-offering/SKILL.md",
       "sourceSha256": "ec56839b7b17dc35c435396df2acbca286b6c7d5b961765e0e8f53a00ff741b3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-service-offering/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-service-offering/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -10823,7 +10824,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-writing-profile/SKILL.md",
       "sourceSha256": "1b9136350e56fe1c07816610cd033280fa8f89c85e78533c336fc53b2918791d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/manage-writing-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/manage-writing-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-writing-profile",
@@ -11006,7 +11007,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-journey/SKILL.md",
       "sourceSha256": "2b43a88c556f3e333b3c12837568aeaa88f093347ca8fcd83e62d444ff688b32",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/map-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/map-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-journey",
@@ -11211,7 +11212,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-sales-process/SKILL.md",
       "sourceSha256": "b748025f77345184a86a61a941fe6eb2f60d9ca16542011ddd84be537156dcc3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/map-sales-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/map-sales-process/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -11348,7 +11349,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/operate-salesforce-pipeline/SKILL.md",
       "sourceSha256": "587104dba57206c015cde53ae40c19b7118448ad95c74e13ea31b37f2b0fdd13",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/operate-salesforce-pipeline/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/operate-salesforce-pipeline/SKILL.md",
       "taskPackages": [
         {
           "name": "operate-salesforce-pipeline",
@@ -11594,7 +11595,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-offering-artifacts/SKILL.md",
       "sourceSha256": "f380891130127a111e675d1ed16eebbdc037caf8945d0e3aa7e59c92691fef65",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/plan-offering-artifacts/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/plan-offering-artifacts/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -11809,7 +11810,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-sprint/SKILL.md",
       "sourceSha256": "0b50ea7d8e83def3c390367761fe01090d798185ab90a03fc7001a1eced1089d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/plan-sprint/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/plan-sprint/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-sprint",
@@ -12047,7 +12048,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-team-onboarding/SKILL.md",
       "sourceSha256": "3e6ac164f7d10938b11695bdbcb7206c9a91e8a76a55ac781f1f6b87eb8df0e9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/plan-team-onboarding/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/plan-team-onboarding/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-team-onboarding",
@@ -12232,7 +12233,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-usability-study/SKILL.md",
       "sourceSha256": "252bcb7ec74179de8eccd9a6d19f4c50b15262cf1fd7d084f7d73b593a07b6ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/plan-usability-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/plan-usability-study/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-usability-study",
@@ -12364,7 +12365,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-delivery-handoff/SKILL.md",
       "sourceSha256": "b056edb91bd8ed04d85cc39bb52ee7b30c33e878dad329de4bbdca4b076dce2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/prepare-delivery-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/prepare-delivery-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-delivery-handoff",
@@ -12658,7 +12659,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-job-application/SKILL.md",
       "sourceSha256": "b9205cd41f81dce7dd24a30fdfb57baff9d16bb4994f345616a89e22f195ac1f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/prepare-job-application/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/prepare-job-application/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -12845,7 +12846,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-sales-pursuit/SKILL.md",
       "sourceSha256": "4f2eda25f46da244040bea414fba698e08dee6de41887f81e623cdd5243fda36",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/prepare-sales-pursuit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/prepare-sales-pursuit/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-sales-pursuit",
@@ -13143,7 +13144,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-session-handoff/SKILL.md",
       "sourceSha256": "7331f35669f57a62e23cb84b2f179ecc09fd2afb4b57af4390b9e8e1039fe56b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/prepare-session-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/prepare-session-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-session-handoff",
@@ -13301,7 +13302,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prioritize-work/SKILL.md",
       "sourceSha256": "a4e40f7f9216ed74af9bb239ed4532fd184092cbdd973bb8e2b9669af9648229",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/prioritize-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/prioritize-work/SKILL.md",
       "taskPackages": [
         {
           "name": "prioritize-work",
@@ -13595,7 +13596,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/promote-salesforce-changes/SKILL.md",
       "sourceSha256": "20ecc948c080ca2f890499ff1a554838259b2a9e3cbe7c14e0869e886c8780f0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/promote-salesforce-changes/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/promote-salesforce-changes/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -13824,7 +13825,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/publish-content/SKILL.md",
       "sourceSha256": "99b8df05f0c050b8415b8080b608c0da9ccde4b8d367bbb26f72f9ad3d135464",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/publish-content/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/publish-content/SKILL.md",
       "taskPackages": [
         {
           "name": "publish-content",
@@ -14070,7 +14071,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/reconcile-knowledge/SKILL.md",
       "sourceSha256": "b2eb4818675a45a54de6616941add8ba23b17138b59f696891a85be83c694ecc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/reconcile-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/reconcile-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "reconcile-knowledge",
@@ -14212,7 +14213,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/refine-backlog/SKILL.md",
       "sourceSha256": "0399e4c2285848419ce161faac7d05a6ee2341c7d3096ab60c0a61f6dce39bea",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/refine-backlog/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/refine-backlog/SKILL.md",
       "taskPackages": [
         {
           "name": "refine-backlog",
@@ -14442,7 +14443,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/release-skill-package/SKILL.md",
       "sourceSha256": "18ced08f63182be20b58bb29afb4cc38c690163f52e31e79962eed6cecb4c381",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/release-skill-package/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/release-skill-package/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -14601,7 +14602,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/render-offering-brief/SKILL.md",
       "sourceSha256": "330d8401cb5b6dd94eecf71acb444773b91ce5087a615dcec8bc720c19ca8893",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/render-offering-brief/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/render-offering-brief/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -14842,7 +14843,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-contract-scope/SKILL.md",
       "sourceSha256": "1b95f8078d91241d87e8ffe781cf40c9a543ce7c411c44dfe43a554efd3bfd55",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/review-contract-scope/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/review-contract-scope/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -15054,7 +15055,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deal-economics/SKILL.md",
       "sourceSha256": "fd5db542ec246356f96fc01210d5ef8562e86aac39eb50c1cc97920e496095db",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/review-deal-economics/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/review-deal-economics/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deal-economics",
@@ -15312,7 +15313,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deliverable/SKILL.md",
       "sourceSha256": "ed001a9b5d8c29feead8a75d8c06b20ef92ef4d7673f8a92eb285a9a054325c7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/review-deliverable/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/review-deliverable/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deliverable",
@@ -15535,7 +15536,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-sales-journey/SKILL.md",
       "sourceSha256": "2d8542e67dc50e8d0ebc086d7c60fddaabc8574a806fba340d1932727d3d3397",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/review-sales-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/review-sales-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -15681,11 +15682,11 @@
       "title": "Review site runtime",
       "family": 2,
       "description": "Internal runtime for the build-review-site series. Holds the data contract, tracker adapters, story map and decision calculations, page templates, the shared stylesheet, the renderer and the publish gates. Load it through import-tracker-export, build-moscow-story-map, manage-decision-register or build-review-site; it has no entrypoint of its own.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/review-site-runtime/SKILL.md",
       "sourceSha256": "bba06bf6d55a823144888d369961f2adca0233c050939b1c870e32ac3b54474b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/review-site-runtime/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/review-site-runtime/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "build-moscow-story-map",
@@ -15731,7 +15732,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 36,
-        "packageFingerprint": "cf84fd03bc3d2a65a4232a5402095e939731dd8ed07351df347a23a2ac86aa0a",
+        "packageFingerprint": "8064638b3c3e94df987259990020025add084bc65a8cd02b9fd33c3565945697",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -15813,9 +15814,9 @@
         },
         {
           "path": "assets/site/scope.js",
-          "sha256": "b0abc2a4efeefaf9f8838bcfa0b1acc73a69edd69031193f648f8ff490556dad",
-          "bytes": 10533,
-          "gitBlob": "c3615bb4c67bebcd195fb01ab064f0169376d6a7"
+          "sha256": "6c22b5233f891ed20d2572a13da03b3905cce4113ead0f28467f87b1486c7df0",
+          "bytes": 10627,
+          "gitBlob": "761c672ce07dfd858b54836ed198789ced6fe900"
         },
         {
           "path": "assets/site/site.css",
@@ -15909,15 +15910,15 @@
         },
         {
           "path": "lib/rsk/decisions.py",
-          "sha256": "3aaa9f1033583add953a77772f61c9f31ef5c4a50e71863ce697c43cd160895b",
-          "bytes": 5356,
-          "gitBlob": "35aaa5835c587078fe24d8c60f96ef57aec39c81"
+          "sha256": "2c3307b38dfd70fc0538c6884d7e7f5e817ac028cbd2425a0b7a152bc32c1904",
+          "bytes": 5401,
+          "gitBlob": "5ddce42cc4e8bde8e0edb7479204b5351a11f2d9"
         },
         {
           "path": "lib/rsk/gate.py",
-          "sha256": "ab5c138e805bb917ecb887e9945847a2b45809d2ea50f71e5632f5db78570258",
-          "bytes": 7637,
-          "gitBlob": "f52d897ec7cee097692414727f1868a930bf9e67"
+          "sha256": "f72f42ba252355aab5bc821e1f977ebb1c5850834e8ce7427fe6f103d61b578d",
+          "bytes": 7707,
+          "gitBlob": "a0b3814f1334d1c6a408e37b3a38e81706eee6c7"
         },
         {
           "path": "lib/rsk/paths.py",
@@ -15951,9 +15952,9 @@
         },
         {
           "path": "references/data-contract.md",
-          "sha256": "ace42a98a5f3c091adb4a7d62ffc585c3cb82a47d50291f9cfc03506cdd83563",
-          "bytes": 4034,
-          "gitBlob": "ddea20fdf3d6d69ea50e8464227c79e0d82560e1"
+          "sha256": "cb87cf1ac7a2edba6c3a3a3ce76e5f39a2978d2f3ae6eaf1dcea62e7398e0960",
+          "bytes": 4165,
+          "gitBlob": "d8f35493a834060836521b65eed184dff0309116"
         },
         {
           "path": "references/review-rules.md",
@@ -16023,7 +16024,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/scope-project/SKILL.md",
       "sourceSha256": "77670e283438bd9fb51094060c58bd4f8a1e489f7ed8442086e1a391285d99d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/scope-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/scope-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -16230,7 +16231,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/simplify-code/SKILL.md",
       "sourceSha256": "156e04c98dbf3090b7e649c9a173bee3dfea52c8b524acbb220b76ac5f87e67a",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/simplify-code/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/simplify-code/SKILL.md",
       "taskPackages": [
         {
           "name": "simplify-code",
@@ -16351,7 +16352,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/specify-implementation/SKILL.md",
       "sourceSha256": "13949c4b2674594085edde691b1bbf48c62bef1cefe2e1e957e7e7a3556caee4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/specify-implementation/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/specify-implementation/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -16519,7 +16520,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/start-delivery/SKILL.md",
       "sourceSha256": "d3f00831833b286ed7c84a5074f65a4db996fb9f948ae3f690551bc7b4f3e687",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/start-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/start-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "start-delivery",
@@ -16817,7 +16818,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/synthesize-discovery/SKILL.md",
       "sourceSha256": "75039002b64fd85b2b91ad457b612d9517d046c81b82df94e4941c2e3c3435f6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/synthesize-discovery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/synthesize-discovery/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -17020,7 +17021,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/tailor-resume/SKILL.md",
       "sourceSha256": "7196f28088267848beea335c415462881d282c4e0dbb770c06a68e393826311b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/tailor-resume/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/tailor-resume/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -17167,11 +17168,11 @@
       "title": "Track delivery",
       "family": 2,
       "description": "Continuous delivery documentation for Estate engagements: the weekly client status report, stewardship of the RAID and decision logs with stable IDs, and scope-drift detection against the SOW baseline that raises change-order candidates with an evidence trail. Use for a weekly or project status report, delivery update, what moved this week, logging a decision or risk from a meeting, updating the RAID log, or checking did we agree to that in scope. Do NOT use for authoring change orders or SOWs (write-statement-of-work), kickoff or charter (start-delivery), UAT tracking (validate-delivery), pricing (the Estate Pricing System), or sales pursuits (prepare-sales-pursuit).",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/track-delivery/SKILL.md",
       "sourceSha256": "bdcf8b5dec397079e8787bf749e923ab30063fbd0e1a031cfc2d498e7a86ca62",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/track-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/track-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "track-delivery",
@@ -17453,7 +17454,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/validate-delivery/SKILL.md",
       "sourceSha256": "e950159a5b6204a78aa8367d058e3e47802d90b7f78c4b6ce0ca0d28c0b08a53",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/validate-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/validate-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "validate-delivery",
@@ -17700,7 +17701,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-salesforce-org/SKILL.md",
       "sourceSha256": "ef7f119c9035f2562cc46ff755936355cb6fc0dd34439cca9a5f8f5f5d55fad5",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/verify-salesforce-org/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/verify-salesforce-org/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "deliver-salesforce-change"
@@ -17856,7 +17857,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-work-state/SKILL.md",
       "sourceSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/verify-work-state/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/verify-work-state/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-knowledge",
@@ -18030,7 +18031,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/work-in-github-repository/SKILL.md",
       "sourceSha256": "7d3edfe8b0755067d54fd27ee39e7dba685f8891d3b9ae0a38b4e4187778ee14",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/work-in-github-repository/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/work-in-github-repository/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -18129,11 +18130,11 @@
       "title": "Write architecture reference",
       "family": 1,
       "description": "Write a sourced architecture or technical design reference covering intent, components, interfaces, data, security, operations and trade-offs. Use for a formal reference document; use design-software-system for an exploratory working design.",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/write-architecture-reference/SKILL.md",
       "sourceSha256": "1f48def85e10dd63c1e7e71317fb125763d5766ed185ea15da6c0bcc6f562bbc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/write-architecture-reference/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/write-architecture-reference/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -18346,11 +18347,11 @@
       "title": "Write business case",
       "family": 1,
       "description": "Write the executive business case the funding approver reads: why now, the cost of waiting in shown arithmetic, alternatives, risks and a bounded ask. Use for a business case, investment or value case, ROI or cost-benefit, a why-now memo, \"should we fund this\", or getting the CFO to yes. Not for the deal decision deck (build-deck), the priced proposal (compare-scope-options), the internal margin review (review-deal-economics) or prospect research (prepare-sales-pursuit).",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/write-business-case/SKILL.md",
       "sourceSha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/write-business-case/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/write-business-case/SKILL.md",
       "taskPackages": [
         {
           "name": "write-business-case",
@@ -18580,7 +18581,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-feature-spec/SKILL.md",
       "sourceSha256": "37bec88975ff9246aa2e76451a73e6612f9835c0316634e6edb44b1cb0a7cbce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/write-feature-spec/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/write-feature-spec/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -18731,7 +18732,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-portfolio-case-study/SKILL.md",
       "sourceSha256": "e63724e6b513931e13fcb978f715160e8f52132db2136c51a1560413cca69874",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/write-portfolio-case-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/write-portfolio-case-study/SKILL.md",
       "taskPackages": [
         {
           "name": "write-portfolio-case-study",
@@ -18865,7 +18866,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-statement-of-work/SKILL.md",
       "sourceSha256": "33c905d97a88e288fd35562e702da9e0782049d697795b65ad33c0a0edc7d497",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/write-statement-of-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/write-statement-of-work/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -19173,7 +19174,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/writing/SKILL.md",
       "sourceSha256": "67d40e56890a5419587b5850568f3e3a7734d0009982e5bf54d753f69dd8924e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/5cf1f1db12d151398940cc887494a288ecaae29c/skills/writing/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/de3b7d6f45c46725af64d3cdc183c56dbffacfde/skills/writing/SKILL.md",
       "taskPackages": [
         {
           "name": "writing",
@@ -19532,8 +19533,8 @@
     }
   ],
   "counts": {
-    "github": 83,
-    "local-revision": 7,
+    "github": 87,
+    "local-revision": 3,
     "local-addition": 0,
     "canonical": 90,
     "total": 90,

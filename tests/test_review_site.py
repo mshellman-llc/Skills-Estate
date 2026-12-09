@@ -237,6 +237,15 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual((exports / 'decisions.csv').read_text(), 'kept')
         self.assertTrue((exports / 'class-reviews.csv').exists())
 
+    def test_class_reason_reaches_the_review_export_and_the_writing_gate(self):
+        story = {'id': 'st-a', 'label': 'A', 'class': 'should', 'tickets': ['T-1'],
+                 'class_reason': 'Needed on day one; a manual step covers it.'}
+        rows = list(csv.reader(decisions.export_reviews([story], {'st-a': {'class': 'must', 'note': 'n'}}).splitlines()))
+        self.assertEqual(rows[0][-1], 'Why this class')
+        self.assertEqual(rows[1][-1], 'Needed on day one; a manual step covers it.')
+        found = gate.authored_strings({}, {'stories': {'steps': [], 'stories': [story]}})
+        self.assertIn(('stories.st-a.class_reason', 'Needed on day one; a manual step covers it.'), found)
+
     def test_logo_in_a_subfolder_and_as_a_path(self):
         from rsk import brand
         folder = self.temp()
@@ -525,7 +534,7 @@ class RenderAndGateTests(unittest.TestCase):
         result = run(SITE, 'export', '--project', self.project.dir, '--saved', saved, '--reviews', reviews)
         self.assertEqual(result.returncode, 0, result.stderr)
         rows = list(csv.reader((self.project.dir / 'exports/class-reviews.csv').read_text().splitlines()))
-        self.assertEqual(rows[1], ['st-close', 'Close with work notes', 'NW-31', 'Could', 'Should', 'Needed for audits', ''])
+        self.assertEqual(rows[1], ['st-close', 'Close with work notes', 'NW-31', 'Could', 'Should', 'Needed for audits', '', ''])
 
     @integration('browser')
     def test_status_menu_works_by_keyboard(self):

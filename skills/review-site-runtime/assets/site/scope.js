@@ -81,7 +81,8 @@
       '<dt>Tickets</dt><dd>' + ((s.tickets || []).length ? '<ul class="tix">' + s.tickets.map(k => '<li>' + ticket(k) + '</li>').join('') + '</ul>' : 'None yet') + '</dd>' +
       '<dt>Sprint</dt><dd>' + esc(c.sprint || 'No sprint yet') + (c.points != null ? ' · ' + c.points + ' points' : ' · no estimate') + '</dd>' +
       (s.what ? '<dt>What it does</dt><dd>' + esc(s.what) + '</dd>' : '') +
-      (s.interim ? '<dt>Until it\'s built</dt><dd>' + esc(s.interim) + '</dd>' : '') + '</dl>';
+      (s.interim ? '<dt>Until it\'s built</dt><dd>' + esc(s.interim) + '</dd>' : '') +
+      (s.class_reason ? '<dt>Why this class</dt><dd>' + esc(s.class_reason) + '</dd>' : '') + '</dl>';
     h += '<h4>Acceptance criteria</h4>' + (c.acceptance.length ? '<ul>' + c.acceptance.map(a => '<li>' + esc(a.trim()) + '</li>').join('') + '</ul>' : '<p>None in the tracker yet.</p>');
     h += '<h4>Ready to build</h4><ul>' + Object.entries(c.checks).map(([k, ok]) => '<li>' + (ok ? 'Yes: ' : 'No: ') + esc(CHECK_LABEL[k]) + '</li>').join('') + '</ul>';
     if (c.questions.length) h += '<h4>Questions</h4><ul>' + c.questions.map(q => '<li>' + questionLink(q) + '</li>').join('') + '</ul>';
