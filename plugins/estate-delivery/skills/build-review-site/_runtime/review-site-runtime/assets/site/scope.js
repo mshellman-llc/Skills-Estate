@@ -6,14 +6,14 @@
   const app = document.getElementById('app');
   const classes = ['must', 'should', 'could', 'wont'];
   const stories = D.stories || [];
-  const CHECK_LABEL = {acceptance: 'Acceptance criteria', estimate: 'Estimate', no_open_questions: 'No open questions',
-    no_blocked_dependency: 'No blocked or unticketed dependency', ticketed: 'In the tracker'};
+  const CHECK_LABEL = {acceptance: 'Acceptance criteria written', estimate: 'Estimated', no_open_questions: 'Questions answered',
+    no_blocked_dependency: 'Dependencies finished and in the tracker', ticketed: 'In the tracker'};
   const STATUS_LEGEND = [['done', 'Done'], ['wip', 'In progress or in review'], ['todo', 'Not started'],
     ['untracked', 'Not in the tracker yet'], ['blocked', 'Blocked']];
   const reviews = {};
 
   const epics = [...new Set(stories.map(s => s.computed.epic).filter(Boolean))];
-  const sprints = [...new Set(stories.map(s => s.computed.sprint).filter(Boolean))];
+  const sprints = [...new Set(stories.map(s => s.computed.sprint).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, {numeric: true}));
   const epicName = k => (D.tickets[k] && D.tickets[k].summary) || k;
 
   let html = '<section id="map-section"><h2>MoSCoW story map</h2>';
@@ -31,8 +31,7 @@
   html += '<label><span class="ctl">Sprint</span><select id="f-sprint"><option value="">All sprints</option>' +
     sprints.map(p => '<option value="' + esc(p) + '">' + esc(p) + ' (' + count(s => s.computed.sprint === p) + ')</option>').join('') +
     '<option value="none">No sprint yet (' + count(s => !s.computed.sprint) + ')</option></select></label>';
-  html += '<label><span class="ctl">Readiness</span><select id="f-ready" title="Ready to build: ' +
-    esc((D.readiness_rules || []).map(r => CHECK_LABEL[r]).join(', ')) + '"><option value="">All stories</option>' +
+  html += '<label><span class="ctl">Readiness</span><select id="f-ready" title="A story is ready when every check in its panel passes."><option value="">All stories</option>' +
     '<option value="not">Not ready to build (' + count(s => !s.computed.ready) + ')</option>' +
     '<option value="ready">Ready or done (' + count(s => s.computed.ready) + ')</option></select></label></div>';
 
@@ -81,10 +80,10 @@
       '<dt>Tickets</dt><dd>' + ((s.tickets || []).length ? '<ul class="tix">' + s.tickets.map(k => '<li>' + ticket(k) + '</li>').join('') + '</ul>' : 'None yet') + '</dd>' +
       '<dt>Sprint</dt><dd>' + esc(c.sprint || 'No sprint yet') + (c.points != null ? ' · ' + c.points + ' points' : ' · no estimate') + '</dd>' +
       (s.what ? '<dt>What it does</dt><dd>' + esc(s.what) + '</dd>' : '') +
-      (s.interim ? '<dt>Until it\'s built</dt><dd>' + esc(s.interim) + '</dd>' : '') +
+      (s.interim && c.status.category !== 'done' ? '<dt>Until it\'s built</dt><dd>' + esc(s.interim) + '</dd>' : '') +
       (s.class_reason ? '<dt>Why this class</dt><dd>' + esc(s.class_reason) + '</dd>' : '') + '</dl>';
     h += '<h4>Acceptance criteria</h4>' + (c.acceptance.length ? '<ul>' + c.acceptance.map(a => '<li>' + esc(a.trim()) + '</li>').join('') + '</ul>' : '<p>None in the tracker yet.</p>');
-    h += '<h4>Ready to build</h4><ul>' + Object.entries(c.checks).map(([k, ok]) => '<li>' + (ok ? 'Yes: ' : 'No: ') + esc(CHECK_LABEL[k]) + '</li>').join('') + '</ul>';
+    h += '<h4>Ready to build</h4><ul>' + Object.entries(c.checks).map(([k, ok]) => '<li>' + esc(CHECK_LABEL[k]) + ': ' + (ok ? 'yes' : 'no') + '</li>').join('') + '</ul>';
     if (c.questions.length) h += '<h4>Questions</h4><ul>' + c.questions.map(q => '<li>' + questionLink(q) + '</li>').join('') + '</ul>';
     h += '<h4>Class decision</h4><div class="review" role="group" aria-label="Class decision">' +
       '<button type="button" class="btn" data-class="' + esc(s.class) + '">Agree</button>' +

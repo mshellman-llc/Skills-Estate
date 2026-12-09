@@ -39,7 +39,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "a41df8bf2e8fdb614ced15a76041fe93ff1c88369e29989ae51a982ec442e24f",
+      "required_sha256": "42bc7c7bec8125b708a08c6c05971f42fee597ab54c139726719beedd6b33e41",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -449,7 +449,7 @@
       "subject": "review-sales-journey"
     },
     {
-      "required_sha256": "a4197c276acc033279fa3ce92f1508c9b6f3abbdc1c8bbfba9d3dc23a1f37a17",
+      "required_sha256": "faaa1c2724cefa11e08f828bfd7c395e2f1d90ceac369feef184d7db4c6381ad",
       "status": "review required",
       "subject": "review-site-runtime"
     },
@@ -539,6 +539,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "e34232269c54ecd9c5e6faa29d26383fbee134902384f8f458519f267b5e386a",
+  "source_sha256": "32b221d1e419861e9a12e6f4aed14529632e0cf25f1613be6b71ffca7c579aea",
   "status": "owner-published"
 }
