@@ -1,0 +1,65 @@
+---
+name: writing
+description: "Write or review every word a person will read, in any format, so it sounds like a person wrote it. Use before returning a document, page, deck, message, interface label, commit message or pull request description, and when asked for writing integrity, a prose pass, a de-AI pass or to humanize text. Checks saved text with the owner's pattern engine, logs wording corrections as patterns, and writes as the owner or as a brand. Code and exact quotations are exempt."
+---
+
+Run this module's relative commands from the directory containing this WORKFLOW.md. Resolve that directory to an absolute path first. A command that explicitly names another working directory keeps that requirement. This file is a supporting workflow, not another installed skill entrypoint.
+
+
+# Writing
+
+Load this skill before writing text for a reader. It is the estate's one writing skill, and other skills send their prose here. It also answers to "writing integrity", "prose pass", "de-AI" and "humanize".
+
+The owner's writing rules and patterns live outside this skill, in a folder the owner keeps. This skill copies none of them.
+
+## How text is checked
+
+The owner's pattern engine does the checking. It is a separate, private tool with its own repository. Each pattern names one habit of machine-written prose, such as a list of three used by default, a "not X, it's Y" reframe or a slogan heading. The engine reads the pattern files from the owner's rules folder and checks a saved file in under a second, with no model call.
+
+Run it in one of three ways:
+
+1. On the owner's workstation, a Claude Code hook runs the engine after every file Claude writes or edits. Rewrite the lines it reports before moving on.
+2. From a shell with the engine checked out, run `python3 pattern_check.py check FILE`. Exit 0 is clean, exit 1 lists lines to rewrite and exit 2 means the check did not run.
+3. Through the Knowledge Hub, call `check_writing` with the text. It returns the same report.
+
+Fix a reported line by rewriting the sentence. Swapping one word for a synonym leaves the habit in place. When a hit is a deliberate choice, such as three items that are three legal tiers, keep it with `pattern_check.py keep` and a reason.
+
+When no route can reach the engine, read the text against the rules folder yourself and say the check did not run.
+
+## Scope
+
+The rules cover text in every format: documents, pages, decks and speaker notes, headings, table cells, captions, chart labels, interface text, emails, posts, bios, commit messages, pull request descriptions and résumé lines. For a rendered page, workbook or deck, check the text a reader sees, not the markup.
+
+Code and code comments are exempt, and so are quotations kept word for word. A label or message string inside code is in scope.
+
+## Choose the mode
+
+1. Review is the default. Apply the rules folder and the engine to the text.
+2. Write as the owner when the piece goes out under the owner's name. Read `voice-profile.md` in the rules folder.
+3. Write as a brand for a piece published under that brand. Use the brand's voice file when it exists; when it does not, ask which voice applies.
+4. Learn when the owner corrects wording. Apply the fix to every affected passage, then log it as a pattern (below).
+
+To write as another person, use their confirmed profile only, following [references/author-profiles.md](references/author-profiles.md). With no confirmed profile, draft plainly.
+
+## Log a correction as a pattern
+
+A pattern is a general habit, never a copy of the one line the owner fixed. When the owner flags wording:
+
+1. Name the habit. Use an existing pattern when one fits; `pattern_check.py report` lists them.
+2. When none fits, describe the new habit in one sentence and give it a short name.
+3. Log it with `pattern_check.py flag --line "..." --pattern NAME --fix "..."`, adding `--what` for a new pattern, or call `flag_pattern` through the Hub. The engine adds the line as an example, records the correction and starts a new pattern at reminder level, so it cannot block anything until the owner raises it.
+4. Tell the owner the pattern's name in one line.
+
+The engine never loosens or lowers a pattern on its own. Changing a pattern's level needs the owner's word.
+
+## Set the register
+
+For each piece, note the channel, who reads it, what they already know and what they must do. Those four answers set its length, structure and formality.
+
+## Report
+
+In ordinary work, fix the wording and deliver it without describing the check. When asked, say whether the engine ran and what it reported. An AI-detector score is never a pass or a fail.
+
+## Instruction files
+
+`scripts/writing_system.py instructions` builds the owner's Claude Code and Codex instruction files from one source, `instructions.md` beside the rules folder. With `--install` it writes them into `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, keeping every line outside its own block and a backup of the previous file.

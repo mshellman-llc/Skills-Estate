@@ -1,0 +1,81 @@
+schema_version: 1
+skill: write-skill-guide-page
+lifecycle:
+  status: draft
+job:
+  user: The estate owner, or a maintainer preparing a skill for readers.
+  situation: A skill has a reviewed guide record and at least one recorded run, and readers need a page that teaches them to use it.
+  outcome: A guide page with five fixed parts, whose example output is built by the skill itself from anonymized example data, in the selected brand profile, saved in the owner's working folder.
+  complete_when: The owner answered the plan, the page is built, every button works, the writing engine ran on every visible word, and the completion note names what is pending.
+position:
+  closest_skills:
+    - maintain-skills-estate
+    - publish-content
+    - build-interactive-explorer
+    - write-portfolio-case-study
+  disposition: separate
+  rationale: maintain-skills-estate authors skills, guide records and showcase runs but writes no reader page. publish-content runs a nine-step gated pipeline for articles and case studies on any topic. build-interactive-explorer builds one site from project material. write-portfolio-case-study tells the owner's work for hiring readers. None owns a fixed five-part page for one skill that shows its own output live.
+contract:
+  inputs:
+    - the skill identifier and its checkout
+    - optional real run, install link and brand profile
+  outputs:
+    - plan
+    - guide page content and built page
+selection:
+  positive:
+    - Write the guide page for start-delivery.
+    - The plan-sprint skill changed last week. Refresh its guide page.
+    - This new skill is ready for readers. Give it a guide page.
+  adjacent:
+    - Update the guide record for plan-sprint. (maintain-skills-estate)
+    - Record a showcase run for build-deck. (maintain-skills-estate)
+    - Write a blog post about how I use my skills. (publish-content)
+    - Build a site that lets people explore all my skills. (build-interactive-explorer)
+  negative:
+    - Explain what a skill is.
+    - Fix the typo in this paragraph.
+relationships:
+  requires: []
+  optional:
+    - manage-brand-profile
+  controls:
+    - writing
+  upstream:
+    - maintain-skills-estate
+  downstream: []
+capabilities:
+  - name: local Python 3
+    hosts: Claude Code and Codex run guide_plan.py locally.
+    when_absent: Read the guide record and showcase files directly and write the five-line plan by hand, and report that the collector did not run.
+  - name: repository read and write
+    hosts: Claude Code and Codex work in the checkout.
+    when_absent: Deliver the plan and the page content as labeled files and report that nothing was saved to the checkout.
+  - name: browser inspection
+    hosts: Claude Code uses its browser pane; Codex uses an available connected browser.
+    when_absent: Report the visual check of the built page as pending.
+risks:
+  persistent_writes:
+    - The built page and its example data, in the owner's working folder, never in a public repository.
+    - A new showcase file when the owner approves a real run.
+  authorization:
+    - The owner approves a real run before it enters showcase/.
+    - The owner decides whether a page is shared or published.
+  failure_behavior: A missing skill file stops the collector. Missing content becomes a question in the plan and never a filled part.
+  privacy: A real run can hold names, rates and private paths. Real runs are redacted outside the repository and approved by the owner before they are saved, and the review for outgoing copy checks the page against a list of details that must not appear.
+  rollback: Delete the page from the owner's working folder; nothing is written to the checkout.
+cost:
+  status: unknown
+  receipt: null
+efficiency:
+  status: unknown
+  receipt: null
+stewardship:
+  steward: "Estate"
+  maintainers:
+    - "Estate"
+  lifecycle_approver: Estate owner
+  review_date: null
+  stale_facts:
+    - The field names of config/skill-guide.json and the showcase file format.
+  retirement_path: Remove the skill and its catalog entries; pages already built stay where the owner keeps them.

@@ -39,7 +39,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "62ee4548a458bb3bc9d5fb3c2524da7da5764e1bb32a657dcfbc5ff4ad5023d6",
+      "required_sha256": "6508900b82aaedca71365a2e0533586f1e70782d8228996ccff18890d40a585b",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -529,6 +529,11 @@
       "subject": "write-portfolio-case-study"
     },
     {
+      "required_sha256": "26ed51ff945f3aab940108b4a3de856486eeba8d902105522571d73e2c9ab48a",
+      "status": "review required",
+      "subject": "write-skill-guide-page"
+    },
+    {
       "required_sha256": "466deeb5295105c503dc2f273295178b0b7e8f87278f26c85e83a49285cadbc0",
       "status": "review required",
       "subject": "write-statement-of-work"
@@ -539,6 +544,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "856194dada06fac0f13a42a2479040d89febabf1b2dca44381e83e88ed758820",
+  "source_sha256": "78fe88c26533aa4ed164dcd398641c5a82e966bf8664421e43e9880fa3154876",
   "status": "owner-published"
 }
