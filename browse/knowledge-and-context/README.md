@@ -1,6 +1,6 @@
 # Knowledge and context
 
-Find the current record, preserve evidence, and carry work between sessions.
+Keep the current record of a project so the next session can pick it up.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

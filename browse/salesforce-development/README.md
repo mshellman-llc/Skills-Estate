@@ -1,6 +1,6 @@
 # Salesforce development
 
-Develop Apex and LWC, configure Claude coding hooks, and operate Salesforce checks, DevOps and deployment.
+Build Apex and Lightning components, and run Salesforce checks and deployments.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

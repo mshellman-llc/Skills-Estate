@@ -4,7 +4,7 @@
     {
       "id": "pursuit-and-discovery",
       "title": "Pursuit and discovery",
-      "description": "Understand the account, the customer journey, and the next conversation.",
+      "description": "Prepare for the next conversation with an account and record what each call found.",
       "skills": [
         "prepare-sales-pursuit",
         "maintain-discovery-record",
@@ -19,7 +19,7 @@
     {
       "id": "scope-and-proposals",
       "title": "Scope and proposals",
-      "description": "Define an offer, compare options, and put scope and commercials in writing.",
+      "description": "Put an offer’s scope and commercial terms in writing.",
       "skills": [
         "write-architecture-reference",
         "write-business-case",
@@ -40,7 +40,7 @@
     {
       "id": "delivery-and-salesforce",
       "title": "Delivery and project work",
-      "description": "Plan, coordinate and validate delivery from accepted handoff through closeout.",
+      "description": "Run a signed project from the sales handoff through closeout.",
       "skills": [
         "refine-backlog",
         "manage-cutover-closeout",
@@ -62,7 +62,7 @@
     {
       "id": "salesforce-development",
       "title": "Salesforce development",
-      "description": "Develop Apex and LWC, configure Claude coding hooks, and operate Salesforce checks, DevOps and deployment.",
+      "description": "Build Apex and Lightning components, and run Salesforce checks and deployments.",
       "skills": [
         "promote-salesforce-changes",
         "manage-salesforce-devops",
@@ -77,7 +77,7 @@
     {
       "id": "product-and-experience",
       "title": "Product and experience",
-      "description": "Research needs, define products, and review the experience people use.",
+      "description": "Define a product from research and review the screens people use.",
       "skills": [
         "audit-accessibility",
         "design-analytics-plan",
@@ -99,7 +99,7 @@
     {
       "id": "knowledge-and-context",
       "title": "Knowledge and context",
-      "description": "Find the current record, preserve evidence, and carry work between sessions.",
+      "description": "Keep the current record of a project so the next session can pick it up.",
       "skills": [
         "capture-knowledge",
         "load-project-context",
@@ -115,7 +115,7 @@
     {
       "id": "writing-and-presentation",
       "title": "Writing and presentation",
-      "description": "Shape the words, visual structure, and author voice of an artifact.",
+      "description": "Check the wording of an artifact and apply an author’s voice or a brand.",
       "skills": [
         "brand-renderer",
         "manage-brand-profile",
@@ -130,7 +130,7 @@
     {
       "id": "career-and-personal",
       "title": "Career and applications",
-      "description": "Assess roles, prepare applications and resumes, and explain career experience.",
+      "description": "Weigh a role and prepare the application for it.",
       "skills": [
         "prepare-job-application",
         "draft-application-materials",
@@ -142,7 +142,7 @@
     {
       "id": "personal-and-creative",
       "title": "Personal and creative",
-      "description": "Design stickers, prepare print sheets and work with personal game and planning tools.",
+      "description": "Design stickers and their print sheets, and plan a game run.",
       "skills": [
         "guide-fortunes-weave",
         "design-sticker",
@@ -152,7 +152,7 @@
     {
       "id": "estate-and-engineering-controls",
       "title": "Estate and engineering controls",
-      "description": "Maintain skills, review changes, and verify where a result actually exists.",
+      "description": "Maintain these skills and confirm that a result exists where it is said to be.",
       "skills": [
         "simplify-code",
         "release-skill-package",

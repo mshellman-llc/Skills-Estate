@@ -1,6 +1,6 @@
 # Product and experience
 
-Research needs, define products, and review the experience people use.
+Define a product from research and review the screens people use.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

@@ -14,8 +14,8 @@
   var famCount = {}; D.skills.forEach(function (s) { famCount[s.family] = (famCount[s.family] || 0) + 1; });
   var usedIn = {}; D.workflows.forEach(function (w) { w.steps.forEach(function (st) { (usedIn[st.skill] = usedIn[st.skill] || []).push(w.id); }); });
 
-  var KINDS = [['all', 'Any'], ['task', 'Task package'], ['mode', 'Task mode'], ['support', 'Supporting module']];
-  var KIND_NAME = { task: 'Task package', mode: 'Task mode', support: 'Supporting module' };
+  var KINDS = [['all', 'Any'], ['task', 'Skill you ask for'], ['mode', 'Part of a larger skill'], ['support', 'Shared part']];
+  var KIND_NAME = { task: 'Skill you ask for', mode: 'Part of a larger skill', support: 'Shared part' };
   var WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   function word(n) { return WORDS[n] || String(n); }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
@@ -323,7 +323,7 @@
         onClick: function (e) { if (e.target.closest('.mer-filters-clear')) clearAll(); } },
         h(L.FilterBar, { search: view === 'skills' ? 'Search skills: discovery, scope, writing' : view === 'workflows' ? 'Search journeys: interviews, release, resume' : undefined, count: count, clearable: !!anySet,
           filters: plugin && view === 'skills' ? [{ label: 'Plugin', value: plugin, set: true }] : wfam && view === 'workflows' ? [{ label: 'Family', value: FAM[wfam].title, set: true }] : [] })),
-      view === 'skills' ? menu('Kind', KINDS.map(function (k) { return [k[0], k[1], k[0] === 'task' ? 'Install one and ask for it' : k[0] === 'mode' ? 'Runs inside another skill' : k[0] === 'support' ? 'Ships inside task packages' : '']; }),
+      view === 'skills' ? menu('Kind', KINDS.map(function (k) { return [k[0], k[1], k[0] === 'task' ? 'Install one and ask for the work' : k[0] === 'mode' ? 'Another skill runs it as a step' : k[0] === 'support' ? 'Installed with each skill that uses it' : '']; }),
         KINDS.filter(function (k) { return k[0] === kind; })[0][1], function (v) { s_kind[1](v); }) : null,
       view === 'skills' ? menu('Order', [['family', 'By family'], ['az', 'A to Z']], order === 'family' ? 'By family' : 'A to Z', function (v) { s_order[1](v); }) : null,
       view === 'workflows' ? menu('Kind of work', [['all', 'Any']].concat(kindsOf()), wkind === 'all' ? 'Any' : wkind, function (v) { s_wkind[1](v); }) : null);
@@ -357,7 +357,7 @@
     }
 
     var heads = {
-      home: ['Skills Estate', D.publicMap ? D.skills.length + ' skills published for this site. Pick a family or a kind of skill to see its list.' : D.skills.length + ' skills for sales pursuits, scoping, delivery, Salesforce development, product work, writing and job applications, installed as ' + word(D.plugins.length) + ' plugins from one marketplace. Pick a kind of skill or a family to see its list.'],
+      home: ['Skills Estate', D.publicMap ? D.skills.length + ' skills for running client and product work in Claude.' : D.skills.length + ' skills for sales pursuits, scoping, delivery, Salesforce development, product work, writing and job applications, installed as ' + word(D.plugins.length) + ' plugins from one marketplace. Pick a kind of skill or a family to see its list.'],
       skills: ['Find the skill for a job', family !== 'all' ? FAM[family].title + ': ' + plural(famCount[family] || 0, 'skill', 'skills') + '. ' + FAM[family].desc : D.skills.length + ' skills, sorted by the work they do and installed as ' + word(D.plugins.length) + ' plugins. Search by the job in plain words, or pick a family.'],
       workflows: ['Run skills in order for a job', 'Each journey names what to bring, the request to paste into Claude and the skills that run, one step at a time. Open a step to see what it needs and what it hands to the next one.'],
       plugins: D.publicMap ? ['Plugins', 'Browse the skills in each plugin.'] : ['Install the plugins', 'Skills install in ' + word(D.plugins.length) + ' plugins from the Skills Estate marketplace. Install a plugin, then ask for the work in plain words or run its command. In Codex on a Mac, python3 tools/estate.py update installs them from a Skills Estate checkout.']
@@ -382,7 +382,7 @@
           defaultValue: family === 'all' ? 'All families (' + D.skills.length + ')' : FAM[family].title + ' (' + famCount[family] + ')' })) : null);
 
     // The headline facts are filters: a kind narrows the skill list (press again to clear), Journeys opens that view.
-    var FACT_KIND = { 'Task packages': 'task', 'Task modes': 'mode', 'Supporting modules': 'support' };
+    var FACT_KIND = { 'Skills you ask for': 'task', 'Parts of a larger skill': 'mode', 'Shared parts': 'support' };
     // On a family, the facts count that family's skills and the journeys that use them.
     var scopeFam = view === 'skills' ? (family !== 'all' ? family : null) : view === 'workflows' ? wfam : null, inFamily = !!scopeFam;
     function scopeCount(k) { return D.skills.filter(function (s) { return s.kind === k && (!inFamily || s.family === scopeFam); }).length; }
@@ -396,9 +396,9 @@
       if (view === 'skills' && kind === k) s_kind[1]('all'); else { s_kind[1](k); if (view !== 'skills') { s_fam[1](scopeFam || 'all'); s_view[1]('skills'); s_sheet[1](false); setHash(scopeFam ? 'family-' + scopeFam : 'skills'); window.scrollTo(0, 0); } }
     }
     var facts = view === 'home' || !small ? h('div', { className: 'se-facts' + ((view === 'skills' && kind !== 'all') || view === 'workflows' ? ' se-picking' : ''), onClick: pickFact, onKeyDown: pickFact }, h(L.FactBand, { facts: [
-      { label: 'Task packages', value: scopeCount('task'), note: 'Install one and ask for it directly' },
-      { label: 'Task modes', value: scopeCount('mode'), note: 'Run inside another skill' },
-      { label: 'Supporting modules', value: scopeCount('support'), note: 'Ship inside the packages that use them' },
+      { label: 'Skills you ask for', value: scopeCount('task'), note: 'Install one and ask for the work' },
+      { label: 'Parts of a larger skill', value: scopeCount('mode'), note: 'Another skill runs these as steps' },
+      { label: 'Shared parts', value: scopeCount('support'), note: 'Installed with each skill that uses them' },
       { label: 'Journeys', value: scopeWorkflows, note: inFamily ? 'Journeys that use these skills' : 'Skills run in order for one job' }] })) : null;
 
     var familyGrid = view === 'home' ? h('section', { className: 'se-fams', 'aria-label': 'Families' }, h('h2', null, 'Families'),

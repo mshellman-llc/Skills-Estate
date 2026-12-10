@@ -1,6 +1,6 @@
 # Personal and creative
 
-Design stickers, prepare print sheets and work with personal game and planning tools.
+Design stickers and their print sheets, and plan a game run.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 
