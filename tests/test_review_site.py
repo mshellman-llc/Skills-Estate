@@ -419,6 +419,9 @@ class StoryMapTests(unittest.TestCase):
         self.assertEqual(share['open_points']['could'], 2.0)
         self.assertEqual(share['must_share'], round(11 / 13, 4))
 
+    def tickets_by_key(self, key):
+        return next(x for x in self.tickets['tickets'] if x['key'] == key)
+
     def test_unclassed_and_critical_path(self):
         config = json.loads(self.project.paths['config'].read_text())
         self.assertEqual([u['key'] for u in stories.unclassed(self.synced, self.tickets, config)], ['NW-24', 'NW-25'])
@@ -427,6 +430,12 @@ class StoryMapTests(unittest.TestCase):
         self.assertIn(('NW-21', 'NW-22'), graph['edges'])
         self.assertEqual(graph['untracked'], ['st-training'])
         self.assertIn('cp-off', graph['svg'])
+        self.assertIn('off', graph['marks'])
+        self.assertEqual(graph['columns'][-1], 'No sprint yet')
+        no_plan = [s for s in self.synced if s['id'] != 'st-training']
+        placed = stories.critical_path(no_plan, self.tickets, config)
+        if all(self.tickets_by_key(k).get('sprint') for k in placed['nodes']):
+            self.assertNotIn('No sprint yet', placed['columns'])
         self.assertNotIn('#', re.sub(r'url\(#[^)]+\)|id="[^"]+"', '', graph['svg']))
 
     def test_review_queue_lists_changes_and_candidates(self):
