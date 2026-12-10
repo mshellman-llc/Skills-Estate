@@ -416,6 +416,10 @@
     "0.4.104": {
       "content_sha256": "01ec5ab32664aef924580b2538a831f3b082e9ad4c046677fde9315ede2434a5",
       "note": "Plain-language family descriptions and kind labels on the Skills Estate site"
+    },
+    "0.4.105": {
+      "content_sha256": "0dcbbf6e0ac3902667bb61375f2bcb1352f66f6d206e7621ffb5f5cf313f44fe",
+      "note": "Critical path: unplaced column reads No sprint yet and only appears when used; the legend lists only marks the map draws"
     }
   },
   "source_conflicts": [
