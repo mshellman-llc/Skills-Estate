@@ -1,6 +1,6 @@
 # Skill reuse review
 
-90 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
+91 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
 
 Audience describes the intended user. It does not certify execution in every environment. This review combines workflow classification with an automated scan of UTF-8 source files, supporting resources, declared runtime dependencies, and shared policies. Binary assets and private sources outside this repository were not inspected.
 
@@ -100,6 +100,7 @@ Functional workflows accept explicit task context. Private originals remain outs
 | `write-business-case` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `write-feature-spec` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `write-portfolio-case-study` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `write-skill-guide-page` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `write-statement-of-work` | General use | Requires a confirmed quote model, the project’s approved contract profile, and the document runtime. | No local path or configured private term detected in workflow text. |
 | `writing` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 
