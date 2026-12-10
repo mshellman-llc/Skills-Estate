@@ -130,11 +130,14 @@ def unclassed(stories, tickets_doc, config=None):
     return sorted(out, key=lambda x: natural(x['key']))
 
 
-def _sprint_columns(keys, tickets, order):
+NO_SPRINT = 'No sprint yet'
+
+
+def _sprint_columns(keys, tickets, order, unplaced):
     found = {tickets[k].get('sprint') for k in keys if k in tickets and tickets[k].get('sprint')}
     ordered = [s for s in (order or []) if s in found]
     ordered += sorted(found - set(ordered), key=natural)
-    return ordered + ['No sprint']
+    return ordered + ([NO_SPRINT] if unplaced else [])
 
 
 def critical_path(stories, tickets_doc, config=None, classes=None):
@@ -163,13 +166,14 @@ def critical_path(stories, tickets_doc, config=None, classes=None):
                 stack.append(blocker)
     edges = sorted((b, k) for k in nodes for b in tickets.get(k, {}).get('blocked_by', []) if b in nodes)
     untracked = [s for s in must if not s.get('tickets')]
-    columns = _sprint_columns(nodes, tickets, config.get('tracker', {}).get('sprint_order'))
-    column_of = lambda k: (tickets.get(k, {}).get('sprint') or 'No sprint') if k in tickets else 'No sprint'
+    column_of = lambda k: (tickets.get(k, {}).get('sprint') or NO_SPRINT) if k in tickets else NO_SPRINT
+    unplaced = bool(untracked) or any(column_of(k) == NO_SPRINT for k in nodes)
+    columns = _sprint_columns(nodes, tickets, config.get('tracker', {}).get('sprint_order'), unplaced)
     rows, layout = {}, {}
     ordered = sorted(nodes, key=natural) + [s['id'] for s in untracked]
     for column in columns:
         used = set()
-        for key in [k for k in ordered if (column_of(k) if k in nodes else 'No sprint') == column]:
+        for key in [k for k in ordered if (column_of(k) if k in nodes else NO_SPRINT) == column]:
             parents = [rows[b] for b, a in edges if a == key and b in rows]
             want = round(sum(parents) / len(parents)) if parents else 0
             while want in used:
@@ -186,10 +190,12 @@ def critical_path(stories, tickets_doc, config=None, classes=None):
            '<defs>' + ''.join(f'<marker id="cp-{n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cp-head-{n}"/></marker>' for n in ('fwd', 'back', 'off')) + '</defs>']
     for i, column in enumerate(columns):
         out.append(f'<text class="cp-col" x="{X0 + i * (W + GX)}" y="20">{html.escape(column)}</text>')
+    marks = set()
     for a, b in edges:
         (ax, ay), (bx, by) = pos[a], pos[b]
         ay, by = ay + H / 2, by + H / 2
         kind = 'off' if tickets.get(a, {}).get('category') == 'canceled' else ('back' if bx < ax else 'fwd')
+        marks.add(kind)
         if bx > ax:
             d = f'M{ax + W} {ay} C{ax + W + 55} {ay} {bx - 55} {by} {bx} {by}'
         elif bx == ax:
@@ -219,12 +225,14 @@ def critical_path(stories, tickets_doc, config=None, classes=None):
         if story and t:
             out.append(box(x, y, story['label'], f'{key} · {labels[story["class"]]} · {t["status"]}', story['class'], href))
         elif t:
+            marks.add('outside')
             out.append(box(x, y, t['summary'], f'{key} · {t["status"]}', 'outside', href))
         else:
+            marks.add('outside')
             out.append(box(x, y, key, f'{key} · not in this export', 'outside', href))
     out.append('</svg>')
     return {'svg': ''.join(out), 'nodes': sorted(nodes, key=natural), 'edges': edges,
-            'untracked': [s['id'] for s in untracked], 'columns': columns}
+            'untracked': [s['id'] for s in untracked], 'columns': columns, 'marks': sorted(marks)}
 
 
 WORD = re.compile(r'[a-z0-9]{3,}')

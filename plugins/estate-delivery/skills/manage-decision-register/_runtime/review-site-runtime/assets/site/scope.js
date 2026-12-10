@@ -50,9 +50,12 @@
   html += '</div><div id="panel" class="panel" hidden tabindex="-1"></div></section>';
 
   if (D.critical_path && D.critical_path.nodes.length + D.critical_path.untracked.length) {
-    html += '<section id="critical-path"><h2>Critical path</h2><ul class="key"><li><i></i>Blocks</li>' +
-      '<li><i class="back"></i>Blocks a story in an earlier sprint</li><li><i class="box"></i>Outside the story map</li>' +
-      '<li><i class="off"></i>Canceled blocker</li></ul><div class="cp-wrap">' + D.critical_path.svg + '</div></section>';
+    const marks = D.critical_path.marks || ['fwd', 'back', 'outside', 'off'];
+    const KEY = [['fwd', '', 'Blocks'], ['back', 'back', 'Blocks a story in an earlier sprint'],
+      ['outside', 'box', 'Outside the story map'], ['off', 'off', 'Canceled blocker']];
+    const key = KEY.filter(([m]) => marks.includes(m)).map(([, cls, text]) => '<li><i' + (cls ? ' class="' + cls + '"' : '') + '></i>' + text + '</li>').join('');
+    html += '<section id="critical-path"><h2>Critical path</h2>' + (key ? '<ul class="key">' + key + '</ul>' : '') +
+      '<div class="cp-wrap">' + D.critical_path.svg + '</div></section>';
   }
   let folds = '';
   if ((D.next_actions || []).length) {

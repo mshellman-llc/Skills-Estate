@@ -37,7 +37,7 @@
           const t = D.tickets[k] || {}, s = storyOf[k];
           const open = s ? s.computed.open_questions.length : 0;
           return '<tr><th scope="row">' + ticket(k, {nostatus: true}) + '</th><td>' + (s ? esc(D.classes[s.class].label) : '') + '</td><td>' + esc(t.status || '') + '</td><td>' +
-            esc(t.sprint || 'No sprint') + (t.points != null ? ' · ' + t.points + ' points' : '') + '</td><td>' + (open ? open + ' open' : '') + '</td></tr>';
+            esc(t.sprint || 'No sprint yet') + (t.points != null ? ' · ' + t.points + ' points' : '') + '</td><td>' + (open ? open + ' open' : '') + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     }
     if (qs.length) h += '<h4>Questions</h4><ul>' + qs.map(q => '<li>' + questionLink(q.id) + ' <span class="jst">' + esc(q.status) + '</span></li>').join('') + '</ul>';
