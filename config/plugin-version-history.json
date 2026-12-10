@@ -420,6 +420,10 @@
     "0.4.105": {
       "content_sha256": "0dcbbf6e0ac3902667bb61375f2bcb1352f66f6d206e7621ffb5f5cf313f44fe",
       "note": "Critical path: unplaced column reads No sprint yet and only appears when used; the legend lists only marks the map draws"
+    },
+    "0.4.106": {
+      "content_sha256": "1e538d80896af3007e0ea272432cebe170b319857116ab9046799bcae1c89e24",
+      "note": "write-skill-guide-page rebuilt around the five-part guide page approved for build-moscow-story-map"
     }
   },
   "source_conflicts": [

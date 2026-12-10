@@ -1902,6 +1902,36 @@
         "missing": "Without a token file it can start from a seed color and build a palette, but brand anchors and standing decisions still need the owner. It checks color only; keyboard, semantics and focus order belong to an accessibility audit."
       },
       "preparationSkills": []
+    },
+    "write-skill-guide-page": {
+      "what": "Write the public guide page for one skill, built around the skill's own output running live.",
+      "when": "A skill needs its guide page, or the page needs a refresh after the skill changed.",
+      "inputs": "The skill's identifier and its checkout. The owner's work to base the example on, a link where readers get the skill and a brand profile are optional.",
+      "outputs": "A five-line plan, then one guide page: what goes in, what comes out, what the output shows, how to use it and the skills it works with.",
+      "example": "Write the guide page for build-moscow-story-map, based on the release review I did with it.",
+      "reviewedEntrypointSha256": "78294af107578f9d9997d1cabf66c2e23045592f7bfe9d6806617bdbf48a04f8",
+      "expect": "It looks for the work the skill was made for, builds anonymized example data from it, and runs the skill on that data to make the output. It sends a five-line plan and waits, then builds the page in the selected brand profile, clicks through it and runs the writing engine on every visible word. It never publishes or shares the page.",
+      "connectors": {
+        "required": [],
+        "optional": []
+      },
+      "requires": "Python 3 for guide_plan.py, a checkout that holds the skill, and whatever the skill itself needs to run.",
+      "overview": "The page has five parts in a fixed order: the input the skill reads, the output it made from that input running live, up to three figures and four findings that jump into the output, how to use it, and the skills that go with it.",
+      "value": "A reader sees what the skill makes before reading about it. Each finding points at the spot in the output that proves it.",
+      "preparation": {
+        "where": "Name the skill and point to the checkout. Point to the work the skill was made for, or let it look in your project records.",
+        "missing": "With no work to base the example on, it uses a recorded run and labels a fictional one as a sample."
+      },
+      "preparationSkills": [
+        {
+          "skill": "maintain-skills-estate",
+          "reason": "Use this to add or update the guide record and to record a showcase run."
+        },
+        {
+          "skill": "manage-brand-profile",
+          "reason": "Use this to choose the brand the page and the output are built in."
+        }
+      ]
     }
   }
 }
