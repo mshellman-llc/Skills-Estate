@@ -1,6 +1,6 @@
 # Scope and proposals
 
-Define an offer, compare options, and put scope and commercials in writing.
+Put an offer’s scope and commercial terms in writing.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

@@ -1,6 +1,6 @@
 # Estate and engineering controls
 
-Maintain skills, review changes, and verify where a result actually exists.
+Maintain these skills and confirm that a result exists where it is said to be.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

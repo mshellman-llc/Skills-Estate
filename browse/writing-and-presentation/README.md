@@ -1,6 +1,6 @@
 # Writing and presentation
 
-Shape the words, visual structure, and author voice of an artifact.
+Check the wording of an artifact and apply an author’s voice or a brand.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

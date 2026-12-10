@@ -1,6 +1,6 @@
 # Delivery and project work
 
-Plan, coordinate and validate delivery from accepted handoff through closeout.
+Run a signed project from the sales handoff through closeout.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

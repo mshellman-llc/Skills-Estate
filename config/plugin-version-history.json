@@ -412,6 +412,10 @@
     "0.4.103": {
       "content_sha256": "48d5583e5d02885957072139af7a4668b450996e78a1392eea9a78bc93ab92e9",
       "note": "Rewrite five skill map lines the writing engine flagged"
+    },
+    "0.4.104": {
+      "content_sha256": "01ec5ab32664aef924580b2538a831f3b082e9ad4c046677fde9315ede2434a5",
+      "note": "Plain-language family descriptions and kind labels on the Skills Estate site"
     }
   },
   "source_conflicts": [

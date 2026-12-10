@@ -1,6 +1,6 @@
 # Pursuit and discovery
 
-Understand the account, the customer journey, and the next conversation.
+Prepare for the next conversation with an account and record what each call found.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

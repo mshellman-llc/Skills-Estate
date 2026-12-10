@@ -1,6 +1,6 @@
 # Career and applications
 
-Assess roles, prepare applications and resumes, and explain career experience.
+Weigh a role and prepare the application for it.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 
