@@ -424,6 +424,10 @@
     "0.4.106": {
       "content_sha256": "1e538d80896af3007e0ea272432cebe170b319857116ab9046799bcae1c89e24",
       "note": "write-skill-guide-page rebuilt around the five-part guide page approved for build-moscow-story-map"
+    },
+    "0.4.107": {
+      "content_sha256": "8e53aed89d5d51abbaa1554ec199043f2b0f92374ae18f6ff7edbcbe100e2223",
+      "note": "GitHub import reads blocking links through a REST pull"
     }
   },
   "source_conflicts": [
