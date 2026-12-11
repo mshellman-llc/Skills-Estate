@@ -14,7 +14,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "6508900b82aaedca71365a2e0533586f1e70782d8228996ccff18890d40a585b",
+      "required_sha256": "a3249d16af6d2ae59491c3ee663abd6fcf120b7b03061cf5472cbd1d65e6837b",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -239,7 +239,7 @@
       "subject": "guide-fortunes-weave"
     },
     {
-      "required_sha256": "ddc74bd31544e1121b746e575edc6804c35654c7a4caa856752d049db2da520f",
+      "required_sha256": "7193e926b6bd3363a8194aeacd4c3cc0ff3b1b2b91d89d8243b0182530f6c9ae",
       "status": "review required",
       "subject": "import-tracker-export"
     },
@@ -424,7 +424,7 @@
       "subject": "review-sales-journey"
     },
     {
-      "required_sha256": "43b2f9402eb14210915032027219756b7c02c04351fe254491e06149ef3a124d",
+      "required_sha256": "f172398b2ba8ac1f2fee21a9f25483770a3d154594f3a000d584f1e02ee2b97a",
       "status": "review required",
       "subject": "review-site-runtime"
     },
@@ -519,6 +519,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "78fe88c26533aa4ed164dcd398641c5a82e966bf8664421e43e9880fa3154876",
+  "source_sha256": "a682163d45c344a33aa13e9fc86d6bc21390af34275cafb84d05b73dc6d36f18",
   "status": "owner-published"
 }
