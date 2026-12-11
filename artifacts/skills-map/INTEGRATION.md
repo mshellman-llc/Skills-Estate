@@ -4,7 +4,7 @@ No portfolio application or framework is required by this package. The portfolio
 
 ## Select what appears
 
-Run the local owner kit, open **Manage content**, and check the **Portfolio** column for the skills, workflow examples and installable plugins to include. The **Skills Estate** column is independent. The target selector controls downloads, featured placement and order for the selected destination. Bulk actions apply to selected rows; search and category filters help select a group.
+Run the local owner kit, open **Manage content**, and check the **Portfolio** column for the skills, workflow examples and installable plugins to include. The **Skills Estate** column is independent. The target selector sets which downloads appear. It also controls featured placement and order for that destination. Bulk actions apply to selected rows; search and category filters help select a group.
 
 Save choices, then export the portfolio website. Preview uses the current draft, including unsaved changes. New content starts hidden until explicitly selected. A workflow is omitted if a required skill is hidden; the manager reports the missing skills. Existing choices survive catalog refreshes because they live in a separate file.
 
@@ -12,7 +12,7 @@ The repository stores these choices in `config/skills-publication.json`. The dow
 
 ## Use a complete page
 
-Unzip the portfolio website into the future application's public assets, for example `public/skills/`. Its `index.html` works as an independent page at `/skills/`. Keep the directory structure, including fonts, catalog and any included downloads. No database, build step or secret is needed to serve this export.
+Unzip the portfolio website into the future application's public assets, for example `public/skills/`. Its `index.html` works as an independent page at `/skills/`. Keep the directory structure, including fonts, catalog and any included downloads. Serve the export as static files. It requires no database or server credentials, and no further build step.
 
 ## Embed the explorer inside a page
 
@@ -52,13 +52,13 @@ Railway can serve the future application and these exported assets. Supabase bec
 
 To add it, retain stable content IDs and the two independent destination selections. Store visibility, download permission, featured placement and order in owner-editable records. Use authenticated, owner-restricted database policies for writes. Generate or serve a filtered public catalog on the server; a hidden CSS class is insufficient. Preserve revision checks so two windows cannot overwrite each other's choices. Keep service credentials on the server.
 
-The local owner server binds to `127.0.0.1`; it is not an authenticated public administration service. Deploy only the selected website export. Keep the owner kit, full catalog, settings, history and private project inputs out of public assets.
+The local owner server binds to `127.0.0.1`; it is not an authenticated public administration service. Publish only the selected website export. Keep the owner kit and its full catalog private, along with settings and history. Private project inputs also stay out of public assets.
 
 ## What hiding means
 
 Hiding removes that record from the exported catalog and HTML. It does not revoke access to files already shared elsewhere, remove GitHub history, sanitize the prose of visible instructions, or remove dependencies from an installable plugin. A visible skill can still mention another workflow in its source instructions. A plugin downloads as its complete published package, including required helper skills; its visibility and download controls are separate from individual skill controls.
 
-Before publishing, read the selected content and check its examples, references and permissions for the intended audience. The export manifest records the catalog source commit, selection revision and SHA-256 for every exported file. Task ZIPs are included only when their release commit and hashes match that catalog. Plugin links point to the repository's latest published plugin release and may move independently of the snapshot.
+Before publishing, read the selected content and its examples. Confirm that the references and access permissions suit the intended audience. The export manifest pins the catalog source commit and selection revision. It records a SHA-256 hash for every exported file. Task ZIPs are included only when their release commit and hashes match that catalog. Plugin links point to the repository's latest published plugin release and may move independently of the snapshot.
 
 ## Refresh without losing choices
 
