@@ -331,6 +331,26 @@ class TrackerDefectTests(unittest.TestCase):
         self.assertNotIn('baker', json.dumps(doc))
         self.assertNotIn('private', json.dumps(doc))
 
+    def test_github_pull_carries_blocking_links_to_the_tickets(self):
+        folder = self.temp()
+        pages = {
+            'repos/o/bakery/issues?state=all&per_page=100': [
+                {'number': 3, 'title': 'Deliver a cake', 'state': 'open', 'body': '',
+                 'issue_dependencies_summary': {'total_blocked_by': 1}},
+                {'number': 2, 'title': 'Take a cake order', 'state': 'closed', 'body': '',
+                 'issue_dependencies_summary': {'total_blocked_by': 0}},
+                {'number': 9, 'title': 'A pull request', 'pull_request': {}}],
+            'repos/o/bakery/issues/3/dependencies/blocked_by': [{'number': 2, 'title': 'Take a cake order'}]}
+        sys.path.insert(0, str(ROOT / 'skills/import-tracker-export/scripts'))
+        import github_pull
+        issues = github_pull.pull('o/bakery', fetch=lambda path, paginate=False: pages[path])
+        self.assertEqual([(i['number'], i['blocked_by']) for i in issues], [(3, [2]), (2, [])])
+        path = folder / 'issues.json'
+        path.write_text(json.dumps(issues))
+        doc, _ = tracker.load(path, {'tracker': {'adapter': 'github-json', 'key_prefix': 'BK-'}})
+        t = {x['key']: x for x in doc['tickets']}
+        self.assertEqual((t['BK-3']['blocked_by'], t['BK-2']['blocks']), (['BK-2'], ['BK-3']))
+
     def test_table_comment_counts_and_the_record_says_whether_they_were_kept(self):
         folder = self.temp()
         path = folder / 'board.csv'

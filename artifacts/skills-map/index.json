@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T18:04:14.379634+00:00",
-  "baseCommit": "66fcc67368a508f6862337c0e6c24a1b25d468ab",
+  "generatedAt": "2026-12-11T16:25:41.936431+00:00",
+  "baseCommit": "86a4699c1f9915ef3bc2595e01459a74f2c3010f",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
     {
@@ -65,7 +65,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/apply-salesforce-patterns/SKILL.md",
       "sourceSha256": "97a238283a12443797e0970f0483169d2c283e27a7735ef344d3a87bc2d58d2b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/apply-salesforce-patterns/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/apply-salesforce-patterns/SKILL.md",
       "taskPackages": [
         {
           "name": "apply-salesforce-patterns",
@@ -302,7 +302,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-career-options/SKILL.md",
       "sourceSha256": "512c8f9bd2da9b41c3fca36cdaf1684b8dffd0cafe5b08254e9f190c96d78b05",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/assess-career-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/assess-career-options/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-career-options",
@@ -440,7 +440,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-offering-fit/SKILL.md",
       "sourceSha256": "3308faad32514a11cab4967267a9356aefe33ad833e04d0e45b0e418175a621f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/assess-offering-fit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/assess-offering-fit/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-offering-fit",
@@ -596,7 +596,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-solution-delivery/SKILL.md",
       "sourceSha256": "2667da54b5268c2cb4fab276330c19ae59c8cded16234a685676652723cbc439",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/assess-solution-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/assess-solution-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-solution-delivery",
@@ -976,7 +976,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/audit-accessibility/SKILL.md",
       "sourceSha256": "6f6b392bdc3eb2cf4277e1d13ea2210888228695c933a6c6835dddda47ee798e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/audit-accessibility/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/audit-accessibility/SKILL.md",
       "taskPackages": [
         {
           "name": "audit-accessibility",
@@ -1108,7 +1108,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/author-estate-skill/SKILL.md",
       "sourceSha256": "24b0fa3b3246b650dd8b24613ddedd2b5086c56217caf4a21c6e0ae091434d2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/author-estate-skill/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/author-estate-skill/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -1324,7 +1324,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/brand-renderer/SKILL.md",
       "sourceSha256": "bbbfc5bb6f9824b337dd8c9678dee301c40aa9a4941ea180d109d8d7b52ba09b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/brand-renderer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/brand-renderer/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-offering-fit",
@@ -1738,7 +1738,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deal-decision-deck/SKILL.md",
       "sourceSha256": "09901f88a74f18da29b865cc7cebd65f61c48b76d2861a351903ff3c36f68124",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-deal-decision-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-deal-decision-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2016,7 +2016,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deck/SKILL.md",
       "sourceSha256": "70cc0655aa0decf630c542c3be68caeafb8e46c2cd21def853fc9430ddb9d5c4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2274,7 +2274,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-editorial-chart/SKILL.md",
       "sourceSha256": "cde02918eb0e09f72b62b58e9b75d66eed52f8a0421df36cfa3989ceb0b3f5d7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-editorial-chart/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-editorial-chart/SKILL.md",
       "taskPackages": [
         {
           "name": "build-editorial-chart",
@@ -2495,7 +2495,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-explorer/SKILL.md",
       "sourceSha256": "7c3f6b40512a561331d5c6003bd62a985ee383bc725748430063798f7a6a0121",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-interactive-explorer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-interactive-explorer/SKILL.md",
       "taskPackages": [
         {
           "name": "build-interactive-explorer",
@@ -2677,7 +2677,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-proposal/SKILL.md",
       "sourceSha256": "623fb09a2ab33ff59c063454597bb76b97ca825f9be531b641aa9f0ce9fbbf99",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-interactive-proposal/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-interactive-proposal/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -2954,7 +2954,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-moscow-story-map/SKILL.md",
       "sourceSha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-moscow-story-map/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-moscow-story-map/SKILL.md",
       "taskPackages": [
         {
           "name": "build-moscow-story-map",
@@ -3115,7 +3115,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-review-site/SKILL.md",
       "sourceSha256": "9ade876b4216428a2cda54eacd0fcd0d36f3c9a47236a9e462567592091605be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-review-site/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-review-site/SKILL.md",
       "taskPackages": [
         {
           "name": "build-review-site",
@@ -3328,7 +3328,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-roadmap/SKILL.md",
       "sourceSha256": "db7e32ba564b4400f0a35919459bcc64f79bbd8d1d6d1f48037a70d8d1621c9c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/build-roadmap/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/build-roadmap/SKILL.md",
       "taskPackages": [
         {
           "name": "build-roadmap",
@@ -3653,7 +3653,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-knowledge/SKILL.md",
       "sourceSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/capture-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/capture-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-knowledge",
@@ -3795,7 +3795,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-requirements/SKILL.md",
       "sourceSha256": "8680ddac53bc66dd43e1111f59ae89e94f80b0def2370f4bef615dc5bf004501",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/capture-requirements/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/capture-requirements/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-requirements",
@@ -4012,7 +4012,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-salesforce-screens/SKILL.md",
       "sourceSha256": "a78f3f8a3aa09d11647d217ec599435f71050d74329203beeb6ee89240db9319",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/capture-salesforce-screens/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/capture-salesforce-screens/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -4162,7 +4162,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/check-knowledge-hub/SKILL.md",
       "sourceSha256": "86789af6c5068ade95ae70a4e523f74f5e5e641c90e1158381f5a28b99212a59",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/check-knowledge-hub/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/check-knowledge-hub/SKILL.md",
       "taskPackages": [
         {
           "name": "check-knowledge-hub",
@@ -4312,7 +4312,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/compare-scope-options/SKILL.md",
       "sourceSha256": "313599cc9b06f9b51e3a4232dc2d7181e947e82cbee7dc78bc8a77717725e819",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/compare-scope-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/compare-scope-options/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -4571,7 +4571,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/configure-salesforce-project/SKILL.md",
       "sourceSha256": "d4a677822d22831a4b7a2561462029d6e099d122b3c9a3ca1bc90a434564307e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/configure-salesforce-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/configure-salesforce-project/SKILL.md",
       "taskPackages": [
         {
           "name": "configure-salesforce-project",
@@ -5313,7 +5313,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/deliver-salesforce-change/SKILL.md",
       "sourceSha256": "4b17df95e1078f8b0eb3c1dc255b87972f32e1bfb13af2280245ad287fffef66",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/deliver-salesforce-change/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/deliver-salesforce-change/SKILL.md",
       "taskPackages": [
         {
           "name": "deliver-salesforce-change",
@@ -5687,7 +5687,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/delivery-orchestrator/SKILL.md",
       "sourceSha256": "311a93b50a1e5d41b3da00d1ec6ff0a165461c2c45623956f26bf96be50273a7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/delivery-orchestrator/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/delivery-orchestrator/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-requirements",
@@ -5958,7 +5958,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-analytics-plan/SKILL.md",
       "sourceSha256": "78d27b364ce3a619d70ed5dc9008b93351254d3ae7ca3dd9952f85e7398f45be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/design-analytics-plan/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/design-analytics-plan/SKILL.md",
       "taskPackages": [
         {
           "name": "design-analytics-plan",
@@ -6090,7 +6090,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-information-architecture/SKILL.md",
       "sourceSha256": "92e0c2b50fb003ce4cfb5a91ce0b58f0760c4c7fb59e8effee35e36661070ad8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/design-information-architecture/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/design-information-architecture/SKILL.md",
       "taskPackages": [
         {
           "name": "design-information-architecture",
@@ -6222,7 +6222,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-process/SKILL.md",
       "sourceSha256": "13d3a4a917defb42f7b3bb54a6b4e330dfe75396eef97369d3d94e2a8309c9f3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/design-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/design-process/SKILL.md",
       "taskPackages": [
         {
           "name": "design-process",
@@ -6405,7 +6405,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-software-system/SKILL.md",
       "sourceSha256": "d344d2993f87dff7d6e497913226e3582da290088fdc5404ea100a51de67e4cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/design-software-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/design-software-system/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -6580,7 +6580,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-sticker/SKILL.md",
       "sourceSha256": "b6dab8536880885060e9221906488aa8c5cbbc26ce194e2b179169024193b345",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/design-sticker/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/design-sticker/SKILL.md",
       "taskPackages": [
         {
           "name": "design-sticker",
@@ -6715,7 +6715,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-independent-product/SKILL.md",
       "sourceSha256": "f307f7513c76d85026239a606f0f5c9b4488d35144e499e8435ba0ecd27979eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/develop-independent-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/develop-independent-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-independent-product",
@@ -6831,7 +6831,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-product/SKILL.md",
       "sourceSha256": "6764abc0bb3c94d53cb97192aa1c2805f2a5728e89e6f400810b8767f111c5cf",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/develop-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/develop-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-product",
@@ -7053,7 +7053,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/draft-application-materials/SKILL.md",
       "sourceSha256": "00f637396f9f7a90e31312e8bcb95c3364b13f7c8c83de23878ca09e7d54423b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/draft-application-materials/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/draft-application-materials/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -7210,7 +7210,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/estimate-project/SKILL.md",
       "sourceSha256": "9eca87523a8626ee936e6a1d889e7b1116ee1ec2abf5d69a1b5e4e8a93ee2fa9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/estimate-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/estimate-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -7457,7 +7457,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/evidence-core/SKILL.md",
       "sourceSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/evidence-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/evidence-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -7756,7 +7756,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/frame-jobs-to-be-done/SKILL.md",
       "sourceSha256": "aae6687b1297a128704f9851dd54b16337f80c9ed39b7c56c3dd99b2c758cc7d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/frame-jobs-to-be-done/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/frame-jobs-to-be-done/SKILL.md",
       "taskPackages": [
         {
           "name": "frame-jobs-to-be-done",
@@ -8033,7 +8033,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/guide-fortunes-weave/SKILL.md",
       "sourceSha256": "37b454505c67ac4f826ebcea8dd31ca32a66c86792c53424ed2b0190f8adb4eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/guide-fortunes-weave/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/guide-fortunes-weave/SKILL.md",
       "taskPackages": [
         {
           "name": "guide-fortunes-weave",
@@ -8143,11 +8143,11 @@
       "title": "Import tracker export",
       "family": 2,
       "description": "Turn a tracker export (Jira CSV, another tracker's table export, or tickets pulled through a connector) into canonical tickets, an intake record and a delta against the previous export. Use when a new Jira or tracker export arrives, to see what changed since the last export, or before refreshing a review site, status report or backlog view. Do NOT use to change tickets in the tracker, for a weekly status report (track-delivery), to write requirements (capture-requirements) or to grade readiness for a sprint (refine-backlog).",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/import-tracker-export/SKILL.md",
-      "sourceSha256": "659443e259c0816744fbf3d2921164321b6906aa8d04cbf7499f908b1c179752",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/import-tracker-export/SKILL.md",
+      "sourceSha256": "44730be0cb500aeda03023cd3ba335234a85e34afac026a82f549872b685b96e",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/import-tracker-export/SKILL.md",
       "taskPackages": [
         {
           "name": "import-tracker-export",
@@ -8163,7 +8163,7 @@
         "inputs": "The export file or connector tickets, the engagement site.json, and who supplied the export and what it covers.",
         "outputs": "tickets.json, delta.json and an intake-log.json record with hash, origin, scope, redactions and conflicts.",
         "example": "Here is this week's Jira export; record it and tell me what changed since last Tuesday.",
-        "reviewedEntrypointSha256": "659443e259c0816744fbf3d2921164321b6906aa8d04cbf7499f908b1c179752",
+        "reviewedEntrypointSha256": "44730be0cb500aeda03023cd3ba335234a85e34afac026a82f549872b685b96e",
         "expect": "It asks for the export plus who supplied it and what it covers, then converts it to canonical tickets and a delta against the previous export. It reports counts and every conflict such as an unknown status, drops comments and assignees, and does not change tickets in the tracker.",
         "requires": "Python 3, a tracker export (Jira CSV, table CSV, a raw GitHub issues pull or JSON tickets), and the engagement's site.json config.",
         "overview": "It asks for the export plus who supplied it and what it covers, then converts it to canonical tickets and a delta against the previous export. It reports counts and every conflict such as an unknown status, drops comments and assignees, and does not change tickets in the tracker.",
@@ -8190,8 +8190,8 @@
         "references": [],
         "dependencyReferences": [],
         "sharedReferences": [],
-        "textFilesScanned": 3,
-        "packageFingerprint": "4a4e2b5c9404c9fb94348b8e23dbb48eaf784951c281a6f6085d0248b7d25eb6",
+        "textFilesScanned": 4,
+        "packageFingerprint": "d1bcc72099e1a860739e964db44dadc2730fd755ef34ed75cd0c66a57aa356d5",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -8203,6 +8203,7 @@
       },
       "profile": {
         "tools": [
+          "scripts/github_pull.py",
           "scripts/intake.py"
         ],
         "connectors": {
@@ -8250,9 +8251,9 @@
         "expect": "It asks for the export plus who supplied it and what it covers, then converts it to canonical tickets and a delta against the previous export. It reports counts and every conflict such as an unknown status, drops comments and assignees, and does not change tickets in the tracker.",
         "declared": true
       },
-      "markdown": "---\nname: import-tracker-export\ndescription: Turn a tracker export (Jira CSV, another tracker's table export, or tickets pulled through a connector) into canonical tickets, an intake record and a delta against the previous export. Use when a new Jira or tracker export arrives, to see what changed since the last export, or before refreshing a review site, status report or backlog view. Do NOT use to change tickets in the tracker, for a weekly status report (track-delivery), to write requirements (capture-requirements) or to grade readiness for a sprint (refine-backlog).\n---\n\n# Import tracker export\n\nEvery refresh starts with intake. The adapter turns the export into `tickets.json`, records where it came from and writes the delta. Downstream skills read only `tickets.json`, so a client on another tracker needs one adapter and nothing else.\n\n## Inputs\n\n| Input | Source | If missing |\n|---|---|---|\n| The export | Jira \"All fields\" CSV, a table CSV from another tracker, a raw GitHub issues pull, or JSON tickets you pulled through a connector | Ask for the file. A connector pull needs the user's authorization for that project. |\n| `config/site.json` | The engagement folder | Create it with `build-review-site init`, or write a file holding only `{\"format\": 1, \"tracker\": {...}}`. Intake reads only the tracker block; a site build needs the rest. |\n| Origin and scope | Who supplied the export and what it covers, for example \"Jira export from the client PM, project NW, all issues\" | Ask; the intake record requires both. |\n\nThe `tracker` block in `site.json` selects the adapter:\n\n- `jira-csv`: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats `Inward issue link (Blocks)` as the tickets that block this one.\n- `table-csv`: any tracker's table export. Set `tracker.columns` to map `key`, `summary`, `status` and any of `type`, `epic`, `parent`, `sprint`, `points`, `labels`, `priority`, `created`, `updated`, `description`, `acceptance`, `blocked_by` and `blocks` to the export's column names.\n- `table-csv` also reads `comments`: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.\n- `github-json`: the raw output of `gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments`, or the same array from the GitHub REST API. Number becomes the key (set `tracker.key_prefix`, for example `\"LK-\"`), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped.\n- `json`: tickets already in [the ticket schema](../review-site-runtime/schema/tickets.schema.json). Each needs `key`, `summary` and `status`; the optional fields are the `table-csv` names above plus `sprints`, `comments` and `comment_count`. Convert any other connector response to these fields first, or use `github-json` for GitHub. The adapter keeps only the schema's fields, so comments, people and full descriptions are dropped here too.\n\nAcceptance criteria are read from the section under the heading `tracker.acceptance_heading`, `Acceptance criteria` by default. Set it when the tracker uses another heading, such as `Done when`. The intake record states the heading and the number of tickets with criteria. When that number is 0, check the heading first.\n\nSet `tracker.status_map` for statuses the default list does not know. Set `tracker.base_url` to the tracker's browse URL so pages can link each ticket.\n\n## Run\n\n```bash\npython3 scripts/intake.py --config <project>/config/site.json --input <export> \\\n  --out <project>/tracker --origin \"<who and how>\" --scope \"<what it covers>\"\n```\n\nWhen you converted the export before intake, add `--source-file <original>`. The intake record then names and hashes the original next to the converted file.\n\nThe script writes these files to `--out`:\n\n- `tickets.json`.\n- `delta.json`: added, removed and changed tickets, with field-level changes.\n- `intake-log.json`: a record appended for this export, with the original name, SHA-256, received date, origin, scope, acceptance heading, tickets with criteria, redactions, conflicts and, with `--source-file`, the original export's name and SHA-256.\n\nThe previous `tickets.json` moves to `history/`. An export with the same hash as the current one changes nothing and reports `unchanged`.\n\nThe adapter drops comment text, assignees and reporters. Comment counts survive only when the export carries them; the record names the case. It keeps descriptions only as acceptance-criteria and background extracts plus a hash. Keep the original export in the engagement's evidence folder; it never goes into the skill or the rendered site.\n\n## Report\n\nReport the ticket count, the tickets with acceptance criteria, and the added, removed and changed counts. List every conflict from the intake record, such as an unknown status or a duplicate key, and fix the `status_map` when a status is unknown. A newer export is not an approved scope change, and a ticket status does not prove deployment. Say what changed in the tracker and leave approval to its owner.\n\nThen hand `tickets.json` and `delta.json` to `build-moscow-story-map queue` or `build-review-site refresh`.\n",
-      "html": "<p>Every refresh starts with intake. The adapter turns the export into <code>tickets.json</code>, records where it came from and writes the delta. Downstream skills read only <code>tickets.json</code>, so a client on another tracker needs one adapter and nothing else.</p><h3>Inputs</h3><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">Source</th><th scope=\"col\">If missing</th></tr></thead><tbody><tr><td>The export</td><td>Jira &quot;All fields&quot; CSV, a table CSV from another tracker, a raw GitHub issues pull, or JSON tickets you pulled through a connector</td><td>Ask for the file. A connector pull needs the user&#x27;s authorization for that project.</td></tr><tr><td><code>config/site.json</code></td><td>The engagement folder</td><td>Create it with <code>build-review-site init</code>, or write a file holding only <code>{&quot;format&quot;: 1, &quot;tracker&quot;: {...}}</code>. Intake reads only the tracker block; a site build needs the rest.</td></tr><tr><td>Origin and scope</td><td>Who supplied the export and what it covers, for example &quot;Jira export from the client PM, project NW, all issues&quot;</td><td>Ask; the intake record requires both.</td></tr></tbody></table></div><p>The <code>tracker</code> block in <code>site.json</code> selects the adapter:</p><ul><li><code>jira-csv</code>: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats <code>Inward issue link (Blocks)</code> as the tickets that block this one.</li><li><code>table-csv</code>: any tracker&#x27;s table export. Set <code>tracker.columns</code> to map <code>key</code>, <code>summary</code>, <code>status</code> and any of <code>type</code>, <code>epic</code>, <code>parent</code>, <code>sprint</code>, <code>points</code>, <code>labels</code>, <code>priority</code>, <code>created</code>, <code>updated</code>, <code>description</code>, <code>acceptance</code>, <code>blocked_by</code> and <code>blocks</code> to the export&#x27;s column names.</li><li><code>table-csv</code> also reads <code>comments</code>: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.</li><li><code>github-json</code>: the raw output of <code>gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments</code>, or the same array from the GitHub REST API. Number becomes the key (set <code>tracker.key_prefix</code>, for example <code>&quot;LK-&quot;</code>), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped.</li><li><code>json</code>: tickets already in the ticket schema <span class=\"ref\">(../review-site-runtime/schema/tickets.schema.json)</span>. Each needs <code>key</code>, <code>summary</code> and <code>status</code>; the optional fields are the <code>table-csv</code> names above plus <code>sprints</code>, <code>comments</code> and <code>comment_count</code>. Convert any other connector response to these fields first, or use <code>github-json</code> for GitHub. The adapter keeps only the schema&#x27;s fields, so comments, people and full descriptions are dropped here too.</li></ul><p>Acceptance criteria are read from the section under the heading <code>tracker.acceptance_heading</code>, <code>Acceptance criteria</code> by default. Set it when the tracker uses another heading, such as <code>Done when</code>. The intake record states the heading and the number of tickets with criteria. When that number is 0, check the heading first.</p><p>Set <code>tracker.status_map</code> for statuses the default list does not know. Set <code>tracker.base_url</code> to the tracker&#x27;s browse URL so pages can link each ticket.</p><h3>Run</h3><pre><code>python3 scripts/intake.py --config &lt;project&gt;/config/site.json --input &lt;export&gt; \\\n  --out &lt;project&gt;/tracker --origin &quot;&lt;who and how&gt;&quot; --scope &quot;&lt;what it covers&gt;&quot;</code></pre><p>When you converted the export before intake, add <code>--source-file &lt;original&gt;</code>. The intake record then names and hashes the original next to the converted file.</p><p>The script writes these files to <code>--out</code>:</p><ul><li><code>tickets.json</code>.</li><li><code>delta.json</code>: added, removed and changed tickets, with field-level changes.</li><li><code>intake-log.json</code>: a record appended for this export, with the original name, SHA-256, received date, origin, scope, acceptance heading, tickets with criteria, redactions, conflicts and, with <code>--source-file</code>, the original export&#x27;s name and SHA-256.</li></ul><p>The previous <code>tickets.json</code> moves to <code>history/</code>. An export with the same hash as the current one changes nothing and reports <code>unchanged</code>.</p><p>The adapter drops comment text, assignees and reporters. Comment counts survive only when the export carries them; the record names the case. It keeps descriptions only as acceptance-criteria and background extracts plus a hash. Keep the original export in the engagement&#x27;s evidence folder; it never goes into the skill or the rendered site.</p><h3>Report</h3><p>Report the ticket count, the tickets with acceptance criteria, and the added, removed and changed counts. List every conflict from the intake record, such as an unknown status or a duplicate key, and fix the <code>status_map</code> when a status is unknown. A newer export is not an approved scope change, and a ticket status does not prove deployment. Say what changed in the tracker and leave approval to its owner.</p><p>Then hand <code>tickets.json</code> and <code>delta.json</code> to <code>build-moscow-story-map queue</code> or <code>build-review-site refresh</code>.</p>",
-      "excerptHtml": "<p>Every refresh starts with intake. The adapter turns the export into <code>tickets.json</code>, records where it came from and writes the delta. Downstream skills read only <code>tickets.json</code>, so a client on another tracker needs one adapter and nothing else.</p><p>The <code>tracker</code> block in <code>site.json</code> selects the adapter:</p><ul><li><code>jira-csv</code>: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats <code>Inward issue link (Blocks)</code> as the tickets that block this one.</li><li><code>table-csv</code>: any tracker&#x27;s table export. Set <code>tracker.columns</code> to map <code>key</code>, <code>summary</code>, <code>status</code> and any of <code>type</code>, <code>epic</code>, <code>parent</code>, <code>sprint</code>, <code>points</code>, <code>labels</code>, <code>priority</code>, <code>created</code>, <code>updated</code>, <code>description</code>, <code>acceptance</code>, <code>blocked_by</code> and <code>blocks</code> to the export&#x27;s column names.</li><li><code>table-csv</code> also reads <code>comments</code>: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.</li><li><code>github-json</code>: the raw output of <code>gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments</code>, or the same array from the GitHub REST API. Number becomes the key (set <code>tracker.key_prefix</code>, for example <code>&quot;LK-&quot;</code>), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped.</li><li><code>json</code>: tickets already in the ticket schema <span class=\"ref\">(../review-site-runtime/schema/tickets.schema.json)</span>. Each needs <code>key</code>, <code>summary</code> and <code>status</code>; the optional fields are the <code>table-csv</code> names above plus <code>sprints</code>, <code>comments</code> and <code>comment_count</code>. Convert any other connector response to these fields first, or use <code>github-json</code> for GitHub. The adapter keeps only the schema&#x27;s fields, so comments, people and full descriptions are dropped here too.</li></ul>",
+      "markdown": "---\nname: import-tracker-export\ndescription: Turn a tracker export (Jira CSV, another tracker's table export, or tickets pulled through a connector) into canonical tickets, an intake record and a delta against the previous export. Use when a new Jira or tracker export arrives, to see what changed since the last export, or before refreshing a review site, status report or backlog view. Do NOT use to change tickets in the tracker, for a weekly status report (track-delivery), to write requirements (capture-requirements) or to grade readiness for a sprint (refine-backlog).\n---\n\n# Import tracker export\n\nEvery refresh starts with intake. The adapter turns the export into `tickets.json`, records where it came from and writes the delta. Downstream skills read only `tickets.json`, so a client on another tracker needs one adapter and nothing else.\n\n## Inputs\n\n| Input | Source | If missing |\n|---|---|---|\n| The export | Jira \"All fields\" CSV, a table CSV from another tracker, a raw GitHub issues pull, or JSON tickets you pulled through a connector | Ask for the file. A connector pull needs the user's authorization for that project. |\n| `config/site.json` | The engagement folder | Create it with `build-review-site init`, or write a file holding only `{\"format\": 1, \"tracker\": {...}}`. Intake reads only the tracker block; a site build needs the rest. |\n| Origin and scope | Who supplied the export and what it covers, for example \"Jira export from the client PM, project NW, all issues\" | Ask; the intake record requires both. |\n\nThe `tracker` block in `site.json` selects the adapter:\n\n- `jira-csv`: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats `Inward issue link (Blocks)` as the tickets that block this one.\n- `table-csv`: any tracker's table export. Set `tracker.columns` to map `key`, `summary`, `status` and any of `type`, `epic`, `parent`, `sprint`, `points`, `labels`, `priority`, `created`, `updated`, `description`, `acceptance`, `blocked_by` and `blocks` to the export's column names.\n- `table-csv` also reads `comments`: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.\n- `github-json`: the raw output of `gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments`, or the same array from the GitHub REST API. Number becomes the key (set `tracker.key_prefix`, for example `\"LK-\"`), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped. `gh issue list` cannot return blocking links, so the critical path stays empty. When it matters, pull with `scripts/github_pull.py --repo OWNER/NAME --out issues.json`: it reads the issues through the REST API and adds each issue's `blocked_by` from GitHub's issue dependencies.\n- `json`: tickets already in [the ticket schema](../review-site-runtime/schema/tickets.schema.json). Each needs `key`, `summary` and `status`; the optional fields are the `table-csv` names above plus `sprints`, `comments` and `comment_count`. Convert any other connector response to these fields first, or use `github-json` for GitHub. The adapter keeps only the schema's fields, so comments, people and full descriptions are dropped here too.\n\nAcceptance criteria are read from the section under the heading `tracker.acceptance_heading`, `Acceptance criteria` by default. Set it when the tracker uses another heading, such as `Done when`. The intake record states the heading and the number of tickets with criteria. When that number is 0, check the heading first.\n\nSet `tracker.status_map` for statuses the default list does not know. Set `tracker.base_url` to the tracker's browse URL so pages can link each ticket.\n\n## Run\n\n```bash\npython3 scripts/intake.py --config <project>/config/site.json --input <export> \\\n  --out <project>/tracker --origin \"<who and how>\" --scope \"<what it covers>\"\n```\n\nWhen you converted the export before intake, add `--source-file <original>`. The intake record then names and hashes the original next to the converted file.\n\nThe script writes these files to `--out`:\n\n- `tickets.json`.\n- `delta.json`: added, removed and changed tickets, with field-level changes.\n- `intake-log.json`: a record appended for this export, with the original name, SHA-256, received date, origin, scope, acceptance heading, tickets with criteria, redactions, conflicts and, with `--source-file`, the original export's name and SHA-256.\n\nThe previous `tickets.json` moves to `history/`. An export with the same hash as the current one changes nothing and reports `unchanged`.\n\nThe adapter drops comment text, assignees and reporters. Comment counts survive only when the export carries them; the record names the case. It keeps descriptions only as acceptance-criteria and background extracts plus a hash. Keep the original export in the engagement's evidence folder; it never goes into the skill or the rendered site.\n\n## Report\n\nReport the ticket count, the tickets with acceptance criteria, and the added, removed and changed counts. List every conflict from the intake record, such as an unknown status or a duplicate key, and fix the `status_map` when a status is unknown. A newer export is not an approved scope change, and a ticket status does not prove deployment. Say what changed in the tracker and leave approval to its owner.\n\nThen hand `tickets.json` and `delta.json` to `build-moscow-story-map queue` or `build-review-site refresh`.\n",
+      "html": "<p>Every refresh starts with intake. The adapter turns the export into <code>tickets.json</code>, records where it came from and writes the delta. Downstream skills read only <code>tickets.json</code>, so a client on another tracker needs one adapter and nothing else.</p><h3>Inputs</h3><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">Source</th><th scope=\"col\">If missing</th></tr></thead><tbody><tr><td>The export</td><td>Jira &quot;All fields&quot; CSV, a table CSV from another tracker, a raw GitHub issues pull, or JSON tickets you pulled through a connector</td><td>Ask for the file. A connector pull needs the user&#x27;s authorization for that project.</td></tr><tr><td><code>config/site.json</code></td><td>The engagement folder</td><td>Create it with <code>build-review-site init</code>, or write a file holding only <code>{&quot;format&quot;: 1, &quot;tracker&quot;: {...}}</code>. Intake reads only the tracker block; a site build needs the rest.</td></tr><tr><td>Origin and scope</td><td>Who supplied the export and what it covers, for example &quot;Jira export from the client PM, project NW, all issues&quot;</td><td>Ask; the intake record requires both.</td></tr></tbody></table></div><p>The <code>tracker</code> block in <code>site.json</code> selects the adapter:</p><ul><li><code>jira-csv</code>: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats <code>Inward issue link (Blocks)</code> as the tickets that block this one.</li><li><code>table-csv</code>: any tracker&#x27;s table export. Set <code>tracker.columns</code> to map <code>key</code>, <code>summary</code>, <code>status</code> and any of <code>type</code>, <code>epic</code>, <code>parent</code>, <code>sprint</code>, <code>points</code>, <code>labels</code>, <code>priority</code>, <code>created</code>, <code>updated</code>, <code>description</code>, <code>acceptance</code>, <code>blocked_by</code> and <code>blocks</code> to the export&#x27;s column names.</li><li><code>table-csv</code> also reads <code>comments</code>: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.</li><li><code>github-json</code>: the raw output of <code>gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments</code>, or the same array from the GitHub REST API. Number becomes the key (set <code>tracker.key_prefix</code>, for example <code>&quot;LK-&quot;</code>), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped. <code>gh issue list</code> cannot return blocking links, so the critical path stays empty. When it matters, pull with <code>scripts/github_pull.py --repo OWNER/NAME --out issues.json</code>: it reads the issues through the REST API and adds each issue&#x27;s <code>blocked_by</code> from GitHub&#x27;s issue dependencies.</li><li><code>json</code>: tickets already in the ticket schema <span class=\"ref\">(../review-site-runtime/schema/tickets.schema.json)</span>. Each needs <code>key</code>, <code>summary</code> and <code>status</code>; the optional fields are the <code>table-csv</code> names above plus <code>sprints</code>, <code>comments</code> and <code>comment_count</code>. Convert any other connector response to these fields first, or use <code>github-json</code> for GitHub. The adapter keeps only the schema&#x27;s fields, so comments, people and full descriptions are dropped here too.</li></ul><p>Acceptance criteria are read from the section under the heading <code>tracker.acceptance_heading</code>, <code>Acceptance criteria</code> by default. Set it when the tracker uses another heading, such as <code>Done when</code>. The intake record states the heading and the number of tickets with criteria. When that number is 0, check the heading first.</p><p>Set <code>tracker.status_map</code> for statuses the default list does not know. Set <code>tracker.base_url</code> to the tracker&#x27;s browse URL so pages can link each ticket.</p><h3>Run</h3><pre><code>python3 scripts/intake.py --config &lt;project&gt;/config/site.json --input &lt;export&gt; \\\n  --out &lt;project&gt;/tracker --origin &quot;&lt;who and how&gt;&quot; --scope &quot;&lt;what it covers&gt;&quot;</code></pre><p>When you converted the export before intake, add <code>--source-file &lt;original&gt;</code>. The intake record then names and hashes the original next to the converted file.</p><p>The script writes these files to <code>--out</code>:</p><ul><li><code>tickets.json</code>.</li><li><code>delta.json</code>: added, removed and changed tickets, with field-level changes.</li><li><code>intake-log.json</code>: a record appended for this export, with the original name, SHA-256, received date, origin, scope, acceptance heading, tickets with criteria, redactions, conflicts and, with <code>--source-file</code>, the original export&#x27;s name and SHA-256.</li></ul><p>The previous <code>tickets.json</code> moves to <code>history/</code>. An export with the same hash as the current one changes nothing and reports <code>unchanged</code>.</p><p>The adapter drops comment text, assignees and reporters. Comment counts survive only when the export carries them; the record names the case. It keeps descriptions only as acceptance-criteria and background extracts plus a hash. Keep the original export in the engagement&#x27;s evidence folder; it never goes into the skill or the rendered site.</p><h3>Report</h3><p>Report the ticket count, the tickets with acceptance criteria, and the added, removed and changed counts. List every conflict from the intake record, such as an unknown status or a duplicate key, and fix the <code>status_map</code> when a status is unknown. A newer export is not an approved scope change, and a ticket status does not prove deployment. Say what changed in the tracker and leave approval to its owner.</p><p>Then hand <code>tickets.json</code> and <code>delta.json</code> to <code>build-moscow-story-map queue</code> or <code>build-review-site refresh</code>.</p>",
+      "excerptHtml": "<p>Every refresh starts with intake. The adapter turns the export into <code>tickets.json</code>, records where it came from and writes the delta. Downstream skills read only <code>tickets.json</code>, so a client on another tracker needs one adapter and nothing else.</p><p>The <code>tracker</code> block in <code>site.json</code> selects the adapter:</p><ul><li><code>jira-csv</code>: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats <code>Inward issue link (Blocks)</code> as the tickets that block this one.</li><li><code>table-csv</code>: any tracker&#x27;s table export. Set <code>tracker.columns</code> to map <code>key</code>, <code>summary</code>, <code>status</code> and any of <code>type</code>, <code>epic</code>, <code>parent</code>, <code>sprint</code>, <code>points</code>, <code>labels</code>, <code>priority</code>, <code>created</code>, <code>updated</code>, <code>description</code>, <code>acceptance</code>, <code>blocked_by</code> and <code>blocks</code> to the export&#x27;s column names.</li><li><code>table-csv</code> also reads <code>comments</code>: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.</li><li><code>github-json</code>: the raw output of <code>gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments</code>, or the same array from the GitHub REST API. Number becomes the key (set <code>tracker.key_prefix</code>, for example <code>&quot;LK-&quot;</code>), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped. <code>gh issue list</code> cannot return blocking links, so the critical path stays empty. When it matters, pull with <code>scripts/github_pull.py --repo OWNER/NAME --out issues.json</code>: it reads the issues through the REST API and adds each issue&#x27;s <code>blocked_by</code> from GitHub&#x27;s issue dependencies.</li><li><code>json</code>: tickets already in the ticket schema <span class=\"ref\">(../review-site-runtime/schema/tickets.schema.json)</span>. Each needs <code>key</code>, <code>summary</code> and <code>status</code>; the optional fields are the <code>table-csv</code> names above plus <code>sprints</code>, <code>comments</code> and <code>comment_count</code>. Convert any other connector response to these fields first, or use <code>github-json</code> for GitHub. The adapter keeps only the schema&#x27;s fields, so comments, people and full descriptions are dropped here too.</li></ul>",
       "headings": [
         "Inputs",
         "Run",
@@ -8261,8 +8262,8 @@
       "mentions": [
         {
           "name": "review-site-runtime",
-          "context": "- `jira-csv`: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats `Inward issue link (Blocks)` as the tickets that block this one.\n- `table-csv`: any tracker's table export. Set `tracker.columns` to map `key`, `summary`, `status` and any of `type`, `epic`, `parent`, `sprint`, `points`, `labels`, `priority`, `created`, `updated`, `description`, `acceptance`, `blocked_by` and `blocks` to the export's column names.\n- `table-csv` also reads `comments`: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.\n- `github-json`: the raw output of `gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments`, or the same array from the GitHub REST API. Number becomes the key (set `tracker.key_prefix`, for example `\"LK-\"`), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped.\n- `json`: tickets already in [the ticket schema](../review-site-runtime/schema/tickets.schema.json). Each needs `key`, `summary` and `status`; the optional fields are the `table-csv` names above plus `sprints`, `comments` and `comment_count`. Convert any other connector response to these fields first, or use `github-json` for GitHub. The adapter keeps only the schema's fields, so comments, people and full descriptions are dropped here too.",
-          "contextHtml": "<ul><li><code>jira-csv</code>: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats <code>Inward issue link (Blocks)</code> as the tickets that block this one.</li><li><code>table-csv</code>: any tracker&#x27;s table export. Set <code>tracker.columns</code> to map <code>key</code>, <code>summary</code>, <code>status</code> and any of <code>type</code>, <code>epic</code>, <code>parent</code>, <code>sprint</code>, <code>points</code>, <code>labels</code>, <code>priority</code>, <code>created</code>, <code>updated</code>, <code>description</code>, <code>acceptance</code>, <code>blocked_by</code> and <code>blocks</code> to the export&#x27;s column names.</li><li><code>table-csv</code> also reads <code>comments</code>: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.</li><li><code>github-json</code>: the raw output of <code>gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments</code>, or the same array from the GitHub REST API. Number becomes the key (set <code>tracker.key_prefix</code>, for example <code>&quot;LK-&quot;</code>), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped.</li><li><code>json</code>: tickets already in the ticket schema <span class=\"ref\">(../review-site-runtime/schema/tickets.schema.json)</span>. Each needs <code>key</code>, <code>summary</code> and <code>status</code>; the optional fields are the <code>table-csv</code> names above plus <code>sprints</code>, <code>comments</code> and <code>comment_count</code>. Convert any other connector response to these fields first, or use <code>github-json</code> for GitHub. The adapter keeps only the schema&#x27;s fields, so comments, people and full descriptions are dropped here too.</li></ul>"
+          "context": "- `jira-csv`: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats `Inward issue link (Blocks)` as the tickets that block this one.\n- `table-csv`: any tracker's table export. Set `tracker.columns` to map `key`, `summary`, `status` and any of `type`, `epic`, `parent`, `sprint`, `points`, `labels`, `priority`, `created`, `updated`, `description`, `acceptance`, `blocked_by` and `blocks` to the export's column names.\n- `table-csv` also reads `comments`: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.\n- `github-json`: the raw output of `gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments`, or the same array from the GitHub REST API. Number becomes the key (set `tracker.key_prefix`, for example `\"LK-\"`), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped. `gh issue list` cannot return blocking links, so the critical path stays empty. When it matters, pull with `scripts/github_pull.py --repo OWNER/NAME --out issues.json`: it reads the issues through the REST API and adds each issue's `blocked_by` from GitHub's issue dependencies.\n- `json`: tickets already in [the ticket schema](../review-site-runtime/schema/tickets.schema.json). Each needs `key`, `summary` and `status`; the optional fields are the `table-csv` names above plus `sprints`, `comments` and `comment_count`. Convert any other connector response to these fields first, or use `github-json` for GitHub. The adapter keeps only the schema's fields, so comments, people and full descriptions are dropped here too.",
+          "contextHtml": "<ul><li><code>jira-csv</code>: the default. It reads the repeated Sprint, Labels, link and Comment columns as lists and treats <code>Inward issue link (Blocks)</code> as the tickets that block this one.</li><li><code>table-csv</code>: any tracker&#x27;s table export. Set <code>tracker.columns</code> to map <code>key</code>, <code>summary</code>, <code>status</code> and any of <code>type</code>, <code>epic</code>, <code>parent</code>, <code>sprint</code>, <code>points</code>, <code>labels</code>, <code>priority</code>, <code>created</code>, <code>updated</code>, <code>description</code>, <code>acceptance</code>, <code>blocked_by</code> and <code>blocks</code> to the export&#x27;s column names.</li><li><code>table-csv</code> also reads <code>comments</code>: a column holding a comment count, or the comments one per line. Without that column every count is 0. The record then states that counts were not kept.</li><li><code>github-json</code>: the raw output of <code>gh issue list --json number,title,state,stateReason,body,labels,milestone,createdAt,updatedAt,comments</code>, or the same array from the GitHub REST API. Number becomes the key (set <code>tracker.key_prefix</code>, for example <code>&quot;LK-&quot;</code>), state becomes the status (a closed issue marked not planned is canceled), the milestone becomes the sprint and the body gives the acceptance and background extracts. Pull requests in a REST response are skipped. <code>gh issue list</code> cannot return blocking links, so the critical path stays empty. When it matters, pull with <code>scripts/github_pull.py --repo OWNER/NAME --out issues.json</code>: it reads the issues through the REST API and adds each issue&#x27;s <code>blocked_by</code> from GitHub&#x27;s issue dependencies.</li><li><code>json</code>: tickets already in the ticket schema <span class=\"ref\">(../review-site-runtime/schema/tickets.schema.json)</span>. Each needs <code>key</code>, <code>summary</code> and <code>status</code>; the optional fields are the <code>table-csv</code> names above plus <code>sprints</code>, <code>comments</code> and <code>comment_count</code>. Convert any other connector response to these fields first, or use <code>github-json</code> for GitHub. The adapter keeps only the schema&#x27;s fields, so comments, people and full descriptions are dropped here too.</li></ul>"
         },
         {
           "name": "build-moscow-story-map",
@@ -8278,9 +8279,15 @@
       "resources": [
         {
           "path": "SKILL.md",
-          "sha256": "659443e259c0816744fbf3d2921164321b6906aa8d04cbf7499f908b1c179752",
-          "bytes": 5372,
-          "gitBlob": "ccf59b04194b3cdbf37311d3cd69ebe1840fac5d"
+          "sha256": "44730be0cb500aeda03023cd3ba335234a85e34afac026a82f549872b685b96e",
+          "bytes": 5651,
+          "gitBlob": "9bb91665b6ab0c3f6140abba50e31a9d375f4b01"
+        },
+        {
+          "path": "scripts/github_pull.py",
+          "sha256": "cfa291e2b84471a56b64d58a9ac5438a63672c7841d19de489e17b72243ad18e",
+          "bytes": 2601,
+          "gitBlob": "637aa904c50b26d9dcbec548e5ab9f162835a151"
         },
         {
           "path": "scripts/intake.py",
@@ -8320,7 +8327,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-transcript/SKILL.md",
       "sourceSha256": "66efabab693f766ad6c78d6ef3b58916d4abcdbffe12e8b04e9f4155b5a2e97d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/ingest-transcript/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/ingest-transcript/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -8512,7 +8519,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/lay-out-sticker-sheets/SKILL.md",
       "sourceSha256": "4159e9acd36400d53067017e23c79e46047702f701b4117a941b168274102ab0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/lay-out-sticker-sheets/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/lay-out-sticker-sheets/SKILL.md",
       "taskPackages": [
         {
           "name": "lay-out-sticker-sheets",
@@ -8631,7 +8638,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/load-project-context/SKILL.md",
       "sourceSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/load-project-context/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/load-project-context/SKILL.md",
       "taskPackages": [
         {
           "name": "load-project-context",
@@ -8789,7 +8796,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-discovery-record/SKILL.md",
       "sourceSha256": "d69ade2e52d80c1a00e888d97b034fae57770495e5dd40517b80938f82a5bd56",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/maintain-discovery-record/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/maintain-discovery-record/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -9058,7 +9065,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-skills-estate/SKILL.md",
       "sourceSha256": "00a2bf8f0726d18b51e929cab355804e975529cde0f82e4d828172cbe84c6a09",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/maintain-skills-estate/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/maintain-skills-estate/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -9295,7 +9302,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-brand-profile/SKILL.md",
       "sourceSha256": "c2dd1b461b121606da88831fb29602ba6b26c57d394417bad9e905b5946ad7fb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-brand-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-brand-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-brand-profile",
@@ -9412,7 +9419,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-color-system/SKILL.md",
       "sourceSha256": "e4aec053ca287c7437c88f2caf448f4524b3b1394a0c7e481192b35e2fa70993",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-color-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-color-system/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-color-system",
@@ -9620,7 +9627,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-consulting-knowledge/SKILL.md",
       "sourceSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-consulting-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-consulting-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-consulting-knowledge",
@@ -9965,7 +9972,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-cutover-closeout/SKILL.md",
       "sourceSha256": "7043a7667cfe45d5ce6a4086a16d4cd03e8aebd384f3ece76ca4a8bc74a39942",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-cutover-closeout/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-cutover-closeout/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-cutover-closeout",
@@ -10206,7 +10213,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-decision-register/SKILL.md",
       "sourceSha256": "92b9b4ae6f0caae9acdab6ae3232de84fa45206143831e12c881e48c6623c8b6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-decision-register/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-decision-register/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-decision-register",
@@ -10366,7 +10373,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-linked-task/SKILL.md",
       "sourceSha256": "ee0dc7d81e24355c6cd393033b9afef225c892d1aab2fab3a788e275ffff3531",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-linked-task/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-linked-task/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "load-project-context"
@@ -10476,7 +10483,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-salesforce-devops/SKILL.md",
       "sourceSha256": "696aa80506a1d04ca45ae7a9fa0e17f03c75790c9be441c5f537584e6082cc3f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-salesforce-devops/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-salesforce-devops/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -10645,7 +10652,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-service-offering/SKILL.md",
       "sourceSha256": "ec56839b7b17dc35c435396df2acbca286b6c7d5b961765e0e8f53a00ff741b3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-service-offering/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-service-offering/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -10824,7 +10831,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-writing-profile/SKILL.md",
       "sourceSha256": "1b9136350e56fe1c07816610cd033280fa8f89c85e78533c336fc53b2918791d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/manage-writing-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/manage-writing-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-writing-profile",
@@ -11007,7 +11014,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-journey/SKILL.md",
       "sourceSha256": "2b43a88c556f3e333b3c12837568aeaa88f093347ca8fcd83e62d444ff688b32",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/map-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/map-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-journey",
@@ -11212,7 +11219,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-sales-process/SKILL.md",
       "sourceSha256": "b748025f77345184a86a61a941fe6eb2f60d9ca16542011ddd84be537156dcc3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/map-sales-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/map-sales-process/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -11349,7 +11356,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/operate-salesforce-pipeline/SKILL.md",
       "sourceSha256": "587104dba57206c015cde53ae40c19b7118448ad95c74e13ea31b37f2b0fdd13",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/operate-salesforce-pipeline/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/operate-salesforce-pipeline/SKILL.md",
       "taskPackages": [
         {
           "name": "operate-salesforce-pipeline",
@@ -11595,7 +11602,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-offering-artifacts/SKILL.md",
       "sourceSha256": "f380891130127a111e675d1ed16eebbdc037caf8945d0e3aa7e59c92691fef65",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/plan-offering-artifacts/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/plan-offering-artifacts/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -11810,7 +11817,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-sprint/SKILL.md",
       "sourceSha256": "0b50ea7d8e83def3c390367761fe01090d798185ab90a03fc7001a1eced1089d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/plan-sprint/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/plan-sprint/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-sprint",
@@ -12048,7 +12055,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-team-onboarding/SKILL.md",
       "sourceSha256": "3e6ac164f7d10938b11695bdbcb7206c9a91e8a76a55ac781f1f6b87eb8df0e9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/plan-team-onboarding/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/plan-team-onboarding/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-team-onboarding",
@@ -12233,7 +12240,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-usability-study/SKILL.md",
       "sourceSha256": "252bcb7ec74179de8eccd9a6d19f4c50b15262cf1fd7d084f7d73b593a07b6ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/plan-usability-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/plan-usability-study/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-usability-study",
@@ -12365,7 +12372,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-delivery-handoff/SKILL.md",
       "sourceSha256": "b056edb91bd8ed04d85cc39bb52ee7b30c33e878dad329de4bbdca4b076dce2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/prepare-delivery-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/prepare-delivery-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-delivery-handoff",
@@ -12659,7 +12666,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-job-application/SKILL.md",
       "sourceSha256": "b9205cd41f81dce7dd24a30fdfb57baff9d16bb4994f345616a89e22f195ac1f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/prepare-job-application/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/prepare-job-application/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -12846,7 +12853,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-sales-pursuit/SKILL.md",
       "sourceSha256": "4f2eda25f46da244040bea414fba698e08dee6de41887f81e623cdd5243fda36",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/prepare-sales-pursuit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/prepare-sales-pursuit/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-sales-pursuit",
@@ -13144,7 +13151,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-session-handoff/SKILL.md",
       "sourceSha256": "7331f35669f57a62e23cb84b2f179ecc09fd2afb4b57af4390b9e8e1039fe56b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/prepare-session-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/prepare-session-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-session-handoff",
@@ -13302,7 +13309,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prioritize-work/SKILL.md",
       "sourceSha256": "a4e40f7f9216ed74af9bb239ed4532fd184092cbdd973bb8e2b9669af9648229",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/prioritize-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/prioritize-work/SKILL.md",
       "taskPackages": [
         {
           "name": "prioritize-work",
@@ -13596,7 +13603,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/promote-salesforce-changes/SKILL.md",
       "sourceSha256": "20ecc948c080ca2f890499ff1a554838259b2a9e3cbe7c14e0869e886c8780f0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/promote-salesforce-changes/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/promote-salesforce-changes/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -13825,7 +13832,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/publish-content/SKILL.md",
       "sourceSha256": "99b8df05f0c050b8415b8080b608c0da9ccde4b8d367bbb26f72f9ad3d135464",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/publish-content/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/publish-content/SKILL.md",
       "taskPackages": [
         {
           "name": "publish-content",
@@ -14071,7 +14078,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/reconcile-knowledge/SKILL.md",
       "sourceSha256": "b2eb4818675a45a54de6616941add8ba23b17138b59f696891a85be83c694ecc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/reconcile-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/reconcile-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "reconcile-knowledge",
@@ -14213,7 +14220,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/refine-backlog/SKILL.md",
       "sourceSha256": "0399e4c2285848419ce161faac7d05a6ee2341c7d3096ab60c0a61f6dce39bea",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/refine-backlog/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/refine-backlog/SKILL.md",
       "taskPackages": [
         {
           "name": "refine-backlog",
@@ -14443,7 +14450,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/release-skill-package/SKILL.md",
       "sourceSha256": "18ced08f63182be20b58bb29afb4cc38c690163f52e31e79962eed6cecb4c381",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/release-skill-package/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/release-skill-package/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -14602,7 +14609,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/render-offering-brief/SKILL.md",
       "sourceSha256": "330d8401cb5b6dd94eecf71acb444773b91ce5087a615dcec8bc720c19ca8893",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/render-offering-brief/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/render-offering-brief/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -14843,7 +14850,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-contract-scope/SKILL.md",
       "sourceSha256": "1b95f8078d91241d87e8ffe781cf40c9a543ce7c411c44dfe43a554efd3bfd55",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/review-contract-scope/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/review-contract-scope/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -15055,7 +15062,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deal-economics/SKILL.md",
       "sourceSha256": "fd5db542ec246356f96fc01210d5ef8562e86aac39eb50c1cc97920e496095db",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/review-deal-economics/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/review-deal-economics/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deal-economics",
@@ -15313,7 +15320,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deliverable/SKILL.md",
       "sourceSha256": "ed001a9b5d8c29feead8a75d8c06b20ef92ef4d7673f8a92eb285a9a054325c7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/review-deliverable/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/review-deliverable/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deliverable",
@@ -15536,7 +15543,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-sales-journey/SKILL.md",
       "sourceSha256": "2d8542e67dc50e8d0ebc086d7c60fddaabc8574a806fba340d1932727d3d3397",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/review-sales-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/review-sales-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -15682,11 +15689,11 @@
       "title": "Review site runtime",
       "family": 2,
       "description": "Internal runtime for the build-review-site series. Holds the data contract, tracker adapters, story map and decision calculations, page templates, the shared stylesheet, the renderer and the publish gates. Load it through import-tracker-export, build-moscow-story-map, manage-decision-register or build-review-site; it has no entrypoint of its own.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/review-site-runtime/SKILL.md",
       "sourceSha256": "bba06bf6d55a823144888d369961f2adca0233c050939b1c870e32ac3b54474b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/review-site-runtime/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/review-site-runtime/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "build-moscow-story-map",
@@ -15732,7 +15739,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 36,
-        "packageFingerprint": "08976dae09fab64dceb8b8d63e50027cbd59f133a46b8143061d01794e1f9828",
+        "packageFingerprint": "ade0eec50534e206f933c867c54b556648e24be528bf6542a1595d30845a3a4a",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -15940,9 +15947,9 @@
         },
         {
           "path": "lib/rsk/tracker.py",
-          "sha256": "c93705b31865a7b9529a726c172d5299eb53a845804113f157cc545cdbd0726d",
-          "bytes": 22277,
-          "gitBlob": "0d8babf3eb9ea9d4e5e3dec02b3de768a80eaa8b"
+          "sha256": "64ae5233b449b88766b8ddff982d43199a8be54164c3aa30dc6fe19c2b04c847",
+          "bytes": 22870,
+          "gitBlob": "0241a3265ac98df1222b00ff66eab75ff4f341ac"
         },
         {
           "path": "lib/rsk/validate.py",
@@ -16024,7 +16031,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/scope-project/SKILL.md",
       "sourceSha256": "77670e283438bd9fb51094060c58bd4f8a1e489f7ed8442086e1a391285d99d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/scope-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/scope-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -16231,7 +16238,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/simplify-code/SKILL.md",
       "sourceSha256": "156e04c98dbf3090b7e649c9a173bee3dfea52c8b524acbb220b76ac5f87e67a",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/simplify-code/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/simplify-code/SKILL.md",
       "taskPackages": [
         {
           "name": "simplify-code",
@@ -16352,7 +16359,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/specify-implementation/SKILL.md",
       "sourceSha256": "13949c4b2674594085edde691b1bbf48c62bef1cefe2e1e957e7e7a3556caee4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/specify-implementation/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/specify-implementation/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -16520,7 +16527,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/start-delivery/SKILL.md",
       "sourceSha256": "d3f00831833b286ed7c84a5074f65a4db996fb9f948ae3f690551bc7b4f3e687",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/start-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/start-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "start-delivery",
@@ -16818,7 +16825,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/synthesize-discovery/SKILL.md",
       "sourceSha256": "75039002b64fd85b2b91ad457b612d9517d046c81b82df94e4941c2e3c3435f6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/synthesize-discovery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/synthesize-discovery/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -17021,7 +17028,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/tailor-resume/SKILL.md",
       "sourceSha256": "7196f28088267848beea335c415462881d282c4e0dbb770c06a68e393826311b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/tailor-resume/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/tailor-resume/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -17172,7 +17179,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/track-delivery/SKILL.md",
       "sourceSha256": "bdcf8b5dec397079e8787bf749e923ab30063fbd0e1a031cfc2d498e7a86ca62",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/track-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/track-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "track-delivery",
@@ -17454,7 +17461,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/validate-delivery/SKILL.md",
       "sourceSha256": "e950159a5b6204a78aa8367d058e3e47802d90b7f78c4b6ce0ca0d28c0b08a53",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/validate-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/validate-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "validate-delivery",
@@ -17701,7 +17708,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-salesforce-org/SKILL.md",
       "sourceSha256": "ef7f119c9035f2562cc46ff755936355cb6fc0dd34439cca9a5f8f5f5d55fad5",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/verify-salesforce-org/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/verify-salesforce-org/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "deliver-salesforce-change"
@@ -17857,7 +17864,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-work-state/SKILL.md",
       "sourceSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/verify-work-state/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/verify-work-state/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-knowledge",
@@ -18031,7 +18038,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/work-in-github-repository/SKILL.md",
       "sourceSha256": "7d3edfe8b0755067d54fd27ee39e7dba685f8891d3b9ae0a38b4e4187778ee14",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/work-in-github-repository/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/work-in-github-repository/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -18134,7 +18141,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-architecture-reference/SKILL.md",
       "sourceSha256": "1f48def85e10dd63c1e7e71317fb125763d5766ed185ea15da6c0bcc6f562bbc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/write-architecture-reference/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/write-architecture-reference/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -18351,7 +18358,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-business-case/SKILL.md",
       "sourceSha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/write-business-case/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/write-business-case/SKILL.md",
       "taskPackages": [
         {
           "name": "write-business-case",
@@ -18581,7 +18588,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-feature-spec/SKILL.md",
       "sourceSha256": "37bec88975ff9246aa2e76451a73e6612f9835c0316634e6edb44b1cb0a7cbce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/write-feature-spec/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/write-feature-spec/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -18732,7 +18739,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-portfolio-case-study/SKILL.md",
       "sourceSha256": "e63724e6b513931e13fcb978f715160e8f52132db2136c51a1560413cca69874",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/write-portfolio-case-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/write-portfolio-case-study/SKILL.md",
       "taskPackages": [
         {
           "name": "write-portfolio-case-study",
@@ -18862,11 +18869,11 @@
       "title": "Write skill guide page",
       "family": 6,
       "description": "Write the public guide page for one skill: what you give it, what it makes (built by the skill and running live on the page), what that output shows, how to use it, and the skills that go with it. Sends a five-line plan first, builds the example with the skill itself from anonymized example data, and builds the page in the selected brand profile. Use when a skill needs its guide page or the page needs a refresh after the skill changed. Not for changing a guide record or recording a showcase run (maintain-skills-estate), articles and case studies for publication (publish-content) or a site covering a group of skills (build-interactive-explorer). Does not publish or share anything.",
-      "status": "local-addition",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/write-skill-guide-page/SKILL.md",
       "sourceSha256": "78294af107578f9d9997d1cabf66c2e23045592f7bfe9d6806617bdbf48a04f8",
-      "githubUrl": null,
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/write-skill-guide-page/SKILL.md",
       "taskPackages": [
         {
           "name": "write-skill-guide-page",
@@ -19071,7 +19078,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-statement-of-work/SKILL.md",
       "sourceSha256": "33c905d97a88e288fd35562e702da9e0782049d697795b65ad33c0a0edc7d497",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/write-statement-of-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/write-statement-of-work/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -19379,7 +19386,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/writing/SKILL.md",
       "sourceSha256": "67d40e56890a5419587b5850568f3e3a7734d0009982e5bf54d753f69dd8924e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/66fcc67368a508f6862337c0e6c24a1b25d468ab/skills/writing/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/86a4699c1f9915ef3bc2595e01459a74f2c3010f/skills/writing/SKILL.md",
       "taskPackages": [
         {
           "name": "writing",
@@ -19739,10 +19746,10 @@
     }
   ],
   "counts": {
-    "github": 90,
-    "local-revision": 0,
-    "local-addition": 1,
-    "canonical": 90,
+    "github": 89,
+    "local-revision": 2,
+    "local-addition": 0,
+    "canonical": 91,
     "total": 91,
     "withExamples": 87
   }

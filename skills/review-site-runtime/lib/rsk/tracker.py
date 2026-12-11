@@ -321,7 +321,9 @@ def github_json(path, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_H
     Field mapping: number -> key (with tracker.key_prefix), title -> summary,
     state (with stateReason) -> status, labels -> labels, milestone -> sprint,
     createdAt and updatedAt -> created and updated, body -> acceptance and background
-    extracts, comments -> comment_count. Author and assignees are dropped.
+    extracts, comments -> comment_count, blocked_by and blocks (issue numbers or
+    issue objects, as github_pull.py writes them) -> Blocks links. Author and
+    assignees are dropped.
     Ask for at least number, title, state, body, labels, milestone, createdAt,
     updatedAt and comments.
     """
@@ -359,9 +361,21 @@ def github_json(path, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_H
             'description_sha': hashlib.sha256(description.encode()).hexdigest()[:12],
             'acceptance': acceptance(description, base_url, 'markdown', heading),
             'background': background(description, base_url, 'markdown'),
-            'blocked_by': [], 'blocks': [], 'comment_count': count,
+            'blocked_by': _github_links(item.get('blocked_by'), key_prefix),
+            'blocks': _github_links(item.get('blocks') or item.get('blocking'), key_prefix),
+            'comment_count': count,
         })
     return tickets, warnings
+
+
+def _github_links(values, key_prefix):
+    """Issue numbers, or issue objects with a number, as ticket keys."""
+    keys = set()
+    for value in values or []:
+        number = value.get('number') if isinstance(value, dict) else value
+        if number not in (None, ''):
+            keys.add(f'{key_prefix}{number}')
+    return sorted(keys)
 
 
 def _inverse_links(tickets):

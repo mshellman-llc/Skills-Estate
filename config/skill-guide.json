@@ -1689,7 +1689,7 @@
       "inputs": "The export file or connector tickets, the engagement site.json, and who supplied the export and what it covers.",
       "outputs": "tickets.json, delta.json and an intake-log.json record with hash, origin, scope, redactions and conflicts.",
       "example": "Here is this week's Jira export; record it and tell me what changed since last Tuesday.",
-      "reviewedEntrypointSha256": "659443e259c0816744fbf3d2921164321b6906aa8d04cbf7499f908b1c179752",
+      "reviewedEntrypointSha256": "44730be0cb500aeda03023cd3ba335234a85e34afac026a82f549872b685b96e",
       "expect": "It asks for the export plus who supplied it and what it covers, then converts it to canonical tickets and a delta against the previous export. It reports counts and every conflict such as an unknown status, drops comments and assignees, and does not change tickets in the tracker.",
       "requires": "Python 3, a tracker export (Jira CSV, table CSV, a raw GitHub issues pull or JSON tickets), and the engagement's site.json config.",
       "overview": "It asks for the export plus who supplied it and what it covers, then converts it to canonical tickets and a delta against the previous export. It reports counts and every conflict such as an unknown status, drops comments and assignees, and does not change tickets in the tracker.",
