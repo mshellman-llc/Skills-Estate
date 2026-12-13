@@ -10,9 +10,9 @@ The builder stops with a catalog drift error when `index.json` and the `skills/`
 
 ## What the page shows
 
-The page opens on an overview of the families. Its Skills, Journeys and Plugins pages each have a search field and filters. The fact cards above each list filter it by kind of skill, scoped to the open family. Opening a row shows its command, example request and connections directly beneath it.
+The page opens on an overview of the families. Its Skills, Journeys and Plugins pages each have a search field and filters. The fact cards above each list filter it by kind of skill, scoped to the open family. Opening a row reveals the command and an example request. Its connections appear in the same detail area.
 
-A journey runs skills in order for one job, from `artifacts/skills-map/workflows.json`. Opening one shows the request to paste, what to bring, a journey map with every step side by side, and the open step's inputs, outputs, example request, missing-input handling and connectors, with what it hands to the next step. This replaces the separate journeys page.
+A journey runs skills in order for one job, using `artifacts/skills-map/workflows.json`. Opening it reveals the request and preparation notes beside the journey map. Each step has its own inputs and outputs, with an example request. The detail area also explains missing-input handling and connectors, then names the handoff to the next step. This replaces the separate journeys page.
 
 Pages link as `#skill-<id>`, `#workflow-<id>`, `#workflow-<id>-step-<n>`, `#plugin-<id>` and `#family-<id>`. `#workflows` and `#journeys` open the journey list, and older `#skill-` and `#workflow-` links still open. A step change replaces the address rather than adding history.
 
@@ -41,9 +41,9 @@ flowchart LR
 
 After verification succeeds on main, the publication job downloads the artifact from that exact workflow run. `artifacts/skills-site/publish.py` uploads the complete pages and catalog as release assets, verifies their downloaded bytes, then publishes their manifest in one Git commit on the generated `site-publication` branch. It refuses a rollback or diverged source history. An identical retry leaves the branch unchanged. Publication does not write to main and does not change installed skills.
 
-MeganOS checks that branch once a minute and reads its manifest at an immutable commit. The manifest pins the versioned release assets by their hashes. Generated HTML contains licensed embedded font data, so only the manifest is committed to Git. Page releases are prereleases named `skills-site-<source commit>` and do not replace the latest plugin release. It verifies every file's hash, source and audience before saving the pair. A failed build or download keeps the previous complete release. An open map checks for a changed version once a minute and refreshes only when the version changes. MeganOS's public publication switch and the portfolio visibility and download settings still apply.
+MeganOS checks that branch once a minute and reads its manifest at an immutable commit. The manifest pins the versioned release assets by their hashes. Generated HTML contains licensed embedded font data, so only the manifest is committed to Git. Page releases are prereleases named `skills-site-<source commit>` and do not replace the latest plugin release. It checks each file against its hash and source revision. Audience validation must also pass before it saves the pair. A failed build or download keeps the previous complete release. An open map checks for a changed version once a minute and refreshes only when the version changes. MeganOS's public publication switch and the portfolio visibility and download settings still apply.
 
-The generated branch is for machine publication. Change layout, styles, scripts, fonts and catalog sources on main. No manual HTML copy, separate MeganOS layout deployment or running Mac is needed for those changes.
+The generated branch is for machine publication. Make source changes on main through the repository workflow. That includes visual changes and catalog updates. No manual HTML copy, separate MeganOS layout deployment or running Mac is needed for those changes.
 
 The open-page update must replace the embedded document, including when its address already has a skill or workflow hash. Keep that selected detail after the new document loads. A catalog refresh or a parent-page refresh alone does not satisfy this contract.
 
