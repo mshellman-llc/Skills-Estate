@@ -436,6 +436,10 @@
     "0.4.109": {
       "content_sha256": "840748ec96d4820d982222fc5c0649866aec446c0141daf737b550d583bad69a",
       "note": "Keep prefixed GitHub issue keys in review sites and use numeric issue URLs."
+    },
+    "0.4.110": {
+      "content_sha256": "ea7f309651574d5dc18e79b0ff6b71c032567ed22457cc1b6486f1c789cd2a96",
+      "note": "Use numeric GitHub URLs in critical-path diagrams as well as issue details."
     }
   },
   "source_conflicts": [
