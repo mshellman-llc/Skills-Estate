@@ -350,6 +350,9 @@ class TrackerDefectTests(unittest.TestCase):
                     self.assertEqual(data['tickets'][prefix + '2']['url'],
                                      'https://github.example/bakery/orders/issues/2')
                     self.assertEqual(data['stories'][0]['tickets'], [prefix + '2'])
+                    self.assertEqual(data['critical_path']['nodes'], [prefix + '2'])
+                    self.assertEqual(re.findall(r'<a href="([^"]+)"', data['critical_path']['svg']),
+                                     ['https://github.example/bakery/orders/issues/2'])
 
     def test_non_github_links_preserve_prefixed_keys_and_missing_base(self):
         config = validate.load(EXAMPLE / 'config/site.json', 'site')
