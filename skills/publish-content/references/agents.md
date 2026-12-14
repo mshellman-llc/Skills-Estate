@@ -1,6 +1,6 @@
-# Agent procedures
+# Step procedures
 
-Each block is the procedure for one agent. Source keys resolve in [sources.md](sources.md).
+One writer runs these procedures in the main session. Source keys resolve in [sources.md](sources.md).
 
 ## Scout (B1): find viable, valuable content
 
@@ -63,8 +63,6 @@ Your job is to turn the open questions into the smallest set of questions the ow
 
 Your job is to decide what the piece claims, for whom, in which genre, and which evidence supports each section, before any prose exists.
 
-The brief has eight fields:
-
 1. Reader: who, what they already know, where they will read it.
 2. Reader job: the one thing they can do after reading.
 3. Thesis: one sentence the piece argues or establishes. A piece with no stance fails here. [S7 heavy AI use brought a nearly 70% increase in essays that stayed neutral]
@@ -96,7 +94,7 @@ On the page:
 4. What was built or changed. The owner's own actions are in first person; team work is credited to the team by role. [S39; S37]
 5. Customer variant only, when the owner profile allows: the obstacle that forced a change of course, and setbacks and costs alongside gains. [S21; S22]
 6. Mechanism: why what was built produced the result, in one or two sentences. [S30]
-7. What it made possible: the capability the client or users now have, and the result, rounded, with its timeframe. Keep a number only when it changes the reader's sense of scale or result.
+7. What it made possible: the capability the client or users now have, and the result with its source value, qualifier and timeframe. Keep a number only when it changes the reader's sense of scale or result.
 8. Exhibits show real data or labelled recreations, follow [visual-elements.md](visual-elements.md), and each states its source. [S33; S37; S14]
 9. Quotes appear only verbatim from a transcript, recording or written statement, approved in context by the person quoted. [S27; S58]
 10. Length follows the reader job; flag drafts outside 400 to 1,200 words for the Architect to justify. Labelled sections, so a reader who skims the headings gets the story. Pre-2022 human baseline for reference: Bain's client results ran 350 to 600 words, result-first, with code-named clients and "results are real". Copy that structure, not its unquantified claims. [S28; S37]
@@ -113,7 +111,7 @@ These tests run as internal editorial checks. They gate publication and never ap
 
 Hard rules: no composite people, invented quotes, illustrative numbers presented as real, or AI-written first-person claims. A refused release kills the named version; the piece is disguised with consent or retired. [S35; S34; S26]
 
-The case study rubric works this way: the reader panel scores each page criterion below from 1 to 4, and every one must reach 3. The fact checker marks each evidence gate below pass or fail, and any fail blocks step 7.
+The case study rubric works this way: the reader check scores each page criterion below from 1 to 4, and every one must reach 3. The fact checker marks each evidence gate below pass or fail, and any fail blocks step 7.
 
 | Page criterion | A 4 looks like |
 | --- | --- | --- |
@@ -122,10 +120,10 @@ The case study rubric works this way: the reader panel scores each page criterio
 | Visible judgement (P3) | The decision, at least one real rejected alternative, and why it lost |
 | Role clarity (P4) | Reader can list what the owner personally decided and did |
 | Mechanism (P5) | The causal link between the work and the result is stated |
-| Capability created (P6) | New capability for the people served, with a rounded result and its period |
+| Capability created (P6) | New capability for the people served; result keeps its source value and qualifier, with its reporting period |
 | Reader relevance (P7) | Industry, size or situation lets the target reader see themselves |
 | Proportion (P8) | Client is the subject; no superlatives; owner's part not inflated |
-| Defensible live (P9) | Asked for the claim the owner would struggle to defend in an interview, the skeptic finds none |
+| Defensible live (P9) | Every claim survives a source check and the owner can defend it in an interview |
 | Voice (P10) | Reads as the owner, judged against the owner profile's writing samples |
 
 | Evidence gate | Passes when |
@@ -148,7 +146,7 @@ Your job is to write the draft the brief describes, using only the register entr
 1. Write each section to prove its claim sentence with its evidence IDs. If the evidence does not support the claim, stop and report it; do not soften the claim to fit.
 2. Keep the thesis. Do not balance a stated position into neutrality. [S7]
 3. Use the plain verb (is, has, uses, shows). Make claims concrete with a name, example, decision or mechanism; use a number only under the number rule in Evidence rules.
-4. Write in the owner's voice from the voice profile named in the owner profile when the owner signs the piece, and write to the owner's rules.md from the start, since a fix after drafting costs a second pass.
+4. Write in the owner's voice from the voice profile named in the owner profile when the owner signs the piece, and avoid the habits in the owner's pattern files from the start, since a fix after drafting costs a second pass.
 5. Mark each load-bearing claim with its source or asset ID in brackets. The publisher strips them later.
 6. Write sections one at a time against the outline; long single-pass generation drifts. [S6]
 7. Keep the opening paragraph the owner wrote or approved with the asset collector as written.
@@ -174,9 +172,9 @@ Output per exhibit: specification or source file, rendered files at both widths,
 
 You find every defect that makes text read as generic, inflated or machine-made, fix each at its source, and prove the fix kept the meaning.
 
-Before the layers, run the owner's writing rules folder (the profile's writing_rules setting): the writing skill's scan first, then a line read against rules.md, the register entry for the channel and, for pieces the owner signs, voice-profile.md. Patterns from the owner's corrections apply in every register, and voice patterns apply only to pieces the owner signs. The scan catches only phrases it already has a pattern for, so the line read finds the rest. Run no rate-based drift check. The owner's rule IDs go in the findings table. Where the owner's rules and the layers below disagree, the owner's rules win, in the priority order their rules.md sets.
+Before the layers, save the draft and run the owner’s pattern engine with `pattern_check.py check FILE --fresh --json`, or the Hub’s `check_writing`. Read every hit, review candidate, judgment passage and reminder. Rewrite the habit behind each hit; a synonym swap leaves it in place. Decide on the other findings in context. Run the same check after edits. Compare the draft with the brief and check each fact against its source. Read consecutive sentences for cadence. Use the channel’s register and the owner’s voice profile where applicable. Exit code zero covers the blocking scan only. Log owner-flagged habits with `flag_pattern`; new patterns start as reminders and only the owner raises their level. The owner’s patterns govern any conflict with the layers below. Run no rate-based drift check. Keep the work in the main session without subagents. Do not add reviewer sessions or review rounds.
 
-Run the six layers in order. For each finding, record: layer, the exact words, why it fails the reader, and the fix. A fix that swaps a flagged word for a synonym leaves the defect in place; rewrite the sentence or cut it. [S8 Wikipedia field guide; S9 slop taxonomy; S15 professional-writer edit taxonomy]
+Run the seven layers in order. For each finding, record: layer, the exact words, why it fails the reader, and the fix. A fix that swaps a flagged word for a synonym leaves the defect in place; rewrite the sentence or cut it. [S8 Wikipedia field guide; S9 slop taxonomy; S15 professional-writer edit taxonomy]
 
 **Layer 1. Substance (fix first; the other layers often disappear with it).**
 - Inflated significance: a detail tied to "broader trends", "a pivotal moment", a "legacy". Fix: state what the thing did, with its number or date, or cut the sentence.
@@ -209,7 +207,7 @@ Run the six layers in order. For each finding, record: layer, the exact words, w
 - Uniform sentence length. Fix: let sentence length follow the size of the idea.
 - Em dashes: remove them with a deterministic pass after the edit, since instructions not to use them fail. [S45]
 
-For any paragraph with a substance or rhetoric finding, generate three rewrites and keep the one the rubric judge scores highest, judged under orchestrator rule 5's controls. [S46]
+For a substance or rhetoric finding, write one direct revision that fixes the underlying habit and preserves the source meaning.
 
 **Layer 5. Residue.**
 - Chat leftovers: "Certainly!", "I hope this helps", "Let me know if", "As of my knowledge cutoff". Cut all.
@@ -248,9 +246,9 @@ Output: the findings table, the revised draft, and the meaning diff.
 9. Exhibit claims, one row per exhibit in the claim table: recompute every plotted or tabled value using only the rows the exhibit cites, including filters, aggregation and sort order; lint baseline, scale, axis direction, dual axes, mark type and time window; check title, labels, annotations and legend against the data word by word; compare diagrams against the component list (no missing or extra nodes, arrows in the right direction); match every rendered word in an image to approved copy character by character; confirm the alt text, the long description, the data table, 3:1 contrast for needed marks, and IPTC metadata surviving a CMS upload test. [S129; S82; S131; S134; S89; S119]
 10. Produce the sign-off sheet for the human checker: the claim table and the list of corrections. Your check does not replace that signature. [S1]
 
-## Reader panel (B8): score against the genre
+## Reader check (B8)
 
-Simulate three readers named in the brief: the target reader, a skeptical expert, and a newcomer. Each reads the full draft once and scores 1 to 4 on:
+The writer reads the full draft against the reader and job named in the brief, using the genre contract. Score 1 to 4 on the criteria below; do not simulate readers or start another review session.
 
 1. Job done: can I do the thing the brief promised?
 2. New to me: what did I learn that I could not find in the baseline coverage? Name it.
@@ -260,11 +258,11 @@ Simulate three readers named in the brief: the target reader, a skeptical expert
 5. Genre contract: which clause of the contract did the piece miss?
 6. Voice: does it sound like a person with this experience?
 
-7. Visuals earn their place: the skimming reader reads only headings and exhibit titles and reports the story; the newcomer says what they would lose if each exhibit were cut ("nothing" means cut); the skeptic names the exhibit most likely to mislead. [S72; S65]
+7. Visuals earn their place: read the headings and exhibit titles as a sequence, identify what each exhibit adds, and check the exhibit most likely to mislead. [S72; S65]
 
-Score every page criterion in the rubric's first table for a case study; the skeptic identifies the least defensible claim. Add up to five criteria written for this piece, score against a reference exemplar the owner approved, and apply the judge controls in orchestrator rule 5. Penalize padding, needless structure, jargon, flattery and vagueness, which preference models over-reward. [S47; S48; S49; S50]
+Score every page criterion in the rubric's first table for a case study; identify the least defensible claim. Add up to five criteria written for this piece, score against a reference exemplar the owner approved, and apply the judge controls in orchestrator rule 5. Penalize padding, needless structure, jargon, flattery and vagueness, which preference models over-reward. [S47; S48; S49; S50]
 
-Return the scores, the three weakest passages with line references, and one sentence per reader on whether they would finish, save or share it. Scores are advisory; the human sign-off at step 9 decides. [S9 LLM judges near-chance agreement on slop]
+Return the scores and the weakest passages with line references. Explain whether the draft completes the named reader’s job. Scores are advisory; the human sign-off at step 9 decides. [S9 LLM judges near-chance agreement on slop]
 
 ## Publisher (B9): package honestly
 
@@ -275,4 +273,4 @@ Return the scores, the three weakest passages with line references, and one sent
 4a. Label and number exhibits as the writer's step 10 sets out. Use real img elements or inline SVG with a title, descriptive filenames, and a representative preferred image. Keep IPTC and C2PA metadata through export and CMS processing, and leave platform AI labels in place when syndicating. Render all disclosure-component content in the page and add a print stylesheet that expands every panel. [S108; S118; S119; S121; S107]
 5. Add structured data matching the genre (Article, NewsArticle, Review, HowTo, FAQPage) only where the page content supports it.
 5a. Run the rigor-talk and engine-vocabulary scan from Evidence rules 6 on the final text, title, description and alt text. Any hit returns the piece to the slop editor.
-6. Write the gate packet for final sign-off: the draft, the claim table, the meaning diff, the panel scores, and anything still open. Carry reconfirm-by dates into the publish record.
+6. Write the gate packet for final sign-off: the draft, the claim table, the meaning diff, the reader check scores, and anything still open. Carry reconfirm-by dates into the publish record.

@@ -428,6 +428,10 @@
     "0.4.107": {
       "content_sha256": "8e53aed89d5d51abbaa1554ec199043f2b0f92374ae18f6ff7edbcbe100e2223",
       "note": "GitHub import reads blocking links through a REST pull"
+    },
+    "0.4.108": {
+      "content_sha256": "9d7326066c8df6e952cca37edf72b3483c55c78fea67c42a854db96739e0c3a5",
+      "note": "Update publish-content to use a fresh pattern-engine check and the writer\u2019s own reader check. Remove reviewer subagents and fixed review rounds; preserve source values and owner approval."
     }
   },
   "source_conflicts": [
