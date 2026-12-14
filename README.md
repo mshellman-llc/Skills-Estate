@@ -22,6 +22,8 @@ The catalog contains 91 source modules and 66 task entrypoints. It separates tas
 | [Estate and engineering controls](browse/estate-and-engineering-controls/README.md) | 7 | 3 |
 <!-- SKILL-GROUPS:END -->
 
+The groups divide the catalog's 91 source modules. A task package appears in every group that holds its primary workflow or one of its modes, so the package column adds to more than the entrypoint count.
+
 ## Use the skills
 
 The skills reach every app as plugins from this repository's marketplace. After a change reaches `main` and passes automated verification, GitHub rebuilds the plugin folders under `plugins/`, which `.claude-plugin/marketplace.json` lists, and attaches the plugin ZIPs to the [Plugins (latest)](https://github.com/mshellman-llc/Skills-Estate/releases/tag/plugins-latest) release. Publication starts when that verification finishes, and a daily run retries anything an event missed. It refuses to publish stale or failing source. Change the skill sources; the build regenerates `plugins/`.
@@ -57,7 +59,7 @@ The runner lists each deferred check by its required capability. The skill-toolc
 
 Before generating changed plugins, increase `version` in `config/plugin-bundles.json`, then run `python3 tools/plugin_version.py --record 'Describe the changes'` and `python3 tools/plugins.py --candidate`. The version record identifies the source and all inputs used to assemble its packages. The build rejects stale content and refuses to reuse a version for changed content. Follow the [existing add/update/release workflow](skills/maintain-skills-estate/references/release-workflow.md) for review and publication. Candidate creation does not install or publish.
 
-Supply private context through explicit task inputs. That includes personal profiles and client facts, plus contract policies and any required account or learning-store configuration. The portable workflows do not select a personal context store automatically. `config/retired-entrypoints.json` prevents the 15 internal workflow modes and writing diagnostics from returning through normal builds and activation. Their resources are bundled with the public workflows that own them.
+Supply private context through explicit task inputs. That includes personal profiles and client facts, plus contract policies and any required account or learning-store configuration. The portable workflows do not select a personal context store automatically. `config/retired-entrypoints.json` lists 15 retired standalone entrypoints and keeps them from returning through normal builds and activation. Their workflows stay bundled with the public skills that replaced them.
 
 ## If something breaks
 
