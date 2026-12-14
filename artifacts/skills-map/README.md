@@ -17,7 +17,7 @@ Download **skills-estate-portable** from a successful main [verification run](ht
 
 - `skills-estate-owner.zip`: the complete local catalog, show/hide manager and launcher. Unzip, then open `open-map.command` on macOS or run `python3 viewer.py --settings visibility.json --open`. Python 3.10 or later is required. Initial refresh uses an authenticated GitHub CLI; if unavailable, the existing snapshot remains usable.
 - `skills-estate-estate.zip`: the selected Skills Estate website, with its reusable component and export manifest.
-- `skills-estate-portfolio.zip`: the independently selected portfolio website. Its initial selection is empty; no portfolio content is published by assumption.
+- `skills-estate-portfolio.zip`: the independently selected portfolio website. Its selection comes from `config/skills-publication.json`, where the portfolio target already marks most entries visible. Newly discovered IDs start hidden.
 
 In the owner kit, choose **Manage content**. Set visibility separately for Skills Estate and Portfolio. Filter by content type or work group, select rows for bulk actions, and set downloads, featured placement and order for each destination. Preview checks the current draft; save persists choices locally with revision protection and a previous-save restore. Export produces a new filtered website ZIP. Public exports leave out excluded records. The owner manager and its settings stay in the owner kit.
 
