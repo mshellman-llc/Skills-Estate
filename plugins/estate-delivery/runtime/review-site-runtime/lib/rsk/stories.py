@@ -7,7 +7,7 @@ Computed fields are recalculated on every run and written under `computed`.
 import html
 import re
 
-from .tracker import natural
+from .tracker import natural, ticket_url
 
 CLASSES = ('must', 'should', 'could', 'wont')
 DEFAULT_CLASS_LABELS = {'must': 'Must', 'should': 'Should', 'could': 'Could', 'wont': "Won't"}
@@ -185,7 +185,6 @@ def critical_path(stories, tickets_doc, config=None, classes=None):
     width = X0 * 2 + len(columns) * W + (len(columns) - 1) * GX + 40
     height = Y0 + (max(rows.values(), default=0) + 1) * (H + GY) + 8
     pos = {k: (X0 + c * (W + GX), Y0 + r * (H + GY)) for k, (c, r) in layout.items()}
-    base = config.get('tracker', {}).get('base_url', '')
     out = [f'<svg class="cp" viewBox="0 0 {width} {height}" role="group" aria-label="Open Must stories and their blockers by sprint">',
            '<defs>' + ''.join(f'<marker id="cp-{n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cp-head-{n}"/></marker>' for n in ('fwd', 'back', 'off')) + '</defs>']
     for i, column in enumerate(columns):
@@ -221,7 +220,7 @@ def critical_path(stories, tickets_doc, config=None, classes=None):
             continue
         t = tickets.get(key)
         story = by_key.get(key)
-        href = base + key if base else ''
+        href = ticket_url(config.get('tracker', {}), key)
         if story and t:
             out.append(box(x, y, story['label'], f'{key} · {labels[story["class"]]} · {t["status"]}', story['class'], href))
         elif t:

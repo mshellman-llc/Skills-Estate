@@ -12,6 +12,7 @@ import shutil
 from pathlib import Path
 
 from . import brand, decisions, paths, stories as story_lib, validate
+from .tracker import ticket_url
 
 PAGE_TITLES = {'scope': 'Scope', 'decisions': 'Decisions', 'workflow': 'Workflow', 'build': 'Build', 'mockups': 'Mockups'}
 CONTENT = {'stories': 'stories', 'questions': 'questions', 'journeys': 'journeys', 'processes': 'processes'}
@@ -27,17 +28,6 @@ DEFAULT_STORE = {'answers': 'answers', 'reviews': 'moscow', 'comments': 'comment
 
 def page_file(config, page):
     return 'index.html' if page == config['pages'][0] else f'{page}.html'
-
-
-def ticket_url(tracker, key):
-    base = tracker.get('base_url', '')
-    if not base:
-        return ''
-    if tracker.get('adapter') == 'github-json':
-        prefix = tracker.get('key_prefix', '')
-        number = key[len(prefix):] if prefix and key.startswith(prefix) else key
-        return base.rstrip('/') + '/' + number
-    return base + key
 
 
 def load_inputs(config_path, content_dir, tickets_path):

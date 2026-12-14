@@ -315,6 +315,17 @@ def json_tickets(path, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_
     return tickets, warnings
 
 
+def ticket_url(tracker, key):
+    base = tracker.get('base_url', '')
+    if not base:
+        return ''
+    if tracker.get('adapter') == 'github-json':
+        prefix = tracker.get('key_prefix', '')
+        number = key[len(prefix):] if prefix and key.startswith(prefix) else key
+        return base.rstrip('/') + '/' + number
+    return base + key
+
+
 def github_json(path, base_url='', status_map=None, heading=DEFAULT_ACCEPTANCE_HEADING, key_prefix=''):
     """A raw `gh issue list --json` pull, or the same array from the GitHub REST API.
 
