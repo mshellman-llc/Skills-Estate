@@ -331,6 +331,36 @@ class TrackerDefectTests(unittest.TestCase):
         self.assertNotIn('baker', json.dumps(doc))
         self.assertNotIn('private', json.dumps(doc))
 
+    def test_rendered_github_links_keep_issue_numbers_and_story_keys(self):
+        folder = self.temp()
+        for prefix in ('BK-', ''):
+            for suffix in ('/', ''):
+                with self.subTest(prefix=prefix, suffix=suffix):
+                    config = validate.load(EXAMPLE / 'config/site.json', 'site')
+                    config['next_actions'] = []
+                    config['tracker'] = {'adapter': 'github-json', 'key_prefix': prefix,
+                                         'base_url': 'https://github.example/bakery/orders/issues' + suffix}
+                    doc, warnings = tracker.load(self.github_pull(folder), config)
+                    content = {'stories': {'format': 1, 'steps': [{'id': 'order', 'label': 'Take an order'}],
+                                           'stories': [{'id': 'st-cake', 'label': 'Cake order', 'step': 'order',
+                                                        'class': 'must', 'tickets': [prefix + '2']}]}}
+                    data, problems = render.compute(config, doc, content)
+                    self.assertEqual(warnings, [])
+                    self.assertEqual(problems, [])
+                    self.assertEqual(data['tickets'][prefix + '2']['url'],
+                                     'https://github.example/bakery/orders/issues/2')
+                    self.assertEqual(data['stories'][0]['tickets'], [prefix + '2'])
+
+    def test_non_github_links_preserve_prefixed_keys_and_missing_base(self):
+        config = validate.load(EXAMPLE / 'config/site.json', 'site')
+        config['next_actions'] = []
+        config['release_epics'] = []
+        for adapter in ('jira-csv', 'table-csv', 'json'):
+            for base in ('https://tracker.example/browse/', ''):
+                with self.subTest(adapter=adapter, base=base):
+                    config['tracker'] = {'adapter': adapter, 'base_url': base, 'key_prefix': 'BK-'}
+                    self.assertEqual(render.ticket_url(config['tracker'], 'BK-2'), base + 'BK-2' if base else '')
+
     def test_github_pull_carries_blocking_links_to_the_tickets(self):
         folder = self.temp()
         pages = {
