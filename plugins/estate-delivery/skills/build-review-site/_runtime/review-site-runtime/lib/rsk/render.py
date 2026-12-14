@@ -29,6 +29,17 @@ def page_file(config, page):
     return 'index.html' if page == config['pages'][0] else f'{page}.html'
 
 
+def ticket_url(tracker, key):
+    base = tracker.get('base_url', '')
+    if not base:
+        return ''
+    if tracker.get('adapter') == 'github-json':
+        prefix = tracker.get('key_prefix', '')
+        number = key[len(prefix):] if prefix and key.startswith(prefix) else key
+        return base.rstrip('/') + '/' + number
+    return base + key
+
+
 def load_inputs(config_path, content_dir, tickets_path):
     config = validate.load(config_path, 'site')
     tickets = validate.load(tickets_path, 'tickets')
@@ -122,11 +133,10 @@ def compute(config, tickets_doc, content):
     missing = sorted(k for k in referenced if k not in tickets)
     problems += [f'ticket {k} is referenced but not in the tracker export' for k in missing
                  if not any(s.get('planned_in') == k for s in synced)]
-    base = config['tracker'].get('base_url', '')
     ticket_view = {k: {'summary': t['summary'], 'status': t['status'], 'category': t['category'],
                        'sprint': t.get('sprint'), 'points': t.get('points'), 'epic': t.get('epic'),
                        'type': t.get('type'), 'acceptance': t.get('acceptance', []),
-                       'url': (base + k) if base else ''}
+                       'url': ticket_url(config['tracker'], k)}
                    for k, t in tickets.items() if k in referenced}
     return {
         'format': 1,
