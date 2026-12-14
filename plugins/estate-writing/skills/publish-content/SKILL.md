@@ -28,7 +28,7 @@ Use this skill when someone wants a piece of content taken from idea to publisha
 
 Read [orchestrator.md](references/orchestrator.md) first; it holds the done criteria, the evidence rules, the run ledger and the standing rules. Each step below follows its procedure in [agents.md](references/agents.md).
 
-| Step | Agent | Output | Gate |
+| Step | Procedure | Output | Gate |
 | --- | --- | --- | --- |
 | 1 | Scout | Ranked topic slate with scores and kill reasons | Owner picks topics |
 | 2 | Researcher | Source register and question bank | Stop if no topic has an owner asset |
@@ -38,10 +38,10 @@ Read [orchestrator.md](references/orchestrator.md) first; it holds the done crit
 | 5b | Visual producer | Exhibits built as code from cited data, with check results | Every exhibit passes its checks |
 | 6 | Editor | Findings, revised draft, meaning diff | No blocking findings; stance unchanged |
 | 7 | Fact checker | Claim table, quote diffs, link checks, recomputed exhibit values | A named person signs |
-| 8 | Reader panel | Scores against the genre contract, weakest passages | Every criterion at 3 of 4 or higher |
+| 8 | Reader check | Scores against the named reader’s job and genre contract; weakest passages | Writer resolves weak passages before owner review |
 | 9 | Publisher | Final package and approval packet | Owner signs off |
 
-Two failed panels return the draft to the writer; a third returns it to the brief. Set no volume target, and publish nothing when no topic clears the scorer's threshold.
+One writer runs every step in the main session. Start no subagents or reviewer agents, and run no separate review rounds. Set no volume target, and publish nothing when no topic clears the scorer’s threshold.
 
 Run the deterministic checks at steps 6 and 9:
 
@@ -51,17 +51,13 @@ python3 scripts/evidence_scan.py --file DRAFT.md --data-piece  # numbers are the
 python3 scripts/evidence_scan.py --file NOTES.md --internal    # internal working document
 ```
 
-The scan flags paragraphs with more than two figures, sections denser than one figure per 40 words, text that claims its own sourcing, and production vocabulary in published copy. Then run the owner's writing check from their rules folder. Neither scan replaces the line-by-line editor pass.
+The scan flags paragraphs with more than two figures, sections denser than one figure per 40 words, text that claims its own sourcing, and production vocabulary in published copy. Run the owner’s pattern engine with `pattern_check.py check FILE --fresh --json`, or the Hub’s `check_writing`. Read every hit, review candidate, judgment passage and reminder. Rewrite the reported habits and check again after edits. Compare the draft with the brief and verify each fact against its source. Vary the sentence lengths with the ideas. A clean scan does not complete writing review.
 
 For visual elements, follow [visual-elements.md](references/visual-elements.md). For rescue mode and engine upkeep, follow [rescue-and-maintenance.md](references/rescue-and-maintenance.md).
 
-### Claude Code and Codex
+### Supported hosts
 
-Run each agent as its own subagent with only its procedure and inputs, so the editor and the panel never judge their own draft. Keep the run ledger as JSON beside the drafts.
-
-### Claude.ai and other single-agent hosts
-
-Run the steps in order in one conversation, keeping each step's output under its own heading. State in the approval packet that the same model wrote and judged the draft.
+Use one main session in every supported host, including Claude Code and Codex. Keep each step’s output separate and save the run ledger beside the drafts. The writer performs the reader check against the brief; owner approval remains required for publication.
 
 ## Failure handling
 
@@ -73,12 +69,12 @@ Run the steps in order in one conversation, keeping each step's output under its
 
 ## Outputs
 
-Per piece: the final draft, its exhibits, the claim table, the meaning diff, panel scores, the approval packet, and the run ledger entry. Across pieces: the defect log, whose top three recurring patterns feed the next writer run.
+Per piece: the final draft, its exhibits, the claim table, the meaning diff, reader check scores, the approval packet, and the run ledger entry. Across pieces: the defect log, whose top three recurring patterns feed the next writer run.
 
 ## Reference files
 
 - [orchestrator.md](references/orchestrator.md): done criteria, evidence rules, pipeline, run ledger, standing rules, defect log.
-- [agents.md](references/agents.md): one procedure per agent, including the genre contracts and the case study standard.
+- [agents.md](references/agents.md): one procedure per step, including the genre contracts and the case study standard.
 - [visual-elements.md](references/visual-elements.md): when a piece gets a chart, diagram, table or component, and what each must contain.
 - [owner-profile.md](references/owner-profile.md): the profile template.
 - [rescue-and-maintenance.md](references/rescue-and-maintenance.md): rescuing AI drafts and keeping the engine versioned.

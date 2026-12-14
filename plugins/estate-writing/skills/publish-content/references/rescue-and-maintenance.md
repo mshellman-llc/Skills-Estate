@@ -14,8 +14,8 @@ Use when the input is an existing draft rather than a goal.
 
 ## Maintain the engine
 
-1. Keep one copy of each prompt block under version control, with the version number and changelog at the top. Variants for a client or channel live in the owner profile, never as edited copies of the agent procedures. This prevents near-duplicate prompts drifting apart. [S19]
-2. Change one block at a time. Before adopting a change, run the old and new block on the same three past pieces and compare the defect log counts and panel scores, using the judge controls in orchestrator rule 5.
+1. Keep one copy of each prompt block under version control, with the version number and changelog at the top. Variants for a client or channel live in the owner profile, never as edited copies of the step procedures. This prevents near-duplicate prompts drifting apart. [S19]
+2. Change one block at a time. Before adopting a change, run the old and new block on the same three past pieces and compare the defect log counts and reader check scores, using the judge controls in orchestrator rule 5.
 3. Review the defect log monthly. A pattern that leads for three months points to a gap in a prompt block or the brief; fix the block, then log the change in the changelog.
-4. Give each agent its procedure, inputs, checks and output format. A role line sets register only; it does not raise accuracy. [S10]
+4. Give each step its procedure, inputs, checks and output format. A role line sets register only; it does not raise accuracy. [S10]
 5. Test quarterly that the CMS keeps IPTC and C2PA metadata. [S119]
