@@ -1,0 +1,569 @@
+{
+  "entries": [
+    "set-up-jtbd-base",
+    "capture-jtbd-entries",
+    "query-jtbd-base",
+    "ingest-jtbd-research",
+    "run-jtbd-method"
+  ],
+  "host_adapter": "claude",
+  "opt_in": false,
+  "required_modules": [
+    "brand-renderer",
+    "capture-jtbd-entries",
+    "evidence-core",
+    "ingest-jtbd-research",
+    "ingest-transcript",
+    "jtbd-base-core",
+    "manage-consulting-knowledge",
+    "query-jtbd-base",
+    "review-deliverable",
+    "run-jtbd-method",
+    "set-up-jtbd-base",
+    "writing"
+  ],
+  "review_gaps": [
+    {
+      "required_sha256": "dbc1fba455272d4a9e8d1a429bc6e5a06a68bef8499f6b8a77867a77c418db5b",
+      "status": "review required",
+      "subject": "shared assembly"
+    },
+    {
+      "required_sha256": "2f793efc1f8f4a40d188ac5b57551f3a560cd5f1c7c701b1e3337546fe1b55b6",
+      "status": "review required",
+      "subject": "commercial-router"
+    },
+    {
+      "required_sha256": "311df932b05b812fce2ea5f843df86ae43a43879f3edab939fb4835792211997",
+      "status": "review required",
+      "subject": "delivery-router"
+    },
+    {
+      "required_sha256": "4883034306405ced89bd339b751fcecd533a4f57d9e0ed958b62086e727dd020",
+      "status": "review required",
+      "subject": "governance-router"
+    },
+    {
+      "required_sha256": "9a47eab338376df32350fedeacbe95275be47d16a62aca935aa559bcc3356188",
+      "status": "review required",
+      "subject": "jtbd-router"
+    },
+    {
+      "required_sha256": "34651d0bbd21e40daf4954445d9e625aee878bbff71c70a64a5b8e9c342d3ba8",
+      "status": "review required",
+      "subject": "product-router"
+    },
+    {
+      "required_sha256": "eebee3e6c212b308fc6ac6421c51fa3c655797ca03d01d6d4527495676b50494",
+      "status": "review required",
+      "subject": "pursuit-router"
+    },
+    {
+      "required_sha256": "f3e347ad7d83d442d2a5a89d7080bf3a4a51589b74252f2fa3b01504bf11f9c5",
+      "status": "review required",
+      "subject": "quality-router"
+    },
+    {
+      "required_sha256": "7c11834db4e75fe93f6795f0c827ceff75345dc53e54bb61a608b9cde4d205ce",
+      "status": "review required",
+      "subject": "salesforce-router"
+    },
+    {
+      "required_sha256": "69582aa589ee9c99630d021f3fd69cd13e21559098861aa2c2aa52f6ee157c12",
+      "status": "review required",
+      "subject": "solutioning-router"
+    },
+    {
+      "required_sha256": "a8e3a59eacc717d7090c2e84df12d9e05c7b8b299066928230d87b9f4f0e6891",
+      "status": "review required",
+      "subject": "writing-router"
+    },
+    {
+      "required_sha256": "bd0449ee7860e8ca67f033f6fc32d7542e39a602c91a3a7f749ef62af5b18ff7",
+      "status": "review required",
+      "subject": "apply-salesforce-patterns"
+    },
+    {
+      "required_sha256": "05ac82040033cdd7cbb7398220d4dd7d143d60104146f27ce119855ac3bf8c18",
+      "status": "review required",
+      "subject": "assess-career-options"
+    },
+    {
+      "required_sha256": "7eb74a6c391ad5e4ccd6b6b55e0a42c96bece8679429ce258c633c5e87173a00",
+      "status": "review required",
+      "subject": "assess-offering-fit"
+    },
+    {
+      "required_sha256": "bee89dbbd27f98fabaf33b09c630681d7a8c8649d14a60690f9a75a160d4e585",
+      "status": "review required",
+      "subject": "assess-solution-delivery"
+    },
+    {
+      "required_sha256": "4300592296b29113daa79a4aa5d843b867e8f380d4e2bac1b33a46c6f92a0e48",
+      "status": "review required",
+      "subject": "audit-accessibility"
+    },
+    {
+      "required_sha256": "8301244befdb9dc9c96c9b2fa040ea931a7284b1f7b0e80440ba28429a6c7c81",
+      "status": "review required",
+      "subject": "author-estate-skill"
+    },
+    {
+      "required_sha256": "0d949e2046d94d89e08b165535cbe965c467cf3bd3cbc4e3300d771c2d7b5e28",
+      "status": "review required",
+      "subject": "brand-renderer"
+    },
+    {
+      "required_sha256": "9d831f93d165dceeaa16b2678aaaff6e42b5af3b885c3d3caf862e648a12b9b6",
+      "status": "review required",
+      "subject": "build-deal-decision-deck"
+    },
+    {
+      "required_sha256": "c0efbd0d8370bee79bbc3a4dec297010ffd5496a76384c040185e13be48e3b4a",
+      "status": "review required",
+      "subject": "build-deck"
+    },
+    {
+      "required_sha256": "5ba38a77e061998a9b48632eee0f6e868e979f2075e0aa107cb8a9725a218704",
+      "status": "review required",
+      "subject": "build-editorial-chart"
+    },
+    {
+      "required_sha256": "57be8e6218a874735ebe2aed47fb97e445d35c509cb4aabf87a97a24d32809c0",
+      "status": "review required",
+      "subject": "build-interactive-explorer"
+    },
+    {
+      "required_sha256": "fce24e01881b550924e2368cc55f203d86cdb2bb845ac28098035658b14842c1",
+      "status": "review required",
+      "subject": "build-interactive-proposal"
+    },
+    {
+      "required_sha256": "0513f6df6f37200c2ba4902b71a9cfcb193a38244c1076680503abb161c1e466",
+      "status": "review required",
+      "subject": "build-moscow-story-map"
+    },
+    {
+      "required_sha256": "f47e0af451d62b0532b2d57194b259852789448e1b98716b5da10344a28fe985",
+      "status": "review required",
+      "subject": "build-review-site"
+    },
+    {
+      "required_sha256": "3ac4c264b5b9ca05644f114891bc507b10dfba0f73d28849e3f9100c3fcf02df",
+      "status": "review required",
+      "subject": "build-roadmap"
+    },
+    {
+      "required_sha256": "fa696dafae70e3827bdbc840ccf2db4a43051b4f7b5143ea19b93ace8dfb32b6",
+      "status": "review required",
+      "subject": "capture-jtbd-entries"
+    },
+    {
+      "required_sha256": "b58ce33eddb529c9e0667487072b728ed20b1832c2ccb86cf755d609e69be7bc",
+      "status": "review required",
+      "subject": "capture-knowledge"
+    },
+    {
+      "required_sha256": "4bf14ea230a3540e15b79ea3ebca1a4146492629d651f7e10c7beaa03cc9a896",
+      "status": "review required",
+      "subject": "capture-requirements"
+    },
+    {
+      "required_sha256": "1689292b0bd481bb726bb23ac4f9a8a180eb26ec2ed72d71785441af02a2dd4e",
+      "status": "review required",
+      "subject": "capture-salesforce-screens"
+    },
+    {
+      "required_sha256": "a0c1738ae1f5b72cf68a05a053d6bdbb82f01159fdb17c703ecc10bccb93e018",
+      "status": "review required",
+      "subject": "check-knowledge-hub"
+    },
+    {
+      "required_sha256": "a01e62f7589df28a8aebfe203f40cfdebaee7f7e42569f56776a2eef2fadcdc7",
+      "status": "review required",
+      "subject": "compare-scope-options"
+    },
+    {
+      "required_sha256": "aa43fcc74dfd1ff2aa5e16549e39aa245563ed162113b515bbb6bb9c808e5a50",
+      "status": "review required",
+      "subject": "configure-salesforce-project"
+    },
+    {
+      "required_sha256": "e0c103294e64d52d53c9dcdc2b76df69417aa8773c2c074038daa6655910c548",
+      "status": "review required",
+      "subject": "deliver-salesforce-change"
+    },
+    {
+      "required_sha256": "98f66c54182bf142af0546ad7629189d4e3eb71c0965ae58a4907e62f61ee55e",
+      "status": "review required",
+      "subject": "delivery-orchestrator"
+    },
+    {
+      "required_sha256": "3af4b71be36b6bc14b0a6ec659c0dc596b80e01a1fd56dac872f06e25db6f8d0",
+      "status": "review required",
+      "subject": "design-analytics-plan"
+    },
+    {
+      "required_sha256": "68354d2950ef585a69caea7b87ff459fef95502964490d71a4ba2608bf9a70c7",
+      "status": "review required",
+      "subject": "design-information-architecture"
+    },
+    {
+      "required_sha256": "84061c73d1f7546692ed38e90f90b6005cca65cb57f011f3a81205b1208eaaca",
+      "status": "review required",
+      "subject": "design-process"
+    },
+    {
+      "required_sha256": "f938c29a6359f6c83488752f1fb31ce42ca67af575c0d84cf7b9d5ed959cf4ce",
+      "status": "review required",
+      "subject": "design-software-system"
+    },
+    {
+      "required_sha256": "60721c1a19c051c97abba69dc9ce3182d9226d485dfb49e6b840f7d58b9f2f92",
+      "status": "review required",
+      "subject": "design-sticker"
+    },
+    {
+      "required_sha256": "2197bda50cdc949a0acb62c832ecaab91b630d74caf11c6a63a96048cee13f09",
+      "status": "review required",
+      "subject": "develop-independent-product"
+    },
+    {
+      "required_sha256": "14831ee7424084595717405cf077b749fe4de4397a24d76d80dc84927d45f4dc",
+      "status": "review required",
+      "subject": "develop-product"
+    },
+    {
+      "required_sha256": "4ebc0a9f1106052260733c881fba46b53acc170212b1f0b7b99989346063655a",
+      "status": "review required",
+      "subject": "draft-application-materials"
+    },
+    {
+      "required_sha256": "0f1a6d6306b2ca2f6d653df75ee4f3dc676e6f6c5841ed383cde0bd8ce3d4a20",
+      "status": "review required",
+      "subject": "estimate-project"
+    },
+    {
+      "required_sha256": "2e2c0582cc397e46ce764c33d265e02f769db883b5a6b447ab8a0c5e472e7c53",
+      "status": "review required",
+      "subject": "evidence-core"
+    },
+    {
+      "required_sha256": "64eb281fb6cbe84f159c27ee6e9fcd8446a9331c5efb4401e17e8ac3b9040b72",
+      "status": "review required",
+      "subject": "frame-jobs-to-be-done"
+    },
+    {
+      "required_sha256": "520ba2be313cd65844168d5b25d2ef5cf76e6e3298a10c9633c584962eb6edd2",
+      "status": "review required",
+      "subject": "guide-fortunes-weave"
+    },
+    {
+      "required_sha256": "7193e926b6bd3363a8194aeacd4c3cc0ff3b1b2b91d89d8243b0182530f6c9ae",
+      "status": "review required",
+      "subject": "import-tracker-export"
+    },
+    {
+      "required_sha256": "58ff91ac740fc046f9840b9cae8a1874c12c6d309e395819f856f49e9246b9d6",
+      "status": "review required",
+      "subject": "ingest-jtbd-research"
+    },
+    {
+      "required_sha256": "7c6d755b90961005642c47fdc10871f053110ab42cb483fb9e509fcd74926b30",
+      "status": "review required",
+      "subject": "ingest-transcript"
+    },
+    {
+      "required_sha256": "28e93117c613d6514d81a26673789834971cec889b7f85f77c86809a3f489d41",
+      "status": "review required",
+      "subject": "jtbd-base-core"
+    },
+    {
+      "required_sha256": "8c66ea8db84572ef804f9d96db75d6ca76e712597edd90fd3acf6ab1223d8f23",
+      "status": "review required",
+      "subject": "lay-out-sticker-sheets"
+    },
+    {
+      "required_sha256": "5931a6d4951dc84e19c348c761cfef54bb7ee3b1b2bddc9f18d1cb10e24cd0ba",
+      "status": "review required",
+      "subject": "load-project-context"
+    },
+    {
+      "required_sha256": "3f4aeca415c1fb71fb5957a91eca76a2a5138d79bb5420f5b0eb838e81de3e89",
+      "status": "review required",
+      "subject": "maintain-discovery-record"
+    },
+    {
+      "required_sha256": "26f24a30a11ca18f234fb396693649bd9ed5d9535c3547abd121b8a8511f63a2",
+      "status": "review required",
+      "subject": "maintain-skills-estate"
+    },
+    {
+      "required_sha256": "0cb362f39724d6697095752412cde9036399f189ef68f6771d9521cd524a6446",
+      "status": "review required",
+      "subject": "manage-brand-profile"
+    },
+    {
+      "required_sha256": "73e12cb3429059a8392221331eabdee4f716d5c9d5db3aa0a57afa47d9c79d3a",
+      "status": "review required",
+      "subject": "manage-color-system"
+    },
+    {
+      "required_sha256": "2a5825f5188436a909beaef1c2777edbc9cc363cfae1049570534c92a536b2b4",
+      "status": "review required",
+      "subject": "manage-consulting-knowledge"
+    },
+    {
+      "required_sha256": "2ea686fefc852323afd67a1e1c9b77f3314565cd0822dcfba69850e28e7b1348",
+      "status": "review required",
+      "subject": "manage-cutover-closeout"
+    },
+    {
+      "required_sha256": "a1673603feb11380b47e43aaaf6bc1eba11ba2b117ab45267cd809825c69a912",
+      "status": "review required",
+      "subject": "manage-decision-register"
+    },
+    {
+      "required_sha256": "9d27891adb256c4dd3153fcf233763b122f80fff86ff438eb4106f5331d51fa9",
+      "status": "review required",
+      "subject": "manage-linked-task"
+    },
+    {
+      "required_sha256": "35a67ba83106c5a03d81f5a732d05af860ee5332a022e1356aff39de9a8b087a",
+      "status": "review required",
+      "subject": "manage-salesforce-devops"
+    },
+    {
+      "required_sha256": "8ce885d94dff79f414391e072ca726cbb6f4ecc7876a2bb19fea74523c73f478",
+      "status": "review required",
+      "subject": "manage-service-offering"
+    },
+    {
+      "required_sha256": "3d1091fc33771d17d43b6d27b916ba9effdcf0d6f289b791ce4893746d185474",
+      "status": "review required",
+      "subject": "manage-writing-profile"
+    },
+    {
+      "required_sha256": "0b22080482bba3223d872b0e43bb1c4ac3b63cd5e6d3a950d69cf436139259c9",
+      "status": "review required",
+      "subject": "map-journey"
+    },
+    {
+      "required_sha256": "2d57bb635257fa00fbc4deba70f1a594f1b950e77efefad14d9eb3ec23888142",
+      "status": "review required",
+      "subject": "map-sales-process"
+    },
+    {
+      "required_sha256": "4a57ab24946b9928d1bcc9f7ddbfb4b0a5511ea99e91ad48e0996d070737eef8",
+      "status": "review required",
+      "subject": "operate-salesforce-pipeline"
+    },
+    {
+      "required_sha256": "8dee341555276bc9fefeaf44a72cb0ec2f60e74c0632a4b5929886d0bc1af463",
+      "status": "review required",
+      "subject": "plan-offering-artifacts"
+    },
+    {
+      "required_sha256": "c697190e1580d462b43b1fedfb1d08c0d7b2cdbf33e26eb55be37d0a9beaa707",
+      "status": "review required",
+      "subject": "plan-sprint"
+    },
+    {
+      "required_sha256": "abbc9419d6f5462b179d2981b71290569715702221792959f7e77e70398b828b",
+      "status": "review required",
+      "subject": "plan-team-onboarding"
+    },
+    {
+      "required_sha256": "f941417e97182994553572ddc1d180ccee4a3dc0476dd5ea48ff0c8e06c53a48",
+      "status": "review required",
+      "subject": "plan-usability-study"
+    },
+    {
+      "required_sha256": "cd4587a8bc8a5b50a3d5fdbf63d8f73bea77a6e934f374ee77276d8a4a16964a",
+      "status": "review required",
+      "subject": "prepare-delivery-handoff"
+    },
+    {
+      "required_sha256": "4667fd0eb56abbcf0af064b17fe78546c75570e2179e48b6a8adfb6e5d41a2e3",
+      "status": "review required",
+      "subject": "prepare-job-application"
+    },
+    {
+      "required_sha256": "8450fb401b8c7d268c5bded31a55f4c56357a28cd23b97ff0fde89bdb5e432d4",
+      "status": "review required",
+      "subject": "prepare-sales-pursuit"
+    },
+    {
+      "required_sha256": "b9ef4b4ff3c9abef51247153ea2607a4c630d11fe4c77ccea48d76f6772c1422",
+      "status": "review required",
+      "subject": "prepare-session-handoff"
+    },
+    {
+      "required_sha256": "87ffefbd78f714d1b25bfb5b2d1bd6a154c19a41c36f64084e1d498fd4b18f5c",
+      "status": "review required",
+      "subject": "prioritize-work"
+    },
+    {
+      "required_sha256": "3ef6838781283d43114fac39c8685aba78bbb6a756cb93270a31683afc1e72b8",
+      "status": "review required",
+      "subject": "promote-salesforce-changes"
+    },
+    {
+      "required_sha256": "570d0ad4be184fd1cd365b6f1d30f49066e6a86031c2d952d5a6b6b258fac228",
+      "status": "review required",
+      "subject": "publish-content"
+    },
+    {
+      "required_sha256": "0ea02b12a54d11a38f8f7899deaa48ad62952f73cc262ab8844e1cdb960aa9dc",
+      "status": "review required",
+      "subject": "query-jtbd-base"
+    },
+    {
+      "required_sha256": "31b2796e6d9fb835fb703d71146accbc2fdb729c215d65f76a959d74e9168e6b",
+      "status": "review required",
+      "subject": "reconcile-knowledge"
+    },
+    {
+      "required_sha256": "90df287acfa9bb0315bd037d54aa35fb8e62210846061353f6d823a311815d3c",
+      "status": "review required",
+      "subject": "refine-backlog"
+    },
+    {
+      "required_sha256": "a5773f865f236ffa436ce400817fbf08b2fd39a9bd4878e11e94b14a318ef7ae",
+      "status": "review required",
+      "subject": "release-skill-package"
+    },
+    {
+      "required_sha256": "fe5bd2f9cca35e7be193d31f91952a2a1dc2f7eb3545a9043a665236c51f0228",
+      "status": "review required",
+      "subject": "render-offering-brief"
+    },
+    {
+      "required_sha256": "f144ddc05e059e5c737d3afdf211cdc1ce2ba5cf0ae09c222cae83688af8080a",
+      "status": "review required",
+      "subject": "review-contract-scope"
+    },
+    {
+      "required_sha256": "5d8c4611d9b18c2a74f2f53c0afc50beda285ad4f3f8109d1c9d2042fb8a8695",
+      "status": "review required",
+      "subject": "review-deal-economics"
+    },
+    {
+      "required_sha256": "67dc474bd343fb52fad0eac8ee974abb7338bfbe3eabf8a47107235d246ab9d3",
+      "status": "review required",
+      "subject": "review-deliverable"
+    },
+    {
+      "required_sha256": "7fed46cbfad4f6795b9d179639cfd498caf510802bbacd89c16ca88e82b4ad92",
+      "status": "review required",
+      "subject": "review-sales-journey"
+    },
+    {
+      "required_sha256": "19a562a2b77eead7f5e17e5df13183ed02ff95955cb1c42a5d9db6ec03637653",
+      "status": "review required",
+      "subject": "review-site-runtime"
+    },
+    {
+      "required_sha256": "17a35ab4002a190ba3e2c1ed150adbbb516e323122c03ce679f89eadca8e0a5a",
+      "status": "review required",
+      "subject": "run-jtbd-method"
+    },
+    {
+      "required_sha256": "5f073eff6bc8851ef18c61829c79e330103b34275df8b3eaaa63429142a07217",
+      "status": "review required",
+      "subject": "scope-project"
+    },
+    {
+      "required_sha256": "c479891de71f8148325bac49a01ff3ce1cb178ccb2d2f8553928b18a7c1b62a8",
+      "status": "review required",
+      "subject": "set-up-jtbd-base"
+    },
+    {
+      "required_sha256": "5319b9f29c2996c1334d9d57c8191e3fcf789ead56ad743b4551a3ffca9a97de",
+      "status": "review required",
+      "subject": "simplify-code"
+    },
+    {
+      "required_sha256": "4768c7c52d83be679d0beb055061d32641bd0172bbcdeb43fb96f0244e73cb78",
+      "status": "review required",
+      "subject": "specify-implementation"
+    },
+    {
+      "required_sha256": "bfc36596934eea204ea5f4695328b2a53cf0e64b06a0d7e3f43adb05fd627d90",
+      "status": "review required",
+      "subject": "start-delivery"
+    },
+    {
+      "required_sha256": "9e061964a80c59042243baf067c67f712f8d2ea2ca8d0d263fb1c33a771fa3ec",
+      "status": "review required",
+      "subject": "synthesize-discovery"
+    },
+    {
+      "required_sha256": "524fab511860570b0b7156130407b8e9e329078d2952cad2af581f0e36f0f495",
+      "status": "review required",
+      "subject": "tailor-resume"
+    },
+    {
+      "required_sha256": "ba8616b2973a4fdd2ea681ddfec1cd039f646372b92e6514db163715dde3e5f0",
+      "status": "review required",
+      "subject": "track-delivery"
+    },
+    {
+      "required_sha256": "fc4418776989afb6fb14a8f707a5cc12f309da73a74960ad768d2ee204b603b4",
+      "status": "review required",
+      "subject": "validate-delivery"
+    },
+    {
+      "required_sha256": "1a940fc76e066e86a1f596fff89afc938d4f4361a83c2d6d629daf22e3e98c14",
+      "status": "review required",
+      "subject": "verify-salesforce-org"
+    },
+    {
+      "required_sha256": "4807f98dd4720a54e328a7363a93ce045ffbb4aa47c588ea4b370877d43b65c4",
+      "status": "review required",
+      "subject": "verify-work-state"
+    },
+    {
+      "required_sha256": "5b26cff72c2c9a81c5e2fa88f9c15e4fe495d728cec82cd386703cd938ff776e",
+      "status": "review required",
+      "subject": "work-in-github-repository"
+    },
+    {
+      "required_sha256": "e96bdb848ec8f336695910630816165d87994d997a40fcf2ca1036768030f4f9",
+      "status": "review required",
+      "subject": "write-architecture-reference"
+    },
+    {
+      "required_sha256": "7fe4efb916379487baff542135edaffb3a5d3961ac99de67e6b343b2eb617e67",
+      "status": "review required",
+      "subject": "write-business-case"
+    },
+    {
+      "required_sha256": "bd7ca83d762d355ef9d24238d5cb4af08e48569adbfd198e681c22b2907d5c19",
+      "status": "review required",
+      "subject": "write-feature-spec"
+    },
+    {
+      "required_sha256": "9ea1a0b26a59cf0942b588a96721607bfbd6ad26168fad1bf5da0677a48053de",
+      "status": "review required",
+      "subject": "write-portfolio-case-study"
+    },
+    {
+      "required_sha256": "26ed51ff945f3aab940108b4a3de856486eeba8d902105522571d73e2c9ab48a",
+      "status": "review required",
+      "subject": "write-skill-guide-page"
+    },
+    {
+      "required_sha256": "466deeb5295105c503dc2f273295178b0b7e8f87278f26c85e83a49285cadbc0",
+      "status": "review required",
+      "subject": "write-statement-of-work"
+    },
+    {
+      "required_sha256": "eeaa10dc6a63f3a7de8623b9fe3a16b528c3a9b5e7bdf56880687d16b4adb9b9",
+      "status": "review required",
+      "subject": "writing"
+    }
+  ],
+  "source_sha256": "9df5b00718d5c5e798df420a2fe138a6ecd81bb938ce99f1ae59fbe7491585c0",
+  "status": "owner-published"
+}

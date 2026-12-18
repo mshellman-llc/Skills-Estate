@@ -1,0 +1,8 @@
+{
+  "author": {
+    "name": "Skills Estate"
+  },
+  "description": "Jobs To Be Done knowledge base: performers, jobs, outcomes, alternatives and evidence kept in a shared Claude Doc, Notion or a local vault, with fifteen JTBD methods run against it.",
+  "name": "estate-jtbd",
+  "version": "0.4.111"
+}

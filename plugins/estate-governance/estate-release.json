@@ -28,7 +28,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "4339bd998bbd829423bdf512b347b82036c2befe75b5a8cb68f1b51273c3482a",
+      "required_sha256": "dbc1fba455272d4a9e8d1a429bc6e5a06a68bef8499f6b8a77867a77c418db5b",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -46,6 +46,11 @@
       "required_sha256": "4883034306405ced89bd339b751fcecd533a4f57d9e0ed958b62086e727dd020",
       "status": "review required",
       "subject": "governance-router"
+    },
+    {
+      "required_sha256": "9a47eab338376df32350fedeacbe95275be47d16a62aca935aa559bcc3356188",
+      "status": "review required",
+      "subject": "jtbd-router"
     },
     {
       "required_sha256": "34651d0bbd21e40daf4954445d9e625aee878bbff71c70a64a5b8e9c342d3ba8",
@@ -153,6 +158,11 @@
       "subject": "build-roadmap"
     },
     {
+      "required_sha256": "fa696dafae70e3827bdbc840ccf2db4a43051b4f7b5143ea19b93ace8dfb32b6",
+      "status": "review required",
+      "subject": "capture-jtbd-entries"
+    },
+    {
       "required_sha256": "b58ce33eddb529c9e0667487072b728ed20b1832c2ccb86cf755d609e69be7bc",
       "status": "review required",
       "subject": "capture-knowledge"
@@ -258,9 +268,19 @@
       "subject": "import-tracker-export"
     },
     {
+      "required_sha256": "58ff91ac740fc046f9840b9cae8a1874c12c6d309e395819f856f49e9246b9d6",
+      "status": "review required",
+      "subject": "ingest-jtbd-research"
+    },
+    {
       "required_sha256": "7c6d755b90961005642c47fdc10871f053110ab42cb483fb9e509fcd74926b30",
       "status": "review required",
       "subject": "ingest-transcript"
+    },
+    {
+      "required_sha256": "28e93117c613d6514d81a26673789834971cec889b7f85f77c86809a3f489d41",
+      "status": "review required",
+      "subject": "jtbd-base-core"
     },
     {
       "required_sha256": "8c66ea8db84572ef804f9d96db75d6ca76e712597edd90fd3acf6ab1223d8f23",
@@ -278,7 +298,7 @@
       "subject": "maintain-discovery-record"
     },
     {
-      "required_sha256": "094afc702732de168c83420c5acbcbefa6367d0e1d45c363bea460566267e1d7",
+      "required_sha256": "26f24a30a11ca18f234fb396693649bd9ed5d9535c3547abd121b8a8511f63a2",
       "status": "review required",
       "subject": "maintain-skills-estate"
     },
@@ -398,6 +418,11 @@
       "subject": "publish-content"
     },
     {
+      "required_sha256": "0ea02b12a54d11a38f8f7899deaa48ad62952f73cc262ab8844e1cdb960aa9dc",
+      "status": "review required",
+      "subject": "query-jtbd-base"
+    },
+    {
       "required_sha256": "31b2796e6d9fb835fb703d71146accbc2fdb729c215d65f76a959d74e9168e6b",
       "status": "review required",
       "subject": "reconcile-knowledge"
@@ -443,9 +468,19 @@
       "subject": "review-site-runtime"
     },
     {
+      "required_sha256": "17a35ab4002a190ba3e2c1ed150adbbb516e323122c03ce679f89eadca8e0a5a",
+      "status": "review required",
+      "subject": "run-jtbd-method"
+    },
+    {
       "required_sha256": "5f073eff6bc8851ef18c61829c79e330103b34275df8b3eaaa63429142a07217",
       "status": "review required",
       "subject": "scope-project"
+    },
+    {
+      "required_sha256": "c479891de71f8148325bac49a01ff3ce1cb178ccb2d2f8553928b18a7c1b62a8",
+      "status": "review required",
+      "subject": "set-up-jtbd-base"
     },
     {
       "required_sha256": "5319b9f29c2996c1334d9d57c8191e3fcf789ead56ad743b4551a3ffca9a97de",
@@ -533,6 +568,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "5089a3e649b7e205ac74e00315e2d32d3be3f1fedf7e62de47a5f84cf5791df7",
+  "source_sha256": "9df5b00718d5c5e798df420a2fe138a6ecd81bb938ce99f1ae59fbe7491585c0",
   "status": "owner-published"
 }
