@@ -548,6 +548,36 @@
           "download": true,
           "featured": false,
           "order": 1000
+        },
+        "set-up-jtbd-base": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "capture-jtbd-entries": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "query-jtbd-base": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "ingest-jtbd-research": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "run-jtbd-method": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
         }
       },
       "workflows": {
@@ -728,6 +758,12 @@
           "order": 1000
         },
         "estate-career": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "estate-jtbd": {
           "visible": true,
           "download": true,
           "featured": false,
@@ -1282,6 +1318,36 @@
           "download": true,
           "featured": false,
           "order": 1000
+        },
+        "set-up-jtbd-base": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "capture-jtbd-entries": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "query-jtbd-base": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "ingest-jtbd-research": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
+        },
+        "run-jtbd-method": {
+          "visible": true,
+          "download": true,
+          "featured": false,
+          "order": 1000
         }
       },
       "workflows": {
@@ -1464,6 +1530,12 @@
         "estate-career": {
           "visible": false,
           "download": false,
+          "featured": false,
+          "order": 1000
+        },
+        "estate-jtbd": {
+          "visible": true,
+          "download": true,
           "featured": false,
           "order": 1000
         }

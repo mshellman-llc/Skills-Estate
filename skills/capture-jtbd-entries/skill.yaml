@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "name": "capture-jtbd-entries",
+  "display_name": "Capture JTBD entries",
+  "summary": "Add, reword, link, re-status or deprecate entries in a JTBD knowledge base (job performers, jobs and steps, emotional and social jobs, desired outcomes, alternatives with their forces, and evidence), on a Claude Doc, Notion or local backend. Use for \"add this outcome\", \"record this quote as evidence\", \"merge these two jobs\" or \"mark this step validated\". Turning a whole transcript into entries is ingest-jtbd-research.",
+  "status": "draft",
+  "version": "0.1.0",
+  "owner": "Estate",
+  "category": "product-discovery",
+  "tier": "situational",
+  "runtimes": [
+    "claude-code",
+    "codex",
+    "cowork",
+    "claude-ai"
+  ],
+  "triggers": [
+    "Add, reword, link, re-status or deprecate entries in a JTBD knowledge base (job performers, jobs and steps, emotional and social jobs, desired outcomes, alternatives with their forces, and evidence), on a Claude Doc, Notion or local backend. Use for \"add this outcome\", \"record this quote as evidence\", \"merge these two jobs\" or \"mark this step validated\". Turning a whole transcript into entries is ingest-jtbd-research."
+  ],
+  "exclusions": [],
+  "inputs": [
+    {
+      "name": "entry_text",
+      "required": true,
+      "description": "The job, step, outcome, alternative, force or evidence quote in plain words."
+    },
+    {
+      "name": "evidence_source",
+      "required": false,
+      "description": "The quote and the file or document it came from."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "jtbd_rows",
+      "format": "claude-doc-suggestions-or-rows",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    }
+  ],
+  "connectors": {
+    "required": [],
+    "optional": [
+      "claude-docs",
+      "notion",
+      "knowledge-hub"
+    ]
+  },
+  "depends_on": [
+    "jtbd-base-core"
+  ],
+  "calls": [
+    "manage-consulting-knowledge"
+  ],
+  "knowledge_hub": {
+    "requirement": "optional",
+    "reads": [
+      "project.context"
+    ],
+    "writes": [
+      "project.outputs",
+      "project.decisions"
+    ]
+  },
+  "evidence": {
+    "required": false,
+    "control": null
+  },
+  "quality": {
+    "required": false,
+    "control": null
+  }
+}

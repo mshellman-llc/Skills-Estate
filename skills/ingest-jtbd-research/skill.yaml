@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "name": "ingest-jtbd-research",
+  "display_name": "Ingest JTBD research",
+  "summary": "Turn interview transcripts, research notes, meeting notes, survey exports or support tickets into proposed JTBD entries with anonymized evidence, matched against an existing JTBD base on a Claude Doc, Notion or local backend. Use for \"process the inbox\", \"add this interview to the JTBD base\" or \"load these survey results\". Research synthesis with no JTBD base behind it is synthesize-discovery.",
+  "status": "draft",
+  "version": "0.1.0",
+  "owner": "Estate",
+  "category": "product-discovery",
+  "tier": "situational",
+  "runtimes": [
+    "claude-code",
+    "codex",
+    "cowork",
+    "claude-ai"
+  ],
+  "triggers": [
+    "Turn interview transcripts, research notes, meeting notes, survey exports or support tickets into proposed JTBD entries with anonymized evidence, matched against an existing JTBD base on a Claude Doc, Notion or local backend. Use for \"process the inbox\", \"add this interview to the JTBD base\" or \"load these survey results\". Research synthesis with no JTBD base behind it is synthesize-discovery."
+  ],
+  "exclusions": [],
+  "inputs": [
+    {
+      "name": "research_files",
+      "required": true,
+      "description": "Transcripts, notes or survey exports saved in inbox/."
+    },
+    {
+      "name": "project",
+      "required": true,
+      "description": "The project, and the performer when known."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "proposals",
+      "format": "markdown",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    },
+    {
+      "name": "evidence_rows",
+      "format": "claude-doc-suggestions-or-rows",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    },
+    {
+      "name": "processing_log",
+      "format": "markdown",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    }
+  ],
+  "connectors": {
+    "required": [],
+    "optional": [
+      "claude-docs",
+      "notion",
+      "knowledge-hub"
+    ]
+  },
+  "depends_on": [
+    "jtbd-base-core"
+  ],
+  "calls": [
+    "manage-consulting-knowledge"
+  ],
+  "knowledge_hub": {
+    "requirement": "optional",
+    "reads": [
+      "project.context"
+    ],
+    "writes": [
+      "project.outputs",
+      "project.decisions"
+    ]
+  },
+  "evidence": {
+    "required": false,
+    "control": null
+  },
+  "quality": {
+    "required": false,
+    "control": null
+  }
+}

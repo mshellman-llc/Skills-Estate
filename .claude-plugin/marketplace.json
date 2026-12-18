@@ -28,6 +28,11 @@
       "source": "./plugins/estate-governance"
     },
     {
+      "name": "estate-jtbd",
+      "description": "Jobs To Be Done knowledge base: performers, jobs, outcomes, alternatives and evidence kept in a shared Claude Doc, Notion or a local vault, with fifteen JTBD methods run against it.",
+      "source": "./plugins/estate-jtbd"
+    },
+    {
       "name": "estate-personal",
       "description": "Personal and creative: sticker design, Cricut print sheets and Fortune\u2019s Weave planning.",
       "source": "./plugins/estate-personal"

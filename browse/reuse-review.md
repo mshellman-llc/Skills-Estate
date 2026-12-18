@@ -1,6 +1,6 @@
 # Skill reuse review
 
-91 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
+97 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
 
 Audience describes the intended user. It does not certify execution in every environment. This review combines workflow classification with an automated scan of UTF-8 source files, supporting resources, declared runtime dependencies, and shared policies. Binary assets and private sources outside this repository were not inspected.
 
@@ -27,6 +27,7 @@ Functional workflows accept explicit task context. Private originals remain outs
 | `build-moscow-story-map` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `build-review-site` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `build-roadmap` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `capture-jtbd-entries` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `capture-knowledge` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `capture-requirements` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `capture-salesforce-screens` | General use | Requires sfqa, a supported browser runtime, and an authorized Salesforce connection. | No local path or configured private term detected in workflow text. |
@@ -48,7 +49,9 @@ Functional workflows accept explicit task context. Private originals remain outs
 | `frame-jobs-to-be-done` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `guide-fortunes-weave` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `import-tracker-export` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `ingest-jtbd-research` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `ingest-transcript` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `jtbd-base-core` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `lay-out-sticker-sheets` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `load-project-context` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `maintain-discovery-record` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
@@ -76,6 +79,7 @@ Functional workflows accept explicit task context. Private originals remain outs
 | `prioritize-work` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `promote-salesforce-changes` | General use | Requires the project’s Salesforce configuration and the documented CLI or connector. Live actions require the intended org and authorization. | No local path or configured private term detected in workflow text. |
 | `publish-content` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `query-jtbd-base` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `reconcile-knowledge` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `refine-backlog` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `release-skill-package` | General use | Requires the destination hosts and their current supported installation or upload method. | No local path or configured private term detected in workflow text. |
@@ -85,7 +89,9 @@ Functional workflows accept explicit task context. Private originals remain outs
 | `review-deliverable` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `review-sales-journey` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `review-site-runtime` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `run-jtbd-method` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `scope-project` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `set-up-jtbd-base` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `simplify-code` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `specify-implementation` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `start-delivery` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |

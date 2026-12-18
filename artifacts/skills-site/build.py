@@ -60,7 +60,7 @@ fams = idx['families']
 ids = {s['id'] for s in idx['skills']}
 
 KIND = {'task': 'Task package', 'mode': 'Task mode', 'support': 'Supporting module'}
-CONNECTOR_NAMES = {'google-drive': 'Google Drive', 'github': 'GitHub', 'salesforce': 'Salesforce', 'jira': 'Jira',
+CONNECTOR_NAMES = {'claude-docs': 'Claude Docs', 'google-drive': 'Google Drive', 'github': 'GitHub', 'salesforce': 'Salesforce', 'jira': 'Jira',
                    'slack': 'Slack', 'gmail': 'Gmail', 'granola': 'Granola', 'linear': 'Linear', 'notion': 'Notion',
                    'asana': 'Asana', 'google-sheets': 'Google Sheets', 'google-calendar': 'Google Calendar',
                    'figma': 'Figma', 'supabase': 'Supabase', 'railway': 'Railway', 'confluence': 'Confluence'}

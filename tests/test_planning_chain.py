@@ -23,6 +23,9 @@ SELFTESTS = [
 CHAIN_SKILLS = ['refine-backlog', 'plan-sprint', 'prioritize-work']
 # Skills that still adapt upstream material. A skill rewritten as original work leaves this list.
 ADAPTED_SKILLS = ['refine-backlog', 'plan-sprint', 'frame-jobs-to-be-done', 'build-roadmap']
+# Adapted from MIT material without the Commons Clause condition.
+MIT_ADAPTED_SKILLS = ['set-up-jtbd-base', 'capture-jtbd-entries', 'query-jtbd-base', 'ingest-jtbd-research',
+                      'run-jtbd-method', 'jtbd-base-core']
 
 
 def run(*args, cwd=None):
@@ -66,14 +69,17 @@ class PlanningChainTests(unittest.TestCase):
 
     def test_adapted_skills_record_provenance_and_license(self):
         declared = sorted(p.parent.name for p in SKILLS.glob('*/UPSTREAM.md'))
-        self.assertEqual(declared, sorted(ADAPTED_SKILLS))
+        self.assertEqual(declared, sorted(ADAPTED_SKILLS + MIT_ADAPTED_SKILLS))
         for name in declared:
             with self.subTest(skill=name):
                 skill = SKILLS / name
                 self.assertTrue((skill / 'LICENSE-UPSTREAM').exists())
-                rows = re.findall(r'^\| ([0-9a-f]{64}) \| (\S+) \|$', (skill / 'UPSTREAM.md').read_text(), re.M)
+                text = (skill / 'UPSTREAM.md').read_text()
+                rows = re.findall(r'^\| ([0-9a-f]{64}) \| (\S+) \|$', text, re.M)
                 self.assertTrue(rows, f'{name} UPSTREAM.md lists no adapted files')
-                self.assertIn('Commons Clause', (skill / 'UPSTREAM.md').read_text())
+                self.assertIn('MIT', text)
+                if name in ADAPTED_SKILLS:
+                    self.assertIn('Commons Clause', text)
 
 
 class GateInputRegressionTests(unittest.TestCase):

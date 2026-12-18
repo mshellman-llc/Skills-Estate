@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "name": "set-up-jtbd-base",
+  "display_name": "Set up JTBD base",
+  "summary": "Create, connect or upgrade a Jobs To Be Done knowledge base, as a shared Claude Doc by default or in Notion or a local Markdown vault, and write its jtbd.config.yaml. Use for \"set up a JTBD base\", \"keep our jobs in a Claude Doc\", \"connect this JTBD doc\", \"add a project to the JTBD base\", \"move the base to Notion\" or \"upgrade the base\". Adding entries to an existing base is capture-jtbd-entries.",
+  "status": "draft",
+  "version": "0.1.0",
+  "owner": "Estate",
+  "category": "product-discovery",
+  "tier": "situational",
+  "runtimes": [
+    "claude-code",
+    "codex",
+    "cowork",
+    "claude-ai"
+  ],
+  "triggers": [
+    "Create, connect or upgrade a Jobs To Be Done knowledge base, as a shared Claude Doc by default or in Notion or a local Markdown vault, and write its jtbd.config.yaml. Use for \"set up a JTBD base\", \"keep our jobs in a Claude Doc\", \"connect this JTBD doc\", \"add a project to the JTBD base\", \"move the base to Notion\" or \"upgrade the base\". Adding entries to an existing base is capture-jtbd-entries."
+  ],
+  "exclusions": [],
+  "inputs": [
+    {
+      "name": "jtbd_backend",
+      "required": true,
+      "description": "Claude Doc, Notion or local vault, and the first project name."
+    },
+    {
+      "name": "product_context",
+      "required": false,
+      "description": "Two sentences on the product, its users and what they use today, for drafted hypotheses."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "jtbd_base",
+      "format": "claude-doc-or-notion-or-markdown",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    },
+    {
+      "name": "jtbd_config",
+      "format": "yaml",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    }
+  ],
+  "connectors": {
+    "required": [],
+    "optional": [
+      "claude-docs",
+      "notion",
+      "knowledge-hub"
+    ]
+  },
+  "depends_on": [
+    "jtbd-base-core"
+  ],
+  "calls": [
+    "manage-consulting-knowledge"
+  ],
+  "knowledge_hub": {
+    "requirement": "optional",
+    "reads": [
+      "project.context"
+    ],
+    "writes": [
+      "project.outputs",
+      "project.decisions"
+    ]
+  },
+  "evidence": {
+    "required": false,
+    "control": null
+  },
+  "quality": {
+    "required": false,
+    "control": null
+  }
+}

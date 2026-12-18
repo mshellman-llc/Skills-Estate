@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": "0.4.110",
+  "version": "0.4.111",
   "marketplace": "skills-estate-private",
   "bundles": {
     "estate-pursuit": {
@@ -209,6 +209,27 @@
       ],
       "internal": [],
       "opt_in": true
+    },
+    "estate-jtbd": {
+      "description": "Jobs To Be Done knowledge base: performers, jobs, outcomes, alternatives and evidence kept in a shared Claude Doc, Notion or a local vault, with fifteen JTBD methods run against it.",
+      "entries": [
+        "set-up-jtbd-base",
+        "capture-jtbd-entries",
+        "query-jtbd-base",
+        "ingest-jtbd-research",
+        "run-jtbd-method"
+      ],
+      "internal": [
+        "jtbd-base-core"
+      ],
+      "opt_in": false,
+      "router_source": "agents/jtbd-router.md",
+      "additional_routes": [],
+      "controls": [
+        "manage-consulting-knowledge",
+        "evidence-core",
+        "review-deliverable"
+      ]
     }
   },
   "release": {
@@ -672,6 +693,36 @@
         "status": "pending",
         "reviewed_sha256": "",
         "evidence": "Added 2026-12-10 as a draft, rebuilt around the five-part page Megan approved for build-moscow-story-map on 10 Dec 2026. Plan self-test 12 of 12. Stays a draft until a second guide page is built with it and the owner reviews it."
+      },
+      "set-up-jtbd-base": {
+        "status": "pending",
+        "reviewed_sha256": "",
+        "evidence": "Added 2026-12-17 as a draft, adapted from MIT-licensed upstream material (UPSTREAM.md) with a Claude Doc backend added. jtbd_local_selftest.py passes 6 of 6. Awaiting a live run on a Claude Doc base and owner review."
+      },
+      "capture-jtbd-entries": {
+        "status": "pending",
+        "reviewed_sha256": "",
+        "evidence": "Added 2026-12-17 as a draft, adapted from MIT-licensed upstream material (UPSTREAM.md) with a Claude Doc backend added. jtbd_local_selftest.py passes 6 of 6. Awaiting a live run on a Claude Doc base and owner review."
+      },
+      "query-jtbd-base": {
+        "status": "pending",
+        "reviewed_sha256": "",
+        "evidence": "Added 2026-12-17 as a draft, adapted from MIT-licensed upstream material (UPSTREAM.md) with a Claude Doc backend added. jtbd_local_selftest.py passes 6 of 6. Awaiting a live run on a Claude Doc base and owner review."
+      },
+      "ingest-jtbd-research": {
+        "status": "pending",
+        "reviewed_sha256": "",
+        "evidence": "Added 2026-12-17 as a draft, adapted from MIT-licensed upstream material (UPSTREAM.md) with a Claude Doc backend added. jtbd_local_selftest.py passes 6 of 6. Awaiting a live run on a Claude Doc base and owner review."
+      },
+      "run-jtbd-method": {
+        "status": "pending",
+        "reviewed_sha256": "",
+        "evidence": "Added 2026-12-17 as a draft, adapted from MIT-licensed upstream material (UPSTREAM.md) with a Claude Doc backend added. jtbd_local_selftest.py passes 6 of 6. Awaiting a live run on a Claude Doc base and owner review."
+      },
+      "jtbd-base-core": {
+        "status": "pending",
+        "reviewed_sha256": "",
+        "evidence": "Added 2026-12-17 as a draft, adapted from MIT-licensed upstream material (UPSTREAM.md) with a Claude Doc backend added. jtbd_local_selftest.py passes 6 of 6. Awaiting a live run on a Claude Doc base and owner review."
       }
     },
     "routers": {
@@ -716,6 +767,11 @@
         "evidence": ""
       },
       "salesforce-router": {
+        "status": "pending",
+        "reviewed_sha256": "",
+        "evidence": ""
+      },
+      "jtbd-router": {
         "status": "pending",
         "reviewed_sha256": "",
         "evidence": ""

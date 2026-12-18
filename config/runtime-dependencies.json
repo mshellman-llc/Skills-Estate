@@ -227,5 +227,26 @@
   "manage-consulting-knowledge": [
     "evidence-core",
     "ingest-transcript"
+  ],
+  "set-up-jtbd-base": [
+    "jtbd-base-core",
+    "manage-consulting-knowledge"
+  ],
+  "capture-jtbd-entries": [
+    "jtbd-base-core",
+    "manage-consulting-knowledge"
+  ],
+  "query-jtbd-base": [
+    "jtbd-base-core",
+    "manage-consulting-knowledge"
+  ],
+  "ingest-jtbd-research": [
+    "jtbd-base-core",
+    "manage-consulting-knowledge"
+  ],
+  "run-jtbd-method": [
+    "jtbd-base-core",
+    "manage-consulting-knowledge",
+    "review-deliverable"
   ]
 }
