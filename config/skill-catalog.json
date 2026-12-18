@@ -378,6 +378,36 @@
       "source": "write-skill-guide-page",
       "pack": "core",
       "modes": {}
+    },
+    "set-up-jtbd-base": {
+      "source": "set-up-jtbd-base",
+      "pack": "core",
+      "modes": {},
+      "license": "Adapted portions: MIT (UPSTREAM.md)"
+    },
+    "capture-jtbd-entries": {
+      "source": "capture-jtbd-entries",
+      "pack": "core",
+      "modes": {},
+      "license": "Adapted portions: MIT (UPSTREAM.md)"
+    },
+    "query-jtbd-base": {
+      "source": "query-jtbd-base",
+      "pack": "core",
+      "modes": {},
+      "license": "Adapted portions: MIT (UPSTREAM.md)"
+    },
+    "ingest-jtbd-research": {
+      "source": "ingest-jtbd-research",
+      "pack": "core",
+      "modes": {},
+      "license": "Adapted portions: MIT (UPSTREAM.md)"
+    },
+    "run-jtbd-method": {
+      "source": "run-jtbd-method",
+      "pack": "core",
+      "modes": {},
+      "license": "Adapted portions: MIT (UPSTREAM.md)"
     }
   },
   "internal": [
@@ -390,6 +420,7 @@
     "verify-salesforce-org",
     "capture-salesforce-screens",
     "ingest-transcript",
-    "review-site-runtime"
+    "review-site-runtime",
+    "jtbd-base-core"
   ]
 }

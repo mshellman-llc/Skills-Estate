@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "name": "run-jtbd-method",
+  "display_name": "Run JTBD method",
+  "summary": "Explain, recommend or run one of fifteen JTBD methods against a JTBD knowledge base, producing a scope, workshop brief, hypotheses, screener, interview guide, competition map, opportunity survey and ranking, How Might We questions, design brief, results narrative, positioning, post-launch survey or JTBD board. Use when the user asks which JTBD method fits, how to do one, or for one of these deliverables from the base. Framing or auditing JTBD work without a base is frame-jobs-to-be-done.",
+  "status": "draft",
+  "version": "0.1.0",
+  "owner": "Estate",
+  "category": "product-discovery",
+  "tier": "situational",
+  "runtimes": [
+    "claude-code",
+    "codex",
+    "cowork",
+    "claude-ai"
+  ],
+  "triggers": [
+    "Explain, recommend or run one of fifteen JTBD methods against a JTBD knowledge base, producing a scope, workshop brief, hypotheses, screener, interview guide, competition map, opportunity survey and ranking, How Might We questions, design brief, results narrative, positioning, post-launch survey or JTBD board. Use when the user asks which JTBD method fits, how to do one, or for one of these deliverables from the base. Framing or auditing JTBD work without a base is frame-jobs-to-be-done."
+  ],
+  "exclusions": [],
+  "inputs": [
+    {
+      "name": "method",
+      "required": true,
+      "description": "The method by number or name, or the situation for a recommendation."
+    },
+    {
+      "name": "scope",
+      "required": false,
+      "description": "The project and performer the deliverable covers."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "method_deliverable",
+      "format": "claude-doc-or-markdown",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    }
+  ],
+  "connectors": {
+    "required": [],
+    "optional": [
+      "claude-docs",
+      "notion",
+      "knowledge-hub"
+    ]
+  },
+  "depends_on": [
+    "jtbd-base-core"
+  ],
+  "calls": [
+    "manage-consulting-knowledge",
+    "review-deliverable"
+  ],
+  "knowledge_hub": {
+    "requirement": "optional",
+    "reads": [
+      "project.context"
+    ],
+    "writes": [
+      "project.outputs",
+      "project.decisions"
+    ]
+  },
+  "evidence": {
+    "required": false,
+    "control": null
+  },
+  "quality": {
+    "required": true,
+    "control": "review-deliverable"
+  }
+}

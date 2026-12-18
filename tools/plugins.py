@@ -16,7 +16,7 @@ from portable import assemble, runtime_closure
 
 BUNDLES = {f'estate-{name}' for name in
            ('pursuit', 'solutioning', 'commercial', 'delivery', 'quality', 'governance', 'product', 'writing',
-            'salesforce', 'career', 'personal')}
+            'salesforce', 'jtbd', 'career', 'personal')}
 OPT_IN = frozenset({'estate-career', 'estate-personal'})  # Optional packages without routers.
 
 
@@ -32,7 +32,7 @@ def strict_object(pairs):
 def config(root):
     value = json.loads((root / 'config/plugin-bundles.json').read_text(), object_pairs_hook=strict_object)
     if value.get('format') != 1 or set(value.get('bundles', {})) != BUNDLES:
-        raise ValueError('Declare the nine domain bundles and separate career and personal bundles')
+        raise ValueError('Declare the ten domain bundles and separate career and personal bundles')
     if not re.fullmatch(r'\d+\.\d+\.\d+', value.get('version', '')):
         raise ValueError('Plugin version must be major.minor.patch')
     public = catalog_entries(root)

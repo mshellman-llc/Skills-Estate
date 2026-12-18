@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "name": "query-jtbd-base",
+  "display_name": "Query JTBD base",
+  "summary": "Answer read-only questions about a JTBD knowledge base, or audit its quality, on a Claude Doc, Notion or local backend. Use for a performer's job map, ranked opportunities, underserved outcomes, the evidence behind an entry, the forces around an alternative, the gaps in the base, or \"audit the JTBD base\". Changing entries is capture-jtbd-entries; judging JTBD work outside the base is frame-jobs-to-be-done.",
+  "status": "draft",
+  "version": "0.1.0",
+  "owner": "Estate",
+  "category": "product-discovery",
+  "tier": "situational",
+  "runtimes": [
+    "claude-code",
+    "codex",
+    "cowork",
+    "claude-ai"
+  ],
+  "triggers": [
+    "Answer read-only questions about a JTBD knowledge base, or audit its quality, on a Claude Doc, Notion or local backend. Use for a performer's job map, ranked opportunities, underserved outcomes, the evidence behind an entry, the forces around an alternative, the gaps in the base, or \"audit the JTBD base\". Changing entries is capture-jtbd-entries; judging JTBD work outside the base is frame-jobs-to-be-done."
+  ],
+  "exclusions": [],
+  "inputs": [
+    {
+      "name": "question",
+      "required": true,
+      "description": "The question or audit request and the project or performer it concerns."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "answer_or_audit",
+      "format": "markdown",
+      "audience": "internal-or-client-as-requested",
+      "durable": true,
+      "hub_target": null
+    }
+  ],
+  "connectors": {
+    "required": [],
+    "optional": [
+      "claude-docs",
+      "notion",
+      "knowledge-hub"
+    ]
+  },
+  "depends_on": [
+    "jtbd-base-core"
+  ],
+  "calls": [
+    "manage-consulting-knowledge"
+  ],
+  "knowledge_hub": {
+    "requirement": "optional",
+    "reads": [
+      "project.context"
+    ],
+    "writes": [
+      "project.outputs",
+      "project.decisions"
+    ]
+  },
+  "evidence": {
+    "required": false,
+    "control": null
+  },
+  "quality": {
+    "required": false,
+    "control": null
+  }
+}

@@ -1,6 +1,6 @@
 # Skills catalog
 
-This candidate contains 91 source modules and 66 task entrypoints. Consolidation and capability acceptance remain under review. The source modules below retain the restoration checkpoint; inventory presence does not establish parity.
+This candidate contains 97 source modules and 71 task entrypoints. Consolidation and capability acceptance remain under review. The source modules below retain the restoration checkpoint; inventory presence does not establish parity.
 
 
 <!-- SKILL-GROUPS:BEGIN -->
@@ -12,7 +12,7 @@ This candidate contains 91 source modules and 66 task entrypoints. Consolidation
 | [Scope and proposals](browse/scope-and-proposals/README.md) | 14 | 9 |
 | [Delivery and project work](browse/delivery-and-salesforce/README.md) | 15 | 13 |
 | [Salesforce development](browse/salesforce-development/README.md) | 8 | 5 |
-| [Product and experience](browse/product-and-experience/README.md) | 15 | 14 |
+| [Product and experience](browse/product-and-experience/README.md) | 21 | 19 |
 | [Knowledge and context](browse/knowledge-and-context/README.md) | 9 | 6 |
 | [Writing and presentation](browse/writing-and-presentation/README.md) | 8 | 7 |
 | [Career and applications](browse/career-and-personal/README.md) | 5 | 3 |
@@ -35,6 +35,7 @@ This candidate contains 91 source modules and 66 task entrypoints. Consolidation
 | build-moscow-story-map | [build-moscow-story-map](skills/build-moscow-story-map/SKILL.md) |  |
 | build-review-site | [build-review-site](skills/build-review-site/SKILL.md) |  |
 | build-roadmap | [build-roadmap](skills/build-roadmap/SKILL.md) |  |
+| capture-jtbd-entries | [capture-jtbd-entries](skills/capture-jtbd-entries/SKILL.md) |  |
 | capture-knowledge | [capture-knowledge](skills/capture-knowledge/SKILL.md) |  |
 | capture-requirements | [capture-requirements](skills/capture-requirements/SKILL.md) |  |
 | check-knowledge-hub | [check-knowledge-hub](skills/check-knowledge-hub/SKILL.md) |  |
@@ -51,6 +52,7 @@ This candidate contains 91 source modules and 66 task entrypoints. Consolidation
 | frame-jobs-to-be-done | [frame-jobs-to-be-done](skills/frame-jobs-to-be-done/SKILL.md) |  |
 | guide-fortunes-weave | [guide-fortunes-weave](skills/guide-fortunes-weave/SKILL.md) |  |
 | import-tracker-export | [import-tracker-export](skills/import-tracker-export/SKILL.md) |  |
+| ingest-jtbd-research | [ingest-jtbd-research](skills/ingest-jtbd-research/SKILL.md) |  |
 | lay-out-sticker-sheets | [lay-out-sticker-sheets](skills/lay-out-sticker-sheets/SKILL.md) |  |
 | load-project-context | [load-project-context](skills/load-project-context/SKILL.md) |  |
 | maintain-skills-estate | [maintain-skills-estate](skills/maintain-skills-estate/SKILL.md) | author-estate-skill, release-skill-package |
@@ -74,11 +76,14 @@ This candidate contains 91 source modules and 66 task entrypoints. Consolidation
 | prepare-session-handoff | [prepare-session-handoff](skills/prepare-session-handoff/SKILL.md) |  |
 | prioritize-work | [prioritize-work](skills/prioritize-work/SKILL.md) |  |
 | publish-content | [publish-content](skills/publish-content/SKILL.md) |  |
+| query-jtbd-base | [query-jtbd-base](skills/query-jtbd-base/SKILL.md) |  |
 | reconcile-knowledge | [reconcile-knowledge](skills/reconcile-knowledge/SKILL.md) |  |
 | refine-backlog | [refine-backlog](skills/refine-backlog/SKILL.md) |  |
 | review-deal-economics | [review-deal-economics](skills/review-deal-economics/SKILL.md) |  |
 | review-deliverable | [review-deliverable](skills/review-deliverable/SKILL.md) |  |
+| run-jtbd-method | [run-jtbd-method](skills/run-jtbd-method/SKILL.md) |  |
 | scope-project | [scope-project](skills/scope-project/SKILL.md) | estimate-project |
+| set-up-jtbd-base | [set-up-jtbd-base](skills/set-up-jtbd-base/SKILL.md) |  |
 | simplify-code | [simplify-code](skills/simplify-code/SKILL.md) |  |
 | start-delivery | [start-delivery](skills/start-delivery/SKILL.md) |  |
 | synthesize-discovery | [synthesize-discovery](skills/synthesize-discovery/SKILL.md) | maintain-discovery-record |
@@ -110,6 +115,7 @@ Each module needs a reviewed capability disposition before release.
 - [build-moscow-story-map](skills/build-moscow-story-map/SKILL.md)
 - [build-review-site](skills/build-review-site/SKILL.md)
 - [build-roadmap](skills/build-roadmap/SKILL.md)
+- [capture-jtbd-entries](skills/capture-jtbd-entries/SKILL.md)
 - [capture-knowledge](skills/capture-knowledge/SKILL.md)
 - [capture-requirements](skills/capture-requirements/SKILL.md)
 - [capture-salesforce-screens](skills/capture-salesforce-screens/SKILL.md)
@@ -131,7 +137,9 @@ Each module needs a reviewed capability disposition before release.
 - [frame-jobs-to-be-done](skills/frame-jobs-to-be-done/SKILL.md)
 - [guide-fortunes-weave](skills/guide-fortunes-weave/SKILL.md)
 - [import-tracker-export](skills/import-tracker-export/SKILL.md)
+- [ingest-jtbd-research](skills/ingest-jtbd-research/SKILL.md)
 - [ingest-transcript](skills/ingest-transcript/SKILL.md)
+- [jtbd-base-core](skills/jtbd-base-core/SKILL.md)
 - [lay-out-sticker-sheets](skills/lay-out-sticker-sheets/SKILL.md)
 - [load-project-context](skills/load-project-context/SKILL.md)
 - [maintain-discovery-record](skills/maintain-discovery-record/SKILL.md)
@@ -159,6 +167,7 @@ Each module needs a reviewed capability disposition before release.
 - [prioritize-work](skills/prioritize-work/SKILL.md)
 - [promote-salesforce-changes](skills/promote-salesforce-changes/SKILL.md)
 - [publish-content](skills/publish-content/SKILL.md)
+- [query-jtbd-base](skills/query-jtbd-base/SKILL.md)
 - [reconcile-knowledge](skills/reconcile-knowledge/SKILL.md)
 - [refine-backlog](skills/refine-backlog/SKILL.md)
 - [release-skill-package](skills/release-skill-package/SKILL.md)
@@ -168,7 +177,9 @@ Each module needs a reviewed capability disposition before release.
 - [review-deliverable](skills/review-deliverable/SKILL.md)
 - [review-sales-journey](skills/review-sales-journey/SKILL.md)
 - [review-site-runtime](skills/review-site-runtime/SKILL.md)
+- [run-jtbd-method](skills/run-jtbd-method/SKILL.md)
 - [scope-project](skills/scope-project/SKILL.md)
+- [set-up-jtbd-base](skills/set-up-jtbd-base/SKILL.md)
 - [simplify-code](skills/simplify-code/SKILL.md)
 - [specify-implementation](skills/specify-implementation/SKILL.md)
 - [start-delivery](skills/start-delivery/SKILL.md)
@@ -192,6 +203,7 @@ Each module needs a reviewed capability disposition before release.
 - [commercial-router](agents/commercial-router.md)
 - [delivery-router](agents/delivery-router.md)
 - [governance-router](agents/governance-router.md)
+- [jtbd-router](agents/jtbd-router.md)
 - [product-router](agents/product-router.md)
 - [pursuit-router](agents/pursuit-router.md)
 - [quality-router](agents/quality-router.md)

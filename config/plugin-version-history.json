@@ -440,6 +440,10 @@
     "0.4.110": {
       "content_sha256": "ea7f309651574d5dc18e79b0ff6b71c032567ed22457cc1b6486f1c789cd2a96",
       "note": "Use numeric GitHub URLs in critical-path diagrams as well as issue details."
+    },
+    "0.4.111": {
+      "content_sha256": "fe7200f66853b7a3d992c87aafc4345c185e6fd1a014f46570a07bff0965c350",
+      "note": "Add the estate-jtbd plugin, the tenth domain plugin: five JTBD knowledge-base skills (set up, capture, query, ingest, run a method) with a shared jtbd-base-core module and router. A Claude Doc is the default backend; Notion and a local vault still work. Adapted portions keep their MIT license in UPSTREAM.md."
     }
   },
   "source_conflicts": [

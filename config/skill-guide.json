@@ -1409,7 +1409,7 @@
       "inputs": "The canonical estate checkout, the reviewed source hash for installation and the target host.",
       "outputs": "Validation and build results, packages, installation receipts and publication records for the requested operation.",
       "example": "Validate the current estate and build candidate packages without installing them.",
-      "reviewedEntrypointSha256": "00a2bf8f0726d18b51e929cab355804e975529cde0f82e4d828172cbe84c6a09",
+      "reviewedEntrypointSha256": "a0d03b74d63024b93de1e9f1c21b35dfc80c16fc85c5629aa224b9356e790fcd",
       "expect": "It works only on the confirmed estate checkout and runs the single operation you ask for, such as validate, build, bundle, status or install. Install needs the exact reviewed source hash, refuses to overwrite a divergent installation, and a successful build is reported as packaging only, not proof the skill works.",
       "overview": "It runs the requested maintenance operation on a confirmed estate checkout: author or repair a workflow, validate source, assemble complete packages, inspect drift, install a reviewed release or replace a package on another host. Installation uses the exact reviewed source hash and protects divergent files with conflict checks and rollback records. A successful build establishes packaging, not runtime acceptance.",
       "value": "Keep authored workflows, complete packages and reviewed installations distinguishable as the estate changes. It can validate or build without installation, or install a specified reviewed version with conflict checks and rollback records.",
@@ -1932,6 +1932,173 @@
           "reason": "Use this to choose the brand the page and the output are built in."
         }
       ]
+    },
+    "set-up-jtbd-base": {
+      "what": "Create, connect or upgrade a JTBD knowledge base, in a shared Claude Doc by default or in Notion or a local Markdown vault.",
+      "when": "A team needs one place to keep what it learns about the people it serves, or an existing base needs another project or backend.",
+      "inputs": "The backend, the first project name and, for drafted hypotheses, two sentences on the product, its users and what they use today.",
+      "outputs": "A base doc with Base and Concepts tabs (or Notion databases or a vault folder) and a jtbd.config.yaml that records it.",
+      "example": "Set up a JTBD base for our onboarding project as a Claude Doc and draft starting hypotheses.",
+      "expect": "It asks its setup questions once, builds the base, and gives you the link with the config written. Drafted entries start as Hypothesis with no evidence.",
+      "connectors": {
+        "required": [],
+        "optional": [
+          "claude-docs",
+          "notion",
+          "knowledge-hub"
+        ]
+      },
+      "requires": "The Claude Docs connector for the default backend, the Notion connector for Notion, or Python 3 for a local vault.",
+      "overview": "It asks its setup questions once, builds the base, and gives you the link with the config written. Drafted entries start as Hypothesis with no evidence.",
+      "value": "Gives a team one shared record of who it serves and what those people are trying to get done, ready for research to confirm or correct.",
+      "preparation": {
+        "where": "Know which backend the team works in and the project name. For drafted hypotheses, bring a short description of the product and its users.",
+        "missing": "With no product description it builds an empty base; it cannot draft hypotheses about users it knows nothing about."
+      },
+      "preparationSkills": [],
+      "reviewedEntrypointSha256": "41f7e933af5de19dfa84248f150c693ee989712c9a3d41c01ba04376a89346ca"
+    },
+    "capture-jtbd-entries": {
+      "what": "Add or change entries in a JTBD base, including their status and links.",
+      "when": "A single job, step, outcome, alternative, force or evidence quote needs to go into the base or change there.",
+      "inputs": "The entry in plain words, the project and, for evidence, the quote and its source.",
+      "outputs": "Rows written in the base's grammar, placed in its hierarchy, and proposed as doc suggestions on a Claude Doc base.",
+      "example": "Add an outcome: sellers spend too long spreading a site's volume across the months.",
+      "expect": "It rewrites the statement in JTBD grammar, checks for duplicates, shows the rows and writes them after you agree. Status moves up only with linked evidence.",
+      "connectors": {
+        "required": [],
+        "optional": [
+          "claude-docs",
+          "notion",
+          "knowledge-hub"
+        ]
+      },
+      "requires": "A configured base from set-up-jtbd-base.",
+      "overview": "It rewrites the statement in JTBD grammar, checks for duplicates, shows the rows and writes them after you agree. Status moves up only with linked evidence.",
+      "value": "Keeps every entry consistent and tied to evidence as the research grows.",
+      "preparation": {
+        "where": "Have the base set up and know the project. Bring the quote and its source when the entry rests on evidence.",
+        "missing": "Without a source the entry stays a Hypothesis; it will not raise a status on a claim alone."
+      },
+      "preparationSkills": [
+        {
+          "skill": "set-up-jtbd-base",
+          "reason": "Creates the base and the jtbd.config.yaml that names where entries go."
+        }
+      ],
+      "reviewedEntrypointSha256": "0cad773dfa83286f745376b17eb1759de521504972e7b7ab51e672fabc03ce68"
+    },
+    "query-jtbd-base": {
+      "what": "Answer read-only questions about a JTBD base, or audit its quality.",
+      "when": "Someone wants a job map, ranked opportunities, the evidence behind an entry, the forces around an alternative, the gaps in the base or a health check.",
+      "inputs": "The question and the project or performer it concerns.",
+      "outputs": "A direct answer with the table behind it, IDs and statuses shown, or an audit fix list grouped by severity.",
+      "example": "Show the job map for the site seller and rank the outcomes by opportunity.",
+      "expect": "It reads the base, recomputes scores itself and says plainly when an answer rests only on hypotheses. Every row shows its ID and status. The audit changes nothing and returns a fix list for capture-jtbd-entries.",
+      "connectors": {
+        "required": [],
+        "optional": [
+          "claude-docs",
+          "notion",
+          "knowledge-hub"
+        ]
+      },
+      "requires": "A configured base from set-up-jtbd-base.",
+      "overview": "It reads the base, recomputes scores itself and says plainly when an answer rests only on hypotheses. Every row shows its ID and status. The audit changes nothing and returns a fix list for capture-jtbd-entries.",
+      "value": "Turns the base into answers a team can act on, and shows where the evidence is thin before anyone relies on it.",
+      "preparation": {
+        "where": "Have the base set up. For a ranking, the outcomes need survey scores.",
+        "missing": "With no scores it lists outcomes unranked and suggests the opportunity survey."
+      },
+      "preparationSkills": [
+        {
+          "skill": "set-up-jtbd-base",
+          "reason": "Creates the base and the jtbd.config.yaml this skill reads."
+        }
+      ],
+      "reviewedEntrypointSha256": "72c87a9c2bcbe8a8152ebc821a13e2e1e7b49c8363c508a70dd6eb616a455d93"
+    },
+    "ingest-jtbd-research": {
+      "what": "Turn interviews, notes, meeting records or survey exports into proposed JTBD entries with anonymized evidence.",
+      "when": "New research arrives and should update the base, or survey ratings need loading.",
+      "inputs": "Transcripts, notes or a survey CSV saved in inbox/, the project and, when known, the performer.",
+      "outputs": "Matches and new proposals grouped for review, then evidence rows and entries written after approval, and a processing log.",
+      "example": "Process the two interviews in inbox/ against the onboarding base.",
+      "expect": "It reads each source in the session, matches proposals to existing entries by meaning and proposes only what a quote supports. Transcripts stay out of the base.",
+      "connectors": {
+        "required": [],
+        "optional": [
+          "claude-docs",
+          "notion",
+          "knowledge-hub"
+        ]
+      },
+      "requires": "A configured base from set-up-jtbd-base and research files the user supplies.",
+      "overview": "It reads each source in the session, matches proposals to existing entries by meaning and proposes only what a quote supports. Transcripts stay out of the base.",
+      "value": "Moves research into the shared record without losing the quotes behind each claim.",
+      "preparation": {
+        "where": "Save each transcript or export in inbox/ and say which project it belongs to.",
+        "missing": "It cannot infer jobs or forces a source does not show; those go to open questions."
+      },
+      "preparationSkills": [
+        {
+          "skill": "set-up-jtbd-base",
+          "reason": "Creates the base that proposals from the research are matched against."
+        }
+      ],
+      "reviewedEntrypointSha256": "216c50a17150b5e2f1a7681c2e100aa83d10eca4d99b93ae96b72e89ebee72d4"
+    },
+    "run-jtbd-method": {
+      "what": "Explain or run one of fifteen JTBD methods against a JTBD base.",
+      "when": "A team wants a screener, interview guide, competition map, opportunity survey, design brief, results narrative or another JTBD deliverable, or asks which method fits.",
+      "inputs": "The method or the situation, and the project and performer in scope.",
+      "outputs": "The deliverable tied to job and outcome IDs, as a Claude Doc linked from the base or a Markdown file, plus proposed new entries.",
+      "example": "Build the interview guide for the site seller from the base.",
+      "expect": "It loads the method's inputs from the base and names any missing prerequisite with the method that fills it. Every element of the deliverable ties to job or outcome IDs, and its prose goes through the writing check before delivery.",
+      "connectors": {
+        "required": [],
+        "optional": [
+          "claude-docs",
+          "notion",
+          "knowledge-hub"
+        ]
+      },
+      "requires": "A configured base for running a method; explaining or recommending needs none.",
+      "overview": "It loads the method's inputs from the base and names any missing prerequisite with the method that fills it. Every element of the deliverable ties to job or outcome IDs, and its prose goes through the writing check before delivery.",
+      "value": "Gives each research and design step a deliverable built from what the team already knows. The next round of research then targets the open questions.",
+      "preparation": {
+        "where": "Have the base set up with the performer and jobs in scope. Method 14 needs a satisfaction baseline from method 8.",
+        "missing": "When a method's inputs are missing it stops and proposes the method that supplies them."
+      },
+      "preparationSkills": [
+        {
+          "skill": "set-up-jtbd-base",
+          "reason": "Creates the base a method reads its inputs from. Explaining or recommending a method needs no base."
+        }
+      ],
+      "reviewedEntrypointSha256": "bf2cac86ffd460409f9655f657819444cf6bb5e2019df9aba362fe2862865dab"
+    },
+    "jtbd-base-core": {
+      "what": "Hold the shared rules and data model behind the five JTBD base skills.",
+      "when": "Another JTBD base skill starts a task; it loads this module first. It is not run on its own.",
+      "inputs": "The jtbd.config.yaml in the working folder, which names the backend and the ids of the base.",
+      "outputs": "Nothing on its own. The other JTBD skills take their rules from it, and a local vault runs its jtbd_local.py helper.",
+      "example": "Set up a JTBD base for the onboarding project as a Claude Doc. The setup skill loads these rules first.",
+      "expect": "Each JTBD skill reads it before acting. It fixes the statement grammar and the evidence rule for status, and it gives the opportunity formula, I + max(I minus S, 0). It also tells each skill how to work with a base kept in a Claude Doc, in Notion or in a local vault.",
+      "requires": "Python 3 for the local-vault helper. The Claude Docs or Notion connector when the base lives there.",
+      "overview": "Each JTBD skill reads it before acting. It fixes the statement grammar and the evidence rule for status, and it gives the opportunity formula, I + max(I minus S, 0). It also tells each skill how to work with a base kept in a Claude Doc, in Notion or in a local vault.",
+      "value": "An entry captured by one JTBD skill reads the same when another skill queries or ranks it.",
+      "preparation": {
+        "where": "Run set-up-jtbd-base once so jtbd.config.yaml exists. The other skills read the backend and ids from it.",
+        "missing": "Without the config the JTBD skills stop and send you to set-up-jtbd-base. They do not guess which base to write to."
+      },
+      "preparationSkills": [
+        {
+          "skill": "set-up-jtbd-base",
+          "reason": "Writes the jtbd.config.yaml every JTBD skill reads first."
+        }
+      ],
+      "reviewedEntrypointSha256": "b2625cf78e4ad51efb705b2d6eade820a5f862f1f2af6d3e5b9d2a9e8b3697ce"
     }
   }
 }

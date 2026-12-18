@@ -93,7 +93,13 @@
         "develop-product",
         "specify-implementation",
         "design-software-system",
-        "plan-usability-study"
+        "plan-usability-study",
+        "set-up-jtbd-base",
+        "capture-jtbd-entries",
+        "query-jtbd-base",
+        "ingest-jtbd-research",
+        "run-jtbd-method",
+        "jtbd-base-core"
       ]
     },
     {
