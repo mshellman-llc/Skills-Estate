@@ -13,13 +13,19 @@ The owner's writing rules and patterns live outside this skill, in a folder the 
 
 The owner's pattern engine does the checking. It is a separate, private tool with its own repository. Each pattern names one habit of machine-written prose, such as a list of three used by default, a "not X, it's Y" reframe or a slogan heading. The engine reads the pattern files from the owner's rules folder and checks a saved file in under a second, with no model call.
 
-Run it in one of three ways:
+Before writing copy, read the habits the engine checks for. On the owner's workstation Claude Code gets the list when a session starts. Elsewhere, run `pattern_check.py habits`, or call the Knowledge Hub's `get_context` or `check_writing` with no text.
 
-1. On the owner's workstation, a Claude Code hook runs the engine after every file Claude writes or edits. Rewrite the lines it reports before moving on.
-2. From a shell with the engine checked out, run `python3 pattern_check.py check FILE`. Exit 0 is clean, exit 1 lists lines to rewrite and exit 2 means the check did not run.
+Run the check in one of three ways:
+
+1. On the owner's workstation, a Claude Code hook runs the engine after every file Claude writes or edits. Rewrite the lines it reports and settle its questions before moving on.
+2. From a shell with the engine checked out, run `python3 pattern_check.py check FILE`. Exit 0 is clean, exit 1 lists lines to rewrite or questions to settle, and exit 2 means the check did not run.
 3. Through the Knowledge Hub, call `check_writing` with the text. It returns the same report.
 
 Fix a reported line by rewriting the sentence. Swapping one word for a synonym leaves the habit in place. When a hit is a deliberate choice, such as three items that are three legal tiers, keep it with `pattern_check.py keep` and a reason.
+
+A pattern at level `ask` holds a question instead of a wording rule. Read every line against each question once and rewrite the lines that fail. Then answer with `pattern_check.py answer`, or with `answers` in `check_writing`: give a reason for each picked line that stays, and name the habits no line shows. Settle the questions yourself and never pass them to the owner. A good draft passes unchanged.
+
+When a line claims something nothing supports, say what is true or cut the line. Change the wording only, and keep the steps and scope. Never add a note or section about what is missing unless the owner or the reader asks for one.
 
 When no route can reach the engine, read the text against the rules folder yourself and say the check did not run.
 
@@ -42,12 +48,14 @@ To write as another person, use their confirmed profile only, following [referen
 
 A pattern is a general habit, never a copy of the one line the owner fixed. When the owner flags wording:
 
-1. Name the habit. Use an existing pattern when one fits; `pattern_check.py report` lists them.
-2. When none fits, describe the new habit in one sentence and give it a short name.
-3. Log it with `pattern_check.py flag --line "..." --pattern NAME --fix "..."`, adding `--what` for a new pattern, or call `flag_pattern` through the Hub. The engine adds the line as an example, records the correction and starts a new pattern at reminder level, so it cannot block anything until the owner raises it.
+1. Name the habit. Use an existing pattern when one fits. A flag under an unknown name lists the patterns that exist and saves nothing.
+2. When none fits, describe the wider habit in one sentence, give it a short name and write the question a writer should ask of each line.
+3. Log it with `pattern_check.py flag --line "..." --pattern NAME --fix "..."`, or call `flag_pattern` through the Hub. A new pattern also needs `--what`, `--question`, `--closest` and at least three `--like` lines that show the habit in other kinds of writing. The engine adds the line as an example and records the correction. The habit works from the next check, with nothing for the owner to approve.
 4. Tell the owner the pattern's name in one line.
 
-The engine never loosens or lowers a pattern on its own. Changing a pattern's level needs the owner's word.
+When the owner says a line was fine, record it with `pattern_check.py clear` or the Hub's `clear_line`.
+
+A flag can create a pattern at level `ask` or turn a reminder into one. Loosening a finder, or changing the level of a wording rule, still needs the owner's word.
 
 ## Set the register
 

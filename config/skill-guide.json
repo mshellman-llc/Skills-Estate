@@ -1835,10 +1835,10 @@
       "what": "Write or review reader-facing text so it sounds like a person wrote it, with the owner's pattern engine doing the check.",
       "when": "Any document, page, deck, message, interface label, commit message or pull request description is about to go to a reader, the owner corrects wording, or someone asks for writing integrity, a prose pass, a de-AI pass or to humanize text.",
       "inputs": "The draft or the saved file, and the channel and audience for the piece.",
-      "outputs": "The reviewed text, and for a saved file the engine's list of lines to rewrite.",
+      "outputs": "The reviewed text, and for a saved file the engine's list of lines to rewrite and questions to settle.",
       "example": "Check this proposal page before it goes to the client, and log the slogan heading I just fixed as a pattern.",
-      "reviewedEntrypointSha256": "67d40e56890a5419587b5850568f3e3a7734d0009982e5bf54d753f69dd8924e",
-      "expect": "It chooses the mode and register, writes the piece, then checks the saved text with the owner's pattern engine: the Claude Code hook, pattern_check.py check, or the Hub's check_writing. Each reported line is rewritten, not patched with a synonym. When the owner corrects wording, it names the habit as a pattern and logs it with flag_pattern. A new pattern starts at reminder level and never blocks until the owner raises it. Review stays in the main session with no reviewer agents. Code and exact quotations are exempt.",
+      "reviewedEntrypointSha256": "28a917db42314f780090e8b082ed0aa5a884ffb7cfa992d77b0a4f902ebf772b",
+      "expect": "It chooses the mode and register, writes the piece, then checks the saved text with the owner's pattern engine: the Claude Code hook, pattern_check.py check, or the Hub's check_writing. Each reported line is rewritten, not patched with a synonym. When the owner corrects wording, it names the habit as a pattern and logs it with flag_pattern. The habit works from the next check, with nothing for the owner to approve. It settles the engine's questions itself. Review stays in the main session with no reviewer agents. Code and exact quotations are exempt.",
       "connectors": {
         "required": [],
         "optional": [

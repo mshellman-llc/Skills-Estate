@@ -444,6 +444,10 @@
     "0.4.111": {
       "content_sha256": "fe7200f66853b7a3d992c87aafc4345c185e6fd1a014f46570a07bff0965c350",
       "note": "Add the estate-jtbd plugin, the tenth domain plugin: five JTBD knowledge-base skills (set up, capture, query, ingest, run a method) with a shared jtbd-base-core module and router. A Claude Doc is the default backend; Notion and a local vault still work. Adapted portions keep their MIT license in UPSTREAM.md."
+    },
+    "0.4.112": {
+      "content_sha256": "0f51657899afba08a39ec12192059957da814be0104c832ac7af17a1a4473fe8",
+      "note": "Writing skill: a flagged habit works from the next check without owner approval, writers settle the engine questions themselves, and clear_line records a line that was fine. Publish-content and the skill guide say the same."
     }
   },
   "source_conflicts": [
