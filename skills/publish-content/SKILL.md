@@ -51,7 +51,7 @@ python3 scripts/evidence_scan.py --file DRAFT.md --data-piece  # numbers are the
 python3 scripts/evidence_scan.py --file NOTES.md --internal    # internal working document
 ```
 
-The scan flags paragraphs with more than two figures, sections denser than one figure per 40 words, text that claims its own sourcing, and production vocabulary in published copy. Run the owner’s pattern engine with `pattern_check.py check FILE --fresh --json`, or the Hub’s `check_writing`. Read every hit, review candidate, judgment passage and reminder. Rewrite the reported habits and check again after edits. Compare the draft with the brief and verify each fact against its source. Vary the sentence lengths with the ideas. A clean scan does not complete writing review.
+The scan flags paragraphs with more than two figures, sections denser than one figure per 40 words, text that claims its own sourcing, and production vocabulary in published copy. Run the owner’s pattern engine with `pattern_check.py check FILE --fresh --json`, or the Hub’s `check_writing`. Read every hit, review candidate, judgment passage and reminder. Rewrite the reported habits, settle the engine’s questions yourself as the `writing` skill describes, and check again after edits. Compare the draft with the brief and verify each fact against its source. Vary the sentence lengths with the ideas. A clean scan does not complete writing review.
 
 For visual elements, follow [visual-elements.md](references/visual-elements.md). For rescue mode and engine upkeep, follow [rescue-and-maintenance.md](references/rescue-and-maintenance.md).
 
