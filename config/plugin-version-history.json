@@ -452,6 +452,10 @@
     "0.4.113": {
       "content_sha256": "3316d8b2f5b73ba8d62702d0f14d1b937113ff4e95ffe04d6012fb265e16672f",
       "note": "The writing skill no longer asks for the owner's word on a pattern's level, and publish-content tells the writer to settle the engine's questions."
+    },
+    "0.4.114": {
+      "content_sha256": "07a19a8710dad5496a528386ab1c9c36dad3032471cb590c2376b58fcdb2e1d1",
+      "note": "The hourly updater now checks standalone Codex skills against the installed release receipt."
     }
   },
   "source_conflicts": [
