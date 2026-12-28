@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -51,6 +52,54 @@ class KeepCurrent(unittest.TestCase):
             self.assertEqual(keep_current.lagging(found, target), [])
             self.assertEqual(keep_current.lagging([('estate-writing@skills-estate', '0.4.30')], target),
                              [('estate-writing@skills-estate', '0.4.30')])
+
+
+class ManagedUpdateTests(unittest.TestCase):
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.home = Path(root.name)
+        home = patch.object(keep_current, 'HOME', self.home)
+        home.start()
+        self.addCleanup(home.stop)
+        self.report = {'actions': [], 'errors': []}
+        self.active = self.home / '.local/state/skills-estate/active.json'
+        self.active.parent.mkdir(parents=True)
+        self.active.write_text(json.dumps({'release_id': 'a' * 64}))
+        (self.home / '.config/skills-estate/repository').mkdir(parents=True)
+        self.receipt = self.home / '.local/share/skills-estate/releases' / ('a' * 64) / 'release.json'
+        self.receipt.parent.mkdir(parents=True)
+        self.set_revision('original')
+
+    def set_revision(self, revision):
+        self.receipt.write_text(json.dumps({'provenance': {'source_commit': revision}}))
+
+    def test_current_dry_and_absent_skip_install(self):
+        with patch.object(keep_current, 'sh') as run:
+            keep_current.keep_managed(self.home, 'original', self.report, False)
+            self.assertFalse(self.report['managed']['behind'])
+            keep_current.keep_managed(self.home, 'next', self.report, True)
+            self.assertTrue(self.report['managed']['behind'])
+            self.active.unlink()
+            keep_current.keep_managed(self.home, 'next', self.report, False)
+            run.assert_not_called()
+
+    def test_success_requires_active_receipt(self):
+        def install(args, **kwargs):
+            self.assertIn('update', args)
+            self.assertIn('--repository', args)
+            self.set_revision('next')
+            return 0, '', ''
+        with patch.object(keep_current, 'tool', return_value='uv'), patch.object(keep_current, 'sh', install):
+            keep_current.keep_managed(self.home, 'next', self.report, False)
+            self.assertFalse(self.report['managed']['behind'])
+            self.assertEqual(self.report['errors'], [])
+
+    def test_stale_receipt_after_command_remains_behind(self):
+        with patch.object(keep_current, 'tool', return_value='uv'), patch.object(keep_current, 'sh', return_value=(0, '', '')):
+            keep_current.keep_managed(self.home, 'next', self.report, False)
+            self.assertTrue(self.report['managed']['behind'])
+            self.assertTrue(self.report['errors'])
 
 
 if __name__ == '__main__':

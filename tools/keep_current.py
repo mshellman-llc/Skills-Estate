@@ -6,11 +6,13 @@
     keep_current.py status   [--state FILE]
 
 run refreshes a shallow clone of main that this tool owns (default ~/.agents/estate-main)
-and brings two things up to that version, touching only what lags:
+and brings installed tools up to that version, touching only what lags:
 
 - the Skills Estate plugins installed in Claude Code, with `claude plugin update`
 - the Skills Estate plugins installed in Codex, with `codex plugin marketplace upgrade`
+- existing standalone Codex skills through the verified release updater
 
+The standalone updater uses uv with Python 3.12 and the checked-in test dependencies.
 It writes what it found and did to ~/.agents/estate/keep-current.json and exits 1
 when anything is still behind or a step failed. --dry reports without changing anything.
 
@@ -153,6 +155,42 @@ def keep_codex(version, report, dry):
     entry['behind'] = [p for p, _ in lagging(found, version)]
 
 
+def managed_revision(active):
+    release = json.loads(active.read_text(encoding='utf-8'))['release_id']
+    if not re.fullmatch('[a-f0-9]{64}', release):
+        raise ValueError('Invalid managed release ID')
+    receipt = HOME / '.local/share/skills-estate/releases' / release / 'release.json'
+    return json.loads(receipt.read_text(encoding='utf-8'))['provenance']['source_commit']
+
+
+def keep_managed(source, commit, report, dry):
+    """Refresh an existing managed installation without touching the authoring checkout."""
+    active = HOME / '.local/state/skills-estate/active.json'
+    if not active.exists():
+        return
+    entry = report['managed'] = {'behind': True}
+    try:
+        before = managed_revision(active)
+        entry.update(before=before, after=before, behind=before != commit)
+        if dry or before == commit:
+            return
+        repo = (HOME / '.config/skills-estate/repository').resolve(strict=True)
+        uv = tool('uv')
+        if not uv:
+            raise ValueError('The managed updater needs uv')
+        code, _, _ = sh([uv, 'run', '--no-project', '--python', '3.12',
+                         '--with-requirements', 'requirements-test.txt', 'python',
+                         'tools/estate.py', 'update', '--repository', str(repo)], cwd=source, timeout=1800)
+        after = managed_revision(active)
+        entry.update(after=after, behind=after != commit)
+        if code or after != commit:
+            report['errors'].append('Check the latest managed update receipt under ~/.local/state/skills-estate.')
+        else:
+            report['actions'].append(f'Codex standalone skills updated to {after[:12]}')
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        report['errors'].append(f'Managed Codex skills could not update. {exc}')
+
+
 def write_state(state, report):
     state.parent.mkdir(parents=True, exist_ok=True)
     state.write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
@@ -174,7 +212,8 @@ def run_once(source, state, dry=False):
     target = lambda plugin_id: published(source, plugin_id)  # noqa: E731
     keep_claude(target, report, dry)
     keep_codex(target, report, dry)
-    report['current'] = (not report['errors']
+    keep_managed(source, commit, report, dry)
+    report['current'] = (not report['errors'] and not report.get('managed', {}).get('behind')
                          and not report['claude_code'].get('behind') and not report['codex'].get('behind'))
     write_state(state, report)
     print(json.dumps(report, indent=1))
