@@ -448,6 +448,10 @@
     "0.4.112": {
       "content_sha256": "0f51657899afba08a39ec12192059957da814be0104c832ac7af17a1a4473fe8",
       "note": "Writing skill: a flagged habit works from the next check without owner approval, writers settle the engine questions themselves, and clear_line records a line that was fine. Publish-content and the skill guide say the same."
+    },
+    "0.4.113": {
+      "content_sha256": "3316d8b2f5b73ba8d62702d0f14d1b937113ff4e95ffe04d6012fb265e16672f",
+      "note": "The writing skill no longer asks for the owner's word on a pattern's level, and publish-content tells the writer to settle the engine's questions."
     }
   },
   "source_conflicts": [

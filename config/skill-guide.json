@@ -1837,7 +1837,7 @@
       "inputs": "The draft or the saved file, and the channel and audience for the piece.",
       "outputs": "The reviewed text, and for a saved file the engine's list of lines to rewrite and questions to settle.",
       "example": "Check this proposal page before it goes to the client, and log the slogan heading I just fixed as a pattern.",
-      "reviewedEntrypointSha256": "28a917db42314f780090e8b082ed0aa5a884ffb7cfa992d77b0a4f902ebf772b",
+      "reviewedEntrypointSha256": "66609c56f04207ba14d06e3ad337552d518c63028ef6d9ab0fb9c0637d5737fe",
       "expect": "It chooses the mode and register, writes the piece, then checks the saved text with the owner's pattern engine: the Claude Code hook, pattern_check.py check, or the Hub's check_writing. Each reported line is rewritten, not patched with a synonym. When the owner corrects wording, it names the habit as a pattern and logs it with flag_pattern. The habit works from the next check, with nothing for the owner to approve. It settles the engine's questions itself. Review stays in the main session with no reviewer agents. Code and exact quotations are exempt.",
       "connectors": {
         "required": [],
@@ -1860,7 +1860,7 @@
       "inputs": "A goal for the run or the draft to rescue, a filled owner profile, the owner's writing rules folder, and the owner's data, answers and permissions.",
       "outputs": "You get the final draft with its charts and tables. Alongside it come the fact checker's source for each claim, a note of anything the edit changed in meaning, the writer’s reader check scores and the packet you sign off from. Each run is logged, and a shared log of writing faults feeds the next draft.",
       "example": "Write a portfolio case study about the pricing rebuild from my decision notes and the before and after numbers, and stop for my sign-off before anything is published.",
-      "reviewedEntrypointSha256": "3c10b8d8f319e768fe291db2bd7c665509bc91bd23936483207f240999a01f29",
+      "reviewedEntrypointSha256": "2a5d83e0b2ae98cf9d88c32ca3483e3633066d7a4565b917e3959b46ee8633d9",
       "expect": "One writer follows the procedures in the main session. The run stops at each owner gate with an approval packet. A fresh pattern-engine check names habits to rewrite; the writer reads every finding and checks again after edits. The writer also checks the finished draft against its brief and sources. Owner sign-off is required before publication.",
       "connectors": {
         "required": [],
