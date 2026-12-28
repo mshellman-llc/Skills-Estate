@@ -42,7 +42,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "0e80f27c36254a7bbce8b4ba7e5ece9e5e8840ac0dce73a2fd4e0be1718f1ff5",
+      "required_sha256": "8f91307b083a5705918bbcb5ef187e180b213d3b41b3329c95ff015c2de8f47f",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -427,7 +427,7 @@
       "subject": "promote-salesforce-changes"
     },
     {
-      "required_sha256": "a4427742d1afa20a596e9a69e0bdd3369e1a38925be36d4d6c0ac6fbc82df730",
+      "required_sha256": "49b849da7f5380c07a45fa71e9294d5bd3ade0579d8e8175e3271f0d86e1f2e2",
       "status": "review required",
       "subject": "publish-content"
     },
@@ -577,11 +577,11 @@
       "subject": "write-statement-of-work"
     },
     {
-      "required_sha256": "a4ce665a97b859093d14b5b5a473ef1b0fcd328c5344b026cd5c47c8a2079a82",
+      "required_sha256": "b82b9fca50a9b90f9865e66046263ec882fc40c967d6e7797f02bc60eb953242",
       "status": "review required",
       "subject": "writing"
     }
   ],
-  "source_sha256": "019bef9c9c0cbbf7350925516f0aaa48bdbb44c0b466c80064b82588b1a9a91a",
+  "source_sha256": "4f4b494607ca11198e5b697da82204ab601ca9eb303e0001e7b7cd79a9a41f7e",
   "status": "owner-published"
 }

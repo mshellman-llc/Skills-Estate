@@ -17,3 +17,4 @@ One entry point for writing and reviewing every word a person will read. The own
 2. Skills in this estate do not call the engine from their own scripts. The engine reads private pattern files that this public repository and its CI cannot reach, so a skill tells the agent to check the text and the engine runs where those files are.
 3. The rules folder path is not written here, because the estate keeps workstation paths out of skills.
 4. `writing_system.py` keeps only its `instructions` command. It writes no receipts; a backup of the previous home file is enough to undo an install.
+5. On 2026-12-28 the owner decided that a flagged habit works from the next check, with no approval step. Before that, a new pattern only reminded until the owner raised its level.

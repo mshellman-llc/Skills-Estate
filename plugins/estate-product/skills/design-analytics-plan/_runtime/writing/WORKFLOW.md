@@ -20,7 +20,7 @@ Before writing copy, read the habits the engine checks for. On the owner's works
 
 Run the check in one of three ways:
 
-1. On the owner's workstation, a Claude Code hook runs the engine after every file Claude writes or edits. Rewrite the lines it reports and settle its questions before moving on.
+1. On the owner's workstation, a Claude Code hook runs the engine after each Markdown or text file Claude writes or edits. Rewrite the lines it reports and settle its questions before moving on.
 2. From a shell with the engine checked out, run `python3 pattern_check.py check FILE`. Exit 0 is clean, exit 1 lists lines to rewrite or questions to settle, and exit 2 means the check did not run.
 3. Through the Knowledge Hub, call `check_writing` with the text. It returns the same report.
 
@@ -58,7 +58,7 @@ A pattern is a general habit, never a copy of the one line the owner fixed. When
 
 When the owner says a line was fine, record it with `pattern_check.py clear` or the Hub's `clear_line`.
 
-A flag can create a pattern at level `ask` or turn a reminder into one. Loosening a finder, or changing the level of a wording rule, still needs the owner's word.
+A flag can create a pattern at level `ask` or turn a reminder into one. It leaves a wording rule's level and finder as they are.
 
 ## Set the register
 
