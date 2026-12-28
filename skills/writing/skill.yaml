@@ -49,8 +49,10 @@ knowledge_hub:
   requirement: optional
   reads:
   - check_writing when the pattern engine is not on disk
+  - get_context or check_writing with no text for the habits to read before writing
   writes:
   - flag_pattern for a wording correction
+  - clear_line for a line the owner says was fine
 evidence:
   required: false
   control: null
