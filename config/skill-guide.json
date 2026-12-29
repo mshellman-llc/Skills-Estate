@@ -98,9 +98,9 @@
       "inputs": "The decision, supporting evidence, intended destination, and current record.",
       "outputs": "A verified saved record or revision proposal with its actual acceptance state.",
       "example": "The client clarified the approval owner in this meeting; include the finding in the current work.",
-      "reviewedEntrypointSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
+      "reviewedEntrypointSha256": "99b494086af781e3e0f234b6f4a7337e94bb2f87518f53fd652c5360fd75889d",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It reads the subject and supporting evidence, classifies the statement, and uses the configured Hub write or proposal operation. It resolves missing MD upkeep and reconciles accepted changes into existing subject Markdown, with saved-file confirmation and unfinished work retained when access prevents completion.",
+      "expect": "It saves a decision or correction in the existing record and checks the result. If a change affects another current answer, it updates the relevant passage. Routine lookups leave the record alone.",
       "connectors": {
         "required": [
           "manage-consulting-knowledge"
@@ -108,7 +108,7 @@
         "optional": []
       },
       "requires": "A configured Hub with a supported save or proposal adapter and access to the existing subject records.",
-      "overview": "It reads the subject and supporting evidence, classifies the statement, and uses the configured Hub write or proposal operation. It resolves missing MD upkeep and reconciles accepted changes into existing subject Markdown, with saved-file confirmation and unfinished work retained when access prevents completion.",
+      "overview": "It saves a decision or correction in the existing record and checks the result. If a change affects another current answer, it updates the relevant passage. Routine lookups leave the record alone.",
       "value": "Keep a decision or correction retrievable in the project record, with its evidence and approval state. This prevents a later session from treating an old assumption as the current decision.",
       "preparation": {
         "where": "Identify the subject, the fact or decision to retain and its supporting source. The destination is your configured knowledge hub or named project record, not a service supplied automatically by this skill.",
@@ -122,9 +122,9 @@
       "inputs": "The requested result and access to the relevant local sources or permitted Hub.",
       "outputs": "The relevant context, source conflicts, and the next supported action.",
       "example": "Use this new client interview to continue the requirements work.",
-      "reviewedEntrypointSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
+      "reviewedEntrypointSha256": "849099cc04437caba20c6522f0bc4b2fb52232da98c4d096a64aa7d0988a2274",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It retrieves current project authorities and relevant subject Markdown, resolves missing maintenance registration and unfinished refreshes, and resumes the requested work. It preserves conflicting evidence and reports unavailable access. A clear queue does not replace source comparison or a useful maintained MD.",
+      "expect": "It reads the current project record and resumes the requested task. A conflict gets attention when it affects the answer. Unrelated pending reviews stay in the background.",
       "connectors": {
         "required": [
           "manage-consulting-knowledge"
@@ -132,7 +132,7 @@
         "optional": []
       },
       "requires": "A configured knowledge hub connection that supports context retrieval.",
-      "overview": "It retrieves current project authorities and relevant subject Markdown, resolves missing maintenance registration and unfinished refreshes, and resumes the requested work. It preserves conflicting evidence and reports unavailable access. A clear queue does not replace source comparison or a useful maintained MD.",
+      "overview": "It reads the current project record and resumes the requested task. A conflict gets attention when it affects the answer. Unrelated pending reviews stay in the background.",
       "value": "Resume a project using the current decisions and source material instead of reconstructing it from chat history. It helps identify the next supported action and any conflicting records that affect it.",
       "preparation": {
         "where": "Name the project and requested result, then provide its source folder, router or authorized hub connection. A router is an index pointing to the project's authoritative records; it is information in your workspace, not another skill you must create first.",
@@ -678,10 +678,10 @@
       "inputs": "The project sources, revisions, authority rules, and proposed claims.",
       "outputs": "A source register, atomic claims, conflicts, and an evidence sufficiency decision.",
       "example": "Build a claim ledger for this report using these versioned sources.",
-      "reviewedEntrypointSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
-      "expect": "It builds a ledger of sources and atomic claims first, with an authority score, status and owner for anything unresolved, and the document comes after. If a load-bearing area has too little evidence it writes a short readiness-gap memo and stops instead of drafting the full artifact. An open item with an owner, a closing condition and a rule that holds dependent work lets the full artifact go ahead, with that item listed.",
+      "reviewedEntrypointSha256": "8da1c1dfdc82d9c75fd3ec437d99d2e65de5ae5dfc5eb5818dc4ff5c24040198",
+      "expect": "It traces the material claims in a formal evidence review to their sources. It flags conflicts that affect the deliverable. Routine questions use the current record without creating a ledger.",
       "requires": "Needs source files or exports for the engagement, a Knowledge Hub location for the evidence records, and Python 3 to run the ledger validator.",
-      "overview": "It builds a ledger of sources and atomic claims first, with an authority score, status and owner for anything unresolved, and the document comes after. If a load-bearing area has too little evidence it writes a short readiness-gap memo and stops instead of drafting the full artifact. An open item with an owner, a closing condition and a rule that holds dependent work lets the full artifact go ahead, with that item listed.",
+      "overview": "It traces the material claims in a formal evidence review to their sources. It flags conflicts that affect the deliverable. Routine questions use the current record without creating a ledger.",
       "value": "Check which claims a project artifact can support before drafting it. The source register records authority, conflicts and missing evidence behind each important claim. This makes unsupported recommendations easier to identify before a document is written.",
       "preparation": {
         "where": "Supply project documents or exports and identify where the source register should live. An evidence ledger is a table of individual claims linked to exact sources; this workflow creates it. Knowledge Hub means your selected project storage, which may be a folder or another supported store.",
@@ -693,17 +693,17 @@
       "what": "Verify what changed and where the result exists.",
       "when": "Work changes files, repositories, deployments, installations, or cloud records.",
       "inputs": "The intended result, affected destination, and available verification access.",
-      "outputs": "A precise completion state with evidence and the remaining action.",
+      "outputs": "The result and any limitation that affects its use.",
       "example": "Verify which parts of this release are local, merged, published, and installed.",
-      "reviewedEntrypointSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
-      "expect": "It identifies the requested outcome, the authoritative source and the finish line before work starts, then checks the destination system when the work ends. It will not report a local draft, commit or API response as a later state such as merged or live, and ends with what changed, what was verified, what is unchanged and the next action.",
+      "reviewedEntrypointSha256": "29d7021730b7687c5b6e7782e84899f48b6bad32a2a92158ec44759eac5358cb",
+      "expect": "It checks the result where the user will use it. The answer distinguishes a saved draft from a published change and explains any limitation the user needs to know.",
       "connectors": {
         "required": [],
         "optional": [
           "google-drive"
         ]
       },
-      "overview": "It identifies the requested outcome, the authoritative source and the finish line before work starts, then checks the destination system when the work ends. It will not report a local draft, commit or API response as a later state such as merged or live, and ends with what changed, what was verified, what is unchanged and the next action.",
+      "overview": "It checks the result where the user will use it. The answer distinguishes a saved draft from a published change and explains any limitation the user needs to know.",
       "value": "Determine what actually exists at the end of a task: a local file, remote commit, merged change, deployment or installed package. It prevents a successful intermediate command from being reported as the requested final result.",
       "preparation": {
         "where": "State the intended outcome and the destination that owns the result. Verification evidence comes from that destination: file bytes, GitHub state, deployment response, installed version or cloud-record readback. No special project document is required for an ordinary bounded check.",
@@ -858,10 +858,10 @@
       "inputs": "The confirmed project identity, permitted storage, and relevant sources.",
       "outputs": "Retrieved context, reconciled subject Markdown, and confirmed record or workspace updates.",
       "example": "Explain what changed in this standup and what I should work on next.",
-      "reviewedEntrypointSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
-      "expect": "It resolves the project and its configured primary store, retrieves the relevant client or engagement records, and reconciles accepted findings into maintained subject Markdown. It preserves original evidence and dated conflicts, confirms saved file contents and retrieval, and keeps unfinished refreshes visible.",
+      "reviewedEntrypointSha256": "6fc979513dac34dab6dc90aaae5b07f2306f666bbba06d58fbf14e4d3f478a63",
+      "expect": "It finds the client record that owns the answer and updates it when something changes. A suspected sync problem can trigger an audit. Ordinary work continues without a separate cleanup step.",
       "requires": "Needs a hub folder, a Google Drive hub or supplied files, and Python 3 to run the record and workspace scripts.",
-      "overview": "It resolves the project and its configured primary store, retrieves the relevant client or engagement records, and reconciles accepted findings into maintained subject Markdown. It preserves original evidence and dated conflicts, confirms saved file contents and retrieval, and keeps unfinished refreshes visible.",
+      "overview": "It finds the client record that owns the answer and updates it when something changes. A suspected sync problem can trigger an audit. Ordinary work continues without a separate cleanup step.",
       "value": "Find and maintain the project records that later work should use: client context, opportunity findings, engagement decisions and evidence. It helps avoid conflicting copies and updates written to the wrong deal or client.",
       "preparation": {
         "where": "Identify the client and opportunity or engagement, then provide the project folder, supported Drive hub or supplied files. A front door is the index pointing to current records. The primary store is the destination your project has selected for updates.",
