@@ -462,7 +462,7 @@
       "note": "Build-interactive-explorer runs its visual and interaction assessments in the building session, and starts a reviewer agent only when the user asks for one."
     },
     "0.4.116": {
-      "content_sha256": "3da8b249a8706629d686008d78831fa8c7e64de843fe3687e6fd3694fbc9ab65",
+      "content_sha256": "f1de298144fbcae5d8015e0f6fa3ff93e6e558d66c6532a94ba2adbac215e962",
       "note": "Reuse settled facts and update only changed answers. Keep routine reviews in the background and limit generated instruction backups."
     }
   },
