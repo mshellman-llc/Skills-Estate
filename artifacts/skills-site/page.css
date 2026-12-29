@@ -270,6 +270,8 @@ html body #root.mer-app:has(> .se-pub) { display: block; max-width: none; paddin
 .sp-cta { display: flex; gap: 10px; } #root .sp-cta .mer-btn-primary, #root .sp-cta .llc-btn-primary { background: linear-gradient(95deg, #7b5cd6, #2f6fde); border-color: transparent; }
 .is-one .sp-title { font-size: clamp(25px, 2.5vw, 31px); text-wrap: balance; } .sp-cols path.is-next { stroke-dasharray: 3 5; } .sp-cols.is-busy .sp-col .sp-stack a.is-ahead { opacity: .62; }
 .sp-step { display: inline-block; min-height: 24px; }
+.sp-tabs a:focus-visible, .sp-name:focus-visible, .sp-back:focus-visible, .sp-step:focus-visible, .sp-link:focus-visible, .sp-steps li > a:focus-visible, .sp-walk [role=status] a:focus-visible { outline-color: transparent !important; background: rgba(123,92,214,.13); box-shadow: 0 0 0 4px rgba(123,92,214,.13); border-radius: 4px; }
+.sp-head :is(.sp-tabs a, .sp-name, .sp-back, .sp-walk [role=status] a):focus-visible, [data-theme=dark] .sp-body :is(.sp-step, .sp-link, .sp-steps li > a):focus-visible { background: rgba(168,147,228,.22); box-shadow: 0 0 0 4px rgba(168,147,228,.22); }
 .sp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } #page:focus { outline: none; }
 .sp-plain { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
 @media (hover: none) { .sp-stack a { pointer-events: none; } }
