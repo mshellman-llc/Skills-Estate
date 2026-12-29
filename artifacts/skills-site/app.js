@@ -456,6 +456,8 @@
 
     function link(href, label, cls, current) { return h('a', { key: href, href: href, className: cls, 'aria-current': current ? 'page' : undefined }, label); }
     function skillLinks(ids) { return h('span', { className: 'se-links' }, ids.map(function (id) { return link('#skill-' + id, nice(SK[id].title), 'se-link'); })); }
+    // Inputs and outputs are stored as one line with a semicolon between items, and read as a list here.
+    function items(text) { var all = String(text || '').replace(/\.$/, '').split('; '); return h('ul', { className: 'sp-items' }, all.map(function (t, i) { return h('li', { key: i }, t.charAt(0).toUpperCase() + t.slice(1)); })); }
     function part(label, value) { return value ? h('section', null, h('h2', null, label), typeof value === 'string' ? h('p', null, value) : value) : null; }
     function icon(id) { return h('span', { className: 'sp-ico', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: D.icons[D.icons._map[id]] || '' } }); }
 
@@ -480,7 +482,7 @@
       var s = SK[r.sel], parent = s.modeOf && SK[s.modeOf[0]], pl = s.plugin || (parent && parent.plugin);
       return h('div', { className: 'sp-one' },
         h('div', null, link('#family-' + s.family, FAM[s.family].title, 'sp-back'), h('h1', null, nice(s.title)), h('p', { className: 'sp-lead' }, s.what),
-          part('What it does', s.overview), part('Give it', s.inputs), part('You get', s.outputs), part('If something is missing', s.missing),
+          part('How it works', s.overview), h('div', { className: 'sp-pair' }, part('You give it', items(s.inputs)), part('You get back', items(s.outputs))),
           usedIn[s.id] ? part('Jobs that use it', h('span', { className: 'se-links' }, usedIn[s.id].map(function (id) { return link('#workflow-' + id, WF[id].title, 'se-link'); }))) : null),
         h('aside', { className: 'sp-side' },
           s.example ? h(R.Fragment, null, h('h2', null, 'Ask Claude'), h(CodeBlock, { text: s.example, prompt: true })) : null,
@@ -499,7 +501,7 @@
       return h('div', { className: 'sp-one' },
         h('div', null, link('#journeys', 'Jobs', 'sp-back'), h('h1', null, w.title), h('p', { className: 'sp-lead' }, w.desc),
           h('ol', { className: 'sp-steps' }, w.steps.map(function (st, i) { return h('li', { key: i, className: r.step === i ? 'is-on' : undefined }, h('a', { href: '#skill-' + st.skill }, nice(SK[st.skill].title)), h('p', null, st.why)); }))),
-        h('aside', { className: 'sp-side' }, h('h2', null, 'Ask Claude'), h(CodeBlock, { text: w.prompt, prompt: true }), h('h2', null, 'Bring'), h('p', null, w.inputs), h('h2', null, 'You get'), h('p', null, w.outcome)));
+        h('aside', { className: 'sp-side' }, h('h2', null, 'Ask Claude'), h(CodeBlock, { text: w.prompt, prompt: true }), h('h2', null, 'You give it'), items(w.inputs), h('h2', null, 'You get back'), items(w.outcome)));
     }
 
     function install() {

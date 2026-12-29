@@ -243,5 +243,7 @@ html body #root.mer-app:has(> .se-pub) { display: block; max-width: none; paddin
 .sp-steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: -18px; width: 2px; background: var(--outline-variant); }
 .sp-steps :is(a, strong) { color: var(--on-surface); font-size: 17px; font-weight: 600; text-underline-offset: 4px; } .sp-steps p { margin: 2px 0 0; } .sp-steps .llc-codeblock { margin-top: 12px; }
 .sp-plugs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 28px 40px; } .sp-plugs h2 { margin-bottom: 10px; font-size: 17px; }
+.sp-items { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .sp-items li { padding-left: 18px; position: relative; } .sp-items li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.sp-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 40px; }
 @media (max-width: 900px) { .sp-one { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .se-pub { --sp-gutter: var(--llc-gutter, 16px); } .se-pub .sp-head .in { padding-top: 36px; } .sp-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--sp-gutter)); padding: 2px var(--sp-gutter); scrollbar-width: none; } .sp-chips .se-link { flex: none; } .se-pub a.se-link { min-height: 40px; } }
