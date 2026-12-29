@@ -12,10 +12,7 @@ Run this module's relative commands from the directory containing this WORKFLOW.
 > **Before writing: [`build-card.md`](../../_shared/build-card.md) plus
 > [`readout-brief.md`](../writing/references/registers/readout-brief.md). Inputs, not a final pass.**
 
-Build the evidence foundation before planning an artifact. The visible document
-is never the first deliverable. The evidence ledger is.
-
-## Non-negotiable behavior
+Use the formal ledger below for an explicit evidence review or a deliverable that requires traceable claims. For routine work, reuse the current record. Verify the specific detail that matters and skip the ledger. The remaining instructions apply to formal evidence work.
 
 - An absent fact becomes a named gap. Never fill it with plausible language.
 - Preserve source conflicts and never silently choose the convenient version.

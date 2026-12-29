@@ -184,6 +184,6 @@ retrievable.
 
 `AGENTS.md` at the hub root carries: a dated current-direction block, a numbered
 reading order, the file index, an archive table with a why-archived column, and
-the session-start instruction to run `audit`. `CLAUDE.md` holds one line,
+instructions to run `audit` when a sync problem affects the task. `CLAUDE.md` holds one line,
 `@AGENTS.md`. A hub untouched for 60 days gets a dormancy line naming the
 outcome.

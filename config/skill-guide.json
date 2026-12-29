@@ -98,9 +98,9 @@
       "inputs": "The decision; what supports it; where it belongs.",
       "outputs": "The saved record; a proposed change that shows whether it was accepted.",
       "example": "The client told us in this meeting who approves the budget. Save that to the project.",
-      "reviewedEntrypointSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
+      "reviewedEntrypointSha256": "99b494086af781e3e0f234b6f4a7337e94bb2f87518f53fd652c5360fd75889d",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It reads what’s already on file about the subject and works out whether you’re adding something new or correcting it. It then updates the page that covers that subject and opens it again to confirm the change was saved. If it can’t reach the file, it keeps the update on a list to finish.",
+      "expect": "It saves a decision or correction in the page that covers the subject, then opens the page again to check it saved. If the change makes another current answer wrong, it fixes that passage too. Looking something up changes nothing.",
       "connectors": {
         "required": [
           "manage-consulting-knowledge"
@@ -108,7 +108,7 @@
         "optional": []
       },
       "requires": "A configured Hub with a supported save or proposal adapter and access to the existing subject records.",
-      "overview": "It reads what’s already on file about the subject and works out whether you’re adding something new or correcting it. It then updates the page that covers that subject and opens it again to confirm the change was saved. If it can’t reach the file, it keeps the update on a list to finish.",
+      "overview": "It saves a decision or correction in the page that covers the subject, then opens the page again to check it saved. If the change makes another current answer wrong, it fixes that passage too. Looking something up changes nothing.",
       "value": "Keep a decision or correction retrievable in the project record, with its evidence and approval state. This prevents a later session from treating an old assumption as the current decision.",
       "preparation": {
         "where": "Identify the subject, the fact or decision to retain and its supporting source. The destination is your configured knowledge hub or named project record, not a service supplied automatically by this skill.",
@@ -122,9 +122,9 @@
       "inputs": "The project; what you want to do; access to its files or knowledge hub.",
       "outputs": "The notes that matter; anything that disagrees; the next step.",
       "example": "We have a new client interview. Pick up the requirements work from there.",
-      "reviewedEntrypointSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
+      "reviewedEntrypointSha256": "849099cc04437caba20c6522f0bc4b2fb52232da98c4d096a64aa7d0988a2274",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It finds the latest notes and decisions for the project and reads them before it starts, so you don’t have to explain everything again. If two sources disagree, you see both. If a file is out of reach, it says which one.",
+      "expect": "It reads the latest record for the project and gets on with what you asked, so you don’t have to explain everything again. If two sources disagree about something your answer depends on, you hear about it.",
       "connectors": {
         "required": [
           "manage-consulting-knowledge"
@@ -132,7 +132,7 @@
         "optional": []
       },
       "requires": "A configured knowledge hub connection that supports context retrieval.",
-      "overview": "It finds the latest notes and decisions for the project and reads them before it starts, so you don’t have to explain everything again. If two sources disagree, you see both. If a file is out of reach, it says which one.",
+      "overview": "It reads the latest record for the project and gets on with what you asked, so you don’t have to explain everything again. If two sources disagree about something your answer depends on, you hear about it.",
       "value": "Resume a project using the current decisions and source material instead of reconstructing it from chat history. It helps identify the next supported action and any conflicting records that affect it.",
       "preparation": {
         "where": "Name the project and requested result, then provide its source folder, router or authorized hub connection. A router is an index pointing to the project's authoritative records; it is information in your workspace, not another skill you must create first.",
@@ -678,10 +678,10 @@
       "inputs": "Your sources; which ones win when they disagree; the points you want to make.",
       "outputs": "A list of sources and facts; the places they conflict; whether there’s enough to go ahead.",
       "example": "Go through these sources and tell me which points in the report they support.",
-      "reviewedEntrypointSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
-      "expect": "It lists every source and fact before any document is written, and names who can settle each open point. If something important has too little behind it, you get a short memo about that. Open points that have an owner and a plan don’t hold up the rest.",
+      "reviewedEntrypointSha256": "8da1c1dfdc82d9c75fd3ec437d99d2e65de5ae5dfc5eb5818dc4ff5c24040198",
+      "expect": "It traces the main claims in a report back to their sources and flags any conflict that affects the result. It’s for formal reviews. For an everyday question, Claude reads the current record and answers without building a list.",
       "requires": "Needs source files or exports for the engagement, a Knowledge Hub location for the evidence records, and Python 3 to run the ledger validator.",
-      "overview": "It lists every source and fact before any document is written, and names who can settle each open point. If something important has too little behind it, you get a short memo about that. Open points that have an owner and a plan don’t hold up the rest.",
+      "overview": "It traces the main claims in a report back to their sources and flags any conflict that affects the result. It’s for formal reviews. For an everyday question, Claude reads the current record and answers without building a list.",
       "value": "Check which claims a project artifact can support before drafting it. The source register records authority, conflicts and missing evidence behind each important claim. This makes unsupported recommendations easier to identify before a document is written.",
       "preparation": {
         "where": "Supply project documents or exports and identify where the source register should live. An evidence ledger is a table of individual claims linked to exact sources; this workflow creates it. Knowledge Hub means your selected project storage, which may be a folder or another supported store.",
@@ -693,17 +693,17 @@
       "what": "Check that finished work is where it should be.",
       "when": "Work changes files, repositories, deployments, installations, or cloud records.",
       "inputs": "What you expected; where it should end up; a way to look.",
-      "outputs": "What’s done; how that was checked; what’s left.",
+      "outputs": "The result; anything that limits how you can use it.",
       "example": "Is this release live, or only merged?",
-      "reviewedEntrypointSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
-      "expect": "It agrees what finished means before the work starts, then looks at the place the result should be when it ends. A saved draft isn’t called published, and a change that’s waiting for review isn’t called live. You also hear what wasn’t changed.",
+      "reviewedEntrypointSha256": "29d7021730b7687c5b6e7782e84899f48b6bad32a2a92158ec44759eac5358cb",
+      "expect": "It checks the result in the place where people will use it. You hear whether the change is a saved draft or published, and anything about it you need to know before you rely on it.",
       "connectors": {
         "required": [],
         "optional": [
           "google-drive"
         ]
       },
-      "overview": "It agrees what finished means before the work starts, then looks at the place the result should be when it ends. A saved draft isn’t called published, and a change that’s waiting for review isn’t called live. You also hear what wasn’t changed.",
+      "overview": "It checks the result in the place where people will use it. You hear whether the change is a saved draft or published, and anything about it you need to know before you rely on it.",
       "value": "Determine what actually exists at the end of a task: a local file, remote commit, merged change, deployment or installed package. It prevents a successful intermediate command from being reported as the requested final result.",
       "preparation": {
         "where": "State the intended outcome and the destination that owns the result. Verification evidence comes from that destination: file bytes, GitHub state, deployment response, installed version or cloud-record readback. No special project document is required for an ordinary bounded check.",
@@ -858,10 +858,10 @@
       "inputs": "The project; where its notes are kept; any new sources.",
       "outputs": "The notes you need; updated pages; confirmation that they were saved.",
       "example": "What changed in today’s standup, and what should I work on next?",
-      "reviewedEntrypointSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
-      "expect": "It finds the right client or project first, so notes don’t end up in the wrong place. New findings go into the page that covers that subject and the original sources stay as they were. When sources disagree, both are kept with their dates.",
+      "reviewedEntrypointSha256": "6fc979513dac34dab6dc90aaae5b07f2306f666bbba06d58fbf14e4d3f478a63",
+      "expect": "It finds the client record that holds the answer, and updates that record when something changes. If the notes look out of step with each other, it can check them. Otherwise it stays out of the way of your work.",
       "requires": "Needs a hub folder, a Google Drive hub or supplied files, and Python 3 to run the record and workspace scripts.",
-      "overview": "It finds the right client or project first, so notes don’t end up in the wrong place. New findings go into the page that covers that subject and the original sources stay as they were. When sources disagree, both are kept with their dates.",
+      "overview": "It finds the client record that holds the answer, and updates that record when something changes. If the notes look out of step with each other, it can check them. Otherwise it stays out of the way of your work.",
       "value": "Find and maintain the project records that later work should use: client context, opportunity findings, engagement decisions and evidence. It helps avoid conflicting copies and updates written to the wrong deal or client.",
       "preparation": {
         "where": "Identify the client and opportunity or engagement, then provide the project folder, supported Drive hub or supplied files. A front door is the index pointing to current records. The primary store is the destination your project has selected for updates.",

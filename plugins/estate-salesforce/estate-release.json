@@ -23,7 +23,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "9dc8ad049062bbb4eb4a94cb74749b3fd7de6b953e695047ace6c23ecfa9e513",
+      "required_sha256": "13df3c11221f03c822eb0d0e224dbe2338003eb1e5a5223c6c956691979f8185",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -158,7 +158,7 @@
       "subject": "capture-jtbd-entries"
     },
     {
-      "required_sha256": "b58ce33eddb529c9e0667487072b728ed20b1832c2ccb86cf755d609e69be7bc",
+      "required_sha256": "1a9489e8993d318942f68a394757ef35f61859e92376ce71a5da121630f8fdcc",
       "status": "review required",
       "subject": "capture-knowledge"
     },
@@ -243,7 +243,7 @@
       "subject": "estimate-project"
     },
     {
-      "required_sha256": "2e2c0582cc397e46ce764c33d265e02f769db883b5a6b447ab8a0c5e472e7c53",
+      "required_sha256": "8fbb5ce159ba8966bc7577657ebb8cbca49cfab22f36f1baee89c8f6a699308d",
       "status": "review required",
       "subject": "evidence-core"
     },
@@ -283,7 +283,7 @@
       "subject": "lay-out-sticker-sheets"
     },
     {
-      "required_sha256": "5931a6d4951dc84e19c348c761cfef54bb7ee3b1b2bddc9f18d1cb10e24cd0ba",
+      "required_sha256": "cc6e1d3037b647b5d7ace9413c9096d795e81793b5a1e86d5c7a8949d06775d0",
       "status": "review required",
       "subject": "load-project-context"
     },
@@ -308,7 +308,7 @@
       "subject": "manage-color-system"
     },
     {
-      "required_sha256": "2a5825f5188436a909beaef1c2777edbc9cc363cfae1049570534c92a536b2b4",
+      "required_sha256": "8585ee23b38254b0657f0bced75ade5a32da31dd8c2dd99b8c249ca3a3d6a5df",
       "status": "review required",
       "subject": "manage-consulting-knowledge"
     },
@@ -518,7 +518,7 @@
       "subject": "verify-salesforce-org"
     },
     {
-      "required_sha256": "4807f98dd4720a54e328a7363a93ce045ffbb4aa47c588ea4b370877d43b65c4",
+      "required_sha256": "ca0790a83939583b82bafb5917786bd32e729a2c5e92c604035dadb343618bba",
       "status": "review required",
       "subject": "verify-work-state"
     },
@@ -558,11 +558,11 @@
       "subject": "write-statement-of-work"
     },
     {
-      "required_sha256": "b82b9fca50a9b90f9865e66046263ec882fc40c967d6e7797f02bc60eb953242",
+      "required_sha256": "c5408ef3948c9dae8cf4d15a683c43e4d79f26fa89e1a8a1b93f84830c64e2b0",
       "status": "review required",
       "subject": "writing"
     }
   ],
-  "source_sha256": "cd2ffd5290f9cb1b9679f7a00d0f79d87677002fd65c6c3a01b351cbf47177ea",
+  "source_sha256": "4c1a40acb46c2d06ccc8d22ecf769b0bba73b0089e2d0faffc1ca27cfccc1e85",
   "status": "owner-published"
 }

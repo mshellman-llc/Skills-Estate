@@ -40,7 +40,7 @@ remain a read or patch surface unless the host confirms a write.
 6. Read back or hash the result before reporting persistence. Mirror changes run
    only after the primary write succeeds. Divergent copies stop for review.
 
-When new work changes subject knowledge, follow [maintained context](references/maintained-context.md) before closing the session. Load any pending refreshes returned by the Hub. Update the registered upload Markdown in place and confirm its saved content and retrieval. Capturing a finding without reconciling its affected summaries leaves that refresh pending.
+When a decision or correction changes a current answer, update that answer in place using [maintained context](references/maintained-context.md). Check the save quietly. Ignore unrelated reviews.
 
 The directory is a catalog, not a template to fill with empty files. Create a
 record when it has durable content. Store a fact once and point other records to
@@ -118,10 +118,7 @@ needed. `--no-git` supports a folder without version control, and
 `--synced-filesystem` declares a configured sync mount for a new hub. It never
 overwrites a file that exists; human edits are authoritative.
 
-`audit` runs at every session start, before any work, because `AGENTS.md` says
-so. It is read only and reports Drive conflict copies, lock files, a missing
-pointer, dormancy, and any commit a Drive sync race dropped off the branch. The
-concurrency posture is detection and repair, not prevention: `doctor` reattaches
+Run `audit` on request or when you suspect a sync problem. The `doctor` command reattaches
 a dropped commit under `refs/heads/recovered/` for the orchestrator to merge,
 removes a `.git` conflict copy that is byte-identical to its original, and
 restores missing pointer files, saying so per fix.

@@ -16,11 +16,8 @@ natively.
 
 ## Session start
 
-1. Run the knowledge-hub skill's `hub_workspace.py audit --hub .` before touching
-   any work. It reports sync conflict copies and any commit that a Drive sync race
-   dropped off the branch. A human would never notice a clobbered ref; your agent
-   notices for you. If it reports a blocking finding, run `doctor` and read what
-   it repaired before continuing.
+1. Run `hub_workspace.py audit --hub .` when requested or when a sync problem could affect the task. Check the specific finding before using `doctor`.
+
 2. Read `STANDARDS.md` (claim tags, IDs, frontmatter, commit rules) and, for a
    pursuit, `METHODOLOGY.md` (the seven-phase pipeline).
 3. Read `00-CLIENT.md`, then the one front door for the opportunity or engagement

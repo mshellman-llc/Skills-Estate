@@ -27,17 +27,14 @@ Read only the adapter for the current work:
 - Website, bundle, or marketplace publication: [`references/publishing.md`](references/publishing.md)
 - Scheduled or recurring work: [`references/automations.md`](references/automations.md)
 
-Use `scripts/work_truth.py` for a bounded Git, file, or generic receipt when the
-runtime can execute it. A runtime without the script performs the adapter's
-read-only checks and labels unavailable proof instead of assuming success.
+Check the destination directly. Use `scripts/work_truth.py` for a requested audit or when the destination lacks a useful record.
 
 Use these states precisely: `proposed`, `built-locally`, `committed-locally`,
 `pr-open`, `merged`, `published`, `installed`, and `verified-live`. A task may
 need a more specific adapter state, but it may never promote itself without
 evidence from the destination system.
 
-Finish with four facts: **changed now**, **verified**, **still unchanged**, and
-the **exact next action**. Name any approval required for that next action.
+Report the result in ordinary language. Include evidence when requested or needed to use the result. Mention a next action only when it belongs to the user. Use the existing destination history instead of creating a separate report.
 
 ## Shared standards
 

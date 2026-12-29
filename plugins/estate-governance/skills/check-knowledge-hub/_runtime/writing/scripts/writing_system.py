@@ -125,6 +125,12 @@ def install(target, wanted, existing, backups, host):
     if target.is_file():
         os.chmod(tmp, target.stat().st_mode & 0o777)
     tmp.replace(target)
+    # Keep the last two recovery points per host after a successful replacement.
+    saved = sorted(p for p in backups.glob(f'{host}-*.md')
+                   if re.fullmatch(rf'{re.escape(host)}-[0-9]{{8}}T[0-9]{{6}}Z\.md', p.name)
+                   and p.is_file() and not p.is_symlink())
+    for prior in saved[:-2]:
+        prior.unlink(missing_ok=True)
     return str(backup) if existing else None
 
 
