@@ -1,5 +1,61 @@
 [
   {
+    "id": "client-project",
+    "audience": "Operations and delivery",
+    "title": "Take a client project from first call to go-live",
+    "desc": "For a consultant who sells the work and then delivers it.",
+    "inputs": "What you know about the company; the call transcripts; your rates and contract template; the team’s capacity; the Salesforce org, if the project changes one.",
+    "prompt": "I have a first call with a new client next week. Prepare me for it, then stay with the project through the scope, the statement of work, the sprints and the go-live.",
+    "outcome": "A call brief and findings; a scope with estimates; a statement of work; a handoff package and sprint plans; test scripts and a go-live plan.",
+    "steps": [
+      {
+        "skill": "prepare-sales-pursuit",
+        "why": "Write the call brief, with the questions to ask in order."
+      },
+      {
+        "skill": "synthesize-discovery",
+        "why": "Read the transcript and list the client’s problems with their exact quotes."
+      },
+      {
+        "skill": "scope-project",
+        "why": "Break the work into pieces and estimate the hours for each one."
+      },
+      {
+        "skill": "build-deck",
+        "why": "Build the presentation around the decision the client has to make."
+      },
+      {
+        "skill": "write-statement-of-work",
+        "why": "Draft the statement of work once the client has confirmed the quote."
+      },
+      {
+        "skill": "prepare-delivery-handoff",
+        "why": "Gather what sales agreed into one package for the delivery team."
+      },
+      {
+        "skill": "plan-sprint",
+        "why": "Pick a sprint goal and the work that fits the time the team has."
+      },
+      {
+        "skill": "deliver-salesforce-change",
+        "why": "Build each Salesforce change from its ticket and try it against the org before release."
+      },
+      {
+        "skill": "validate-delivery",
+        "why": "Write a test script for each requirement and track what fails."
+      },
+      {
+        "skill": "manage-cutover-closeout",
+        "why": "Plan the go-live, then record the acceptance and close the project."
+      },
+      {
+        "skill": "capture-knowledge",
+        "why": "Save what the project taught you where the next one will find it."
+      }
+    ],
+    "note": "Run each step when the project reaches it. Each skill also works by itself."
+  },
+  {
     "id": "interview-to-decision",
     "audience": "Product and research",
     "title": "Decide what to build from customer interviews",

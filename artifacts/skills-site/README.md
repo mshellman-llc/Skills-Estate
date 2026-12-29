@@ -18,13 +18,16 @@ Pages link as `#skill-<id>`, `#workflow-<id>`, `#workflow-<id>-step-<n>`, `#plug
 
 ## The public page
 
-The portfolio target opens a different page from the same data, `PublicApp` in `app.js`. It has three tabs. Skills lists every skill a person can ask for, with a search field and one link per family. Jobs lists the workflows. Install covers the marketplace and what each plugin holds. Each skill and job has its own page, on the same `#skill-`, `#workflow-`, `#plugin-` and `#family-` links as the workspace page. Steps of a larger skill show up in search, and shared parts open only from a direct link. The page prints no counts.
+The portfolio target opens a different page from the same data, `PublicApp` in `app.js`. Six columns sit at the top of every view, one per group in `suites.json`, with one block per skill. Pressing a column lists its skills. Opening a skill lights its block and draws a line to the skills it goes with in other columns. A job lights one block per step, and its Next button walks through them. Hovering a block shows its name.
+
+The page has three tabs. Skills holds the search field and the open group. Jobs lists the workflows, and Install covers the marketplace and what each plugin holds. The links are `#suite-<id>`, `#skill-<id>`, `#workflow-<id>`, `#workflow-<id>-step-<n>` and `#plugin-<id>`; an older `#family-<id>` link opens the group that holds the family. Steps of a larger skill show up in search, and shared parts open only from a direct link. The page prints no counts. Without JavaScript it shows the skills as a plain list.
 
 ## Files
 
 - `app.js` mounts the page from the LiveLaughCode components in `vendor/bundle.js`.
 - `page.css` lays those components out using design-system tokens.
 - `icons.json` holds the sidebar and family icons, copied from the design system's Icons group, and which icon goes with which family.
+- `suites.json` says which group and heading each skill sits under on the public page. It also holds the pairs that no job or skill file already links, and search words such as SOW that a skill's own text may not use. A new skill that isn't listed appears under More in its family's group, and a test fails until someone files it.
 - `vendor/` holds the design system's stylesheets and script, the Instrument Sans fonts with their license, and React 18 with its license.
 
 The Engrace font for the wordmark is licensed for web embedding and is not committed. CI writes it from the `LLC_ENGRACE_WOFF2_BASE64` repository secret before building. A local build uses `vendor/Engrace-ItalicVF.woff2` when that file is present; without it the wordmark falls back to an installed Engrace.

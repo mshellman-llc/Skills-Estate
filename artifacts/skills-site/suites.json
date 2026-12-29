@@ -1,0 +1,85 @@
+{
+  "suites": [
+    {
+      "id": "sales", "title": "Sales", "color": "#8b63ea",
+      "line": "Get ready for a sales call, then scope and price the work that comes out of it.",
+      "families": ["pursuit-and-discovery", "scope-and-proposals"], "jobs": ["Sales and consulting"],
+      "parts": [
+        {"title": "Sales calls", "skills": ["prepare-sales-pursuit", "synthesize-discovery", "assess-offering-fit"]},
+        {"title": "Scope and price", "skills": ["scope-project", "compare-scope-options", "assess-solution-delivery", "review-deal-economics"]},
+        {"title": "Proposals", "skills": ["write-business-case", "write-statement-of-work"]},
+        {"title": "How you sell", "skills": ["manage-service-offering", "map-sales-process"]}
+      ]
+    },
+    {
+      "id": "delivery", "title": "Delivery", "color": "#6b6bd6",
+      "line": "Run a signed project from handoff to close.",
+      "families": ["delivery-and-salesforce"], "jobs": ["Operations and delivery"],
+      "parts": [
+        {"title": "Starting a project", "skills": ["prepare-delivery-handoff", "start-delivery", "capture-requirements", "plan-team-onboarding"]},
+        {"title": "Planning the work", "skills": ["refine-backlog", "plan-sprint", "build-moscow-story-map", "import-tracker-export"]},
+        {"title": "Keeping track", "skills": ["track-delivery", "manage-decision-register", "build-review-site"]},
+        {"title": "Going live", "skills": ["validate-delivery", "manage-cutover-closeout"]}
+      ]
+    },
+    {
+      "id": "salesforce", "title": "Salesforce", "color": "#3f74e0",
+      "line": "Write Salesforce code and get it released safely.",
+      "families": ["salesforce-development"], "jobs": ["Salesforce development"],
+      "parts": [
+        {"title": "Code", "skills": ["apply-salesforce-patterns", "deliver-salesforce-change"]},
+        {"title": "Setup and releases", "skills": ["configure-salesforce-project", "manage-salesforce-devops", "operate-salesforce-pipeline"]}
+      ]
+    },
+    {
+      "id": "product", "title": "Product", "color": "#2a9490",
+      "line": "Decide what to build and check that people can use it.",
+      "families": ["product-and-experience"], "jobs": ["Product and research"],
+      "parts": [
+        {"title": "What customers need", "skills": ["frame-jobs-to-be-done", "set-up-jtbd-base", "ingest-jtbd-research", "capture-jtbd-entries", "query-jtbd-base", "run-jtbd-method"]},
+        {"title": "What to build", "skills": ["develop-product", "develop-independent-product", "prioritize-work", "build-roadmap", "write-feature-spec"]},
+        {"title": "Design", "skills": ["design-information-architecture", "design-software-system", "design-process", "map-journey", "manage-color-system"]},
+        {"title": "Testing and measuring", "skills": ["plan-usability-study", "audit-accessibility", "design-analytics-plan"]}
+      ]
+    },
+    {
+      "id": "writing", "title": "Writing", "color": "#a868c9",
+      "line": "Write in your voice, and put finished work in your brand.",
+      "families": ["writing-and-presentation"], "jobs": ["Writing and presentation"],
+      "parts": [
+        {"title": "Words", "skills": ["writing", "publish-content", "manage-writing-profile"]},
+        {"title": "Decks and pages", "skills": ["build-deck", "build-editorial-chart", "build-interactive-explorer"]},
+        {"title": "Brand and review", "skills": ["manage-brand-profile", "review-deliverable"]}
+      ]
+    },
+    {
+      "id": "skills", "title": "Skills", "color": "#7583b8",
+      "line": "Keep project notes where Claude can find them again, and look after the skills themselves.",
+      "families": ["knowledge-and-context", "estate-and-engineering-controls"], "jobs": ["Skills and knowledge"],
+      "parts": [
+        {"title": "Project notes", "skills": ["load-project-context", "prepare-session-handoff", "capture-knowledge", "manage-consulting-knowledge", "reconcile-knowledge", "check-knowledge-hub"]},
+        {"title": "Skills and code", "skills": ["maintain-skills-estate", "write-skill-guide-page", "simplify-code"]}
+      ]
+    }
+  ],
+  "pairs": [
+    ["assess-solution-delivery", "scope-project"], ["review-deal-economics", "scope-project"], ["review-deal-economics", "write-statement-of-work"],
+    ["manage-service-offering", "assess-offering-fit"], ["map-sales-process", "design-process"], ["map-sales-process", "map-journey"],
+    ["design-software-system", "write-feature-spec"], ["manage-writing-profile", "writing"], ["manage-writing-profile", "publish-content"],
+    ["reconcile-knowledge", "capture-knowledge"], ["check-knowledge-hub", "capture-knowledge"], ["capture-knowledge", "load-project-context"],
+    ["manage-consulting-knowledge", "capture-knowledge"], ["develop-independent-product", "manage-service-offering"]
+  ],
+  "shared": ["evidence-core", "brand-renderer", "verify-work-state", "review-site-runtime", "delivery-orchestrator"],
+  "search": {
+    "sow": ["write-statement-of-work", "review-contract-scope"], "contract": ["write-statement-of-work", "review-contract-scope"],
+    "proposal": ["compare-scope-options", "build-interactive-proposal", "write-statement-of-work"], "quote": ["compare-scope-options", "scope-project"],
+    "estimate": ["scope-project", "estimate-project"], "rom": ["estimate-project"], "pricing": ["scope-project", "review-deal-economics"], "margin": ["review-deal-economics"],
+    "slides": ["build-deck"], "powerpoint": ["build-deck"], "ppt": ["build-deck"], "presentation": ["build-deck"], "keynote": ["build-deck"],
+    "email": ["writing"], "blog": ["publish-content"], "article": ["publish-content"], "linkedin": ["publish-content"],
+    "raid": ["track-delivery"], "risk": ["track-delivery"], "status": ["track-delivery"], "uat": ["validate-delivery"], "bug": ["validate-delivery"], "defect": ["validate-delivery"],
+    "jira": ["import-tracker-export", "refine-backlog"], "agile": ["plan-sprint", "refine-backlog"], "scrum": ["plan-sprint", "refine-backlog"],
+    "persona": ["frame-jobs-to-be-done", "synthesize-discovery"], "interview": ["synthesize-discovery", "frame-jobs-to-be-done"], "jtbd": ["frame-jobs-to-be-done"],
+    "wcag": ["audit-accessibility"], "a11y": ["audit-accessibility"], "sitemap": ["design-information-architecture"], "navigation": ["design-information-architecture"],
+    "apex": ["apply-salesforce-patterns", "deliver-salesforce-change"], "graph": ["build-editorial-chart"], "notes": ["synthesize-discovery", "capture-knowledge"], "transcript": ["synthesize-discovery"]
+  }
+}

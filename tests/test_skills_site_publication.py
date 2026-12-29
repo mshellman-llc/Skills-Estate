@@ -59,6 +59,13 @@ class SiteReleaseTests(unittest.TestCase):
                 self.assertTrue(set(skill.get('uses', [])) <= visible)
             for workflow in data['public']['workflows']:
                 self.assertTrue({s['skill'] for s in workflow['steps']} <= visible)
+            tasks = [s['id'] for s in data['public']['skills'] if s['kind'] == 'task']
+            placed = [i for suite in data['public']['suites'] for part in suite['parts'] for i in part['skills']]
+            self.assertEqual(sorted(tasks), sorted(placed))
+            self.assertFalse([p['title'] for suite in data['public']['suites'] for p in suite['parts'] if p['title'] == 'More'])
+            self.assertTrue(all(set(v) <= set(tasks) and i not in v for i, v in data['public']['pairs'].items()))
+            self.assertTrue(all(data['public']['search'].values()))
+            self.assertNotIn('suites', data['private'])
             (path / 'one/public.html').write_text('corrupt')
             with self.assertRaisesRegex(ValueError, 'mismatch'):
                 publisher.read_release(path / 'one', one['sourceCommit'])

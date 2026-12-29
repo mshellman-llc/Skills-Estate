@@ -468,6 +468,10 @@
     "0.4.117": {
       "content_sha256": "d3af295c34d8095a4f8f8134d6adbaa03bb543ab36a362e9cae27dbdbd409ab8",
       "note": "Plain words on every public skill and job, and a new public Skills Estate page"
+    },
+    "0.4.118": {
+      "content_sha256": "d3af295c34d8095a4f8f8134d6adbaa03bb543ab36a362e9cae27dbdbd409ab8",
+      "note": "Let visitors explore the skills by group and walk through a client project"
     }
   },
   "source_conflicts": [
