@@ -456,6 +456,10 @@
     "0.4.114": {
       "content_sha256": "07a19a8710dad5496a528386ab1c9c36dad3032471cb590c2376b58fcdb2e1d1",
       "note": "The hourly updater now checks standalone Codex skills against the installed release receipt."
+    },
+    "0.4.115": {
+      "content_sha256": "0b1e59c32273bf42d5c813992a4c865adbf6b68f3f683e16fd55c0915bf0e8c5",
+      "note": "Build-interactive-explorer runs its visual and interaction assessments in the building session, and starts a reviewer agent only when the user asks for one."
     }
   },
   "source_conflicts": [

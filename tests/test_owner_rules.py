@@ -107,13 +107,16 @@ class SkillTextOwnerRules(unittest.TestCase):
         self.assertIn('schema block or as a table', checklist)
         self.assertIn('| Table | Keys | Isolation key | Invariant |', templates)
 
-    def test_explorer_review_has_a_single_agent_fallback(self):
-        # Issue 131: an agent with no subagent tool builds a co-op onboarding explorer.
+    def test_explorer_review_runs_in_the_building_session(self):
+        # The owner's rule: no reviewer agents unless the user asks for one.
         review = self.read('skills/build-interactive-explorer/references/deliverable-review.md')
-        section = review.split('## When the host cannot start a separate reviewer', 1)[1].split('\n## ', 1)[0]
-        for phrase in ('single-agent review', 'pending', 'Queue the independent review',
-                       'compare its text with the controlling sources'):
-            self.assertIn(phrase, section)
+        skill = self.read('skills/build-interactive-explorer/SKILL.md')
+        for text in (review, skill):
+            self.assertIn('only when the user asks for one', text)
+            for retired in ('second reviewer', 'both reviewers', 'its own reviewer', 'gate pending'):
+                self.assertNotIn(retired, text)
+        section = review.split('## Record the review', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('compare its text with the controlling sources', section)
 
 
 if __name__ == '__main__':

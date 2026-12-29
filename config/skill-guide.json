@@ -232,7 +232,7 @@
       "inputs": "The topic, its sources, and the intended audience and destination.",
       "outputs": "A website organized around the audience and source material, with optional validated roadmap snapshots.",
       "example": "Turn these discovery notes into an interactive explorer with seller and enterprise paths and a delivery roadmap.",
-      "reviewedEntrypointSha256": "7c3f6b40512a561331d5c6003bd62a985ee383bc725748430063798f7a6a0121",
+      "reviewedEntrypointSha256": "e494eda43139298af9171dbb4ab5044483635d00dac8da8adaa3e41ce02f7496",
       "expect": "It reads the sources, chooses a structure for the reader’s task, and builds through the available site workflow. Paths appear when the material has distinct routes. Claims retain their evidence, and publishing stays private unless a wider audience is approved. Material deliverables receive writing-integrity, visual and web-app interaction assessments; source facts, working behavior and user design acceptance remain distinct.",
       "connectors": {
         "required": [],
