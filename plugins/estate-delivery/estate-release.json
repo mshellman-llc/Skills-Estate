@@ -39,7 +39,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "13df3c11221f03c822eb0d0e224dbe2338003eb1e5a5223c6c956691979f8185",
+      "required_sha256": "b7abc5a1f605475e13b01ed7e3f627a2cebb63da1df4731d35465c469b3672f2",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -579,6 +579,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "4c1a40acb46c2d06ccc8d22ecf769b0bba73b0089e2d0faffc1ca27cfccc1e85",
+  "source_sha256": "70ab2120d519b8fccd3a900941c0e22cd8e8eda27bf9c48b8aff229aa96ffd51",
   "status": "owner-published"
 }
