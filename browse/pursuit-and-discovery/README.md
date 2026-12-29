@@ -1,6 +1,6 @@
 # Pursuit and discovery
 
-Prepare for the next conversation with an account and record what each call found.
+Get ready for a sales call and keep track of what you learned on it.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

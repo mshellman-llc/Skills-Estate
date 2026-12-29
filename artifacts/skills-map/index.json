@@ -1,43 +1,43 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T19:43:25.222271+00:00",
-  "baseCommit": "511c3c46e5c792ec5fdba7f2e42700fef21083e8",
+  "generatedAt": "2026-12-29T20:24:33.352838+00:00",
+  "baseCommit": "44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
     {
       "id": "pursuit-and-discovery",
       "title": "Pursuit and discovery",
-      "description": "Prepare for the next conversation with an account and record what each call found."
+      "description": "Get ready for a sales call and keep track of what you learned on it."
     },
     {
       "id": "scope-and-proposals",
       "title": "Scope and proposals",
-      "description": "Put an offer’s scope and commercial terms in writing."
+      "description": "Work out what a project includes and what it costs, then write it up."
     },
     {
       "id": "delivery-and-salesforce",
       "title": "Delivery and project work",
-      "description": "Run a signed project from the sales handoff through closeout."
+      "description": "Run a signed project from handoff to close."
     },
     {
       "id": "salesforce-development",
       "title": "Salesforce development",
-      "description": "Build Apex and Lightning components, and run Salesforce checks and deployments."
+      "description": "Write Salesforce code, test it and release it."
     },
     {
       "id": "product-and-experience",
       "title": "Product and experience",
-      "description": "Define a product from research and review the screens people use."
+      "description": "Decide what to build and check that people can use it."
     },
     {
       "id": "knowledge-and-context",
       "title": "Knowledge and context",
-      "description": "Keep the current record of a project so the next session can pick it up."
+      "description": "Keep project notes where the next session can find them."
     },
     {
       "id": "writing-and-presentation",
       "title": "Writing and presentation",
-      "description": "Check the wording of an artifact and apply an author’s voice or a brand."
+      "description": "Write in your voice, or put finished work in your brand."
     },
     {
       "id": "career-and-personal",
@@ -52,7 +52,7 @@
     {
       "id": "estate-and-engineering-controls",
       "title": "Estate and engineering controls",
-      "description": "Maintain these skills and confirm that a result exists where it is said to be."
+      "description": "Look after these skills and check that finished work is where it should be."
     }
   ],
   "skills": [
@@ -65,7 +65,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/apply-salesforce-patterns/SKILL.md",
       "sourceSha256": "97a238283a12443797e0970f0483169d2c283e27a7735ef344d3a87bc2d58d2b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/apply-salesforce-patterns/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/apply-salesforce-patterns/SKILL.md",
       "taskPackages": [
         {
           "name": "apply-salesforce-patterns",
@@ -80,7 +80,7 @@
         "when": "Apex, trigger or LWC work in a project that uses service, selector and unit-of-work conventions.",
         "inputs": "Your Salesforce code; any design decisions already made; the feature or review you want.",
         "outputs": "For a new feature, Apex and Lightning code with the results of a structure check; for a review, each problem with a proposed fix; design questions that need a person’s judgment.",
-        "example": "Review this Apex change against the project's service, selector and unit-of-work patterns.",
+        "example": "Review this Apex code and tell me what to fix before we merge it.",
         "reviewedEntrypointSha256": "97a238283a12443797e0970f0483169d2c283e27a7735ef344d3a87bc2d58d2b",
         "expect": "It keeps business rules in one shared place, so a screen and an integration follow the same rule. Database queries and record saves each get their own place too. On existing code it runs an automatic check first, then reads for problems a script can’t see, such as rules buried in a screen’s controller. It looks at how your project already works before it suggests a change.",
         "overview": "It keeps business rules in one shared place, so a screen and an integration follow the same rule. Database queries and record saves each get their own place too. On existing code it runs an automatic check first, then reads for problems a script can’t see, such as rules buried in a screen’s controller. It looks at how your project already works before it suggests a change.",
@@ -302,7 +302,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-career-options/SKILL.md",
       "sourceSha256": "512c8f9bd2da9b41c3fca36cdaf1684b8dffd0cafe5b08254e9f190c96d78b05",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/assess-career-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/assess-career-options/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-career-options",
@@ -440,7 +440,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-offering-fit/SKILL.md",
       "sourceSha256": "3308faad32514a11cab4967267a9356aefe33ad833e04d0e45b0e418175a621f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/assess-offering-fit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/assess-offering-fit/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-offering-fit",
@@ -455,7 +455,7 @@
         "when": "Discovery needs to become an assess-offering-fit decision.",
         "inputs": "Your list of services and what you know about the prospect.",
         "outputs": "The best matches in order, with the reason for each score; anything that rules a service out; questions to ask next.",
-        "example": "Compare this prospect’s discovery findings with our current offering catalog.",
+        "example": "Read the notes from this prospect’s call and tell me which of our services fits best.",
         "reviewedEntrypointSha256": "3308faad32514a11cab4967267a9356aefe33ad833e04d0e45b0e418175a621f",
         "expect": "It reads your discovery notes and scores the prospect against the criteria you set for each service. Every point in a score names the note it came from. You get the top three and the unanswered questions for your next call. Pricing stays with you.",
         "connectors": {
@@ -596,7 +596,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-solution-delivery/SKILL.md",
       "sourceSha256": "2667da54b5268c2cb4fab276330c19ae59c8cded16234a685676652723cbc439",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/assess-solution-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/assess-solution-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-solution-delivery",
@@ -611,7 +611,7 @@
         "when": "A solution needs deal approval, a build reference for developers or a field guide for a scoping call.",
         "inputs": "Your evidence and sources; the systems and how they connect; the scope and staffing; the price.",
         "outputs": "A solution brief, a build reference or a field guide; if the evidence is too thin, a memo on what’s holding up the decision.",
-        "example": "Explain whether this solution can be delivered, including systems, interfaces, risks and decisions.",
+        "example": "Can we deliver this solution with the team we have? Show me what could go wrong.",
         "reviewedEntrypointSha256": "2667da54b5268c2cb4fab276330c19ae59c8cded16234a685676652723cbc439",
         "expect": "It connects each system and integration in the proposal to the scope, the people responsible and the risks. A script checks those connections before anything is written up. When the evidence can’t support a decision either way, it writes a short memo that says what to find out first.",
         "requires": "A validated evidence ledger and gate report from the evidence-core step, and Python 3; field guide mode also needs Node.js and Playwright for its browser check.",
@@ -976,7 +976,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/audit-accessibility/SKILL.md",
       "sourceSha256": "6f6b392bdc3eb2cf4277e1d13ea2210888228695c933a6c6835dddda47ee798e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/audit-accessibility/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/audit-accessibility/SKILL.md",
       "taskPackages": [
         {
           "name": "audit-accessibility",
@@ -991,7 +991,7 @@
         "when": "An accessibility audit or a check of requested fixes.",
         "inputs": "The site or app; the tasks people do in it; the accessibility standard you follow.",
         "outputs": "A list of problems with steps to see each one; the rule it breaks; a suggested fix; what wasn’t tested.",
-        "example": "Audit this checkout flow against WCAG 2.2 AA and give me reproducible findings.",
+        "example": "Check this checkout page against WCAG 2.2 AA and show me how to see each problem.",
         "reviewedEntrypointSha256": "6f6b392bdc3eb2cf4277e1d13ea2210888228695c933a6c6835dddda47ee798e",
         "expect": "It checks against WCAG 2.2 AA unless you name another standard, and agrees with you which pages to test. Automated checks and manual checks both count. The report separates problems it saw from ones it suspects, and it won’t call a site legally compliant on the strength of a scan.",
         "connectors": {
@@ -1108,7 +1108,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/author-estate-skill/SKILL.md",
       "sourceSha256": "24b0fa3b3246b650dd8b24613ddedd2b5086c56217caf4a21c6e0ae091434d2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/author-estate-skill/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/author-estate-skill/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -1123,7 +1123,7 @@
         "when": "An estate addition, collision review or behavioral repair.",
         "inputs": "The task that keeps coming up; a few example requests; how you do it now; what the result should look like.",
         "outputs": "A draft skill with its instructions; the supporting files; test results.",
-        "example": "Create a focused skill from this repeated workflow and these example requests.",
+        "example": "I do this every month. Turn it into a skill, using these two examples.",
         "reviewedEntrypointSha256": "24b0fa3b3246b650dd8b24613ddedd2b5086c56217caf4a21c6e0ae091434d2f",
         "expect": "It looks for an existing skill that already does the job and asks whether the task needs a skill at all. The draft is written outside the installed set and tried on three requests: a typical one, a variation, and one it should turn down. Installing it is a separate step.",
         "requires": "A Skills Estate checkout and Python 3 for the scaffolder and checks.",
@@ -1324,7 +1324,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/brand-renderer/SKILL.md",
       "sourceSha256": "bbbfc5bb6f9824b337dd8c9678dee301c40aa9a4941ea180d109d8d7b52ba09b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/brand-renderer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/brand-renderer/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-offering-fit",
@@ -1379,7 +1379,7 @@
         "when": "A document, deck, workbook, PDF, or page needs branded rendering.",
         "inputs": "The finished content; your brand’s colors and fonts; your logo.",
         "outputs": "The finished files and what it found when it looked at them.",
-        "example": "Render this report using the confirmed project brand and inspect the exported pages.",
+        "example": "Put this report in our brand and check every page.",
         "reviewedEntrypointSha256": "bbbfc5bb6f9824b337dd8c9678dee301c40aa9a4941ea180d109d8d7b52ba09b",
         "expect": "It takes finished content and applies your brand to it. It works on documents, decks and web pages, and on spreadsheets and PDFs too. With no brand, it uses a neutral style. Then it compares the result with the original so nothing was lost, and looks at every page for problems.",
         "overview": "It takes finished content and applies your brand to it. It works on documents, decks and web pages, and on spreadsheets and PDFs too. With no brand, it uses a neutral style. Then it compares the result with the original so nothing was lost, and looks at every page for problems.",
@@ -1743,7 +1743,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deal-decision-deck/SKILL.md",
       "sourceSha256": "09901f88a74f18da29b865cc7cebd65f61c48b76d2861a351903ff3c36f68124",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-deal-decision-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-deal-decision-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -1758,7 +1758,7 @@
         "when": "A buyer needs to compare options or confirm one proposal direction.",
         "inputs": "The options; the quote; the evidence behind them; whether the client is choosing or confirming.",
         "outputs": "A deck you can edit; with wording you approved slide by slide.",
-        "example": "Build a decision deck comparing these two scoped options for the buyer.",
+        "example": "Build a deck that helps the buyer choose between these two options.",
         "reviewedEntrypointSha256": "09901f88a74f18da29b865cc7cebd65f61c48b76d2861a351903ff3c36f68124",
         "expect": "It confirms who the deck is for and which quote the numbers come from, then writes every slide in words first. A check compares the options and figures before you approve the copy. Slides are built only after that approval.",
         "requires": "Needs a quote identifier with its source data, Node for the gate, pptxgenjs to render the PPTX, and python-pptx to extract an existing deck.",
@@ -2021,7 +2021,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deck/SKILL.md",
       "sourceSha256": "70cc0655aa0decf630c542c3be68caeafb8e46c2cd21def853fc9430ddb9d5c4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2036,7 +2036,7 @@
         "when": "A pitch, proposal, reading deck, or technical briefing is needed.",
         "inputs": "Who the audience is; the decision; your source material; any format rules.",
         "outputs": "A deck you can edit; with reviewed copy and visuals that explain the point.",
-        "example": "Create a briefing deck that helps this audience decide between the supported options.",
+        "example": "Build a deck that helps the leadership team choose between these options.",
         "reviewedEntrypointSha256": "70cc0655aa0decf630c542c3be68caeafb8e46c2cd21def853fc9430ddb9d5c4",
         "expect": "It starts with the argument: who is deciding, the one sentence they should leave with, and the messages that support it. You see that sentence before any slides are planned. It then writes the copy, builds the deck and looks at every finished slide.",
         "requires": "Needs an engagement folder with a brief (audience and decision), python3 for the HTML build, and a presentation tool for PowerPoint output.",
@@ -2279,7 +2279,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-editorial-chart/SKILL.md",
       "sourceSha256": "cde02918eb0e09f72b62b58e9b75d66eed52f8a0421df36cfa3989ceb0b3f5d7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-editorial-chart/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-editorial-chart/SKILL.md",
       "taskPackages": [
         {
           "name": "build-editorial-chart",
@@ -2294,7 +2294,7 @@
         "when": "Numbers with a known source need a chart that reads clearly on a phone and a desktop, including progress against plan, estimate ranges and targets.",
         "inputs": "The numbers, with their unit and dates; where they came from; the point or question; your brand, if you want it used.",
         "outputs": "A web page with the chart; in light and dark versions.",
-        "example": "Chart these phase hours, planned against used, and highlight the workstream that hasn't started.",
+        "example": "Chart the hours we planned against the hours we used, and highlight the phase that hasn’t started.",
         "reviewedEntrypointSha256": "cde02918eb0e09f72b62b58e9b75d66eed52f8a0421df36cfa3989ceb0b3f5d7",
         "expect": "It picks the chart type that suits your question and writes the finding as the headline. One series stands out, labels sit on the chart itself, and targets look different from actual results. It checks the page at desktop and phone size. Every number comes from you.",
         "connectors": {
@@ -2500,7 +2500,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-explorer/SKILL.md",
       "sourceSha256": "e494eda43139298af9171dbb4ab5044483635d00dac8da8adaa3e41ce02f7496",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-interactive-explorer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-interactive-explorer/SKILL.md",
       "taskPackages": [
         {
           "name": "build-interactive-explorer",
@@ -2515,7 +2515,7 @@
         "when": "Source material needs a clickable explanation such as a solution explorer, research hub, process guide or journey view.",
         "inputs": "The topic; your sources; who will read it; where it will live.",
         "outputs": "A website laid out for its readers; with a roadmap if you need one.",
-        "example": "Turn these discovery notes into an interactive explorer with seller and enterprise paths and a delivery roadmap.",
+        "example": "Turn these discovery notes into a website our client can click through.",
         "reviewedEntrypointSha256": "e494eda43139298af9171dbb4ab5044483635d00dac8da8adaa3e41ce02f7496",
         "expect": "It shapes the site around what readers came to do. They might compare findings, browse by theme or follow a sequence, and the evidence sits next to each claim. The design follows your project’s brand.",
         "connectors": {
@@ -2682,7 +2682,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-proposal/SKILL.md",
       "sourceSha256": "623fb09a2ab33ff59c063454597bb76b97ca825f9be531b641aa9f0ce9fbbf99",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-interactive-proposal/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-interactive-proposal/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -2697,7 +2697,7 @@
         "when": "A priced proposal or an unpriced scope explorer is needed.",
         "inputs": "The options and what each includes; your assumptions; confirmed prices if you have them.",
         "outputs": "One web page where the client switches between options and the totals follow.",
-        "example": "Create an interactive comparison of these scope options using the confirmed quote figures.",
+        "example": "Build a page where the client can compare these options, with the prices from the quote.",
         "reviewedEntrypointSha256": "623fb09a2ab33ff59c063454597bb76b97ca825f9be531b641aa9f0ce9fbbf99",
         "expect": "With a quote, it builds a priced proposal. Without one, it builds a page about scope that shows no prices at all. If a figure doesn’t match the quote, it stops and tells you. You get the page once the numbers and the wording have been checked.",
         "requires": "Needs a quote export or source documents, and Python 3 for the builder; browser checks also need Node.js, Playwright and Chromium.",
@@ -2959,7 +2959,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-moscow-story-map/SKILL.md",
       "sourceSha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-moscow-story-map/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-moscow-story-map/SKILL.md",
       "taskPackages": [
         {
           "name": "build-moscow-story-map",
@@ -2974,7 +2974,7 @@
         "when": "A release backlog needs classing, a readiness view or a critical path, or new tickets need mapping after an export.",
         "inputs": "Your stories; your tickets; the latest export from your tracker, if you have one.",
         "outputs": "A map of the release; a summary of what’s ready; tickets still to sort; the longest chain of dependent work.",
-        "example": "Which Must stories are not ready to build, and what blocks them?",
+        "example": "Which must-have stories aren’t ready to build, and what’s blocking them?",
         "reviewedEntrypointSha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
         "expect": "It tests each story against the goal of the release, suggests where it belongs and says why. Your team confirms or moves each one on the map. A script then works out from the tracker how much is a must and how much is ready to start.",
         "requires": "Needs an engagement project folder with tracker/tickets.json from a tracker export, config/site.json, and Python 3.",
@@ -3120,7 +3120,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-review-site/SKILL.md",
       "sourceSha256": "9ade876b4216428a2cda54eacd0fcd0d36f3c9a47236a9e462567592091605be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-review-site/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-review-site/SKILL.md",
       "taskPackages": [
         {
           "name": "build-review-site",
@@ -3333,7 +3333,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-roadmap/SKILL.md",
       "sourceSha256": "db7e32ba564b4400f0a35919459bcc64f79bbd8d1d6d1f48037a70d8d1621c9c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/build-roadmap/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/build-roadmap/SKILL.md",
       "taskPackages": [
         {
           "name": "build-roadmap",
@@ -3352,7 +3352,7 @@
         "when": "A roadmap, timeline, launch plan or delivery plan is needed as a page or inside another page.",
         "inputs": "The work to plan; your brand; access to the tool that holds the data, if there is one.",
         "outputs": "A roadmap as a web page; a piece you can place in another page.",
-        "example": "Build a now, next, later roadmap for these initiatives in our confirmed brand.",
+        "example": "Build a now, next and later roadmap for these projects in our brand.",
         "reviewedEntrypointSha256": "db7e32ba564b4400f0a35919459bcc64f79bbd8d1d6d1f48037a70d8d1621c9c",
         "expect": "It picks a layout that suits the plan, such as phases or a timeline, and applies your brand. A script checks the plan for errors and flags colors that are hard to read. Your source tool stays as it was.",
         "connectors": {
@@ -3658,7 +3658,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-jtbd-entries/SKILL.md",
       "sourceSha256": "0cad773dfa83286f745376b17eb1759de521504972e7b7ab51e672fabc03ce68",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/capture-jtbd-entries/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/capture-jtbd-entries/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-jtbd-entries",
@@ -3673,7 +3673,7 @@
         "when": "A single job, step, outcome, alternative, force or evidence quote needs to go into the base or change there.",
         "inputs": "The entry in plain words; the project; the quote and source if you have evidence.",
         "outputs": "New or updated rows in the right place; suggested as edits when the library is a Claude Doc.",
-        "example": "Add an outcome: sellers spend too long spreading a site's volume across the months.",
+        "example": "Add this: sellers spend too long spreading a site’s volume across the months.",
         "expect": "Jobs to be done is a way of describing what customers are trying to get done. This skill rewrites your entry in that format, checks for duplicates and shows you the rows. They’re saved once you agree. An entry counts as confirmed only when evidence is linked to it.",
         "connectors": {
           "required": [],
@@ -3804,11 +3804,11 @@
       "title": "Capture knowledge",
       "family": 5,
       "description": "Save a knowledge-hub decision, discovery, or factual correction with evidence and review state. Use during normal client work when new findings, corrections, decisions, outcomes or work status need durable capture, including when the user does not say remember or update the Hub. Do not treat brainstorming as confirmed fact or claim a proposal is accepted.",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/capture-knowledge/SKILL.md",
       "sourceSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/capture-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/capture-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-knowledge",
@@ -3823,7 +3823,7 @@
         "when": "Normal client work adds a supported finding, correction, decision, outcome or changed work status, including without an explicit save request.",
         "inputs": "The decision; what supports it; where it belongs.",
         "outputs": "The saved record; a proposed change that shows whether it was accepted.",
-        "example": "The client clarified the approval owner in this meeting; include the finding in the current work.",
+        "example": "The client told us in this meeting who approves the budget. Save that to the project.",
         "reviewedEntrypointSha256": "eb19b12062042d4eb4a39c912e14bf92744d2534ecf35585241b74107d5da808",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It reads what’s already on file about the subject and works out whether you’re adding something new or correcting it. It then updates the page that covers that subject and opens it again to confirm the change was saved. If it can’t reach the file, it keeps the update on a list to finish.",
@@ -3950,7 +3950,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-requirements/SKILL.md",
       "sourceSha256": "8680ddac53bc66dd43e1111f59ae89e94f80b0def2370f4bef615dc5bf004501",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/capture-requirements/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/capture-requirements/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-requirements",
@@ -3965,7 +3965,7 @@
         "when": "Requirements, user stories or a SOW-to-backlog workbook are needed.",
         "inputs": "The brief or statement of work; transcripts; product documents.",
         "outputs": "An Excel workbook with the requirements; how to test each one; how important it is.",
-        "example": "Turn this SOW into a requirements workbook with stories and testable acceptance criteria.",
+        "example": "Turn this statement of work into a list of requirements we can test.",
         "reviewedEntrypointSha256": "8680ddac53bc66dd43e1111f59ae89e94f80b0def2370f4bef615dc5bf004501",
         "expect": "It reads your sources and agrees the main groups of work with you before it writes any detail. Each story links back to the need behind it and says how you’d know it’s done. Where the source is vague or the priority unclear, the workbook marks it for you to settle.",
         "requires": "Needs source material (deck, PRD, brief or transcript, or a Salesforce SOW in BA mode) and a spreadsheet skill with a recalculation script available to build the workbook.",
@@ -4167,7 +4167,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-salesforce-screens/SKILL.md",
       "sourceSha256": "a78f3f8a3aa09d11647d217ec599435f71050d74329203beeb6ee89240db9319",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/capture-salesforce-screens/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/capture-salesforce-screens/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -4175,7 +4175,7 @@
         "when": "An authorized UI path needs assertions or proof that a value rendered.",
         "inputs": "A Salesforce login; the testing tool it runs on; the steps to follow.",
         "outputs": "Whether each step passed; the text on every page; any problems on screen.",
-        "example": "Capture this Salesforce clickpath and check its stated acceptance conditions.",
+        "example": "Click through these Salesforce pages and tell me whether each step works.",
         "reviewedEntrypointSha256": "a78f3f8a3aa09d11647d217ec599435f71050d74329203beeb6ee89240db9319",
         "expect": "You name the pages or records and it follows the same clicks a user would. It records the words on each page and takes no screenshots. A page that doesn’t finish loading is reported as not ready.",
         "overview": "You name the pages or records and it follows the same clicks a user would. It records the words on each page and takes no screenshots. A page that doesn’t finish loading is reported as not ready.",
@@ -4317,7 +4317,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/check-knowledge-hub/SKILL.md",
       "sourceSha256": "86789af6c5068ade95ae70a4e523f74f5e5e641c90e1158381f5a28b99212a59",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/check-knowledge-hub/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/check-knowledge-hub/SKILL.md",
       "taskPackages": [
         {
           "name": "check-knowledge-hub",
@@ -4332,7 +4332,7 @@
         "when": "Saves fail, context looks stale or missing, a connection drops, or a hub health check is requested.",
         "inputs": "Access to the hub; the problem you’ve noticed if there is one.",
         "outputs": "The state of each part: working, needs attention or not checked; the next repair.",
-        "example": "Check the local Hub for stale context and report the evidence behind each finding.",
+        "example": "My hub is showing old notes. Find out why.",
         "reviewedEntrypointSha256": "86789af6c5068ade95ae70a4e523f74f5e5e641c90e1158381f5a28b99212a59",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It tests the hub’s connections and whether new files arrive. It also checks the scheduled jobs and backups, and what the hub has spent. Each result shows the time it was checked. It changes nothing unless you ask for a repair.",
@@ -4467,7 +4467,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/compare-scope-options/SKILL.md",
       "sourceSha256": "313599cc9b06f9b51e3a4232dc2d7181e947e82cbee7dc78bc8a77717725e819",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/compare-scope-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/compare-scope-options/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -4482,7 +4482,7 @@
         "when": "A printable scope summary or option matrix is needed.",
         "inputs": "A quote or export with the scope and hours; the team, price and timeline, if they’re set.",
         "outputs": "A web page that sums up the scope or puts the options next to each other.",
-        "example": "Create a printable comparison of these options from one confirmed quote revision.",
+        "example": "Compare the options in this quote on one page I can print.",
         "reviewedEntrypointSha256": "313599cc9b06f9b51e3a4232dc2d7181e947e82cbee7dc78bc8a77717725e819",
         "expect": "It reads the quote and checks that the hours and prices add up before it builds the page. If they don’t, it stops and shows you where. The finished page is a single file you can send, and it says when a price or date isn’t set yet.",
         "requires": "A current quote connection or a dated quote export, and Python 3 for the validator and builder.",
@@ -4726,7 +4726,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/configure-salesforce-project/SKILL.md",
       "sourceSha256": "d4a677822d22831a4b7a2561462029d6e099d122b3c9a3ca1bc90a434564307e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/configure-salesforce-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/configure-salesforce-project/SKILL.md",
       "taskPackages": [
         {
           "name": "configure-salesforce-project",
@@ -4741,7 +4741,7 @@
         "when": "A project needs its hooks, instruction contract, tracker or trunk settings set up, checked or fixed.",
         "inputs": "The code repository; your issue tracker; how your team releases changes.",
         "outputs": "The automatic checks installed or repaired; with a pass or fail for each piece.",
-        "example": "Audit this Salesforce repository's delivery hooks and project instructions, and fix what is no longer armed.",
+        "example": "Our Salesforce checks stopped running. Find out why and fix them.",
         "reviewedEntrypointSha256": "d4a677822d22831a4b7a2561462029d6e099d122b3c9a3ca1bc90a434564307e",
         "expect": "It detects most of the settings and asks only for the ones it can’t see. Then it installs the checks, tests that they work and gives you a list of points to agree with your client. You sign in through the browser, so no password passes through the chat.",
         "overview": "It detects most of the settings and asks only for the ones it can’t see. Then it installs the checks, tests that they work and gives you a list of points to agree with your client. You sign in through the browser, so no password passes through the chat.",
@@ -5468,7 +5468,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/deliver-salesforce-change/SKILL.md",
       "sourceSha256": "4b17df95e1078f8b0eb3c1dc255b87972f32e1bfb13af2280245ad287fffef66",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/deliver-salesforce-change/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/deliver-salesforce-change/SKILL.md",
       "taskPackages": [
         {
           "name": "deliver-salesforce-change",
@@ -5483,7 +5483,7 @@
         "when": "An authorized Salesforce change needs the project delivery workflow.",
         "inputs": "The issue; the code repository; the Salesforce org it goes to; the change you want.",
         "outputs": "The change; test results; the review; proof of the release and its acceptance.",
-        "example": "Prepare this authorized Salesforce change using the project’s isolated delivery workflow.",
+        "example": "Take this Salesforce change from the ticket to live.",
         "reviewedEntrypointSha256": "4b17df95e1078f8b0eb3c1dc255b87972f32e1bfb13af2280245ad287fffef66",
         "expect": "Every change starts from a written issue and gets its own copy of the code. It gets a trial run against the org before anything is released. Without access to an org, it stops at “prepared” and says so. The job is finished when the ticket is closed.",
         "connectors": {
@@ -5842,7 +5842,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/delivery-orchestrator/SKILL.md",
       "sourceSha256": "311a93b50a1e5d41b3da00d1ec6ff0a165461c2c45623956f26bf96be50273a7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/delivery-orchestrator/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/delivery-orchestrator/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-requirements",
@@ -5857,7 +5857,7 @@
         "when": "A signed engagement needs coordination across delivery stages.",
         "inputs": "The signed scope; the project’s current status; the decision you need.",
         "outputs": "An updated status record; the next step, with the skill that does it.",
-        "example": "Review this engagement’s delivery state and route the next work to its owner.",
+        "example": "Where does this project stand, and what should we do next?",
         "reviewedEntrypointSha256": "311a93b50a1e5d41b3da00d1ec6ff0a165461c2c45623956f26bf96be50273a7",
         "expect": "It reads the project’s status file, works out which stage you’re in and names the next checkpoint. Then it passes the work to the right skill for that stage. It works on projects that are already signed.",
         "requires": "Needs the engagement's DELIVERY-STATE.md (or the delivery records needed to write one) and python3 to run the planner.",
@@ -6113,7 +6113,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-analytics-plan/SKILL.md",
       "sourceSha256": "78d27b364ce3a619d70ed5dc9008b93351254d3ae7ca3dd9952f85e7398f45be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/design-analytics-plan/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/design-analytics-plan/SKILL.md",
       "taskPackages": [
         {
           "name": "design-analytics-plan",
@@ -6128,7 +6128,7 @@
         "when": "A measurement plan, event taxonomy, or decision-focused dashboard.",
         "inputs": "The decisions the numbers should inform; what users do; the metrics you have; any limits on data.",
         "outputs": "A definition for each metric; the events to record; a plan for the dashboard.",
-        "example": "Define the events and metrics we need to understand where onboarding stalls.",
+        "example": "What should we measure to see where new customers get stuck?",
         "reviewedEntrypointSha256": "78d27b364ce3a619d70ed5dc9008b93351254d3ae7ca3dd9952f85e7398f45be",
         "expect": "It begins with the decision you’re trying to make, so you don’t collect numbers nobody uses. Existing definitions and your data policy are read before it suggests anything new. You decide who owns the data and how long it’s kept.",
         "connectors": {
@@ -6245,7 +6245,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-information-architecture/SKILL.md",
       "sourceSha256": "92e0c2b50fb003ce4cfb5a91ce0b58f0760c4c7fb59e8effee35e36661070ad8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/design-information-architecture/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/design-information-architecture/SKILL.md",
       "taskPackages": [
         {
           "name": "design-information-architecture",
@@ -6260,7 +6260,7 @@
         "when": "A website or product needs better findability.",
         "inputs": "Who uses the site; what’s on it; what they come to do; the menu you have now.",
         "outputs": "A site map or a new menu; a set of labels; a review of the current structure, if that’s what you asked for.",
-        "example": "Reorganize this site’s navigation around the tasks visitors need to complete.",
+        "example": "Reorganize this site’s menu around what visitors come to do.",
         "reviewedEntrypointSha256": "92e0c2b50fb003ce4cfb5a91ce0b58f0760c4c7fb59e8effee35e36661070ad8",
         "expect": "It reads every page and the current menu, then suggests a structure and ties each choice to something visitors need to do. Web addresses stay the same unless you agree to change them. The result is a proposal until you test it with people who use the site.",
         "connectors": {
@@ -6377,7 +6377,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-process/SKILL.md",
       "sourceSha256": "13d3a4a917defb42f7b3bb54a6b4e330dfe75396eef97369d3d94e2a8309c9f3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/design-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/design-process/SKILL.md",
       "taskPackages": [
         {
           "name": "design-process",
@@ -6392,7 +6392,7 @@
         "when": "An SOP, ownership map, or process optimization is needed.",
         "inputs": "The steps; who does them; the exceptions; any limits; timings if you have them.",
         "outputs": "A written procedure, or a list of improvements; who owns each step; what each improvement does for time, cost or quality.",
-        "example": "Document this approval process as an SOP with owners, exceptions, and measures.",
+        "example": "Write down how our approvals work, step by step.",
         "reviewedEntrypointSha256": "13d3a4a917defb42f7b3bb54a6b4e330dfe75396eef97369d3d94e2a8309c9f3",
         "expect": "Tell it which you need. To document a process, it writes the steps and who is responsible for each. To improve one, it finds where work waits and what to fix first. If a timing or an owner is missing, it leaves the space open so you can fill it in.",
         "overview": "Tell it which you need. To document a process, it writes the steps and who is responsible for each. To improve one, it finds where work waits and what to fix first. If a timing or an owner is missing, it leaves the space open so you can fill it in.",
@@ -6560,7 +6560,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-software-system/SKILL.md",
       "sourceSha256": "d344d2993f87dff7d6e497913226e3582da290088fdc5404ea100a51de67e4cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/design-software-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/design-software-system/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -6575,7 +6575,7 @@
         "when": "A working architecture or technical trade-off discussion is needed.",
         "inputs": "The problem; what it has to do; the limits; how many people will use it; the systems around it.",
         "outputs": "The recommended design and its parts; the data and how things connect; the trade-offs.",
-        "example": "Explore a working design for this service, including its data flow and trade-offs.",
+        "example": "Help me design this service. Start with how the data moves through it.",
         "reviewedEntrypointSha256": "d344d2993f87dff7d6e497913226e3582da290088fdc5404ea100a51de67e4cc",
         "expect": "It leads with the design it recommends, then walks through the parts and how data moves between them, and what happens as use grows. Any assumed figure, such as traffic or speed, is labeled as an assumption. If you need a formal reference with sources, it points you to that skill.",
         "overview": "It leads with the design it recommends, then walks through the parts and how data moves between them, and what happens as use grows. Any assumed figure, such as traffic or speed, is labeled as an assumption. If you need a formal reference with sources, it points you to that skill.",
@@ -6735,7 +6735,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-sticker/SKILL.md",
       "sourceSha256": "b6dab8536880885060e9221906488aa8c5cbbc26ce194e2b179169024193b345",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/design-sticker/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/design-sticker/SKILL.md",
       "taskPackages": [
         {
           "name": "design-sticker",
@@ -6870,7 +6870,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-independent-product/SKILL.md",
       "sourceSha256": "f307f7513c76d85026239a606f0f5c9b4488d35144e499e8435ba0ecd27979eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/develop-independent-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/develop-independent-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-independent-product",
@@ -6885,7 +6885,7 @@
         "when": "An employer-era artifact is being translated into an independent product or offer.",
         "inputs": "The past projects you’re allowed to use; a brief for the new one; any decisions about rights.",
         "outputs": "A product, page or tool you can use; a list of the work left to build, if it isn’t finished.",
-        "example": "Translate these authorized historical materials into an independent offering brief.",
+        "example": "Turn the method I used on these old projects into a product of my own.",
         "reviewedEntrypointSha256": "f307f7513c76d85026239a606f0f5c9b4488d35144e499e8435ba0ecd27979eb",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It checks what you have the right to reuse, then picks out the method that made the old work useful. Examples are rebuilt with made-up data and client details come out before anything leaves your private files. You decide whether to publish it.",
@@ -6986,7 +6986,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-product/SKILL.md",
       "sourceSha256": "6764abc0bb3c94d53cb97192aa1c2805f2a5728e89e6f400810b8767f111c5cf",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/develop-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/develop-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-product",
@@ -7001,7 +7001,7 @@
         "when": "Starting or resuming a product at a requested stage.",
         "inputs": "The product brief; the latest research and decisions; what’s been built or tested.",
         "outputs": "An updated product record; the next piece of work, such as a product brief.",
-        "example": "Resume this product at its current stage using the recorded readiness evidence.",
+        "example": "Pick this product up where we left it and tell me what comes next.",
         "reviewedEntrypointSha256": "6764abc0bb3c94d53cb97192aa1c2805f2a5728e89e6f400810b8767f111c5cf",
         "expect": "You can come in at any stage, from first idea to release. It picks up the decisions you’ve already made and keeps plans apart from finished work, so a plan never reads as something that shipped. Each stage ends with the next step and who has to approve it.",
         "connectors": {
@@ -7208,7 +7208,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/draft-application-materials/SKILL.md",
       "sourceSha256": "00f637396f9f7a90e31312e8bcb95c3364b13f7c8c83de23878ca09e7d54423b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/draft-application-materials/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/draft-application-materials/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -7365,7 +7365,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/estimate-project/SKILL.md",
       "sourceSha256": "9eca87523a8626ee936e6a1d889e7b1116ee1ec2abf5d69a1b5e4e8a93ee2fa9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/estimate-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/estimate-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -7380,7 +7380,7 @@
         "when": "A pursuit needs an early estimate and its basis.",
         "inputs": "What’s in scope; similar projects; your assumptions; rates if you have them.",
         "outputs": "A low-to-high range with the working shown; what would change it.",
-        "example": "Estimate a rough effort range from these scope items and comparable projects.",
+        "example": "Give me a rough range of hours for this project, based on the two we did last year.",
         "reviewedEntrypointSha256": "9eca87523a8626ee936e6a1d889e7b1116ee1ec2abf5d69a1b5e4e8a93ee2fa9",
         "expect": "It builds the range from your scope and past projects, and shows the source of each figure and how sure it is. Guesses are marked as guesses. If a quote you give it doesn’t add up, it shows you the difference. The result is a rough range for planning and never a quote.",
         "requires": "A supplied scope plus a rate card, comparables or an existing quote, and Python 3 for the reconciliation gate.",
@@ -7608,11 +7608,11 @@
       "title": "Evidence core",
       "family": 5,
       "description": "Builds and validates the Knowledge Hub evidence records for Estate consulting work. Use before creating or materially revising a client artifact whose factual claims must trace to governed sources. Owns source authority, atomic claims, confidence, staleness, conflicts, inline claim references, and evidence sufficiency; it does not own Hub storage or the consulting lifecycle layout.",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/evidence-core/SKILL.md",
       "sourceSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/evidence-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/evidence-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -7650,7 +7650,7 @@
         "when": "A material client artifact needs evidence review.",
         "inputs": "Your sources; which ones win when they disagree; the points you want to make.",
         "outputs": "A list of sources and facts; the places they conflict; whether there’s enough to go ahead.",
-        "example": "Build a claim ledger for this report using these versioned sources.",
+        "example": "Go through these sources and tell me which points in the report they support.",
         "reviewedEntrypointSha256": "5401c998c8d3ad36ccd4ff8d6b3cf6d763ed87d59e12f73c2e0fd7e49578c26e",
         "expect": "It lists every source and fact before any document is written, and names who can settle each open point. If something important has too little behind it, you get a short memo about that. Open points that have an owner and a plan don’t hold up the rest.",
         "requires": "Needs source files or exports for the engagement, a Knowledge Hub location for the evidence records, and Python 3 to run the ledger validator.",
@@ -7916,7 +7916,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/frame-jobs-to-be-done/SKILL.md",
       "sourceSha256": "aae6687b1297a128704f9851dd54b16337f80c9ed39b7c56c3dd99b2c758cc7d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/frame-jobs-to-be-done/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/frame-jobs-to-be-done/SKILL.md",
       "taskPackages": [
         {
           "name": "frame-jobs-to-be-done",
@@ -7931,7 +7931,7 @@
         "when": "Job statements, struggling moments, hire and fire criteria, or an audit of existing JTBD work are needed.",
         "inputs": "Research on when customers struggled or switched; with no research, a description of your customer, so it can write theories and interview questions.",
         "outputs": "Job statements linked to the research; what they mean for your decision; what to ask next.",
-        "example": "Extract the struggling moments and hire criteria from these interviews before drafting job statements.",
+        "example": "Read these interviews and describe what each customer was trying to get done.",
         "reviewedEntrypointSha256": "aae6687b1297a128704f9851dd54b16337f80c9ed39b7c56c3dd99b2c758cc7d",
         "expect": "It looks in your research for the moment someone got stuck and what made them choose or drop a product. A job statement is written only where a customer said something that supports it. If the result only repeats your feature list, it tells you.",
         "connectors": {
@@ -8193,7 +8193,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/guide-fortunes-weave/SKILL.md",
       "sourceSha256": "37b454505c67ac4f826ebcea8dd31ca32a66c86792c53424ed2b0190f8adb4eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/guide-fortunes-weave/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/guide-fortunes-weave/SKILL.md",
       "taskPackages": [
         {
           "name": "guide-fortunes-weave",
@@ -8307,7 +8307,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/import-tracker-export/SKILL.md",
       "sourceSha256": "44730be0cb500aeda03023cd3ba335234a85e34afac026a82f549872b685b96e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/import-tracker-export/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/import-tracker-export/SKILL.md",
       "taskPackages": [
         {
           "name": "import-tracker-export",
@@ -8322,7 +8322,7 @@
         "when": "A new Jira or other tracker export arrives and later work needs to know what changed.",
         "inputs": "The export file or tickets; the project settings; who supplied the export.",
         "outputs": "Clean ticket data; a list of changes since the last export; a record of where it came from.",
-        "example": "Here is this week's Jira export; record it and tell me what changed since last Tuesday.",
+        "example": "Load this week’s Jira export and tell me what changed since last Tuesday.",
         "reviewedEntrypointSha256": "44730be0cb500aeda03023cd3ba335234a85e34afac026a82f549872b685b96e",
         "expect": "It converts the export to one standard format and compares it with the previous one. You see the counts and every problem, such as a status it doesn’t recognize. Comments and people’s names are left out, and your tracker isn’t changed.",
         "requires": "Python 3, a tracker export (Jira CSV, table CSV, a raw GitHub issues pull or JSON tickets), and the engagement's site.json config.",
@@ -8487,7 +8487,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-jtbd-research/SKILL.md",
       "sourceSha256": "216c50a17150b5e2f1a7681c2e100aa83d10eca4d99b93ae96b72e89ebee72d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/ingest-jtbd-research/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/ingest-jtbd-research/SKILL.md",
       "taskPackages": [
         {
           "name": "ingest-jtbd-research",
@@ -8502,7 +8502,7 @@
         "when": "New research arrives and should update the base, or survey ratings need loading.",
         "inputs": "Transcripts, notes or a survey file; the project; the kind of customer, if you know it.",
         "outputs": "Matches and new entries grouped for you to review; then saved once you approve.",
-        "example": "Process the two interviews in inbox/ against the onboarding base.",
+        "example": "Read the two new interviews and add what they show to the onboarding library.",
         "expect": "It reads each source and matches what customers said to entries you already have, by meaning. A new entry is suggested only when a quote supports it. Quotes are stored without names, and the full transcripts stay out of the library.",
         "connectors": {
           "required": [],
@@ -8653,7 +8653,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-transcript/SKILL.md",
       "sourceSha256": "66efabab693f766ad6c78d6ef3b58916d4abcdbffe12e8b04e9f4155b5a2e97d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/ingest-transcript/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/ingest-transcript/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -8686,7 +8686,7 @@
         "when": "A transcript or recording export needs a durable project record.",
         "inputs": "The original transcript; the client or project it belongs to.",
         "outputs": "The original kept as it was; a clean version to read; an entry in your meeting index.",
-        "example": "Preserve and index this transcript under its confirmed opportunity and meeting identity.",
+        "example": "File this transcript under the right client and meeting.",
         "reviewedEntrypointSha256": "66efabab693f766ad6c78d6ef3b58916d4abcdbffe12e8b04e9f4155b5a2e97d",
         "expect": "It confirms which client or project the meeting belongs to, keeps the original untouched and makes a tidy copy. Each point taken from the meeting links to the place where it was said. The points you accept update your project notes.",
         "requires": "A transcript file (Markdown, text or VTT), a confirmed client and opp- or eng- context ID, and Python 3 for the normalizer on a local machine.",
@@ -8850,7 +8850,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/jtbd-base-core/SKILL.md",
       "sourceSha256": "b2625cf78e4ad51efb705b2d6eade820a5f862f1f2af6d3e5b9d2a9e8b3697ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/jtbd-base-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/jtbd-base-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-jtbd-entries",
@@ -9026,7 +9026,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/lay-out-sticker-sheets/SKILL.md",
       "sourceSha256": "4159e9acd36400d53067017e23c79e46047702f701b4117a941b168274102ab0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/lay-out-sticker-sheets/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/lay-out-sticker-sheets/SKILL.md",
       "taskPackages": [
         {
           "name": "lay-out-sticker-sheets",
@@ -9141,11 +9141,11 @@
       "title": "Load project context",
       "family": 5,
       "description": "Start or resume knowledge-hub work from current hub context and subject authorities. Use at the start of ordinary client or project work, including new meeting notes, uploaded sources and implementation findings, as well as requests to get oriented or resume. Route career drafting to prepare-job-application; do not run a whole-drive audit for an ordinary task.",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/load-project-context/SKILL.md",
       "sourceSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/load-project-context/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/load-project-context/SKILL.md",
       "taskPackages": [
         {
           "name": "load-project-context",
@@ -9160,7 +9160,7 @@
         "when": "Start or resume client or project work, including new meeting notes, uploaded sources and implementation findings.",
         "inputs": "The project; what you want to do; access to its files or knowledge hub.",
         "outputs": "The notes that matter; anything that disagrees; the next step.",
-        "example": "Use this new client interview to continue the requirements work.",
+        "example": "We have a new client interview. Pick up the requirements work from there.",
         "reviewedEntrypointSha256": "77648ec004344cd8f9e2536fd69aa0282a30ecee75ae83b644daf66c99e7be1b",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It finds the latest notes and decisions for the project and reads them before it starts, so you don’t have to explain everything again. If two sources disagree, you see both. If a file is out of reach, it says which one.",
@@ -9303,7 +9303,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-discovery-record/SKILL.md",
       "sourceSha256": "d69ade2e52d80c1a00e888d97b034fae57770495e5dd40517b80938f82a5bd56",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/maintain-discovery-record/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/maintain-discovery-record/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -9318,7 +9318,7 @@
         "when": "Preparing discovery or incorporating a completed call.",
         "inputs": "The record so far; your notes; any questions about scope or price.",
         "outputs": "A list of findings with sources; the open questions in order of importance.",
-        "example": "Update the pursuit ledger from this call and rank the unanswered scope questions.",
+        "example": "Update what we know from this call, and put the open scope questions in order.",
         "reviewedEntrypointSha256": "d69ade2e52d80c1a00e888d97b034fae57770495e5dd40517b80938f82a5bd56",
         "expect": "It keeps two columns: what you know, and what you still have to ask. Each question is tied to the piece of scope waiting on it. After a call, a question closes only when the transcript answers it. Hours, rates and fees come from you.",
         "requires": "Needs the pursuit's sources (RFP, CRM record, transcripts, client documents) and python3 to run the ledger check.",
@@ -9572,7 +9572,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-skills-estate/SKILL.md",
       "sourceSha256": "a0d03b74d63024b93de1e9f1c21b35dfc80c16fc85c5629aa224b9356e790fcd",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/maintain-skills-estate/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/maintain-skills-estate/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -9587,7 +9587,7 @@
         "when": "A workflow needs creating or repair, packages need building, a reviewed release needs installing, or another host needs an update.",
         "inputs": "Your copy of Skills Estate; the tool you want to install the skills in.",
         "outputs": "Test results; ready-to-install packages; a record of what was installed where.",
-        "example": "Validate the current estate and build candidate packages without installing them.",
+        "example": "Check every skill and build the packages, but don’t install them yet.",
         "reviewedEntrypointSha256": "a0d03b74d63024b93de1e9f1c21b35dfc80c16fc85c5629aa224b9356e790fcd",
         "expect": "You ask for one job, such as repairing a skill, running the checks or installing a new version. It installs exactly the version that was reviewed. If you’ve edited an installed skill yourself, it stops before replacing your copy, and you can go back to the earlier version.",
         "overview": "You ask for one job, such as repairing a skill, running the checks or installing a new version. It installs exactly the version that was reviewed. If you’ve edited an installed skill yourself, it stops before replacing your copy, and you can go back to the earlier version.",
@@ -9809,7 +9809,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-brand-profile/SKILL.md",
       "sourceSha256": "c2dd1b461b121606da88831fb29602ba6b26c57d394417bad9e905b5946ad7fb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-brand-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-brand-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-brand-profile",
@@ -9825,7 +9825,7 @@
         "when": "An artifact needs a brand profile or existing profile applied.",
         "inputs": "The brand’s colors and fonts; logos and images; the right to use them.",
         "outputs": "The chosen or updated brand settings; a check of the work against them.",
-        "example": "Apply this confirmed brand profile to the document and check the rendered result.",
+        "example": "Use this client’s brand on the document and check that nothing from ours is left.",
         "reviewedEntrypointSha256": "c2dd1b461b121606da88831fb29602ba6b26c57d394417bad9e905b5946ad7fb",
         "expect": "It uses the brand you name, or the one saved with the project, and tells you which it picked. With neither, it uses a neutral style. A new brand stays a draft until you confirm it. It then looks through the work for pieces of another brand.",
         "connectors": {
@@ -9926,7 +9926,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-color-system/SKILL.md",
       "sourceSha256": "e4aec053ca287c7437c88f2caf448f4524b3b1394a0c7e481192b35e2fa70993",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-color-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-color-system/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-color-system",
@@ -9941,7 +9941,7 @@
         "when": "Colors, tokens, themes or a brand palette are created, changed or judged, or a page that sets its own colors is about to publish.",
         "inputs": "Your color file; the stylesheets that use it; any brand colors that can’t change.",
         "outputs": "A list of problems with measurements; a new set of colors; a page that shows the result.",
-        "example": "Audit the LiveLaughCode tokens and bundle.css, then propose Material 3 roles that keep the white Day ground, Night and the navy exactly.",
+        "example": "Find the colors on our site that are hard to read and suggest new ones. Keep the white background and the navy.",
         "reviewedEntrypointSha256": "e4aec053ca287c7437c88f2caf448f4524b3b1394a0c7e481192b35e2fa70993",
         "expect": "It measures the contrast of every text, border and chart color against its background. It also finds colors typed straight into the code that should come from your color file. Then it works out a set that people can read on every background, in light and dark mode and in high contrast.",
         "connectors": {
@@ -10130,11 +10130,11 @@
       "title": "Manage consulting knowledge",
       "family": 5,
       "description": "Resolve, retrieve, and safely update durable consulting knowledge across a client, its opportunities, and its engagements, and stand up or check the pursuit workspace inside the hub. Use when work needs bounded account, pursuit, delivery, evidence, transcript, outcome, or deliverable context from local files, Google Drive, or supplied files, or when ordinary client work introduces a finding, correction, decision, implementation result or changed work status that must update existing Markdown without a separate cleanup request, or a pursuit needs its workspace created, audited, repaired, or gated against the workspace standards.",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/manage-consulting-knowledge/SKILL.md",
       "sourceSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-consulting-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-consulting-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-consulting-knowledge",
@@ -10172,7 +10172,7 @@
         "when": "Work needs current client records, or a new finding, correction or implementation result changes durable subject knowledge.",
         "inputs": "The project; where its notes are kept; any new sources.",
         "outputs": "The notes you need; updated pages; confirmation that they were saved.",
-        "example": "Explain what changed in this standup and what I should work on next.",
+        "example": "What changed in today’s standup, and what should I work on next?",
         "reviewedEntrypointSha256": "c7da2b3b44ffee1ee7a55a8f9c8c633dde78bffa3fec0fb3bf7f6aadb1d0c228",
         "expect": "It finds the right client or project first, so notes don’t end up in the wrong place. New findings go into the page that covers that subject and the original sources stay as they were. When sources disagree, both are kept with their dates.",
         "requires": "Needs a hub folder, a Google Drive hub or supplied files, and Python 3 to run the record and workspace scripts.",
@@ -10489,7 +10489,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-cutover-closeout/SKILL.md",
       "sourceSha256": "7043a7667cfe45d5ce6a4086a16d4cd03e8aebd384f3ece76ca4a8bc74a39942",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-cutover-closeout/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-cutover-closeout/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-cutover-closeout",
@@ -10504,7 +10504,7 @@
         "when": "An accepted release is approaching go-live or closeout.",
         "inputs": "The signed scope; proof the release is ready; who owns what; the decision to go live.",
         "outputs": "A go-live plan; an acceptance record; a support plan for the first weeks; closing documents.",
-        "example": "Prepare the cutover runbook and hypercare plan from this accepted release.",
+        "example": "Plan the go-live for this release and the support for the weeks after it.",
         "reviewedEntrypointSha256": "7043a7667cfe45d5ce6a4086a16d4cd03e8aebd384f3ece76ca4a8bc74a39942",
         "expect": "It works from the signed agreement and the readiness documents. The go-live plan is written once someone has decided to go ahead. Acceptance dates come from the contract, and people on your team approve the acceptance and the close, and any rollback in between.",
         "requires": "Needs an approved go or no-go decision, the executed SOW, and python3 to run the closeout gate.",
@@ -10730,7 +10730,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-decision-register/SKILL.md",
       "sourceSha256": "92b9b4ae6f0caae9acdab6ae3232de84fa45206143831e12c881e48c6623c8b6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-decision-register/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-decision-register/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-decision-register",
@@ -10745,7 +10745,7 @@
         "when": "Refinement or discovery produced open questions that need owners, answers and a record.",
         "inputs": "Your questions; the answers people saved on the review page.",
         "outputs": "A checked list; a spreadsheet for your tracker; a log of decisions.",
-        "example": "Add the questions from today's refinement notes and list the ones with no owner.",
+        "example": "Add the questions from today’s meeting notes and show me the ones nobody owns.",
         "reviewedEntrypointSha256": "92b9b4ae6f0caae9acdab6ae3232de84fa45206143831e12c881e48c6623c8b6",
         "expect": "It turns questions from your meeting notes into a list grouped by area of work. Each has a status, and an owner when your notes name one. It points out questions nobody owns and asks you before it changes anything in your tracker.",
         "requires": "Needs the project's content folder with the questions file, the published Decisions page for saved answers, and python3.",
@@ -10890,7 +10890,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-linked-task/SKILL.md",
       "sourceSha256": "ee0dc7d81e24355c6cd393033b9afef225c892d1aab2fab3a788e275ffff3531",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-linked-task/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-linked-task/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "load-project-context"
@@ -10900,7 +10900,7 @@
         "when": "Starting, continuing, or completing a Brain-linked task.",
         "inputs": "The task; access to your task notes.",
         "outputs": "The task’s current status; a note of what was done; a link to the chat.",
-        "example": "Continue this Brain task and record the result when its acceptance checks pass.",
+        "example": "Carry on with this task and write down the result when it’s done.",
         "reviewedEntrypointSha256": "ee0dc7d81e24355c6cd393033b9afef225c892d1aab2fab3a788e275ffff3531",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It marks the task as in progress and finds the Codex chat where the work happens, or starts one if you’ve said it can. When a piece of work ends, it records what was done and how it was checked. A quiet chat doesn’t close the task.",
@@ -11000,7 +11000,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-salesforce-devops/SKILL.md",
       "sourceSha256": "696aa80506a1d04ca45ae7a9fa0e17f03c75790c9be441c5f537584e6082cc3f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-salesforce-devops/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-salesforce-devops/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -11015,7 +11015,7 @@
         "when": "Creating, updating, committing, or reviewing a work item.",
         "inputs": "Your DevOps Center connection; the work item; what you want done.",
         "outputs": "The updated work item; the saved change; a review request, if you asked for one.",
-        "example": "Inspect this DevOps Center work item and prepare the requested field update.",
+        "example": "Open this work item in DevOps Center and get the field change ready.",
         "reviewedEntrypointSha256": "696aa80506a1d04ca45ae7a9fa0e17f03c75790c9be441c5f537584e6082cc3f",
         "expect": "It can create or update a work item, or list the ones you have. It also saves changes and asks for a review. Before it changes anything, it confirms which Salesforce org you mean and that the connection works. After a change, it reads the status back to be sure it took.",
         "overview": "It can create or update a work item, or list the ones you have. It also saves changes and asks for a review. Before it changes anything, it confirms which Salesforce org you mean and that the connection works. After a change, it reads the status back to be sure it took.",
@@ -11169,7 +11169,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-service-offering/SKILL.md",
       "sourceSha256": "ec56839b7b17dc35c435396df2acbca286b6c7d5b961765e0e8f53a00ff741b3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-service-offering/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-service-offering/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -11184,7 +11184,7 @@
         "when": "An offering needs definition, comparison, or catalog maintenance.",
         "inputs": "Who buys it; the problem it solves; what’s included; your current list.",
         "outputs": "A clear write-up of the service and its value; what the client gets; where the service stops.",
-        "example": "Define the buyer, value, deliverables, and boundaries for this service offering.",
+        "example": "Help me define this service: who buys it and what they get.",
         "reviewedEntrypointSha256": "ec56839b7b17dc35c435396df2acbca286b6c7d5b961765e0e8f53a00ff741b3",
         "expect": "Tell it whether you’re defining a new service or tidying the list. It works through seven questions about the service before it writes anything. Prices and timings come from you, and any choice you haven’t made is listed for you. Other services on the list aren’t touched.",
         "connectors": {
@@ -11348,7 +11348,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-writing-profile/SKILL.md",
       "sourceSha256": "1b9136350e56fe1c07816610cd033280fa8f89c85e78533c336fc53b2918791d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/manage-writing-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/manage-writing-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-writing-profile",
@@ -11363,7 +11363,7 @@
         "when": "Someone authorizes a profile from their writing samples.",
         "inputs": "Samples the person wrote and agreed to share; what the profile is for.",
         "outputs": "A private writing profile you’ve reviewed; a way to update it.",
-        "example": "Build a draft style profile from these authorized samples and identify the rules I need to confirm.",
+        "example": "Learn how I write from these samples and show me the profile before you save it.",
         "reviewedEntrypointSha256": "1b9136350e56fe1c07816610cd033280fa8f89c85e78533c336fc53b2918791d",
         "expect": "It asks whose voice this is, which samples it may use and why. Only text the person wrote themselves counts. You see the profile before it’s saved, and if there are too few samples to learn from, it says so and doesn’t build one.",
         "requires": "Explicit authorization from the person being profiled and material they supply or authorize; Python 3 runs the profile builder.",
@@ -11531,7 +11531,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-journey/SKILL.md",
       "sourceSha256": "2b43a88c556f3e333b3c12837568aeaa88f093347ca8fcd83e62d444ff688b32",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/map-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/map-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-journey",
@@ -11546,7 +11546,7 @@
         "when": "A journey map, service blueprint, or opportunity map is needed.",
         "inputs": "The steps customers take; your research; their goals; where they get stuck; the systems involved.",
         "outputs": "A journey map or a service map; with the findings behind it.",
-        "example": "Map this customer journey from research through the service and systems underneath.",
+        "example": "Map what a customer goes through from the first call to the first invoice.",
         "reviewedEntrypointSha256": "2b43a88c556f3e333b3c12837568aeaa88f093347ca8fcd83e62d444ff688b32",
         "expect": "It agrees with you who the map is about and where the journey starts and ends. The customer’s side, your team’s side and the chances to improve all use the same stages, so they line up. Each point says whether it came from research or is a guess to test.",
         "requires": "Needs a named actor and journey plus sources such as transcripts, tickets, analytics or system records; without interviews it can only draft the human layers as labeled hypotheses.",
@@ -11736,7 +11736,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-sales-process/SKILL.md",
       "sourceSha256": "b748025f77345184a86a61a941fe6eb2f60d9ca16542011ddd84be537156dcc3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/map-sales-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/map-sales-process/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -11751,7 +11751,7 @@
         "when": "Ownership, triggers, handoffs, or systems of record need clarification.",
         "inputs": "Discovery notes; spreadsheets; exports from your CRM or Jira; working notes.",
         "outputs": "A written explanation; a diagram; a table of who owns what; open questions.",
-        "example": "Map the sales process from these files. Identify owners, triggers, handoffs, systems of record, and unresolved questions.",
+        "example": "Draw our sales process from these files, and show who owns each step.",
         "reviewedEntrypointSha256": "b748025f77345184a86a61a941fe6eb2f60d9ca16542011ddd84be537156dcc3",
         "expect": "It follows each process from what starts it to where it ends. Along the way it notes who’s involved, where work changes hands, and which system holds the correct record. When your files don’t settle a rule, it turns that into a question and points to the file.",
         "connectors": {
@@ -11873,7 +11873,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/operate-salesforce-pipeline/SKILL.md",
       "sourceSha256": "587104dba57206c015cde53ae40c19b7118448ad95c74e13ea31b37f2b0fdd13",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/operate-salesforce-pipeline/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/operate-salesforce-pipeline/SKILL.md",
       "taskPackages": [
         {
           "name": "operate-salesforce-pipeline",
@@ -11888,7 +11888,7 @@
         "when": "A pipeline environment needs status, promotion, a release, rollback, revalidation or freeze recovery.",
         "inputs": "The pipeline settings file; a private access token, already stored; the approved tickets or changes.",
         "outputs": "The pipeline’s status; a checked result for the step you asked for.",
-        "example": "Check the engine's status and release GH-397 from preprod to main.",
+        "example": "Is the pipeline healthy? If it is, release this week’s changes.",
         "reviewedEntrypointSha256": "587104dba57206c015cde53ae40c19b7118448ad95c74e13ea31b37f2b0fdd13",
         "expect": "It can move a change to the next environment, make a release or undo one. Asking for the status or a health check changes nothing. Releases go through the pipeline every time, never around it. It works with pipelines built on the sf-deploy-engine tool.",
         "overview": "It can move a change to the next environment, make a release or undo one. Asking for the status or a health check changes nothing. Releases go through the pipeline every time, never around it. It works with pipelines built on the sf-deploy-engine tool.",
@@ -12119,7 +12119,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-offering-artifacts/SKILL.md",
       "sourceSha256": "f380891130127a111e675d1ed16eebbdc037caf8945d0e3aa7e59c92691fef65",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/plan-offering-artifacts/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/plan-offering-artifacts/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -12134,7 +12134,7 @@
         "when": "An offering needs a complete artifact package or readiness review.",
         "inputs": "The service definition; a list of what it needs; what exists already; your pricing rules.",
         "outputs": "A build plan in order; the skill that makes each piece; what’s left to check.",
-        "example": "Review this offering’s artifact manifest and identify what remains before release.",
+        "example": "What do we still need to make before we can sell this service?",
         "reviewedEntrypointSha256": "f380891130127a111e675d1ed16eebbdc037caf8945d0e3aa7e59c92691fef65",
         "expect": "It compares what the service should have with what you’ve got, and puts the missing pieces in order. Then it works through them one at a time. Each piece is finished when it has passed three written checks.",
         "connectors": {
@@ -12334,7 +12334,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-sprint/SKILL.md",
       "sourceSha256": "0b50ea7d8e83def3c390367761fe01090d798185ab90a03fc7001a1eced1089d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/plan-sprint/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/plan-sprint/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-sprint",
@@ -12572,7 +12572,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-team-onboarding/SKILL.md",
       "sourceSha256": "3e6ac164f7d10938b11695bdbcb7206c9a91e8a76a55ac781f1f6b87eb8df0e9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/plan-team-onboarding/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/plan-team-onboarding/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-team-onboarding",
@@ -12587,7 +12587,7 @@
         "when": "A new starter, team transition or customer staff rollout needs a structured ramp.",
         "inputs": "The role; what good looks like; who will mentor; the material you have; how much time the team can give.",
         "outputs": "A plan with what to learn and what to contribute; when to give feedback.",
-        "example": "Create a 30/60/90-day plan for this role using the team’s mentoring and access constraints.",
+        "example": "Plan the first 90 days for our new analyst. Their mentor has two hours a week.",
         "reviewedEntrypointSha256": "3e6ac164f7d10938b11695bdbcb7206c9a91e8a76a55ac781f1f6b87eb8df0e9",
         "expect": "You get a checklist for before they start, a schedule for day one, a reading list and goals for 30, 60 and 90 days. There’s also a guide for their buddy and a template for looking back at the end. It arrives in the chat, or as a file if you ask.",
         "overview": "You get a checklist for before they start, a schedule for day one, a reading list and goals for 30, 60 and 90 days. There’s also a guide for their buddy and a template for looking back at the end. It arrives in the chat, or as a file if you ask.",
@@ -12757,7 +12757,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-usability-study/SKILL.md",
       "sourceSha256": "252bcb7ec74179de8eccd9a6d19f4c50b15262cf1fd7d084f7d73b593a07b6ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/plan-usability-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/plan-usability-study/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-usability-study",
@@ -12772,7 +12772,7 @@
         "when": "A team needs participant tasks, sessions, or findings.",
         "inputs": "What you want to learn; the product; who will take part; your notes if the sessions are done.",
         "outputs": "A session plan with neutral task instructions; the findings from your notes.",
-        "example": "Write neutral participant tasks for these research questions and this interface.",
+        "example": "Plan five sessions to find out whether people can book an appointment on this page.",
         "reviewedEntrypointSha256": "252bcb7ec74179de8eccd9a6d19f4c50b15262cf1fd7d084f7d73b593a07b6ce",
         "expect": "It starts with the decision the test should help you make. The task instructions are worded so they don’t give the answer away. When you bring notes from finished sessions, it keeps what people said, what they did and what you think it means apart.",
         "connectors": {
@@ -12889,7 +12889,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-delivery-handoff/SKILL.md",
       "sourceSha256": "b056edb91bd8ed04d85cc39bb52ee7b30c33e878dad329de4bbdca4b076dce2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/prepare-delivery-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/prepare-delivery-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-delivery-handoff",
@@ -12904,7 +12904,7 @@
         "when": "A signed engagement needs a receiving delivery owner.",
         "inputs": "The signed agreement; the quote; the deal record; the team taking over.",
         "outputs": "A handoff package that says who owns what; the assumptions behind the deal; a place to record acceptance.",
-        "example": "Prepare the sales-to-delivery handoff from the executed agreement and deal record.",
+        "example": "The deal is signed. Build the handoff for the delivery team.",
         "reviewedEntrypointSha256": "b056edb91bd8ed04d85cc39bb52ee7b30c33e878dad329de4bbdca4b076dce2f",
         "expect": "It confirms the deal is signed, then gathers the facts from your files. The package has 12 sections, and each is filled in or names the person who will supply what’s left. The delivery team accepts it themselves.",
         "requires": "An executed SOW and its quote for a signed deal, plus Python 3 to run the manifest gate.",
@@ -13183,7 +13183,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-job-application/SKILL.md",
       "sourceSha256": "b9205cd41f81dce7dd24a30fdfb57baff9d16bb4994f345616a89e22f195ac1f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/prepare-job-application/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/prepare-job-application/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -13370,7 +13370,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-sales-pursuit/SKILL.md",
       "sourceSha256": "4f2eda25f46da244040bea414fba698e08dee6de41887f81e623cdd5243fda36",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/prepare-sales-pursuit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/prepare-sales-pursuit/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-sales-pursuit",
@@ -13385,7 +13385,7 @@
         "when": "A pursuit brief, call objective, agenda, or stakeholder plan is needed.",
         "inputs": "What you know about the company; who’s attending; where the deal stands; the next decision.",
         "outputs": "A brief with the questions to ask, in order; what to do next.",
-        "example": "Prepare a call brief for this account with an objective, agenda, and ranked questions.",
+        "example": "I have a call with this company on Thursday. Tell me what to ask.",
         "reviewedEntrypointSha256": "4f2eda25f46da244040bea414fba698e08dee6de41887f81e623cdd5243fda36",
         "expect": "It either keeps one running brief for the opportunity or prepares you for a single call from the invite. Facts name their source and guesses are labeled. Figures are checked against each other before they go in, and anything it couldn’t find is raised with you in the chat.",
         "requires": "Needs the pursuit sources or client profile, the invite or attendee list for a call, and python3 to run the brief checks.",
@@ -13668,7 +13668,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-session-handoff/SKILL.md",
       "sourceSha256": "7331f35669f57a62e23cb84b2f179ecc09fd2afb4b57af4390b9e8e1039fe56b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/prepare-session-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/prepare-session-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-session-handoff",
@@ -13683,7 +13683,7 @@
         "when": "The current session is ending or needs a handoff.",
         "inputs": "What was decided; which files changed; what’s still running; what’s been checked.",
         "outputs": "A handoff with where things stand; open questions and the exact next step.",
-        "example": "Prepare a handoff with the current files, decisions, verification, and exact next action.",
+        "example": "Write a handoff so I can pick this up tomorrow.",
         "reviewedEntrypointSha256": "7331f35669f57a62e23cb84b2f179ecc09fd2afb4b57af4390b9e8e1039fe56b",
         "expect": "It writes down what happened in the session in a set format, with the time, the full file locations and the state of the code. You see the handoff in the chat. It’s also saved to a file if your project keeps a handoffs folder.",
         "overview": "It writes down what happened in the session in a set format, with the time, the full file locations and the state of the code. You see the handoff in the chat. It’s also saved to a file if your project keeps a handoffs folder.",
@@ -13826,7 +13826,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prioritize-work/SKILL.md",
       "sourceSha256": "a4e40f7f9216ed74af9bb239ed4532fd184092cbdd973bb8e2b9669af9648229",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/prioritize-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/prioritize-work/SKILL.md",
       "taskPackages": [
         {
           "name": "prioritize-work",
@@ -13841,7 +13841,7 @@
         "when": "A team must choose between problems, outcomes, roadmap candidates or backlog items.",
         "inputs": "The list; the scores or facts for each item; where each came from.",
         "outputs": "A ranked list with the math shown; saved as a document and a web page.",
-        "example": "RICE-score these eight roadmap candidates and flag any score that rests on a guess.",
+        "example": "Score these eight ideas with RICE and mark any score that’s a guess.",
         "reviewedEntrypointSha256": "a4e40f7f9216ed74af9bb239ed4532fd184092cbdd973bb8e2b9669af9648229",
         "expect": "It picks one scoring method that suits the decision and says why. A script does the math, and you can see how each score was reached. Ties and scores with no source are marked, and the list names who makes the final decision.",
         "connectors": {
@@ -14120,7 +14120,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/promote-salesforce-changes/SKILL.md",
       "sourceSha256": "20ecc948c080ca2f890499ff1a554838259b2a9e3cbe7c14e0869e886c8780f0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/promote-salesforce-changes/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/promote-salesforce-changes/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -14135,7 +14135,7 @@
         "when": "Work items or a pipeline stage need promotion.",
         "inputs": "Your DevOps Center connection; the stage they’re going to; the work items; approval to move them.",
         "outputs": "The checks it ran; whether the move worked; any conflicts left to settle.",
-        "example": "Check whether these work items are ready for promotion to the specified stage.",
+        "example": "Are these work items ready to move to the next stage?",
         "reviewedEntrypointSha256": "20ecc948c080ca2f890499ff1a554838259b2a9e3cbe7c14e0869e886c8780f0",
         "expect": "It confirms the connection and the Salesforce org, then does a test run before anything moves. If a check fails, it stops there. A move counts as done when Salesforce reports it finished, since starting one doesn’t mean it worked.",
         "overview": "It confirms the connection and the Salesforce org, then does a test run before anything moves. If a check fails, it stops there. A move counts as done when Salesforce reports it finished, since starting one doesn’t mean it worked.",
@@ -14349,7 +14349,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/publish-content/SKILL.md",
       "sourceSha256": "2a5d83e0b2ae98cf9d88c32ca3483e3633066d7a4565b917e3959b46ee8633d9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/publish-content/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/publish-content/SKILL.md",
       "taskPackages": [
         {
           "name": "publish-content",
@@ -14364,7 +14364,7 @@
         "when": "Someone wants blog posts, newsletters, guides, news, reviews, case studies or proposals that rest on the owner's own evidence, or has an AI draft to rescue or retire.",
         "inputs": "A goal or a draft; your writing profile and rules; the data and answers you want to use.",
         "outputs": "A finished draft with its charts and tables; the source of each claim; a sheet for your sign-off.",
-        "example": "Write a portfolio case study about the pricing rebuild from my decision notes and the before and after numbers, and stop for my sign-off before anything is published.",
+        "example": "Write a case study about the pricing rebuild from my notes, and show me before you publish it.",
         "reviewedEntrypointSha256": "2a5d83e0b2ae98cf9d88c32ca3483e3633066d7a4565b917e3959b46ee8633d9",
         "expect": "One writer takes the piece from topic to finished draft and builds it on your own material. Charts use the data you gave it, and every figure in a case study is signed off by you or an editor you name. It then reads the draft as your chosen reader would. Faults it finds are remembered for the next piece.",
         "connectors": {
@@ -14594,7 +14594,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/query-jtbd-base/SKILL.md",
       "sourceSha256": "72c87a9c2bcbe8a8152ebc821a13e2e1e7b49c8363c508a70dd6eb616a455d93",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/query-jtbd-base/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/query-jtbd-base/SKILL.md",
       "taskPackages": [
         {
           "name": "query-jtbd-base",
@@ -14609,7 +14609,7 @@
         "when": "Someone wants a job map, ranked opportunities, the evidence behind an entry, the forces around an alternative, the gaps in the base or a health check.",
         "inputs": "Your question; the project or type of customer it’s about.",
         "outputs": "A direct answer with the entries behind it; a list of what to fix.",
-        "example": "Show the job map for the site seller and rank the outcomes by opportunity.",
+        "example": "What are site sellers trying to get done, and which part do we serve worst?",
         "expect": "It reads the library and works out the scores fresh each time. If an answer rests only on theories nobody has tested, it says so plainly. You can also ask it to look for quality problems, and it lists them without changing the library.",
         "connectors": {
           "required": [],
@@ -14766,7 +14766,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/reconcile-knowledge/SKILL.md",
       "sourceSha256": "b2eb4818675a45a54de6616941add8ba23b17138b59f696891a85be83c694ecc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/reconcile-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/reconcile-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "reconcile-knowledge",
@@ -14781,7 +14781,7 @@
         "when": "A named intake, reconciliation, or authorized cleanup task.",
         "inputs": "The folders; the notes you treat as correct; any earlier comparison.",
         "outputs": "A comparison; a tidy-up you can undo if you approve one.",
-        "example": "Compare these two project folders and identify unique material before proposing any moves.",
+        "example": "Compare these two project folders and show me what’s only in one of them.",
         "reviewedEntrypointSha256": "b2eb4818675a45a54de6616941add8ba23b17138b59f696891a85be83c694ecc",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It reads the folder next to your current notes and finds what exists in only one place. That material is added to the right page and the originals are kept. If you approve a clean-up, each move is written down so it can be reversed.",
@@ -14908,7 +14908,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/refine-backlog/SKILL.md",
       "sourceSha256": "0399e4c2285848419ce161faac7d05a6ee2341c7d3096ab60c0a61f6dce39bea",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/refine-backlog/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/refine-backlog/SKILL.md",
       "taskPackages": [
         {
           "name": "refine-backlog",
@@ -14923,7 +14923,7 @@
         "when": "Requirements exist and the team needs to know which items can enter the next sprint.",
         "inputs": "Your requirements; the team’s estimates; known risks; what “ready” means to your team.",
         "outputs": "Each item marked ready, needs work or needs research; suggested ways to split large items; open questions.",
-        "example": "Refine these ten stories against our definition of ready and tell me which can go into sprint 4.",
+        "example": "Which of these ten stories are ready for sprint 4?",
         "reviewedEntrypointSha256": "0399e4c2285848419ce161faac7d05a6ee2341c7d3096ab60c0a61f6dce39bea",
         "expect": "It checks each story for the things a team needs before starting, such as a clear outcome, a sensible size and a way to test it. Estimates and priorities come from your team. Stories that are too big come back with a suggested way to split them.",
         "connectors": {
@@ -15138,7 +15138,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/release-skill-package/SKILL.md",
       "sourceSha256": "18ced08f63182be20b58bb29afb4cc38c690163f52e31e79962eed6cecb4c381",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/release-skill-package/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/release-skill-package/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -15153,7 +15153,7 @@
         "when": "A shared skill needs packaging, replacement, or destination inspection.",
         "inputs": "The skill; where you want it to go.",
         "outputs": "A package you can install; whether it works in each place.",
-        "example": "Package this reviewed skill for the specified Codex and Claude destinations.",
+        "example": "Package this skill so I can install it in Claude and Codex.",
         "reviewedEntrypointSha256": "18ced08f63182be20b58bb29afb4cc38c690163f52e31e79962eed6cecb4c381",
         "expect": "It builds the package and looks inside to be sure everything is there before it installs or replaces a skill. It goes only to the places you named, and a private skill stays private. Uploading the skill and seeing it run are reported as two separate things.",
         "overview": "It builds the package and looks inside to be sure everything is there before it installs or replaces a skill. It goes only to the places you named, and a private skill stays private. Uploading the skill and seeing it run are reported as two separate things.",
@@ -15297,7 +15297,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/render-offering-brief/SKILL.md",
       "sourceSha256": "330d8401cb5b6dd94eecf71acb444773b91ce5087a615dcec8bc720c19ca8893",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/render-offering-brief/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/render-offering-brief/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -15312,7 +15312,7 @@
         "when": "A defined offering needs internal enablement or an external handout.",
         "inputs": "The service’s details; your brand.",
         "outputs": "A two-page brief for your team and a one-page PDF for clients.",
-        "example": "Render this defined offering as an internal brief and an external handout.",
+        "example": "Turn this service into a two-page brief for my team and a one-page handout for clients.",
         "reviewedEntrypointSha256": "330d8401cb5b6dd94eecf71acb444773b91ce5087a615dcec8bc720c19ca8893",
         "expect": "Both handouts come from the same service details, so they can’t drift apart. It applies your brand, checks that all the content made it in and confirms that each handout fits its page count. If there’s space left, it leaves it empty.",
         "connectors": {
@@ -15538,7 +15538,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-contract-scope/SKILL.md",
       "sourceSha256": "1b95f8078d91241d87e8ffe781cf40c9a543ce7c411c44dfe43a554efd3bfd55",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/review-contract-scope/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/review-contract-scope/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -15553,7 +15553,7 @@
         "when": "A SOW or contractual scope needs a quality review.",
         "inputs": "The draft; the agreed scope; the estimate; the terms that apply.",
         "outputs": "A list of problems, or a revised draft; vague or repeated wording, marked; scope that doesn’t match the quote.",
-        "example": "Review this SOW for ambiguous obligations and inconsistencies with the agreed scope.",
+        "example": "Review this statement of work and show me anything vague or out of line with the scope we agreed.",
         "reviewedEntrypointSha256": "1b95f8078d91241d87e8ffe781cf40c9a543ce7c411c44dfe43a554efd3bfd55",
         "expect": "It reads the whole document with the quote and template beside it. Repeated terms and broken references get fixed. If a number doesn’t match the pricing, it flags the number for you to settle. You approve the revised draft.",
         "requires": "The SOW as a .docx or text with its controlling quote, and Python 3 for the scan script.",
@@ -15750,7 +15750,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deal-economics/SKILL.md",
       "sourceSha256": "fd5db542ec246356f96fc01210d5ef8562e86aac39eb50c1cc97920e496095db",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/review-deal-economics/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/review-deal-economics/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deal-economics",
@@ -15765,7 +15765,7 @@
         "when": "A priced quote needs internal commercial approval before proposal or SOW, or a packet's figures need tie-out.",
         "inputs": "The quote; your lowest acceptable margin; who approves what; your sources; the delivery lead’s agreement.",
         "outputs": "An approval packet with the margin worked out; the risks; who has to say yes; the figures matched to the quote.",
-        "example": "Prepare the Deal Desk packet for this quote and tie out the SOW draft's figures against it.",
+        "example": "Work out the margin on this quote and get the approval packet ready.",
         "reviewedEntrypointSha256": "fd5db542ec246356f96fc01210d5ef8562e86aac39eb50c1cc97920e496095db",
         "expect": "Margin goes at the top and every risk is in plain view. It works the margin out again from the quote and matches every figure. Hours and rates stay as quoted, even when the result is too low, and it asks the delivery lead to agree.",
         "connectors": {
@@ -16008,7 +16008,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deliverable/SKILL.md",
       "sourceSha256": "ed001a9b5d8c29feead8a75d8c06b20ef92ef4d7673f8a92eb285a9a054325c7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/review-deliverable/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/review-deliverable/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deliverable",
@@ -16069,7 +16069,7 @@
         "when": "A client-facing or styled output, or one a decision rests on, is ready to finalize.",
         "inputs": "The finished work; the sources behind it; what was asked for; the checks already run.",
         "outputs": "A decision on whether it can go; what to repair first.",
-        "example": "Review this deliverable against its sources, requested outcome, and rendered form.",
+        "example": "Check this report before I send it to the client.",
         "reviewedEntrypointSha256": "ed001a9b5d8c29feead8a75d8c06b20ef92ef4d7673f8a92eb285a9a054325c7",
         "expect": "It opens the finished file and compares it with the request and the sources. Every check is marked pass, fail, blocked or not needed, with the reason. If a claim has no source, or the writing or brand hasn’t been checked, the work goes back with a list of repairs.",
         "requires": "Needs the finished artifact and its evidence record, and Python 3 to run the quality record validator.",
@@ -16237,7 +16237,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-sales-journey/SKILL.md",
       "sourceSha256": "2d8542e67dc50e8d0ebc086d7c60fddaabc8574a806fba340d1932727d3d3397",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/review-sales-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/review-sales-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -16252,7 +16252,7 @@
         "when": "A journey needs specific corrections to steps, systems, or measures.",
         "inputs": "The demo or journey; what the customer wants to do; how it works now; the change you have in mind.",
         "outputs": "A review that follows the customer’s task; the first thing to fix.",
-        "example": "Trace this demo against the customer’s task and recommend specific workflow corrections.",
+        "example": "Go through this demo as the customer would and tell me what to fix first.",
         "reviewedEntrypointSha256": "2d8542e67dc50e8d0ebc086d7c60fddaabc8574a806fba340d1932727d3d3397",
         "expect": "It follows the customer’s path click by click. Along the way it checks which systems are involved, what would change and how you’d measure it. The problems come back in order of importance. It won’t buy or send anything along the way unless you say it can.",
         "connectors": {
@@ -16387,7 +16387,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-site-runtime/SKILL.md",
       "sourceSha256": "bba06bf6d55a823144888d369961f2adca0233c050939b1c870e32ac3b54474b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/review-site-runtime/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/review-site-runtime/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "build-moscow-story-map",
@@ -16725,7 +16725,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/run-jtbd-method/SKILL.md",
       "sourceSha256": "bf2cac86ffd460409f9655f657819444cf6bb5e2019df9aba362fe2862865dab",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/run-jtbd-method/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/run-jtbd-method/SKILL.md",
       "taskPackages": [
         {
           "name": "run-jtbd-method",
@@ -16740,7 +16740,7 @@
         "when": "A team wants a screener, interview guide, competition map, opportunity survey, design brief, results narrative or another JTBD deliverable, or asks which method fits.",
         "inputs": "The method or the situation you’re in; the project and type of customer.",
         "outputs": "The finished exercise as a Claude Doc or a file; with new entries to add to your library.",
-        "example": "Build the interview guide for the site seller from the base.",
+        "example": "Write an interview guide for site sellers from the library.",
         "expect": "Pick a method by name or describe the problem and it suggests one. It pulls what the method needs from your library, and tells you if another method should come first. Every part of the result links back to the customer job behind it.",
         "connectors": {
           "required": [],
@@ -17003,7 +17003,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/scope-project/SKILL.md",
       "sourceSha256": "77670e283438bd9fb51094060c58bd4f8a1e489f7ed8442086e1a391285d99d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/scope-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/scope-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -17018,7 +17018,7 @@
         "when": "A project needs a rough range or a confirmed quote revision.",
         "inputs": "The brief; how you price work; similar projects; your rates; any limits.",
         "outputs": "The list of work with estimates and the math shown; staffing and a schedule, if you give it capacity.",
-        "example": "Estimate effort, staffing, and timing for this scope using the supplied rate card.",
+        "example": "Break this project into pieces and estimate the hours with our rate card.",
         "reviewedEntrypointSha256": "77670e283438bd9fb51094060c58bd4f8a1e489f7ed8442086e1a391285d99d4",
         "expect": "It turns the brief into pieces of work, each with a source and a way to know it’s finished. Ask for effort and a calculator gives you hours as a range from low to high. A piece with nothing to base an estimate on is left blank, and the total is marked as incomplete.",
         "requires": "Python 3 for the local estimate calculator, plus a rate card or confirmed quote if you want a cost figure.",
@@ -17210,7 +17210,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/set-up-jtbd-base/SKILL.md",
       "sourceSha256": "41f7e933af5de19dfa84248f150c693ee989712c9a3d41c01ba04376a89346ca",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/set-up-jtbd-base/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/set-up-jtbd-base/SKILL.md",
       "taskPackages": [
         {
           "name": "set-up-jtbd-base",
@@ -17225,7 +17225,7 @@
         "when": "A team needs one place to keep what it learns about the people it serves, or an existing base needs another project or backend.",
         "inputs": "Where to keep it; the first project’s name; two sentences on the product and who uses it.",
         "outputs": "A library in a Claude Doc, in Notion or in a folder on your computer.",
-        "example": "Set up a JTBD base for our onboarding project as a Claude Doc and draft starting hypotheses.",
+        "example": "Set up a jobs-to-be-done library for our onboarding project in a Claude Doc.",
         "expect": "It asks its setup questions once, builds the library and gives you the link. If you’d like a head start, it drafts the first entries from your two sentences. Those are marked as theories until customer evidence backs them up.",
         "connectors": {
           "required": [],
@@ -17362,7 +17362,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/simplify-code/SKILL.md",
       "sourceSha256": "156e04c98dbf3090b7e649c9a173bee3dfea52c8b524acbb220b76ac5f87e67a",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/simplify-code/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/simplify-code/SKILL.md",
       "taskPackages": [
         {
           "name": "simplify-code",
@@ -17377,7 +17377,7 @@
         "when": "A delivery workflow names a simplify pass, or a non-trivial diff needs cleanup before commit.",
         "inputs": "Your current changes or the files you name; your project’s conventions; its tests.",
         "outputs": "Cleaner code with test results; a separate list of ideas that would change how it behaves.",
-        "example": "Review this diff for duplication and unnecessary complexity while preserving its behavior.",
+        "example": "Tidy up these changes without changing what the code does.",
         "reviewedEntrypointSha256": "156e04c98dbf3090b7e649c9a173bee3dfea52c8b524acbb220b76ac5f87e67a",
         "expect": "It reads the code around your change, then makes only the edits it’s sure about: removing repeats, clearer names, less work for the computer. The tests run to show that nothing changed for the user. Anything that would change behavior is listed for you to decide.",
         "connectors": {
@@ -17483,7 +17483,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/specify-implementation/SKILL.md",
       "sourceSha256": "13949c4b2674594085edde691b1bbf48c62bef1cefe2e1e957e7e7a3556caee4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/specify-implementation/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/specify-implementation/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -17498,7 +17498,7 @@
         "when": "A feature specification needs implementation detail.",
         "inputs": "The current code; what users do; the screens, connections and data involved.",
         "outputs": "A detailed spec with every state; what’s saved; how the parts connect; how to check it.",
-        "example": "Specify the UI states, API contracts, and data changes for this feature.",
+        "example": "Write down how this screen should behave in every state, so a developer can build it.",
         "reviewedEntrypointSha256": "13949c4b2674594085edde691b1bbf48c62bef1cefe2e1e957e7e7a3556caee4",
         "expect": "It reads the project’s rules and the code first, so the spec fits what’s there. It covers what the user sees in each state, what changes in the data and which files are involved. The checks at the end are ones a developer can run.",
         "overview": "It reads the project’s rules and the code first, so the spec fits what’s there. It covers what the user sees in each state, what changes in the data and which files are involved. The checks at the end are ones a developer can run.",
@@ -17651,7 +17651,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/start-delivery/SKILL.md",
       "sourceSha256": "d3f00831833b286ed7c84a5074f65a4db996fb9f948ae3f690551bc7b4f3e687",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/start-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/start-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "start-delivery",
@@ -17666,7 +17666,7 @@
         "when": "The sales-to-delivery handoff is accepted and kickoff is next.",
         "inputs": "The accepted handoff; the signed statement of work; how you’ll deliver; the shared project record.",
         "outputs": "A draft charter; logs for risks and decisions; two kickoff decks; a plan for the first weeks.",
-        "example": "Prepare the charter, governance logs and kickoff decks from the signed SOW and the accepted handoff.",
+        "example": "The statement of work is signed. Draft the charter and the kickoff decks.",
         "reviewedEntrypointSha256": "d3f00831833b286ed7c84a5074f65a4db996fb9f948ae3f690551bc7b4f3e687",
         "expect": "It starts once the handoff from sales has been accepted. There’s one deck for your team and one for the client. Both decks and the charter repeat the scope as it was signed. People sign the charter and set up the accounts themselves.",
         "connectors": {
@@ -17949,7 +17949,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/synthesize-discovery/SKILL.md",
       "sourceSha256": "75039002b64fd85b2b91ad457b612d9517d046c81b82df94e4941c2e3c3435f6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/synthesize-discovery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/synthesize-discovery/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -17964,7 +17964,7 @@
         "when": "Supplied meeting content needs synthesis into what was learned.",
         "inputs": "Transcripts or notes; who was on each side; what you wanted to learn.",
         "outputs": "A summary, as a document and a web page; the problems and how serious they are; exact quotes; open questions.",
-        "example": "Synthesize these three discovery calls into findings, pain points and exact quotes with speakers.",
+        "example": "Turn these three calls into findings, with the exact quotes and who said them.",
         "reviewedEntrypointSha256": "75039002b64fd85b2b91ad457b612d9517d046c81b82df94e4941c2e3c3435f6",
         "expect": "It reads the whole transcript and keeps what the client said apart from what your team said. Quotes are copied word for word. How serious a problem is depends on how people described it. It checks the findings against the transcript before you get them.",
         "requires": "Needs the call content itself (pasted notes, a text, Word or PDF file, or a Granola transcript through its connector) and a confirmed client and project context; audio files are not accepted.",
@@ -18152,7 +18152,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/tailor-resume/SKILL.md",
       "sourceSha256": "7196f28088267848beea335c415462881d282c4e0dbb770c06a68e393826311b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/tailor-resume/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/tailor-resume/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -18303,7 +18303,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/track-delivery/SKILL.md",
       "sourceSha256": "bdcf8b5dec397079e8787bf749e923ab30063fbd0e1a031cfc2d498e7a86ca62",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/track-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/track-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "track-delivery",
@@ -18318,7 +18318,7 @@
         "when": "A weekly status report, a decision or risk to log, or a check of whether a request is in scope.",
         "inputs": "The period’s call transcripts; the risk and decision logs; the signed scope; the last report; a timesheet.",
         "outputs": "A status report; updated logs; a list of possible change orders with the evidence.",
-        "example": "Write this week's status from the transcripts and logs, and flag anything that looks outside the SOW.",
+        "example": "Write this week’s status report, and tell me if anyone asked for work outside the scope.",
         "reviewedEntrypointSha256": "bdcf8b5dec397079e8787bf749e923ab30063fbd0e1a031cfc2d498e7a86ca62",
         "expect": "It reads the calls for the period and adds new risks and decisions to the logs. When someone asks for work outside the signed scope, it’s listed as a possible change order with the quote. Hours used come from your timesheet or quote, and the report is checked before it goes out.",
         "requires": "Needs the RAID and decision logs from kickoff, the SOW scope baseline, the period's transcripts, and python3 to run the status gate.",
@@ -18585,7 +18585,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/validate-delivery/SKILL.md",
       "sourceSha256": "e950159a5b6204a78aa8367d058e3e47802d90b7f78c4b6ce0ca0d28c0b08a53",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/validate-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/validate-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "validate-delivery",
@@ -18600,7 +18600,7 @@
         "when": "Testing starts, or someone asks for test scripts, coverage or whether the release is ready.",
         "inputs": "The requirements; the test plan; the acceptance terms in the contract; the build status; test results.",
         "outputs": "Test scripts; a list of defects; a tracker for user testing; a go-live decision pack.",
-        "example": "Build the test scripts and traceability check from this requirements workbook.",
+        "example": "Write the test scripts for these requirements.",
         "reviewedEntrypointSha256": "e950159a5b6204a78aa8367d058e3e47802d90b7f78c4b6ce0ca0d28c0b08a53",
         "expect": "Each test script links to the requirement it proves, so you can see what isn’t covered. A script does the counting. People on your team run the tests and decide how serious each defect is, and the go-live decision is left blank for them to fill in.",
         "connectors": {
@@ -18832,7 +18832,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-salesforce-org/SKILL.md",
       "sourceSha256": "ef7f119c9035f2562cc46ff755936355cb6fc0dd34439cca9a5f8f5f5d55fad5",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/verify-salesforce-org/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/verify-salesforce-org/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "deliver-salesforce-change"
@@ -18842,7 +18842,7 @@
         "when": "A Salesforce record change, upload, or deployment is about to occur.",
         "inputs": "The org you mean; whether it’s a sandbox; the connection; what you’re about to do.",
         "outputs": "A clear answer on whether to go ahead.",
-        "example": "Verify the intended Salesforce org ID and sandbox status before this record update.",
+        "example": "Make sure this is the sandbox before you update the record.",
         "reviewedEntrypointSha256": "ef7f119c9035f2562cc46ff755936355cb6fc0dd34439cca9a5f8f5f5d55fad5",
         "expect": "It asks Salesforce which org the connection leads to and compares that with the one you named. If they don’t match, or it can’t tell, it stops. A live org needs you to say so outright. A match doesn’t approve the change itself.",
         "overview": "It asks Salesforce which org the connection leads to and compares that with the one you named. If they don’t match, or it can’t tell, it stops. A live org needs you to say so outright. A match doesn’t approve the change itself.",
@@ -18984,11 +18984,11 @@
       "title": "Verify work state",
       "family": 9,
       "description": "Establish and verify the actual completion state of work that changes repositories, files, cloud documents, deployments, client data, publications, installations, or automations. Use before material implementation and at handoff. Do not use for ordinary questions, explanations, or read-only analysis with no produced artifact or state change.",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/verify-work-state/SKILL.md",
       "sourceSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/verify-work-state/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/verify-work-state/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-knowledge",
@@ -19002,7 +19002,7 @@
         "when": "Work changes files, repositories, deployments, installations, or cloud records.",
         "inputs": "What you expected; where it should end up; a way to look.",
         "outputs": "What’s done; how that was checked; what’s left.",
-        "example": "Verify which parts of this release are local, merged, published, and installed.",
+        "example": "Is this release live, or only merged?",
         "reviewedEntrypointSha256": "76de9e7c6c3916162139c2d14bcb1f7baf76da2bafea8fd864db2f10ce7bb5cc",
         "expect": "It agrees what finished means before the work starts, then looks at the place the result should be when it ends. A saved draft isn’t called published, and a change that’s waiting for review isn’t called live. You also hear what wasn’t changed.",
         "connectors": {
@@ -19162,7 +19162,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/work-in-github-repository/SKILL.md",
       "sourceSha256": "7d3edfe8b0755067d54fd27ee39e7dba685f8891d3b9ae0a38b4e4187778ee14",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/work-in-github-repository/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/work-in-github-repository/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -19170,7 +19170,7 @@
         "when": "A repository needs inspection, a commit, a PR, or release work.",
         "inputs": "The repository; the account to use; the change you approved.",
         "outputs": "The change on GitHub; whether it’s proposed, merged or live.",
-        "example": "Review this specified repository change and prepare a pull request.",
+        "example": "Make this change in the website repository and open a pull request.",
         "reviewedEntrypointSha256": "7d3edfe8b0755067d54fd27ee39e7dba685f8891d3b9ae0a38b4e4187778ee14",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It checks that it has the right repository and branch, and that you’re signed in, before it touches anything. After it sends the change, it reads it back from GitHub to confirm it arrived. Reviews and branch protection stay in force, and it won’t ask you for an access token.",
@@ -19265,7 +19265,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-architecture-reference/SKILL.md",
       "sourceSha256": "1f48def85e10dd63c1e7e71317fb125763d5766ed185ea15da6c0bcc6f562bbc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/write-architecture-reference/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/write-architecture-reference/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -19280,7 +19280,7 @@
         "when": "A formal architecture or technical design reference.",
         "inputs": "Your source material; design decisions; the system’s limits; the brand.",
         "outputs": "What the system is for; its parts; how they connect; the data; the trade-offs behind it.",
-        "example": "Write an architecture reference from this design record, including interfaces and trade-offs.",
+        "example": "Write the reference for how this system works, from our design notes.",
         "reviewedEntrypointSha256": "1f48def85e10dd63c1e7e71317fb125763d5766ed185ea15da6c0bcc6f562bbc",
         "expect": "It puts together the design and project records you have into one explanation of the system, including security and how it’s run. Each statement links to where it came from. Decisions your records don’t settle are listed for you.",
         "requires": "Needs the source brief, decisions record and requirements, plus a rendering runtime and a brand profile (neutral defaults work).",
@@ -19482,7 +19482,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-business-case/SKILL.md",
       "sourceSha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/write-business-case/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/write-business-case/SKILL.md",
       "taskPackages": [
         {
           "name": "write-business-case",
@@ -19497,7 +19497,7 @@
         "when": "An approver needs to decide whether to fund an initiative.",
         "inputs": "Your sources; the quote; figures from the client on what it’s worth; the dates that matter.",
         "outputs": "A business case with the figures and risks explained; a clear request; if the evidence is too thin, a memo on what to find first.",
-        "example": "Build the business case for this initiative from the quote, the discovery findings and the renewal date.",
+        "example": "Write the business case for this project, using the quote and what we heard from the client.",
         "reviewedEntrypointSha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
         "expect": "It makes the argument a budget holder needs: what the project gives them, what it costs, the other options and what waiting would cost. It includes the case against, because someone will raise it. Figures show their source and the math.",
         "connectors": {
@@ -19712,7 +19712,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-feature-spec/SKILL.md",
       "sourceSha256": "37bec88975ff9246aa2e76451a73e6612f9835c0316634e6edb44b1cb0a7cbce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/write-feature-spec/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/write-feature-spec/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -19727,7 +19727,7 @@
         "when": "A feature needs a PRD, development brief, or acceptance criteria.",
         "inputs": "The problem; who has it; your evidence; any limits; how much you want included.",
         "outputs": "A spec with how the feature behaves; what it must do; how to test each point.",
-        "example": "Write a feature specification with user behavior, requirements, and acceptance criteria.",
+        "example": "Write a spec for this feature that the team can test against.",
         "reviewedEntrypointSha256": "37bec88975ff9246aa2e76451a73e6612f9835c0316634e6edb44b1cb0a7cbce",
         "expect": "It reads your brief and earlier decisions, then writes as much detail as the change needs. If one decision is holding things up, it asks you that one question and drafts the rest meanwhile. Each requirement is something you can see working or not.",
         "connectors": {
@@ -19863,7 +19863,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-portfolio-case-study/SKILL.md",
       "sourceSha256": "e63724e6b513931e13fcb978f715160e8f52132db2136c51a1560413cca69874",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/write-portfolio-case-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/write-portfolio-case-study/SKILL.md",
       "taskPackages": [
         {
           "name": "write-portfolio-case-study",
@@ -19997,7 +19997,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-skill-guide-page/SKILL.md",
       "sourceSha256": "78294af107578f9d9997d1cabf66c2e23045592f7bfe9d6806617bdbf48a04f8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/write-skill-guide-page/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/write-skill-guide-page/SKILL.md",
       "taskPackages": [
         {
           "name": "write-skill-guide-page",
@@ -20012,7 +20012,7 @@
         "when": "A skill needs its guide page, or the page needs a refresh after the skill changed.",
         "inputs": "The skill; your own example, if you have one; a link where people get the skill; your brand.",
         "outputs": "A short plan; one page with the skill’s own result running on it.",
-        "example": "Write the guide page for build-moscow-story-map, based on the release review I did with it.",
+        "example": "Write a page that shows people how to use my story map skill.",
         "reviewedEntrypointSha256": "78294af107578f9d9997d1cabf66c2e23045592f7bfe9d6806617bdbf48a04f8",
         "expect": "Readers see what goes into the skill and the result it made, which they can try on the page. A few findings jump to the matching part of that result. The rest covers how to use the skill and which others go with it.",
         "connectors": {
@@ -20202,7 +20202,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-statement-of-work/SKILL.md",
       "sourceSha256": "33c905d97a88e288fd35562e702da9e0782049d697795b65ad33c0a0edc7d497",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/write-statement-of-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/write-statement-of-work/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -20217,7 +20217,7 @@
         "when": "A fixed-scope, adaptive, or assessment agreement needs drafting.",
         "inputs": "The confirmed quote; your contract template; your brand.",
         "outputs": "A Word document; checked against the scope and terms you chose.",
-        "example": "Draft the selected SOW variant from this confirmed quote and approved contract profile.",
+        "example": "Draft the statement of work from this quote and our contract template.",
         "reviewedEntrypointSha256": "33c905d97a88e288fd35562e702da9e0782049d697795b65ad33c0a0edc7d497",
         "expect": "It works from one version of the quote and picks the contract format that suits the project. The hours and the price have to add up before it writes the document. If they don’t, it goes back to whoever owns the quote. You approve the document and send it yourself.",
         "overview": "It works from one version of the quote and picks the contract format that suits the project. The hours and the price have to add up before it writes the document. If they don’t, it goes back to whoever owns the quote. You approve the document and send it yourself.",
@@ -20506,11 +20506,11 @@
       "title": "Writing",
       "family": 6,
       "description": "Write or review every word a person will read, in any format, so it sounds like a person wrote it. Use before returning a document, page, deck, message, interface label, commit message or pull request description, and when asked for writing integrity, a prose pass, a de-AI pass or to humanize text. Checks saved text with the owner's pattern engine, logs wording corrections as patterns, and writes as the owner or as a brand. Code and exact quotations are exempt.",
-      "status": "github",
+      "status": "local-revision",
       "entrypointChanged": false,
       "sourcePath": "skills/writing/SKILL.md",
       "sourceSha256": "66609c56f04207ba14d06e3ad337552d518c63028ef6d9ab0fb9c0637d5737fe",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/511c3c46e5c792ec5fdba7f2e42700fef21083e8/skills/writing/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/44fe2f0aaddea8ad06ce3242edb52d1eeca85dc1/skills/writing/SKILL.md",
       "taskPackages": [
         {
           "name": "writing",
@@ -20595,7 +20595,7 @@
         "when": "Any document, page, deck, message, interface label, commit message or pull request description is about to go to a reader, the owner corrects wording, or someone asks for writing integrity, a prose pass, a de-AI pass or to humanize text.",
         "inputs": "Your draft or file; where it will appear; who will read it.",
         "outputs": "The finished text; the lines to rewrite, if you gave it a file.",
-        "example": "Check this proposal page before it goes to the client, and log the slogan heading I just fixed as a pattern.",
+        "example": "Check this proposal before it goes to the client.",
         "reviewedEntrypointSha256": "66609c56f04207ba14d06e3ad337552d518c63028ef6d9ab0fb9c0637d5737fe",
         "expect": "It writes in your voice or your brand’s, then checks the text for habits that give away machine writing, such as slogans for headings or a list of three in every sentence. Correct a line and it remembers the habit, so the next piece doesn’t repeat it.",
         "connectors": {
@@ -20879,8 +20879,8 @@
     }
   ],
   "counts": {
-    "github": 97,
-    "local-revision": 0,
+    "github": 91,
+    "local-revision": 6,
     "local-addition": 0,
     "canonical": 97,
     "total": 97,

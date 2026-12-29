@@ -1,6 +1,6 @@
 # Product and experience
 
-Define a product from research and review the screens people use.
+Decide what to build and check that people can use it.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

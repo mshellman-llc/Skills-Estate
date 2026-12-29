@@ -1,6 +1,6 @@
 # Writing and presentation
 
-Check the wording of an artifact and apply an author’s voice or a brand.
+Write in your voice, or put finished work in your brand.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

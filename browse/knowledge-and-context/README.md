@@ -1,6 +1,6 @@
 # Knowledge and context
 
-Keep the current record of a project so the next session can pick it up.
+Keep project notes where the next session can find them.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

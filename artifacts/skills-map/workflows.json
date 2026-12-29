@@ -2,15 +2,15 @@
   {
     "id": "interview-to-decision",
     "audience": "Product and research",
-    "title": "Turn interviews into a product decision",
-    "desc": "For a researcher or product manager with notes but no agreed next move.",
+    "title": "Decide what to build from customer interviews",
+    "desc": "For a researcher or product manager who has notes and needs a decision.",
     "inputs": "Interview notes or transcripts; who attended each one; what you wanted to learn and the decision you need to make; scores for reach and effort, if you have them.",
     "prompt": "Use these interview notes to find what customers need, describe the jobs they’re trying to get done, and rank which problems we should look into next.",
     "outcome": "Findings that point to the quote behind them; job statements; a ranked list of problems with the math shown.",
     "steps": [
       {
         "skill": "synthesize-discovery",
-        "why": "Pull out the findings, the problems and the exact quotes, with each speaker named."
+        "why": "Pull out what each person said, with exact quotes and the problems behind them."
       },
       {
         "skill": "frame-jobs-to-be-done",
@@ -26,7 +26,7 @@
   {
     "id": "idea-to-spec",
     "audience": "Product and research",
-    "title": "Make a feature idea ready to discuss with engineers",
+    "title": "Turn a feature idea into a spec",
     "desc": "For anyone who has to explain a feature before it gets built.",
     "inputs": "The product brief and the problem users have; how the product works now; research, if you have it; other planned work, if the order matters.",
     "prompt": "Turn this feature idea into a spec with how it behaves, what it must do and how we’ll test it. Tell me which decisions we still need to make, and show it on a roadmap if the order matters.",
@@ -50,10 +50,10 @@
   {
     "id": "navigation-repair",
     "audience": "Product and research",
-    "title": "Fix a website people cannot find their way around",
+    "title": "Fix a website people get lost on",
     "desc": "For whoever decides what goes in the site’s menu.",
     "inputs": "The site’s address and a list of its pages; what visitors come to do; anything you’ve seen in search logs or usability tests.",
-    "prompt": "Review this site against what visitors need to do. Suggest clearer menus and labels, plan a usability test for the changes, and check the menu for accessibility problems.",
+    "prompt": "Review this site against what visitors need to do. Suggest clearer menus and labels, and check them for accessibility problems. Then plan a usability test for the changes.",
     "outcome": "A new site structure with the reasons behind it; tasks to test it with visitors; accessibility problems with suggested fixes.",
     "steps": [
       {
@@ -74,7 +74,7 @@
   {
     "id": "process-handoffs",
     "audience": "Operations and delivery",
-    "title": "Find the gaps in an everyday business process",
+    "title": "Fix a process that keeps getting stuck",
     "desc": "For an operations lead improving a process that repeats, such as approvals or onboarding.",
     "inputs": "A written procedure or a description of what happens now; forms and exports; timings and costs, if you have them; research on the people involved, if you have it.",
     "prompt": "Map how this process works now, with who does each step and what happens when something goes wrong. Show me where work gets stuck between people, and rank what to change.",
@@ -101,7 +101,7 @@
     "title": "Plan a sprint your team can finish",
     "desc": "For a team lead or product owner with more work than time.",
     "inputs": "Your list of requirements; the team’s estimates and time off; how much was finished in recent sprints; what “ready” and “done” mean to your team; each week’s meeting notes, once the sprint starts.",
-    "prompt": "Check which of these stories are ready, then suggest a sprint goal and the work that fits our time. Once we start, track the status, risks and decisions.",
+    "prompt": "Check which of these stories are ready, then suggest a sprint goal and the work that fits our time. Once we start, write a status report each week.",
     "outcome": "A list of work that isn’t ready; a sprint goal and a plan that fits the team’s time; a status report each week.",
     "steps": [
       {
@@ -122,19 +122,19 @@
   {
     "id": "signed-project",
     "audience": "Operations and delivery",
-    "title": "Start and test a signed client project",
-    "desc": "For a project manager receiving work from a sales or account team.",
+    "title": "Start a signed client project",
+    "desc": "For a project manager taking over from sales.",
     "inputs": "The signed statement of work and its quote; the deal record; who is taking over delivery; the requirements and test plan, once testing starts.",
-    "prompt": "Build the handoff for this signed project so the delivery lead can accept it. After that, draft the charter, the kickoff decks and the plan for the first weeks, and later the test scripts.",
+    "prompt": "Build the handoff for this signed project so the delivery lead can accept it. After that, draft the charter and the kickoff decks, and later the test scripts.",
     "outcome": "A handoff package; a draft charter and kickoff decks; logs for risks and decisions; test scripts and a tracker for user testing.",
     "steps": [
       {
         "skill": "prepare-delivery-handoff",
-        "why": "Build the handoff from the signed agreement and the deal record, and name who will supply anything that’s left."
+        "why": "Build the handoff from the signed agreement and the deal record."
       },
       {
         "skill": "start-delivery",
-        "why": "Draft the charter, the kickoff decks and the plan for the first weeks, with the scope as it was signed."
+        "why": "Draft the charter and the kickoff decks with the scope as it was signed, then plan the first weeks."
       },
       {
         "skill": "validate-delivery",
@@ -146,7 +146,7 @@
   {
     "id": "salesforce-code",
     "audience": "Salesforce development",
-    "title": "Develop or review a Salesforce change",
+    "title": "Write or review Salesforce code",
     "desc": "For a developer working on Salesforce code in an existing repository.",
     "inputs": "The code repository and the design decisions already made; the GitHub issue for the change; the Salesforce org it goes to.",
     "prompt": "Write or review this Salesforce change against our design decisions. Explain any design problems and test it against the org I confirm. Merge and release it once I approve.",
@@ -169,7 +169,7 @@
     "title": "Set up or repair the checks on a Salesforce project",
     "desc": "For whoever looks after a Salesforce repository whose automatic checks stopped running or were never set up.",
     "inputs": "The Salesforce repository; your tracker, main branch and code host; one recent change to test on; sign-in already set up.",
-    "prompt": "Check how this Salesforce repository is set up and explain what’s missing. Install or repair only what I approve, then test it on one of our changes.",
+    "prompt": "Check how this Salesforce repository is set up and show me what you’d change. Then make the changes I approve and test them on one of our own.",
     "outcome": "A report on what’s working, or the automatic checks installed and repaired; a test on one of your own changes.",
     "steps": [
       {
@@ -186,7 +186,7 @@
   {
     "id": "salesforce-release",
     "audience": "Salesforce development",
-    "title": "Run an existing Salesforce release pipeline",
+    "title": "Release through a Salesforce pipeline",
     "desc": "For a release owner whose repository already uses sf-deploy-engine.",
     "inputs": "The repository with its pipeline settings; the private access token, already stored; the environment you’re releasing to; the tickets or changes to move.",
     "prompt": "Check the Salesforce pipeline and the environment we’re releasing to, then run the step I approve and show me the result.",
@@ -226,19 +226,19 @@
   {
     "id": "scope-agreement",
     "audience": "Sales and consulting",
-    "title": "Compare scope options before writing a statement of work",
-    "desc": "For a consultant or account lead choosing what to include in a proposal.",
+    "title": "Compare options and write the statement of work",
+    "desc": "For a consultant deciding what goes in a proposal.",
     "inputs": "The project brief and any limits; similar past work and your rates; the quote; your contract template.",
     "prompt": "Build these scope options and compare them, with what’s included, what’s left out and how much work each one takes. Then draft the statement of work for the one I choose.",
     "outcome": "The options next to each other on one page; a draft statement of work in Word for the one you choose.",
     "steps": [
       {
         "skill": "scope-project",
-        "why": "List the work in each option with its effort and team. Work with nothing to base an estimate on is left blank."
+        "why": "List the work in each option with its effort and team. Estimates come from similar past work and your rates."
       },
       {
         "skill": "compare-scope-options",
-        "why": "Match each option’s scope, hours, team and price to the quote and put them on one page."
+        "why": "Put the options on one page, with the hours and prices matched to the quote."
       },
       {
         "skill": "write-statement-of-work",
@@ -250,7 +250,7 @@
   {
     "id": "career-application",
     "audience": "Career and applications",
-    "title": "Prepare an application for a specific role",
+    "title": "Apply for a job",
     "desc": "For a job seeker writing a resume and cover letter for one posting.",
     "inputs": "The job posting; your career history and current resume; what you want from a role and the lowest pay you’d accept; your writing profile.",
     "prompt": "Compare this role with what I want and the pay I’d accept, then prepare the application. Use only the experience and results in my files.",
@@ -278,7 +278,7 @@
   {
     "id": "portfolio-story",
     "audience": "Career and applications",
-    "title": "Turn a project into a portfolio case study",
+    "title": "Write a portfolio case study",
     "desc": "For a designer or consultant explaining their own work.",
     "inputs": "What you have from the project; what you did and decided; results you’re allowed to share; your case study template and writing profile.",
     "prompt": "Turn this project into a case study that explains the problem, what I did and decided, and what the work made possible. Tell me what needs permission before I publish it.",
@@ -286,7 +286,7 @@
     "steps": [
       {
         "skill": "write-portfolio-case-study",
-        "why": "Draft the case study, leave a marked space for any missing fact, and check what’s confidential before the clean copy is ready."
+        "why": "Draft the case study from your project files, then take out anything confidential."
       },
       {
         "skill": "writing",
@@ -298,10 +298,10 @@
   {
     "id": "writing-review",
     "audience": "Writing and presentation",
-    "title": "Improve a draft without losing its meaning",
+    "title": "Improve a draft and keep its meaning",
     "desc": "For anyone revising a draft who has to keep the facts and the voice.",
     "inputs": "The draft; who will read it and what it’s for; the facts it has to keep; your writing rules, if you have them.",
-    "prompt": "Review this draft so it’s clear and doesn’t repeat itself. Keep its meaning and voice, point out any claim my facts don’t support, and give me the whole revised draft.",
+    "prompt": "Review this draft so it’s clear and doesn’t repeat itself. Keep its meaning and voice, and give me the whole revised draft.",
     "outcome": "The full revised draft, with quotes and figures kept exact; any claim your facts don’t support, pointed out.",
     "steps": [
       {
@@ -314,7 +314,7 @@
   {
     "id": "decision-deck",
     "audience": "Writing and presentation",
-    "title": "Build a deck that supports a decision",
+    "title": "Build a deck for a decision",
     "desc": "For anyone preparing a pitch or briefing that asks people to decide.",
     "inputs": "The audience and the decision; your sources and numbers; whether you need PowerPoint or a web page; your brand, if you have one.",
     "prompt": "Build a deck for this audience and decision. Use these sources to explain the options and what we recommend, then review the finished deck before I send it.",
@@ -334,7 +334,7 @@
   {
     "id": "sticker-project",
     "audience": "Personal and creative",
-    "title": "Take a sticker idea through design and sheet layout",
+    "title": "Design stickers and lay them out to print",
     "desc": "For a maker designing stickers with words on them.",
     "inputs": "The message and the size; pictures you like; once you’ve approved a design, the image files and how many you need; your project’s sheet tool.",
     "prompt": "Show me different sticker designs for this message and size. Once I choose one and send the image files, lay them out as Cricut Print Then Cut sheets.",
@@ -354,8 +354,8 @@
   {
     "id": "game-planner",
     "audience": "Personal and creative",
-    "title": "Answer a game question from your own planner",
-    "desc": "For a Fortune’s Weave player checking a route, roster or planning decision.",
+    "title": "Answer a Fortune’s Weave question",
+    "desc": "For a Fortune’s Weave player choosing a route or a team.",
     "inputs": "Where your planner is, or an export of your current roster and route; your question.",
     "prompt": "Use my Fortune’s Weave planner to answer this question. Keep what the game sources say apart from your advice, and suggest an update to the planner if I need one.",
     "outcome": "An answer that says where it came from; an update to your planner, if you approve one.",
@@ -370,7 +370,7 @@
   {
     "id": "resume-project",
     "audience": "Skills and knowledge",
-    "title": "Resume a project after a break",
+    "title": "Pick a project back up",
     "desc": "For someone coming back to a project or passing it to another session.",
     "inputs": "The project’s name; what you want done next; its folder or knowledge hub.",
     "prompt": "Find where this project stands. Tell me what’s done and what comes next, then write a handoff another session can use.",
@@ -390,7 +390,7 @@
   {
     "id": "reusable-skill",
     "audience": "Skills and knowledge",
-    "title": "Package a repeated workflow as a reusable skill",
+    "title": "Turn a repeated task into a skill",
     "desc": "For someone adding a skill to their own copy of Skills Estate.",
     "inputs": "The task and how you do it now; example requests and what the result should look like; what has gone wrong before; your copy of Skills Estate; where you’ll use the skill.",
     "prompt": "See if a skill already does this task. If not, turn it into one with clear examples and test it. Then package it so I can install it.",

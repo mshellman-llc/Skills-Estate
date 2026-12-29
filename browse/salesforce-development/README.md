@@ -1,6 +1,6 @@
 # Salesforce development
 
-Build Apex and Lightning components, and run Salesforce checks and deployments.
+Write Salesforce code, test it and release it.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

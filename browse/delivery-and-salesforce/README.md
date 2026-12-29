@@ -1,6 +1,6 @@
 # Delivery and project work
 
-Run a signed project from the sales handoff through closeout.
+Run a signed project from handoff to close.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 
