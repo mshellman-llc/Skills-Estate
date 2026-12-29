@@ -16,6 +16,10 @@ A journey runs skills in order for one job, using `artifacts/skills-map/workflow
 
 Pages link as `#skill-<id>`, `#workflow-<id>`, `#workflow-<id>-step-<n>`, `#plugin-<id>` and `#family-<id>`. `#workflows` and `#journeys` open the journey list, and older `#skill-` and `#workflow-` links still open. A step change replaces the address rather than adding history.
 
+## The public page
+
+The portfolio target opens a different page from the same data, `PublicApp` in `app.js`. It has three tabs. Skills lists every skill a person can ask for, with a search field and one link per family. Jobs lists the workflows. Install covers the marketplace and what each plugin holds. Each skill and job has its own page, on the same `#skill-`, `#workflow-`, `#plugin-` and `#family-` links as the workspace page. Steps of a larger skill show up in search, and shared parts open only from a direct link. The page prints no counts.
+
 ## Files
 
 - `app.js` mounts the page from the LiveLaughCode components in `vendor/bundle.js`.

@@ -427,5 +427,97 @@
         toast ? h('div', { className: 'se-toast' }, h(L.Toast, null, toast)) : null));
   }
 
-  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+
+  // The public page: one searchable list of skills, one page per skill, the jobs that run several skills, and how to install.
+  // It opens on what a visitor can use. Shared parts and steps of a larger skill stay reachable from the skill that runs them.
+  var NAMES = [[/\bsalesforce\b/g, 'Salesforce'], [/\bmoscow\b/g, 'MoSCoW'], [/\bgithub\b/g, 'GitHub'], [/\bskills estate\b/g, 'Skills Estate'], [/\bestate skill\b/g, 'Skills Estate skill'], [/\bdevops\b/g, 'DevOps']];
+  function nice(t) { return NAMES.reduce(function (x, n) { return x.replace(n[0], n[1]); }, t); }
+  function PublicApp() {
+    var s_r = useState(parse()), r = s_r[0];
+    var s_q = useState(''), q = s_q[0], s_n = useState(0);
+    var s_theme = useState(function () { try { return localStorage.getItem('se-theme') || 'dark'; } catch (e) { return 'dark'; } }), theme = s_theme[0];
+    var root = useRef(null), first = useRef(true);
+    var view = r.sel ? 'skill' : r.wsel ? 'job' : r.view === 'workflows' ? 'jobs' : r.view === 'plugins' ? 'install' : 'skills';
+    var family = r.family || 'all', key = view + (r.sel || r.wsel || '');
+
+    useEffect(function () {
+      function on() { s_r[1](parse()); if (parent !== window && D.pageUrl) parent.postMessage({ type: 'skills-site-hash', hash: location.hash }, location.origin); }
+      addEventListener('hashchange', on); return function () { removeEventListener('hashchange', on); };
+    }, []);
+    useEffect(function () { document.documentElement.setAttribute('data-theme', theme); try { localStorage.setItem('se-theme', theme); } catch (e) {} }, [theme]);
+    // The search field empties when it leaves the screen, so the words behind it go too.
+    function clear() { s_q[1](''); s_n[1](function (n) { return n + 1; }); }
+    useEffect(function () { if (view !== 'skills') s_q[1](''); }, [view]);
+    // A new page starts at its heading, for the eye and for a screen reader.
+    useEffect(function () { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); var t = root.current.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }, [key]);
+    // #plugin-<id> opens Install at that plugin.
+    useEffect(function () { var el = r.psel && document.getElementById('plugin-' + r.psel); if (el) el.scrollIntoView({ block: 'center' }); }, [r.psel]);
+    useEffect(function () { if (window.LLCPage) window.LLCPage.init(root.current); });
+
+    function link(href, label, cls, current) { return h('a', { key: href, href: href, className: cls, 'aria-current': current ? 'page' : undefined }, label); }
+    function skillLinks(ids) { return h('span', { className: 'se-links' }, ids.map(function (id) { return link('#skill-' + id, nice(SK[id].title), 'se-link'); })); }
+    function part(label, value) { return value ? h('section', null, h('h2', null, label), typeof value === 'string' ? h('p', null, value) : value) : null; }
+    function icon(id) { return h('span', { className: 'sp-ico', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: D.icons[D.icons._map[id]] || '' } }); }
+
+    var tab = view === 'skill' ? 'skills' : view === 'job' ? 'jobs' : view;
+    var nav = h('nav', { className: 'sp-tabs', 'aria-label': 'Skills Estate' }, link('#skills', 'Skills', '', tab === 'skills'), link('#journeys', 'Jobs', '', tab === 'jobs'), link('#plugins', 'Install', '', tab === 'install'));
+
+    function skills() {
+      var w = words(q), hits = D.skills.filter(function (s) { return (w.length ? s.kind !== 'support' : s.kind === 'task') && (family === 'all' || s.family === family) && w.every(function (x) { return HAY[s.id].indexOf(x) >= 0; }); });
+      var fams = D.families.filter(function (f) { return D.skills.some(function (s) { return s.family === f.id && s.kind === 'task'; }); });
+      return h(R.Fragment, null,
+        h('div', { className: 'sp-find' },
+          h('div', { key: s_n[0], className: 'se-grow', onInput: function (e) { if (e.target.tagName === 'INPUT') s_q[1](e.target.value); } }, h(L.FilterBar, { search: 'Search skills, such as sprint or proposal', filters: [] })),
+          h('div', { className: 'sp-chips', role: 'group', 'aria-label': 'Kind of work' }, link('#skills', 'All', 'se-link', family === 'all'), fams.map(function (f) { return link('#family-' + f.id, f.title, 'se-link', family === f.id); }))),
+        h('div', { 'aria-live': 'polite' }, hits.length ? fams.map(function (f) {
+          var mine = hits.filter(function (s) { return s.family === f.id; }); if (!mine.length) return null;
+          return h('section', { key: f.id, className: 'sp-fam' }, h('header', null, icon(f.id), h('div', null, h('h2', null, f.title), h('p', null, f.desc))),
+            h('div', { className: 'sp-grid' }, mine.map(function (s) { return h('a', { key: s.id, href: '#skill-' + s.id, className: 'sp-card' }, h('strong', null, nice(s.title)), h('span', null, s.what)); })));
+        }) : h(L.EmptyState, { title: 'No skills match “' + q + '”', action: h(L.Button, { variant: 'secondary', size: 'sm', onClick: clear }, 'Clear search') }, 'Try a shorter word, such as scope or test.')));
+    }
+
+    function skill() {
+      var s = SK[r.sel], parent = s.modeOf && SK[s.modeOf[0]], pl = s.plugin || (parent && parent.plugin);
+      return h('div', { className: 'sp-one' },
+        h('div', null, link('#family-' + s.family, FAM[s.family].title, 'sp-back'), h('h1', null, nice(s.title)), h('p', { className: 'sp-lead' }, s.what),
+          part('What it does', s.overview), part('Give it', s.inputs), part('You get', s.outputs), part('If something is missing', s.missing),
+          usedIn[s.id] ? part('Jobs that use it', h('span', { className: 'se-links' }, usedIn[s.id].map(function (id) { return link('#workflow-' + id, WF[id].title, 'se-link'); }))) : null),
+        h('aside', { className: 'sp-side' },
+          s.example ? h(R.Fragment, null, h('h2', null, 'Ask Claude'), h(CodeBlock, { text: s.example, prompt: true })) : null,
+          h('h2', null, 'Get it'), h('p', null, parent ? 'It runs as part of ' : pl ? 'It comes in the ' + pl + ' plugin.' : 'It installs with the skills that use it.', parent ? link('#skill-' + parent.id, nice(parent.title), 'sp-link') : null, parent ? '.' : null),
+          h('div', { className: 'se-row' }, h(L.Button, { variant: 'primary', size: 'sm', href: '#plugins' }, 'How to install'), s.downloadUrl ? h(L.Button, { variant: 'secondary', size: 'sm', href: s.downloadUrl }, 'Download') : null)));
+    }
+
+    function jobs() {
+      var kinds = []; D.workflows.forEach(function (w) { if (kinds.indexOf(w.kind) < 0) kinds.push(w.kind); });
+      return kinds.map(function (k) { return h('section', { key: k, className: 'sp-fam' }, h('header', null, h('div', null, h('h2', null, k))),
+        h('div', { className: 'sp-grid' }, D.workflows.filter(function (w) { return w.kind === k; }).map(function (w) { return h('a', { key: w.id, href: '#workflow-' + w.id, className: 'sp-card' }, h('strong', null, w.title), h('span', null, w.desc)); }))); });
+    }
+
+    function job() {
+      var w = WF[r.wsel];
+      return h('div', { className: 'sp-one' },
+        h('div', null, link('#journeys', 'Jobs', 'sp-back'), h('h1', null, w.title), h('p', { className: 'sp-lead' }, w.desc),
+          h('ol', { className: 'sp-steps' }, w.steps.map(function (st, i) { return h('li', { key: i, className: r.step === i ? 'is-on' : undefined }, h('a', { href: '#skill-' + st.skill }, nice(SK[st.skill].title)), h('p', null, st.why)); }))),
+        h('aside', { className: 'sp-side' }, h('h2', null, 'Ask Claude'), h(CodeBlock, { text: w.prompt, prompt: true }), h('h2', null, 'Bring'), h('p', null, w.inputs), h('h2', null, 'You get'), h('p', null, w.outcome)));
+    }
+
+    function install() {
+      return h(R.Fragment, null,
+        h('ol', { className: 'sp-steps sp-wide' },
+          h('li', null, h('strong', null, 'Add Skills Estate to Claude'), h('p', null, 'In the Claude app, open Customize, then Plugins, then Add, and enter mshellman-llc/Skills-Estate. In Claude Code, run this command.'), h(CodeBlock, { text: '/plugin marketplace add mshellman-llc/Skills-Estate' })),
+          h('li', null, h('strong', null, 'Install a plugin'), h('p', null, 'Pick the plugins that hold the skills you need. They’re listed below.')),
+          h('li', null, h('strong', null, 'Ask for the work'), h('p', null, 'Describe the job in your own words, and Claude picks the skill.'))),
+        h('div', { className: 'sp-plugs' }, D.plugins.filter(function (p) { return p.skills.length; }).map(function (p) { return h('section', { key: p.id, id: 'plugin-' + p.id }, h('h2', null, p.id), skillLinks(p.skills.filter(function (id) { return SK[id].kind === 'task'; }))); })));
+    }
+
+    var one = view === 'skill' || view === 'job';
+    return h('div', { ref: root, className: 'se-pub' },
+      h('div', { className: 'sp-host' }, h(L.TopBar, { lead: h(L.Breadcrumb, { items: ['Skills Estate'] }) }, h(L.IconButton, { icon: theme === 'dark' ? 'sun' : 'moon', label: theme === 'dark' ? 'Switch to Day' : 'Switch to Night', size: 'sm', onClick: function () { s_theme[1](theme === 'dark' ? 'light' : 'dark'); } }))),
+      h('header', { className: 'llc-feature glow sp-head' }, h('div', { className: 'in' }, h(one ? 'p' : 'h1', { className: 'sp-title' }, 'Skills Estate'),
+        one ? null : h('p', null, 'Skills are instructions that teach Claude how to do a job. These cover client and product work, such as scoping a project or planning a sprint.'), nav)),
+      h('main', { className: 'sp-body', key: key }, view === 'skills' ? skills() : view === 'skill' ? skill() : view === 'jobs' ? jobs() : view === 'job' ? job() : install()));
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.publicMap ? PublicApp : App));
 })();
