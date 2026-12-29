@@ -34,9 +34,9 @@ Review every authored sentence before returning it. For saved text, run the owne
 
 Fix a finding by rewriting the sentence and check again. Do not dismiss it because the file is internal, technical, AI-facing or temporary. Do not rename the file, reformat the same prose or mark your own text as quoted to get a clean result. When the engine cannot run, read the text against the rules and say the check did not run.
 
-A literal source span can be preserved when its exact wording is required. Identify the source and exact span in the internal review record; continue reviewing all surrounding authored text. Do not use a source-span record to excuse a writing pattern you introduced. Keep source review records out of the delivered text unless the reader needs them.
+A literal source span can be preserved when its exact wording is required. Keep the source available when a formal review requires it and continue reviewing all surrounding authored text. Do not use a source-span record to excuse a writing pattern you introduced. Keep source review records out of the delivered text unless the reader needs them.
 
-Apply a user's wording correction to every affected passage in the current work. Repair the recurring construction, not only the example the user pointed out. Preserve before-and-after files for a substantive rewrite. The release review must inspect actual outputs from the skill, including instructions and internal records.
+Apply a user's wording correction to every affected passage in the current work. Repair the recurring construction, not only the example the user pointed out. Use existing version history for a substantive rewrite. The release review must inspect actual outputs from the skill, including instructions and internal records.
 
 ## Read for the actual work
 

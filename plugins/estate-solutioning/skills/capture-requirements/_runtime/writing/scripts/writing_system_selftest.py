@@ -35,6 +35,19 @@ class InstructionsTest(unittest.TestCase):
         return subprocess.run([sys.executable, str(TOOL), 'instructions', '--home', str(self.home), *args],
                               capture_output=True, text=True, env=env or self.env, timeout=60)
 
+    def test_rotates_only_generated_backups_after_install(self):
+        backups = self.agent / 'backups'
+        backups.mkdir(parents=True)
+        for n in ('claude-code-20250101T000000Z.md','claude-code-20250102T000000Z.md',
+                  'codex-20250101T000000Z.md','claude-code-owner.md'):
+            (backups / n).write_text('prior instructions')
+        r = self.run_tool('--install', '--json')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse((backups / 'claude-code-20250101T000000Z.md').exists())
+        self.assertTrue((backups / 'claude-code-20250102T000000Z.md').exists())
+        self.assertTrue((backups / 'codex-20250101T000000Z.md').exists())
+        self.assertTrue((backups / 'claude-code-owner.md').exists())
+
     def test_report_without_install_changes_nothing(self):
         before = (self.home / '.claude' / 'CLAUDE.md').read_text()
         out = self.run_tool('--json')

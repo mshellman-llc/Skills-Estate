@@ -6,41 +6,19 @@ Ask only for a missing decision that materially changes the result. Reuse approv
 
 Use an available document, spreadsheet, presentation, PDF, or browser tool when that format needs it. Never claim a tool, endpoint, schema, or service exists because an older skill named it. Inspect the connected capability or current project documentation first. If an integration is unavailable, prepare a clearly labeled local artifact and name the missing operation.
 
-Keep factual evidence attached to the internal working record. Reader-facing copy should contain the facts and qualifications its audience needs. Do not hide material uncertainty or add internal audit labels merely to show that a check happened.
+Use what the user tells you and reuse settled facts. Check a detail quietly when it changes the answer, conflicts with the current record or needs fresh verification. Verify material claims for public, client and hiring work against the relevant source. Keep private material private. Honor approval boundaries and required disclosures. Cite sources when requested or useful to the reader. For an audit, follow the requested evidence standard.
 
-Source facts constrain what you can claim; they do not all belong in the finished copy. Select details for the audience’s understanding, decision or action and the requested scope. Keep unclaimed outcomes, drafting instructions and internal evidence notes in working records unless the reader needs them. Before adding a caveat, identify the claim or decision it qualifies. Retain material limits, required disclosures and correction notices the reader needs. When the task is an audit, evidence review or status report, report the relevant gaps directly.
+This rule applies across skills. Answer routine questions directly. Make ordinary edits in place without creating a claim ledger or a report. Use formal evidence workflows only for the part of the work that requires them.
 
 Restore the audience’s actual purpose across copy, titles, diagrams, UI and interactions. Do not organize the result around denying the old mistake, explaining the revision or describing what the artifact includes. Read it without chat history: remove anything the audience needs only because the AI got it wrong. Explain corrections separately when asked; retain notices the reader needs to act.
 
-Before delivery, compare the finished content against the source and request, compute any totals, inspect the rendered result through its DOM and page text when layout matters, and verify the destination when a write was requested. State the actual layer reached: prepared locally, installed, committed, pushed, published, or verified in the destination.
+Check the result where it will be used. Give the answer or link and mention only a limitation that matters to the user.
 
 ## Keep client knowledge current during normal work
 
-Client knowledge upkeep is part of the requested work. Trigger it when a meeting,
-message, uploaded file, tracker change, implementation result or user correction
-adds or changes durable client knowledge. The user does not need to ask to save
-knowledge or clean up the Hub. This applies to every configured client; no client
-name or private path belongs in the reusable workflow.
+When a decision or correction changes what someone needs to know later, update the affected passage in the existing record through the configured writer. Check the save quietly. Keep the dated source where it belongs and link to it. Never infer that a proposal was approved.
 
-At the start, resolve the client and engagement through the configured Hub and
-read its owning Markdown. Use `manage-consulting-knowledge` and its maintained
-context procedure when available. If it is not available, apply the same steps
-through the supported adapter: preserve the dated source, capture the finding,
-reconcile the affected existing MDs, read them back, confirm their refresh and
-check retrieval. A captured fact, source file, deliverable or session note alone
-does not finish that work. Do not wait for a later cleanup task.
-
-Check client context, the owner's work, workstreams, findings and outcomes for
-claims the new evidence changes. Keep filenames stable, retain dated history
-where it explains a changed answer, and advance only affected evidence dates.
-Register existing useful owners when upkeep is missing. Use the required writer
-for formal records; a blocked record stays pending with its next action.
-
-Before closing, resolve pending intake and MD refreshes. A read-only lookup,
-formatting change or repeated source may change no durable knowledge; record the
-specific reason and leave the MD bodies and evidence dates intact. Never invent
-a finding or bump a date to satisfy a gate. Report the saved MDs and the actual
-completion state. A drive scanner detects files; it does not synthesize meetings.
+Skip the session note and refresh when the answer stays the same. Leave unrelated pending reviews in the background. Use the existing history for recovery. Create a handoff only when it helps someone resume unfinished work or the user requests one.
 
 ## Choose visuals and interactions for the reader's task
 
