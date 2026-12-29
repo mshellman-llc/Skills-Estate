@@ -464,6 +464,18 @@
     "0.4.116": {
       "content_sha256": "f1de298144fbcae5d8015e0f6fa3ff93e6e558d66c6532a94ba2adbac215e962",
       "note": "Reuse settled facts and update only changed answers. Keep routine reviews in the background and limit generated instruction backups."
+    },
+    "0.4.117": {
+      "content_sha256": "d3af295c34d8095a4f8f8134d6adbaa03bb543ab36a362e9cae27dbdbd409ab8",
+      "note": "Plain words on every public skill and job, and a new public Skills Estate page"
+    },
+    "0.4.118": {
+      "content_sha256": "d3af295c34d8095a4f8f8134d6adbaa03bb543ab36a362e9cae27dbdbd409ab8",
+      "note": "Let visitors explore the skills by group and walk through a client project"
+    },
+    "0.4.119": {
+      "content_sha256": "a64c9e24db6df0999d53abc365f3a0a03f9a4751b81bf4000f4dc3516c8be4b6",
+      "note": "Show each skill's results as whole items"
     }
   },
   "source_conflicts": [

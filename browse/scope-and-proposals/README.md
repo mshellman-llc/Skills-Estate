@@ -1,6 +1,6 @@
 # Scope and proposals
 
-Put an offer’s scope and commercial terms in writing.
+Work out what a project includes and what it costs, then write it up.
 
 [All groups](../README.md) · [Interactive map](../../artifacts/skills-map/README.md)
 

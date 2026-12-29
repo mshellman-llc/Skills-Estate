@@ -1,24 +1,80 @@
 [
   {
+    "id": "client-project",
+    "audience": "Operations and delivery",
+    "title": "Take a client project from first call to go-live",
+    "desc": "For a consultant who sells the work and then delivers it.",
+    "inputs": "What you know about the company; the call transcripts; your rates and contract template; the team’s capacity; the Salesforce org, if the project changes one.",
+    "prompt": "I have a first call with a new client next week. Prepare me for it, then stay with the project through the scope, the statement of work, the sprints and the go-live.",
+    "outcome": "A call brief and findings; a scope with estimates; a statement of work; a handoff package and sprint plans; test scripts and a go-live plan.",
+    "steps": [
+      {
+        "skill": "prepare-sales-pursuit",
+        "why": "Write the call brief, with the questions to ask in order."
+      },
+      {
+        "skill": "synthesize-discovery",
+        "why": "Read the transcript and list the client’s problems with their exact quotes."
+      },
+      {
+        "skill": "scope-project",
+        "why": "Break the work into pieces and estimate the hours for each one."
+      },
+      {
+        "skill": "build-deck",
+        "why": "Build the presentation around the decision the client has to make."
+      },
+      {
+        "skill": "write-statement-of-work",
+        "why": "Draft the statement of work once the client has confirmed the quote."
+      },
+      {
+        "skill": "prepare-delivery-handoff",
+        "why": "Gather what sales agreed into one package for the delivery team."
+      },
+      {
+        "skill": "plan-sprint",
+        "why": "Pick a sprint goal and the work that fits the time the team has."
+      },
+      {
+        "skill": "deliver-salesforce-change",
+        "why": "Build each Salesforce change from its ticket and try it against the org before release."
+      },
+      {
+        "skill": "validate-delivery",
+        "why": "Write a test script for each requirement and track what fails."
+      },
+      {
+        "skill": "manage-cutover-closeout",
+        "why": "Plan the go-live, then record the acceptance and close the project."
+      },
+      {
+        "skill": "capture-knowledge",
+        "why": "Save what the project taught you where the next one will find it."
+      }
+    ],
+    "note": "Run each step when the project reaches it. Each skill also works by itself."
+  },
+  {
     "id": "interview-to-decision",
     "audience": "Product and research",
-    "title": "Turn interviews into a product decision",
-    "desc": "For a researcher or product manager with notes but no agreed next move.",
-    "inputs": "Interview notes or transcripts, who attended each one, the research question, the decision you need to make and any scoring inputs you have, such as reach, impact, confidence and effort for RICE.",
-    "prompt": "Use these interview notes to identify supported needs, write job statements from them, and rank which problems deserve investigation next.",
-    "outcome": "Findings tied to source passages, job statements, and a ranked list of problems with each score’s formula and any unsourced input flagged.",
+    "title": "Decide what to build from customer interviews",
+    "desc": "For a researcher or product manager who has notes and needs a decision.",
+    "inputs": "Interview notes or transcripts; who attended each one; what you wanted to learn and the decision you need to make; scores for reach and effort, if you have them.",
+    "prompt": "Use these interview notes to find what customers need, describe the jobs they’re trying to get done, and rank which problems we should look into next.",
+    "outcome": "Findings that point to the quote behind them; job statements; a ranked list of problems with the math shown.",
     "steps": [
       {
         "skill": "synthesize-discovery",
-        "why": "Extract findings, pain points and exact quotes from the interviews, with each speaker named."
+        "why": "Pull out what each person said, with exact quotes and the problems behind them."
       },
       {
         "skill": "frame-jobs-to-be-done",
-        "why": "Write job statements from the struggling moments and hire and fire criteria in those findings."
+        "why": "Describe what customers were trying to get done, using the moments they struggled or switched."
       },
       {
         "skill": "prioritize-work",
-        "why": "Rank the resulting problems with one named scoring method, such as RICE or Opportunity Score."
+        "why": "Rank the problems with one scoring method and show how each score was reached."
       }
     ],
     "note": "If you only have internal opinions, use them as hypotheses. They cannot stand in for interview findings."
@@ -26,23 +82,23 @@
   {
     "id": "idea-to-spec",
     "audience": "Product and research",
-    "title": "Make a feature idea ready to discuss with engineers",
-    "desc": "For a product owner, founder or designer who needs behavior defined before implementation.",
-    "inputs": "The product’s brief or folder, the user problem, existing behavior and constraints, any research or support evidence, and other planned work if sequencing matters.",
-    "prompt": "Turn this feature idea into a specification with user flows, requirements and testable acceptance criteria. Identify the decisions we still need to make, and if sequencing matters, show the feature on a roadmap beside its dependencies.",
-    "outcome": "A feature specification for the release decision it serves, with user flows, requirements, testable acceptance criteria and the decisions still open, and a roadmap when sequencing matters.",
+    "title": "Turn a feature idea into a spec",
+    "desc": "For anyone who has to explain a feature before it gets built.",
+    "inputs": "The product brief and the problem users have; how the product works now; research, if you have it; other planned work, if the order matters.",
+    "prompt": "Turn this feature idea into a spec with how it behaves, what it must do and how we’ll test it. Tell me which decisions we still need to make, and show it on a roadmap if the order matters.",
+    "outcome": "A feature spec with how it should behave and how to test it; the decisions still open; a roadmap, if the order matters.",
     "steps": [
       {
         "skill": "develop-product",
-        "why": "Check the current product evidence and identify the release decision the feature serves."
+        "why": "Look at what’s known about the product and which release this feature belongs to."
       },
       {
         "skill": "write-feature-spec",
-        "why": "Turn the evidence and release decision into user flows, requirements and acceptance criteria."
+        "why": "Write how the feature behaves, what it must do and how to test each point."
       },
       {
         "skill": "build-roadmap",
-        "why": "If sequencing is part of the decision, show the feature alongside dependencies and other planned work."
+        "why": "Show the feature on a roadmap next to the work it depends on, when the order matters."
       }
     ],
     "note": "A small, well-understood change can start at Write feature spec."
@@ -50,23 +106,23 @@
   {
     "id": "navigation-repair",
     "audience": "Product and research",
-    "title": "Fix a website people cannot find their way around",
-    "desc": "For a designer, founder or content owner who decides the site’s navigation and labels.",
-    "inputs": "The site’s URL, its sitemap or page inventory, the main visitor tasks, and any search or usability observations.",
-    "prompt": "Review this site against the tasks visitors need to complete. Propose clearer navigation and labels, prepare a usability study to test the changes, and check the navigation for accessibility barriers.",
-    "outcome": "A proposed site structure, the reasons behind its labels, participant tasks that test whether people find the right content, and accessibility findings with proposed repairs.",
+    "title": "Fix a website people get lost on",
+    "desc": "For whoever decides what goes in the site’s menu.",
+    "inputs": "The site’s address and a list of its pages; what visitors come to do; anything you’ve seen in search logs or usability tests.",
+    "prompt": "Review this site against what visitors need to do. Suggest clearer menus and labels, and check them for accessibility problems. Then plan a usability test for the changes.",
+    "outcome": "A new site structure with the reasons behind it; tasks to test it with visitors; accessibility problems with suggested fixes.",
     "steps": [
       {
         "skill": "design-information-architecture",
-        "why": "Compare the content structure with visitor tasks and propose navigation and labels."
+        "why": "Compare the pages with what visitors came to do, then suggest menus and labels."
       },
       {
         "skill": "plan-usability-study",
-        "why": "Turn the risky navigation assumptions into neutral participant tasks."
+        "why": "Turn the riskiest guesses about the menu into tasks you can test with people."
       },
       {
         "skill": "audit-accessibility",
-        "why": "Check the site against WCAG 2.2 AA for barriers that keep people from using the navigation."
+        "why": "Check for anything that stops people with disabilities from using the menu."
       }
     ],
     "note": "Usability findings require actual participant observations; an agent walkthrough is not a substitute."
@@ -74,23 +130,23 @@
   {
     "id": "process-handoffs",
     "audience": "Operations and delivery",
-    "title": "Find the gaps in an everyday business process",
-    "desc": "For an operations lead improving approvals, onboarding or another recurring process.",
-    "inputs": "An existing SOP, staff notes, forms, system exports or a description of what happens today, any durations, costs or team estimates you have for scoring changes, and touchpoints or research on the experience of the people involved.",
-    "prompt": "Map how this process currently works, including triggers, owners, systems and exceptions. Show the handoffs that need clarification, map the experience of the customers or staff involved where they feel its delays or errors, and propose changes ranked with one named scoring method.",
-    "outcome": "A map of the current process, unresolved ownership questions, a journey map and service blueprint where customers or staff feel those delays or errors, and ranked changes with any guessed score flagged.",
+    "title": "Fix a process that keeps getting stuck",
+    "desc": "For an operations lead improving a process that repeats, such as approvals or onboarding.",
+    "inputs": "A written procedure or a description of what happens now; forms and exports; timings and costs, if you have them; research on the people involved, if you have it.",
+    "prompt": "Map how this process works now, with who does each step and what happens when something goes wrong. Show me where work gets stuck between people, and rank what to change.",
+    "outcome": "A map of the process as it runs now; steps nobody owns; a journey map where people feel the delays; changes in order of importance.",
     "steps": [
       {
         "skill": "design-process",
-        "why": "Document the actual steps and exceptions, or use Optimize mode to find where the process loses time, money or quality."
+        "why": "Write down the steps and exceptions, or find where the process loses time and money."
       },
       {
         "skill": "map-journey",
-        "why": "When a customer’s or staff member’s experience is part of the gap, connect those steps to the people involved and the systems supporting them."
+        "why": "Show what customers or staff go through, when their experience is part of the problem."
       },
       {
         "skill": "prioritize-work",
-        "why": "Rank the proposed changes with one named scoring method, such as RICE or a weighted decision matrix."
+        "why": "Rank the changes with one scoring method and mark any guessed score."
       }
     ],
     "note": "Design process alone is enough for an SOP. For a sales process spread across CRM exports and discovery files, use Map sales process instead."
@@ -98,23 +154,23 @@
   {
     "id": "sprint-plan",
     "audience": "Operations and delivery",
-    "title": "Plan a sprint that fits the team’s capacity",
-    "desc": "For a team lead or product owner with more backlog than capacity.",
-    "inputs": "The Requirements tab from Capture requirements, team estimates and availability, recent velocity, the RAID log, and the definitions of ready and done; the decision log and each week’s meeting notes once the sprint starts.",
-    "prompt": "Review this backlog for readiness, propose a sprint goal with commit and stretch work that fits our available capacity, then track the sprint’s status, risks and decisions.",
-    "outcome": "Readiness gaps, a sprint goal and a proposed commit and stretch split sized to the team’s capacity, then a weekly status report and RAID and decision log entries during the sprint.",
+    "title": "Plan a sprint your team can finish",
+    "desc": "For a team lead or product owner with more work than time.",
+    "inputs": "Your list of requirements; the team’s estimates and time off; how much was finished in recent sprints; what “ready” and “done” mean to your team; each week’s meeting notes, once the sprint starts.",
+    "prompt": "Check which of these stories are ready, then suggest a sprint goal and the work that fits our time. Once we start, write a status report each week.",
+    "outcome": "A list of work that isn’t ready; a sprint goal and a plan that fits the team’s time; a status report each week.",
     "steps": [
       {
         "skill": "refine-backlog",
-        "why": "Identify unclear, oversized or blocked items before selecting the sprint."
+        "why": "Find the stories that are too big or unclear to start before you pick any."
       },
       {
         "skill": "plan-sprint",
-        "why": "Size the commitment against each person’s available capacity and the sprint goal."
+        "why": "Fit the work to the time each person has and to one goal."
       },
       {
         "skill": "track-delivery",
-        "why": "During delivery, record status, risks and decisions in the weekly status report and the RAID and decision logs."
+        "why": "Report the status each week and keep the risk and decision logs up to date."
       }
     ],
     "note": "If estimates or capacity are missing, the team supplies them before Claude proposes a commitment."
@@ -122,23 +178,23 @@
   {
     "id": "signed-project",
     "audience": "Operations and delivery",
-    "title": "Start and validate a signed client project",
-    "desc": "For a project manager receiving work from a sales or account team.",
-    "inputs": "The executed statement of work, its quote, the deal record and the receiving delivery owner; the requirements workbook and Test Plan once testing starts.",
-    "prompt": "Build the handoff package for this signed project so the receiving owner can accept it. Once it is accepted, draft the charter, kickoff decks and Sprint 0 plan, and later the test scripts, UAT tracker and defect log.",
-    "outcome": "A handoff package, a draft charter with RAID and decision logs, kickoff decks, a Sprint 0 plan, test scripts traced to the requirements, a UAT tracker and a defect log.",
+    "title": "Start a signed client project",
+    "desc": "For a project manager taking over from sales.",
+    "inputs": "The signed statement of work and its quote; the deal record; who is taking over delivery; the requirements and test plan, once testing starts.",
+    "prompt": "Build the handoff for this signed project so the delivery lead can accept it. After that, draft the charter and the kickoff decks, and later the test scripts.",
+    "outcome": "A handoff package; a draft charter and kickoff decks; logs for risks and decisions; test scripts and a tracker for user testing.",
     "steps": [
       {
         "skill": "prepare-delivery-handoff",
-        "why": "Build the handoff package from the executed statement of work, quote and deal record, with every gap given a named owner."
+        "why": "Build the handoff from the signed agreement and the deal record."
       },
       {
         "skill": "start-delivery",
-        "why": "Draft the charter, kickoff decks and Sprint 0 plan from the accepted handoff, restating the executed statement of work’s scope without renegotiating it."
+        "why": "Draft the charter and the kickoff decks with the scope as it was signed, then plan the first weeks."
       },
       {
         "skill": "validate-delivery",
-        "why": "Use the requirements workbook and Test Plan to build test scripts traced to each requirement, a UAT tracker and a defect log."
+        "why": "Write a test script for each requirement, then track user testing and defects."
       }
     ],
     "note": "Run each step when the project reaches it, starting with the handoff at signature."
@@ -146,19 +202,19 @@
   {
     "id": "salesforce-code",
     "audience": "Salesforce development",
-    "title": "Develop or review a Salesforce change",
-    "desc": "For a developer working on Apex, triggers or LWC in an existing repository.",
-    "inputs": "The repository with its Apex and LWC files, its architecture decisions, the GitHub issue for the change and the confirmed target org.",
-    "prompt": "Write or review this Salesforce change against the project’s architecture decisions. Keep business logic reusable across entry points, explain design issues, run local checks and a dry run against the confirmed org, then merge and deploy once I authorize it.",
-    "outcome": "A code change or specific review findings, architecture-check results, and validation and deployment evidence.",
+    "title": "Write or review Salesforce code",
+    "desc": "For a developer working on Salesforce code in an existing repository.",
+    "inputs": "The code repository and the design decisions already made; the GitHub issue for the change; the Salesforce org it goes to.",
+    "prompt": "Write or review this Salesforce change against our design decisions. Explain any design problems and test it against the org I confirm. Merge and release it once I approve.",
+    "outcome": "A code change, or a list of what to fix; proof that it was tested and released.",
     "steps": [
       {
         "skill": "apply-salesforce-patterns",
-        "why": "Read the project’s architecture decisions, then write or review code in the trigger, service, selector, unit-of-work and controller layers, and run the architecture checker."
+        "why": "Write or review the code against your project’s design decisions, then run the structure check."
       },
       {
         "skill": "deliver-salesforce-change",
-        "why": "On a single-org project, work from the change’s GitHub issue in an isolated worktree, run local checks and a dry run against the confirmed org, then squash-merge and deploy from main."
+        "why": "Take the change from its GitHub issue through local checks and a trial run, then merge and release it once you approve."
       }
     ],
     "note": "Configure Salesforce project is a separate option when you want to install or repair delivery standards and Claude hooks; do not run it just to review code."
@@ -166,19 +222,19 @@
   {
     "id": "salesforce-hooks",
     "audience": "Salesforce development",
-    "title": "Set up, audit or repair a Salesforce repository’s Claude hooks",
-    "desc": "For a maintainer whose hooks stopped running, whose tracker or trunk branch changed, or whose team is adopting delivery standards.",
-    "inputs": "The Salesforce repository with any existing hooks and its CLAUDE.md or AGENTS.md, the intended tracker, trunk branch, host and ownership mode, the team’s architecture decisions, one real Apex or LWC change, and authentication already set up.",
-    "prompt": "Audit this Salesforce repository’s delivery standards and Claude hooks and explain the gaps. Install or repair only what I approve, preserve working configuration and run the architecture checker on one real change.",
-    "outcome": "A standards audit, or hooks and a CLAUDE.md or AGENTS.md block installed or repaired and checked to confirm each is armed, plus architecture-check results.",
+    "title": "Set up or repair the checks on a Salesforce project",
+    "desc": "For whoever looks after a Salesforce repository whose automatic checks stopped running or were never set up.",
+    "inputs": "The Salesforce repository; your tracker, main branch and code host; one recent change to test on; sign-in already set up.",
+    "prompt": "Check how this Salesforce repository is set up and show me what you’d change. Then make the changes I approve and test them on one of our own.",
+    "outcome": "A report on what’s working, or the automatic checks installed and repaired; a test on one of your own changes.",
     "steps": [
       {
         "skill": "configure-salesforce-project",
-        "why": "Run the prerequisites check, then install, audit or repair the hooks and the managed CLAUDE.md or AGENTS.md block."
+        "why": "Look at the setup, then install or repair the automatic checks."
       },
       {
         "skill": "apply-salesforce-patterns",
-        "why": "Run the architecture checker on a real Apex or LWC change and report what it flags."
+        "why": "Run the structure check on a recent change and show what it finds."
       }
     ],
     "note": "Choose audit while the team is still deciding whether to adopt these standards: a plain audit changes nothing. A repository configuration change does not authorize a deployment to a Salesforce org."
@@ -186,15 +242,15 @@
   {
     "id": "salesforce-release",
     "audience": "Salesforce development",
-    "title": "Run an existing Salesforce release pipeline",
-    "desc": "For a release owner operating a repository that already uses sf-deploy-engine.",
-    "inputs": "The repository with its pipeline.yml, the engine token already stored privately, the target environment and the tickets or commit SHAs to move.",
-    "prompt": "Check the configured Salesforce pipeline and target environment, then run the validation, promotion, release or rollback I authorize and report the evidence and any blockers.",
-    "outcome": "Engine status and the verified result of the requested operation, or the blocker that stopped it.",
+    "title": "Release through a Salesforce pipeline",
+    "desc": "For a release owner whose repository already uses sf-deploy-engine.",
+    "inputs": "The repository with its pipeline settings; the private access token, already stored; the environment you’re releasing to; the tickets or changes to move.",
+    "prompt": "Check the Salesforce pipeline and the environment we’re releasing to, then run the step I approve and show me the result.",
+    "outcome": "The pipeline’s status; the checked result of the step you asked for, or what stopped it.",
     "steps": [
       {
         "skill": "operate-salesforce-pipeline",
-        "why": "Report status from pipeline.yml and run the authorized operation through the engine instead of a manual sf deploy."
+        "why": "Report the status, then run the step you approved through the pipeline."
       }
     ],
     "note": "A team on Salesforce DevOps Center uses Manage Salesforce DevOps in its promotion mode instead."
@@ -202,23 +258,23 @@
   {
     "id": "sales-discovery",
     "audience": "Sales and consulting",
-    "title": "Prepare a prospect call and find the offering that fits",
-    "desc": "For a seller or consultant with an account to research and a call coming up.",
-    "inputs": "The account context, prior discovery notes, the attendee list, your offering catalog with its qualifiers and the decision the next call should advance; after the call, its notes or transcript.",
-    "prompt": "Use this account context and discovery evidence to prepare the next call and identify the open questions. After the call, turn my notes into findings and rank which offering in my catalog fits, citing the evidence for each point.",
-    "outcome": "A call brief with ranked questions, then findings from the call, a ranked offering fit with the evidence behind each score, and the open questions.",
+    "title": "Prepare for a sales call and find the service that fits",
+    "desc": "For a seller or consultant with a call coming up.",
+    "inputs": "What you know about the account; who’s attending and what the call should decide; your list of services; the call’s notes or transcript, once it’s over.",
+    "prompt": "Use what we know about this account to prepare for the next call. Afterwards, turn my notes into findings and rank which of our services fits, with the reason for each point.",
+    "outcome": "A call brief with questions in order; findings from the call; the services that fit best, with the reasons.",
     "steps": [
       {
         "skill": "prepare-sales-pursuit",
-        "why": "Use the account context to update the pursuit brief or prepare one upcoming call with an objective, agenda and ranked questions."
+        "why": "Prepare for the call with a goal, an agenda and questions in order of importance."
       },
       {
         "skill": "synthesize-discovery",
-        "why": "Turn the call notes into supported findings and open questions."
+        "why": "Turn the call notes into findings and open questions."
       },
       {
         "skill": "assess-offering-fit",
-        "why": "Score the findings against each offering’s qualifiers and rank the fit, citing the evidence for each point."
+        "why": "Score the findings against each service and show the reason for every point."
       }
     ],
     "note": "Without the qualifiers, the offering fit is diagnostic only."
@@ -226,23 +282,23 @@
   {
     "id": "scope-agreement",
     "audience": "Sales and consulting",
-    "title": "Compare scope options before writing a statement of work",
-    "desc": "For a consultant or account lead choosing what to include in a proposal.",
-    "inputs": "The project brief and constraints, comparable past work, your rate card, a versioned quote export, and your approved contract profile.",
-    "prompt": "Develop and compare these scope options. Explain inclusions, exclusions, effort and tradeoffs, then draft the statement of work for the option I choose from the confirmed quote and contract profile.",
-    "outcome": "A side-by-side comparison of the options and, once you confirm the choice and contract profile, a draft statement of work in Word.",
+    "title": "Compare options and write the statement of work",
+    "desc": "For a consultant deciding what goes in a proposal.",
+    "inputs": "The project brief and any limits; similar past work and your rates; the quote; your contract template.",
+    "prompt": "Build these scope options and compare them, with what’s included, what’s left out and how much work each one takes. Then draft the statement of work for the one I choose.",
+    "outcome": "The options next to each other on one page; a draft statement of work in Word for the one you choose.",
     "steps": [
       {
         "skill": "scope-project",
-        "why": "Build each option’s scope items with effort and staffing estimates. Work with nothing to base an effort on is left without an estimate."
+        "why": "List the work in each option with its effort and team. Estimates come from similar past work and your rates."
       },
       {
         "skill": "compare-scope-options",
-        "why": "Reconcile each option’s scope items, hours, staffing and price from one quote revision into one HTML side-by-side comparison."
+        "why": "Put the options on one page, with the hours and prices matched to the quote."
       },
       {
         "skill": "write-statement-of-work",
-        "why": "Render the confirmed quote revision and your approved contract profile as a Word statement of work once its hours and revenue tie out."
+        "why": "Turn the confirmed quote and your contract template into a Word document once the figures add up."
       }
     ],
     "note": "Run Review deal economics before the statement of work if the quote needs internal margin approval."
@@ -250,27 +306,27 @@
   {
     "id": "career-application",
     "audience": "Career and applications",
-    "title": "Prepare an application for a specific role",
-    "desc": "For a job seeker tailoring a resume and cover letter to one posting from their own career evidence.",
-    "inputs": "The job posting, career evidence, current resume, your criteria for the role and pay thresholds, and your confirmed writing profile for the drafts.",
-    "prompt": "Assess this role against my criteria and pay thresholds, then prepare the application. Tailor my resume and supporting materials using only the experience and results my sources support.",
-    "outcome": "A role assessment, role work record, tailored resume and drafts of the cover letter or other supporting materials you request.",
+    "title": "Apply for a job",
+    "desc": "For a job seeker writing a resume and cover letter for one posting.",
+    "inputs": "The job posting; your career history and current resume; what you want from a role and the lowest pay you’d accept; your writing profile.",
+    "prompt": "Compare this role with what I want and the pay I’d accept, then prepare the application. Use only the experience and results in my files.",
+    "outcome": "A read on the role; a tailored resume; a draft cover letter, or other material you ask for.",
     "steps": [
       {
         "skill": "assess-career-options",
-        "why": "Compare the role’s pay, scope and progression with your criteria and pay thresholds, keeping unknown terms as questions."
+        "why": "Compare the role and its pay with what you want, and list what you still have to ask."
       },
       {
         "skill": "prepare-job-application",
-        "why": "Build the role work record, matching the posting’s requirements to your career evidence."
+        "why": "Match what the posting asks for to the work you’ve done."
       },
       {
         "skill": "tailor-resume",
-        "why": "Rewrite the resume bullets for this posting, placing its keywords where they describe supported work and checking each figure against your career evidence."
+        "why": "Rewrite the resume for this posting and check each figure against your career history."
       },
       {
         "skill": "draft-application-materials",
-        "why": "Draft the cover letter, outreach or form answers you request from the role work record, keeping facts consistent with the tailored resume."
+        "why": "Draft the cover letter or form answers so the facts match the resume."
       }
     ],
     "note": "Prepare job application holds the Tailor resume and Draft application materials modes. Claude does not submit an application without your explicit authorization."
@@ -278,19 +334,19 @@
   {
     "id": "portfolio-story",
     "audience": "Career and applications",
-    "title": "Turn a project into a portfolio case study",
-    "desc": "For a designer, product professional or consultant explaining their own work.",
-    "inputs": "The project evidence, your contribution and decisions, approved outcomes, publication or confidentiality constraints, your case-study template and a confirmed writing profile.",
-    "prompt": "Turn this project into a case study that explains the problem, what I did and decided, and what the work made possible. Identify anything that needs permission before publication.",
-    "outcome": "A working copy with evidence labels on every figure and a clean publish copy, with open permission questions listed.",
+    "title": "Write a portfolio case study",
+    "desc": "For a designer or consultant explaining their own work.",
+    "inputs": "What you have from the project; what you did and decided; results you’re allowed to share; your case study template and writing profile.",
+    "prompt": "Turn this project into a case study that explains the problem, what I did and decided, and what the work made possible. Tell me what needs permission before I publish it.",
+    "outcome": "A working copy that shows where each figure came from; a clean copy to publish; a list of permissions to ask for.",
     "steps": [
       {
         "skill": "write-portfolio-case-study",
-        "why": "Bracket missing facts in the working copy instead of filling them, then check the publish gates, including sanitization and ownership, before the publish copy is called ready."
+        "why": "Draft the case study from your project files, then take out anything confidential."
       },
       {
         "skill": "writing",
-        "why": "Review the publish copy against your writing rules, keeping every figure and quotation exact."
+        "why": "Review the clean copy against your writing rules and keep every figure and quote exact."
       }
     ],
     "note": "Use Develop independent product first only if you want to create a company-neutral product or offer from historical work."
@@ -298,15 +354,15 @@
   {
     "id": "writing-review",
     "audience": "Writing and presentation",
-    "title": "Improve a draft without losing its meaning",
-    "desc": "For anyone revising a document, reply, instructions or interface text who must keep its facts and voice.",
-    "inputs": "The draft, intended reader, purpose, required facts and your writing rules folder, if you keep one.",
-    "prompt": "Review this draft for clarity and repetition. Preserve its meaning, qualifications and voice, flag any claim the required facts do not support, and return the complete revision.",
-    "outcome": "The complete revised draft, with quotations and figures kept exact and unsupported claims identified.",
+    "title": "Improve a draft and keep its meaning",
+    "desc": "For anyone revising a draft who has to keep the facts and the voice.",
+    "inputs": "The draft; who will read it and what it’s for; the facts it has to keep; your writing rules, if you have them.",
+    "prompt": "Review this draft so it’s clear and doesn’t repeat itself. Keep its meaning and voice, and give me the whole revised draft.",
+    "outcome": "The full revised draft, with quotes and figures kept exact; any claim your facts don’t support, pointed out.",
     "steps": [
       {
         "skill": "writing",
-        "why": "Read the whole draft for meaning and structure and repair vague or repetitive passages."
+        "why": "Read the whole draft, then rewrite the passages that are vague or repeat themselves."
       }
     ],
     "note": "Use Manage writing profile only to build or revise a person’s profile from writing they have authorized you to use."
@@ -314,19 +370,19 @@
   {
     "id": "decision-deck",
     "audience": "Writing and presentation",
-    "title": "Build a deck that supports a decision",
-    "desc": "For a team lead, founder or consultant preparing a pitch, proposal or briefing that asks an audience to decide.",
-    "inputs": "The audience, the decision, your sources, supported numbers, the format you need (PowerPoint or HTML) and any confirmed brand.",
-    "prompt": "Build a briefing deck for this audience and decision. Use these sources to explain the options and recommendation, with visuals that clarify the argument, then review the finished deck before release.",
-    "outcome": "An editable deck with reviewed copy and explanatory visuals, plus a release decision that lists any required repairs.",
+    "title": "Build a deck for a decision",
+    "desc": "For anyone preparing a pitch or briefing that asks people to decide.",
+    "inputs": "The audience and the decision; your sources and numbers; whether you need PowerPoint or a web page; your brand, if you have one.",
+    "prompt": "Build a deck for this audience and decision. Use these sources to explain the options and what we recommend, then review the finished deck before I send it.",
+    "outcome": "A deck you can edit; a decision on whether it’s ready to send.",
     "steps": [
       {
         "skill": "build-deck",
-        "why": "Set a one-sentence thesis and slide structure from the audience decision and sources, then build the editable deck."
+        "why": "Settle the one sentence the audience should leave with, then plan and build the slides."
       },
       {
         "skill": "review-deliverable",
-        "why": "Check the finished deck against the sources, requested task, writing and rendered format."
+        "why": "Check the finished deck against the request and the sources, then look at every slide."
       }
     ],
     "note": "With no confirmed brand, the deck uses the neutral profile, which has system fonts and no logo."
@@ -334,19 +390,19 @@
   {
     "id": "sticker-project",
     "audience": "Personal and creative",
-    "title": "Take a sticker idea through design and sheet layout",
-    "desc": "For a maker developing typography-led stickers for printing.",
-    "inputs": "The message, intended size, visual references and production constraints; later, the approved PNGs, how many of each you need and your project’s sheet generator.",
-    "prompt": "Explore distinct sticker compositions for this message and size. Once I choose a design and supply the approved PNGs, lay them out as Cricut Print Then Cut sheets.",
-    "outcome": "Compositions and print-scale proofs, then Print Then Cut sheets checked for every requested count and DPI.",
+    "title": "Design stickers and lay them out to print",
+    "desc": "For a maker designing stickers with words on them.",
+    "inputs": "The message and the size; pictures you like; once you’ve approved a design, the image files and how many you need; your project’s sheet tool.",
+    "prompt": "Show me different sticker designs for this message and size. Once I choose one and send the image files, lay them out as Cricut Print Then Cut sheets.",
+    "outcome": "Designs shown at print size; Print Then Cut sheets with the right number of each sticker.",
     "steps": [
       {
         "skill": "design-sticker",
-        "why": "Show structurally different compositions, audition your words in real font files and critique them at print scale before settling on artwork."
+        "why": "Show several different layouts with your words in the actual fonts, and look at them at print size."
       },
       {
         "skill": "lay-out-sticker-sheets",
-        "why": "Lay out the supplied PNGs with the sheet generator, confirming paper size separately from the cut area."
+        "why": "Arrange the finished images on sheets, with the paper size and the cut area checked separately."
       }
     ],
     "note": "If the sheet generator is missing, Claude asks for it instead of guessing. The sheets still need a physical alignment and print test."
@@ -354,15 +410,15 @@
   {
     "id": "game-planner",
     "audience": "Personal and creative",
-    "title": "Answer a game question from your own planner",
-    "desc": "For a Fortune’s Weave player checking a route, roster or planning decision.",
-    "inputs": "The planner project location, or an export of its current roster and route, plus the question you want answered.",
-    "prompt": "Use my current Fortune’s Weave planner to answer this question. Separate what the game sources establish from any planning recommendation, and propose a planner update if needed.",
-    "outcome": "A sourced answer, or a planner update made with your approval and then verified.",
+    "title": "Answer a Fortune’s Weave question",
+    "desc": "For a Fortune’s Weave player choosing a route or a team.",
+    "inputs": "Where your planner is, or an export of your current roster and route; your question.",
+    "prompt": "Use my Fortune’s Weave planner to answer this question. Keep what the game sources say apart from your advice, and suggest an update to the planner if I need one.",
+    "outcome": "An answer that says where it came from; an update to your planner, if you approve one.",
     "steps": [
       {
         "skill": "guide-fortunes-weave",
-        "why": "Read the live roster, planner state and only the researched section the question needs before recommending a team or changing a build."
+        "why": "Read your current plan and the part of the research your question needs, then suggest a team or a change."
       }
     ],
     "note": ""
@@ -370,19 +426,19 @@
   {
     "id": "resume-project",
     "audience": "Skills and knowledge",
-    "title": "Resume a project after a break",
-    "desc": "For someone returning to an ongoing project or handing it to another session.",
-    "inputs": "The project name, the result you want next, and its source folder or authorized hub connection.",
-    "prompt": "Find the current project state and controlling sources. Explain what is complete, what is open and the next action the sources support, then prepare a handoff another session can use.",
-    "outcome": "The project’s current context, any conflicting records, the next action and a handoff another session can resume from.",
+    "title": "Pick a project back up",
+    "desc": "For someone coming back to a project or passing it to another session.",
+    "inputs": "The project’s name; what you want done next; its folder or knowledge hub.",
+    "prompt": "Find where this project stands. Tell me what’s done and what comes next, then write a handoff another session can use.",
+    "outcome": "Where the project stands; notes that disagree; the next step; a handoff another session can start from.",
     "steps": [
       {
         "skill": "load-project-context",
-        "why": "Read the project’s index of records and the records this work needs, then name any source conflicts and the next supported action."
+        "why": "Read the notes this work needs, then say what conflicts and what comes next."
       },
       {
         "skill": "prepare-session-handoff",
-        "why": "Write a handoff from the context Step 1 found, with the current state, open questions and exact next action."
+        "why": "Write a handoff with where things stand, the open questions and the exact next step."
       }
     ],
     "note": "Without a hub connection, Claude works from files you supply and names what it could not check."
@@ -390,23 +446,23 @@
   {
     "id": "reusable-skill",
     "audience": "Skills and knowledge",
-    "title": "Package a repeated workflow as a reusable skill",
-    "desc": "For someone adding a workflow to their own Skills Estate checkout.",
-    "inputs": "The repeated task and how you do it now, example requests, expected outputs, known failure cases, your Skills Estate checkout and the target host.",
-    "prompt": "Check whether an existing skill already covers this workflow; if not, turn it into a skill with focused triggers, intake, examples and failure behavior. Review the draft for release, then build and inspect its package for the target host.",
-    "outcome": "A draft skill with its intake, required resources and test results, a release decision with any required repairs, and an inspected package for the target host.",
+    "title": "Turn a repeated task into a skill",
+    "desc": "For someone adding a skill to their own copy of Skills Estate.",
+    "inputs": "The task and how you do it now; example requests and what the result should look like; what has gone wrong before; your copy of Skills Estate; where you’ll use the skill.",
+    "prompt": "See if a skill already does this task. If not, turn it into one with clear examples and test it. Then package it so I can install it.",
+    "outcome": "A draft skill with its test results; a decision on whether it’s ready; a package to install.",
     "steps": [
       {
         "skill": "author-estate-skill",
-        "why": "Check the closest existing skills for overlap, record the intake, then scaffold a draft and test it on a positive, an alternate and a nearby negative request."
+        "why": "Look for a skill that already does this, then draft a new one and try it on a typical request, a variation and one it should turn down."
       },
       {
         "skill": "review-deliverable",
-        "why": "Check the draft skill against the request and its sources, and return a release decision with any required repairs."
+        "why": "Check the draft against what you asked for and list what to repair."
       },
       {
         "skill": "release-skill-package",
-        "why": "Build the package for the target host and inspect its archive hash and contents before anything is installed."
+        "why": "Build the package and look inside it before anything is installed."
       }
     ],
     "note": "Install Maintain skills estate, which holds the authoring and release modes."

@@ -41,11 +41,12 @@
   // Route: #skill-<id>, #workflow-<id>[-step-<n>], #plugin-<id>, #family-<id>, #workflows or #journeys, #plugins (plain names pass through the claude.ai frame).
   function parse() {
     var x = decodeURIComponent(location.hash.replace(/^#/, ''));
-    var m = /^(skill|workflow|plugin|family)[\/-](.+)$/.exec(x);
+    var m = /^(skill|workflow|plugin|family|suite)[\/-](.+)$/.exec(x);
     if (m && m[1] === 'skill' && SK[m[2]]) return { view: 'skills', sel: m[2] };
     if (m && m[1] === 'workflow') { var ws = /^(.+?)-step-(\d+)$/.exec(m[2]); if (ws && WF[ws[1]]) return { view: 'workflows', wsel: ws[1], step: Math.min(Math.max(+ws[2] - 1, 0), WF[ws[1]].steps.length - 1) }; if (WF[m[2]]) return { view: 'workflows', wsel: m[2] }; }
     if (m && m[1] === 'plugin' && PL[m[2]]) return { view: 'plugins', psel: m[2] };
-    if (m && m[1] === 'family' && FAM[m[2]]) return { view: 'skills', family: m[2] };
+    if (m && m[1] === 'family' && FAM[m[2]]) return { view: 'skills', family: m[2], suite: ((D.suites || []).filter(function (su) { return su.families.indexOf(m[2]) >= 0; })[0] || {}).id };
+    if (m && m[1] === 'suite' && (D.suites || []).some(function (su) { return su.id === m[2]; })) return { view: 'skills', suite: m[2] };
     if (x === 'workflows' || x === 'journeys') return { view: 'workflows' };
     if (x === 'plugins') return { view: 'plugins' };
     if (x === 'skills') return { view: 'skills' };
@@ -427,5 +428,190 @@
         toast ? h('div', { className: 'se-toast' }, h(L.Toast, null, toast)) : null));
   }
 
-  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+
+  // The public page: six columns with one block per skill, a page per skill, the jobs that run several skills, and how to install.
+  // The columns stay on every view, so a visitor sees where a skill sits and which ones go with it.
+  var NAMES = [[/\bsalesforce\b/g, 'Salesforce'], [/\bmoscow\b/g, 'MoSCoW'], [/\bgithub\b/g, 'GitHub'], [/\bskills estate\b/g, 'Skills Estate'], [/\bestate skill\b/g, 'Skills Estate skill'], [/\bdevops\b/g, 'DevOps']];
+  function nice(t) { return NAMES.reduce(function (x, n) { return x.replace(n[0], n[1]); }, t); }
+  var SUITES = D.suites || [], SU = {}, HOME = {};
+  SUITES.forEach(function (su) { SU[su.id] = su; su.all = []; su.parts.forEach(function (p) { p.skills.forEach(function (id) { HOME[id] = su.id; su.all.push(id); }); }); });
+  // A step of a larger skill sits in the larger skill's column, and a shared part sits in its family's.
+  function suiteOf(id) { var s = SK[id]; return HOME[id] || (s.modeOf && HOME[s.modeOf[0]]) || (SUITES.filter(function (su) { return su.families.indexOf(s.family) >= 0; })[0] || SUITES[0]).id; }
+  function suiteOfJob(w) { return (SUITES.filter(function (su) { return su.jobs.indexOf(w.kind) >= 0; })[0] || SUITES[0]).id; }
+
+  // Search ranks a match in the name first, reads whole words from their start, and allows one wrong letter in a longer word.
+  var STOP = /^(a|an|the|of|for|to|my|our|your|i|and|or|in|on|with|how|do|me|need|help|want|skill|skills)$/;
+  function tokens(t) { return t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); }
+  var TOK = {}; if (D.publicMap) D.skills.forEach(function (s) { TOK[s.id] = [tokens(nice(s.title)), tokens(s.what), tokens([s.inputs, s.outputs, s.overview, s.example].join(' '))]; });
+  function near(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0; while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  function hit(word, t) { return t === word || t === word + 's' || (word.length > 3 && (t.indexOf(word) === 0 || word === t + 's' || (word.length > 5 && t.length > 4 && word.replace(/(ing|ed|es|s|e)$/, '') === t.replace(/(ing|ed|es|s|e)$/, '')))); }
+  function points(word, id, loose) {
+    var same = (D.search || {})[word] || (D.search || {})[word.replace(/s$/, '')];
+    if (same && same.indexOf(id) >= 0) return 9 - same.indexOf(id);
+    var test = loose ? function (t) { return word.length > 4 && near(word, t); } : function (t) { return hit(word, t); };
+    return TOK[id][0].some(test) ? 8 : TOK[id][1].some(test) ? 4 : TOK[id][2].some(test) ? 1 : 0;
+  }
+  function find(q) {
+    var w = tokens(q).filter(function (x) { return !STOP.test(x); }); if (!w.length) w = tokens(q); if (!w.length) return [];
+    var pool = D.skills.filter(function (s) { return s.kind !== 'support'; });
+    function run(loose, every) {
+      return pool.map(function (s, i) { var p = w.map(function (x) { return points(x, s.id, false) || (loose ? points(x, s.id, true) : 0); }); return { s: s, i: i, n: p.filter(Boolean).length, p: p.reduce(function (a, b) { return a + b; }, 0) }; })
+        .filter(function (r) { return every ? r.n === w.length : r.n; }).sort(function (a, b) { return b.n - a.n || b.p - a.p || a.i - b.i; }).map(function (r) { return r.s; });
+    }
+    var r = run(false, true); if (r.length) return r;
+    r = run(true, true); if (r.length) return r;
+    return w.length > 1 ? run(true, false).slice(0, 9) : [];
+  }
+
+  // One column per suite and one block per skill. "now" is the skill on screen, "lit" the ones that go with it, "path" the order to join them.
+  function Columns(p) {
+    var box = useRef(null), svg = useRef(null);
+    var lit = p.lit || [], busy = !!(p.now || lit.length);
+    R.useLayoutEffect(function () {
+      function draw() {
+        var el = box.current, out = svg.current; if (!el || !out) return;
+        var o = el.getBoundingClientRect();
+        function mid(id) { var b = el.querySelector('[data-id="' + id + '"]'); if (!b) return null; var r = b.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }; }
+        var d = (p.path || []).map(function (e) {
+          var a = mid(e[0]), b = mid(e[1]), s; if (!a || !b) return '';
+          if (Math.abs(a.x - b.x) < 2) { var side = Math.min(26, a.l + 8), k = a.l - 2; s = 'M' + k + ' ' + a.y + 'C' + (k - side) + ' ' + a.y + ' ' + (k - side) + ' ' + b.y + ' ' + k + ' ' + b.y; return '<path d="' + s + '"' + (e[2] ? ' class="is-next"' : '') + '/>'; }
+          var fwd = b.x > a.x, x1 = fwd ? a.r + 2 : a.l - 2, x2 = fwd ? b.l - 2 : b.r + 2, m = (x1 + x2) / 2;
+          s = 'M' + x1 + ' ' + a.y + 'C' + m + ' ' + a.y + ' ' + m + ' ' + b.y + ' ' + x2 + ' ' + b.y; return '<path d="' + s + '"' + (e[2] ? ' class="is-next"' : '') + '/>';
+        });
+        out.innerHTML = d.join('');
+      }
+      draw(); window.addEventListener('resize', draw); var t = setTimeout(draw, 400);
+      return function () { window.removeEventListener('resize', draw); clearTimeout(t); };
+    });
+    return h('nav', { className: 'sp-cols' + (busy ? ' is-busy' : p.suite ? '' : ' is-rest'), 'aria-label': 'Groups of skills', ref: box }, h('svg', { ref: svg, 'aria-hidden': true }),
+      SUITES.map(function (su) {
+        var on = p.suite === su.id;
+        return h('div', { key: su.id, className: 'sp-col' + (on ? ' is-on' : ''), style: { '--c': su.color }, onClick: function (e) { if (!e.target.closest('a')) { p.pick(su.id); } } },
+          h('div', { className: 'sp-stack', 'aria-hidden': true }, su.parts.map(function (part, i) { return h('div', { key: i }, part.skills.map(function (id) {
+            return h('a', { key: id, href: '#skill-' + id, tabIndex: -1, 'data-id': id, 'data-name': nice(SK[id].title), className: id === p.now ? 'is-now' : lit.indexOf(id) >= 0 ? (p.done && p.done.indexOf(id) < 0 ? 'is-lit is-ahead' : 'is-lit') : undefined });
+          })); })),
+          h('a', { className: 'sp-name', href: '#suite-' + su.id, 'aria-current': on ? 'true' : undefined, onClick: function () { p.pick(su.id); } }, su.title));
+      }));
+  }
+
+  function PublicApp() {
+    var s_r = useState(parse()), r = s_r[0];
+    var s_q = useState(''), q = s_q[0], s_hover = useState(null);
+    var s_theme = useState(function () { try { return localStorage.getItem('se-theme') || 'dark'; } catch (e) { return 'dark'; } }), theme = s_theme[0];
+    var root = useRef(null), first = useRef(true), last = useRef('sales');
+    var view = r.sel ? 'skill' : r.wsel ? 'job' : r.view === 'workflows' ? 'jobs' : r.view === 'plugins' ? 'install' : 'skills';
+    var suite = r.sel ? suiteOf(r.sel) : r.wsel || view === 'jobs' || view === 'install' ? null : r.suite || last.current;
+    if (suite) last.current = suite;
+    var key = view + (r.sel || r.wsel || ''), hits = view === 'skills' && q.trim() ? find(q) : null;
+
+    useEffect(function () {
+      function on() { if (location.hash === '#page') return; s_hover[1](null); s_r[1](parse()); if (parent !== window && D.pageUrl) parent.postMessage({ type: 'skills-site-hash', hash: location.hash }, location.origin); }
+      addEventListener('hashchange', on); return function () { removeEventListener('hashchange', on); };
+    }, []);
+    useEffect(function () { document.documentElement.setAttribute('data-theme', theme); try { localStorage.setItem('se-theme', theme); } catch (e) {} }, [theme]);
+    // A new page starts at its heading, for the eye and for a screen reader.
+    useEffect(function () { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); var t = root.current.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }, [key]);
+    useEffect(function () { var t = r.sel ? nice(SK[r.sel].title) : r.wsel ? WF[r.wsel].title : view === 'jobs' ? 'Jobs' : view === 'install' ? 'Install' : ''; document.title = (t ? t + ' | ' : '') + 'Skills Estate: LiveLaughCode'; }, [key]);
+    // #plugin-<id> opens Install at that plugin.
+    useEffect(function () { var el = r.psel && document.getElementById('plugin-' + r.psel); if (el) el.scrollIntoView({ block: 'center' }); }, [r.psel]);
+    useEffect(function () { if (window.LLCPage) window.LLCPage.init(root.current); });
+
+    function box() { return root.current.querySelector('.mer-filters-search input'); }
+    function clear() { s_q[1](''); var i = box(); if (i) i.value = ''; }
+    // The field keeps its words when you open a result and come back.
+    function keep(el) { var i = el && el.querySelector('input'); if (i && !i.dataset.kept) { i.dataset.kept = '1'; i.type = 'search'; i.value = q; } }
+    function pick(id) { clear(); if (location.hash !== '#suite-' + id) location.hash = '#suite-' + id; }
+
+    function link(href, label, cls, current) { return h('a', { key: href, href: href, className: cls, 'aria-current': current ? 'page' : undefined }, label); }
+    function skillLinks(ids) { return h('span', { className: 'se-links' }, ids.map(function (id) { return link('#skill-' + id, nice(SK[id].title), 'se-link'); })); }
+    // Inputs and outputs are stored as one line with a semicolon between items, and read as a list here.
+    function items(text) { var all = String(text || '').replace(/\.$/, '').split('; '); return h('ul', { className: 'sp-items' }, all.map(function (t, i) { return h('li', { key: i }, t.charAt(0).toUpperCase() + t.slice(1)); })); }
+    function part(label, value) { return value ? h('section', null, h('h2', null, label), typeof value === 'string' ? h('p', null, value) : value) : null; }
+    function dot(id) { return h('span', { className: 'sp-dot', style: { '--c': SU[id].color } }, SU[id].title); }
+    function card(id, tag) { return h('a', { key: id, href: '#skill-' + id, className: 'sp-card', style: { '--c': SU[suiteOf(id)].color } }, tag ? dot(suiteOf(id)) : null, h('strong', null, nice(SK[id].title)), h('span', null, SK[id].what)); }
+    function jobCard(w) {
+      function on() { s_hover[1](w.id); } function off() { s_hover[1](null); }
+      return h('a', { key: w.id, href: '#workflow-' + w.id, className: 'sp-card', style: { '--c': SU[suiteOfJob(w)].color }, onMouseEnter: on, onMouseLeave: off, onFocus: on, onBlur: off }, h('strong', null, w.title), h('span', null, w.desc));
+    }
+
+    var tab = view === 'skill' ? 'skills' : view === 'job' ? 'jobs' : view;
+    var nav = h('nav', { className: 'sp-tabs', 'aria-label': 'Skills Estate' }, link('#skills', 'Skills', '', tab === 'skills'), link('#journeys', 'Jobs', '', tab === 'jobs'), link('#plugins', 'Install', '', tab === 'install'));
+
+    function skills() {
+      var su = SU[suite], mine = D.workflows.filter(function (w) { return suiteOfJob(w) === su.id; });
+      return h(R.Fragment, null,
+        h('div', { className: 'sp-find', ref: keep, onInput: function (e) { if (e.target.tagName === 'INPUT') s_q[1](e.target.value); } }, h(L.FilterBar, { search: 'Search skills, such as sprint', label: 'Search', filters: [] })),
+        h('p', { className: 'sp-sr', role: 'status' }, hits ? (hits.length ? plural(hits.length, 'skill matches', 'skills match') : 'No skills match') : su.title),
+        hits ? (hits.length ? h('div', { className: 'sp-grid' }, hits.map(function (s) { return card(s.id, true); }))
+          : h(L.EmptyState, { title: 'No skills match “' + q.trim() + '”', action: h(L.Button, { variant: 'secondary', size: 'sm', onClick: function () { clear(); box().focus(); } }, 'Clear search') }, 'Try a shorter word, such as scope or test.'))
+          : h('div', { key: su.id, className: 'sp-suite' }, h('header', { style: { '--c': su.color } }, h('h2', null, su.title), h('p', null, su.line)),
+            su.parts.map(function (p) { return h('section', { key: p.title }, h('h3', null, p.title), h('div', { className: 'sp-grid' }, p.skills.map(function (id) { return card(id); }))); }),
+            mine.length ? h('section', null, h('h3', null, 'Jobs that put them together'), h('div', { className: 'sp-grid' }, mine.map(jobCard))) : null));
+    }
+
+    function skill() {
+      var s = SK[r.sel], parent = s.modeOf && SK[s.modeOf[0]], pl = s.plugin || (parent && parent.plugin), goes = (D.pairs || {})[s.id] || [], steps = D.skills.filter(function (x) { return x.modeOf && x.modeOf[0] === s.id; }).map(function (x) { return x.id; });
+      return h(R.Fragment, null, h('div', { className: 'sp-one' },
+        h('div', null, part('How it works', s.overview), h('div', { className: 'sp-pair' }, part('You give it', items(s.inputs)), part('You get back', items(s.outputs))),
+          steps.length ? part('Includes', skillLinks(steps)) : null,
+          usedIn[s.id] ? part('Jobs that use it', h('span', { className: 'se-links' }, usedIn[s.id].map(function (id) { return link('#workflow-' + id, WF[id].title, 'se-link'); }))) : null),
+        h('aside', { className: 'sp-side', 'aria-label': 'Use this skill' },
+          s.example ? h(R.Fragment, null, h('h2', null, 'Ask Claude'), h(CodeBlock, { text: s.example, prompt: true })) : null,
+          h('h2', null, 'Get it'), h('p', null, parent ? 'It runs as part of ' : pl ? 'It comes in the ' + pl + ' plugin.' : 'It installs with the skills that use it.', parent ? link('#skill-' + parent.id, nice(parent.title), 'sp-link') : null, parent ? '.' : null),
+          h('div', { className: 'se-row' }, h(L.Button, { variant: 'primary', size: 'sm', href: pl ? '#plugin-' + pl : '#plugins' }, 'How to install'), s.downloadUrl ? h(L.Button, { variant: 'secondary', size: 'sm', href: s.downloadUrl }, 'Download') : null))),
+        goes.length ? h('section', { className: 'sp-goes' }, h('h2', null, 'Goes with'), h('div', { className: 'sp-grid' }, goes.map(function (id) { return card(id, true); }))) : null);
+    }
+
+    function stepTo(i) { return '#workflow-' + r.wsel + '-step-' + (i + 1); }
+    // The buttons sit beside the columns, so pressing Next shows the next block light up.
+    function walk() {
+      var w = WF[r.wsel], at = r.step || 0, n = w.steps.length, to = stepTo;
+      var st = w.steps[at], id = st.skill;
+      return h('div', { className: 'sp-walk' }, h('div', { role: 'status', style: { '--c': SU[suiteOf(id)].color } }, n > 1 ? h('span', null, 'Step ' + (at + 1) + ' of ' + n) : null, h('a', { href: '#skill-' + id }, nice(SK[id].title)), h('p', null, st.why)),
+        n > 1 ? h('div', { className: 'sp-cta' }, h(L.Button, { variant: 'secondary', size: 'sm', href: at ? to(at - 1) : undefined, disabled: at === 0 }, 'Back'), h(L.Button, { variant: 'primary', size: 'sm', href: to(at === n - 1 ? 0 : at + 1) }, at === n - 1 ? 'Start again' : 'Next step')) : null);
+    }
+
+    function jobs() {
+      return SUITES.map(function (su) { var mine = D.workflows.filter(function (w) { return suiteOfJob(w) === su.id; }); return mine.length ? h('section', { key: su.id, className: 'sp-suite' }, h('header', { style: { '--c': su.color } }, h('h2', null, su.title)), h('div', { className: 'sp-grid' }, mine.map(jobCard))) : null; });
+    }
+
+    function job() {
+      var w = WF[r.wsel], at = r.step || 0;
+      return h('div', { className: 'sp-one' },
+        h('div', null, h('p', { className: 'sp-lead' }, w.desc),
+          h('ol', { className: 'sp-steps' }, w.steps.map(function (st, i) { return h('li', { key: i, className: i === at ? 'is-on' : undefined }, h('a', { className: 'sp-step', href: '#skill-' + st.skill }, nice(SK[st.skill].title)), h('p', null, st.why)); }))),
+        h('aside', { className: 'sp-side', 'aria-label': 'Run this job' }, h('h2', null, 'Ask Claude'), h(CodeBlock, { text: w.prompt, prompt: true }), h('h2', null, 'You give it'), items(w.inputs), h('h2', null, 'You get back'), items(w.outcome)));
+    }
+
+    function install() {
+      return h(R.Fragment, null,
+        h('ol', { className: 'sp-steps sp-wide sp-how' },
+          h('li', null, h('strong', null, 'Add Skills Estate to Claude'), h('p', null, 'In the Claude app, open Customize, then Plugins, then Add, and enter mshellman-llc/Skills-Estate. In Claude Code, run this command.'), h(CodeBlock, { text: '/plugin marketplace add mshellman-llc/Skills-Estate' })),
+          h('li', null, h('strong', null, 'Install a plugin'), h('p', null, 'Pick the plugins that hold the skills you need. They’re listed below.')),
+          h('li', null, h('strong', null, 'Ask for the work'), h('p', null, 'Describe the job in your own words, and Claude picks the skill.'))),
+        h('div', { className: 'sp-plugs' }, D.plugins.filter(function (p) { return p.skills.length; }).map(function (p) { return h('section', { key: p.id, id: 'plugin-' + p.id }, h('h2', null, p.id), skillLinks(p.skills.filter(function (id) { return SK[id].kind === 'task'; }))); })));
+    }
+
+    var showing = WF[r.wsel || s_hover[0]], ids = showing ? showing.steps.map(function (st) { return st.skill; }) : [], parentId = r.sel && SK[r.sel].modeOf && SK[r.sel].modeOf[0], here = r.sel ? (HOME[r.sel] ? r.sel : parentId) : r.wsel ? ids[r.step || 0] : null;
+    var lit = hits ? hits.map(function (s) { return HOME[s.id] ? s.id : s.modeOf ? s.modeOf[0] : ''; }) : r.sel ? (here && (D.pairs || {})[here]) || [] : ids;
+    var path = r.sel ? lit.filter(function (id) { return HOME[id] !== HOME[here]; }).map(function (id) { return [here, id]; }) : r.wsel ? [ids[(r.step || 0) - 1], here, ids[(r.step || 0) + 1]].map(function (id, i, a) { return i < 2 && id && a[i + 1] ? [id, a[i + 1], i === 1] : null; }).filter(Boolean) : ids.slice(1).map(function (id, i) { return [ids[i], id]; });
+    var one = view === 'skill' || view === 'job';
+    return h('div', { ref: root, className: 'se-pub' },
+      h('div', { className: 'sp-host' }, h(L.TopBar, { lead: h(L.Breadcrumb, { items: ['Skills Estate'] }) }, h(L.IconButton, { icon: theme === 'dark' ? 'sun' : 'moon', label: theme === 'dark' ? 'Switch to Day' : 'Switch to Night', size: 'sm', onClick: function () { s_theme[1](theme === 'dark' ? 'light' : 'dark'); } }))),
+      h('main', { id: 'page', tabIndex: -1 }, h('header', { className: 'llc-feature glow sp-head' + (one ? ' is-one' : '') }, h('div', { className: 'in' },
+        h('div', { className: 'sp-top' },
+          one ? h('div', { className: 'sp-intro' }, r.sel ? link('#suite-' + suite, SU[suite].title, 'sp-back') : link('#journeys', 'Jobs', 'sp-back'), h('h1', { className: 'sp-title' }, r.sel ? nice(SK[r.sel].title) : WF[r.wsel].title), r.sel ? h('p', null, SK[r.sel].what) : walk())
+          : h('div', { className: 'sp-intro' }, h('h1', { className: 'sp-title' }, 'Skills Estate'),
+            h('p', null, 'Skills are instructions that teach Claude how to do a job. These cover client and product work, such as scoping a project or planning a sprint.'),
+            WF['client-project'] ? h('div', { className: 'sp-cta' }, h(L.Button, { variant: 'secondary', size: 'sm', href: '#workflow-client-project-step-1' }, 'Follow a client project')) : null),
+          h(Columns, { suite: r.wsel ? suiteOf(here) : suite, done: r.wsel ? ids.slice(0, r.step || 0) : null, now: here, lit: lit, path: path, pick: pick })),
+        nav)),
+      h('div', { className: 'sp-body', key: key }, view === 'skills' ? skills() : view === 'skill' ? skill() : view === 'jobs' ? jobs() : view === 'job' ? job() : install())));
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.publicMap ? PublicApp : App));
 })();

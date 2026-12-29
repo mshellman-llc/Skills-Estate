@@ -6,7 +6,7 @@
   --steel-400: #687996; /* Palette step, the same in every theme. Components use the role tokens. */
   --mist-300: #a5a8b5; /* Palette step, the same in every theme. Components use the role tokens. */
   --mist-100: #d8dae5; /* Palette step, the same in every theme. Components use the role tokens. */
-  --surface: #161824; /* Page ground. Pinned brand value: white in Day. */
+  --surface: #12152a; /* Page ground. Pinned brand value: white in Day. */
   --inverse-surface: #ffffff; /* Snackbar and toast ground; the Night bar on a Day page. Pinned brand value. */
   --on-surface: #ffffff; /* Headings and numerals. 20.1:1 on surface in Day, 17.6:1 on surface in Night. */
   --on-surface-body: #e3e2e7; /* Paragraphs (LiveLaughCode addition). 17.2:1 on surface in Day, 13.7:1 on surface in Night. */
@@ -66,14 +66,14 @@
   --action-quiet: var(--secondary-container); /* Earlier name for secondary-container. */
   --on-action-quiet: var(--on-secondary-container); /* Earlier name for on-secondary-container. */
   --focus-ring: var(--focus); /* Earlier name for focus. */
-  --surface-raised: #1e222f; /* Cards and panels: white on Day with a hairline and shadow-sm, a step lighter than the page on Night. */
+  --surface-raised: #1c2040; /* Cards and panels: white on Day with a hairline and shadow-sm, a step lighter than the page on Night. */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 1px rgba(0, 0, 0, 0.20); /* Separates a white card from the white Day page. */
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25); /* A deeper version of shadow-sm. */
   --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.30); /* The deepest version of shadow-sm. */
 }
 [data-theme="light"] {
   --surface: #ffffff;
-  --inverse-surface: #161824;
+  --inverse-surface: #12152a;
   --on-surface: #06070b;
   --on-surface-body: #1a1b1f;
   --on-surface-variant: #545459;

@@ -13,6 +13,7 @@ Usage: python3 build.py [--repo PATH] [--llc DIR] [--target estate] [--out index
 --app     the page script (default: app.js beside this file)
 """
 import argparse, base64, datetime, json, os, re, subprocess, sys
+from html import escape as html_escape
 
 ap = argparse.ArgumentParser()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -121,6 +122,48 @@ for pl in idx['pluginInventory']:
     members = [s['id'] for s in skills if s.get('plugin') == pl['id']]
     plugins.append({'id': pl['id'], 'desc': clean(pl.get('description')), 'skills': members})
 
+# The public page opens on six columns, one block per skill. suites.json says where each skill sits and which words find it.
+here = os.path.dirname(os.path.abspath(a.app))
+suites_file = json.load(open(os.path.join(here, 'suites.json')))
+
+
+def suites_for_page():
+    # A new skill lands in its family's column until someone files it, so the build never drops one.
+    task_ids = [s['id'] for s in skills if s['kind'] == 'task']
+    placed = [i for su in suites_file['suites'] for part in su['parts'] for i in part['skills']]
+    if len(placed) != len(set(placed)):
+        raise SystemExit('suites.json lists a skill twice: ' + ', '.join(sorted({i for i in placed if placed.count(i) > 1})))
+    out = []
+    for su in suites_file['suites']:
+        parts = [{'title': p['title'], 'skills': [i for i in p['skills'] if i in task_ids]} for p in su['parts']]
+        rest = [i for i in task_ids if i not in placed and by_id[i]['family'] in su['families']]
+        if rest:
+            parts.append({'title': 'More', 'skills': rest})
+        out.append({**{k: su[k] for k in ('id', 'title', 'color', 'line', 'families', 'jobs')}, 'parts': [p for p in parts if p['skills']]})
+    return out
+
+
+def pairs_for_page():
+    # Skills go together when a job runs one after the other, when one skill's instructions name the other, or when suites.json pairs them.
+    task_ids = [s['id'] for s in skills if s['kind'] == 'task']
+    shared, near = set(suites_file['shared']), {i: [] for i in task_ids}
+    def pair(x, y):
+        if x in near and y in near and x != y and not {x, y} & shared:
+            near[x].append(y) if y not in near[x] else None
+            near[y].append(x) if x not in near[y] else None
+    for w in workflows:
+        for one, two in zip(w['steps'], w['steps'][1:]):
+            pair(one['skill'], two['skill'])
+    for x, y in suites_file['pairs']:
+        pair(x, y)
+    for i in task_ids:
+        text = open(os.path.join(R, 'skills', i, 'SKILL.md')).read()
+        for j in task_ids:
+            if '`' + j + '`' in text and j not in ('review-deliverable', 'writing', 'manage-consulting-knowledge', 'maintain-skills-estate'):
+                pair(i, j)
+    return {i: v[:3] for i, v in near.items()}
+
+
 data = {
     'sourceCommit': head, 'publicMap': public_map, 'target': a.target or 'workspace',
     'commit': head[:7], 'commitUrl': '' if public_map else 'https://github.com/mshellman-llc/Skills-Estate/commit/' + head,
@@ -128,6 +171,7 @@ data = {
     'families': [{'id': f['id'], 'title': f['title'], 'desc': clean(f.get('description'))} for f in fams if not public_map or any(s['family'] == f['id'] for s in skills)],
     'skills': skills, 'workflows': workflows, 'plugins': plugins,
     'pageUrl': a.page_url,
+    **({'suites': suites_for_page(), 'pairs': pairs_for_page(), 'search': {k: [i for i in v if i in ids] for k, v in suites_file['search'].items()}} if public_map else {}),
     'icons': json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.app)), 'icons.json'))),
     'counts': {k: sum(1 for s in skills if s['kind'] == k) for k in KIND},
 }
@@ -161,8 +205,18 @@ page_css = safe_css(open(os.path.join(os.path.dirname(os.path.abspath(a.app)), '
 scripts = ''.join('<script>%s</script>\n' % safe(t) for t in (rd('react.production.min.js'), rd('react-dom.production.min.js'), rd('bundle.js'), open(a.app).read()))
 tokens_css = safe_css(tokens)
 
+def plain_list():
+    # Without JavaScript the page still lists every skill by column.
+    if not public_map:
+        return '<p>This page needs JavaScript to list the skills.</p>'
+    e = html_escape
+    return '<main class="sp-plain"><h1>Skills Estate</h1>' + ''.join(
+        '<h2>%s</h2><p>%s</p><ul>%s</ul>' % (e(su['title']), e(su['line']), ''.join('<li><strong>%s</strong>: %s</li>' % (e(by_id[i]['title']), e(by_id[i]['what'])) for p in su['parts'] for i in p['skills']))
+        for su in data['suites']) + '</main>'
+
+
 html = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en-US" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -174,7 +228,7 @@ html = f'''<!DOCTYPE html>
 </head>
 <body>
 <div id="root" class="mer-app"></div>
-<noscript>This page needs JavaScript to list the skills.</noscript>
+<noscript>{plain_list()}</noscript>
 <script id="estate-data" type="application/json">{payload}</script>
 {scripts}</body>
 </html>
