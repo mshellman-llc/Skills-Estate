@@ -14,7 +14,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "da132d8b43e155da6b0b3ba54bf3888f7d4cb1c6007cc3a0610c4b3d3a67edfd",
+      "required_sha256": "9dc8ad049062bbb4eb4a94cb74749b3fd7de6b953e695047ace6c23ecfa9e513",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -119,7 +119,7 @@
       "subject": "build-editorial-chart"
     },
     {
-      "required_sha256": "57be8e6218a874735ebe2aed47fb97e445d35c509cb4aabf87a97a24d32809c0",
+      "required_sha256": "bbb6c35dc862ee577bef82fa2d2805dc296c8e0e962a657409177036faa9a5c3",
       "status": "review required",
       "subject": "build-interactive-explorer"
     },
@@ -554,6 +554,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "16b3c25d13a954bd72462d22941667821f34d32226befcb4404f0f6f832e52b0",
+  "source_sha256": "cd2ffd5290f9cb1b9679f7a00d0f79d87677002fd65c6c3a01b351cbf47177ea",
   "status": "owner-published"
 }

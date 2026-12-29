@@ -23,7 +23,7 @@ Use an available renderer that supports the chosen representation, or implement 
 
 ## Preserve the requested depth
 
-For a substantial guide, adaptation or rebuild, read [scope, depth and usefulness review](references/depth-usefulness-review.md) before authoring and give it to both reviewers. Map the requested substance and relevant reference capabilities to the output. Preserve mechanisms, designs, examples, visuals, assumptions and failure paths; disclose unsupported or unavailable material. Progressive disclosure keeps the complete depth reachable. Writing-integrity improves expression without deleting relevant technical substance.
+For a substantial guide, adaptation or rebuild, read [scope, depth and usefulness review](references/depth-usefulness-review.md) before authoring. Map the requested substance and relevant reference capabilities to the output. Preserve mechanisms, designs, examples, visuals, assumptions and failure paths; disclose unsupported or unavailable material. Progressive disclosure keeps the complete depth reachable. Writing-integrity improves expression without deleting relevant technical substance.
 
 ## Organize the content
 
@@ -57,7 +57,7 @@ For local-only work, follow the requested destination and skip deployment. Use t
 - Check that the overview and navigation fit the topic. Verify that any sequences, roles, findings, actions and handoffs reflect the source material. Remove placeholder content and unsupported sections.
 - Walk through a concrete reader question using the output. The initial view should explain the relationship; opening detail should add the mechanism, example or next action needed to answer it. Preserve explanatory depth when shortening overview copy.
 - Check semantic structure, keyboard operability, focus handling, contrast and narrow-screen behavior. Exercise the interactions actually implemented rather than requiring a standard set of widgets.
-- For material visual or interactive deliverables, follow [deliverable review](references/deliverable-review.md): apply writing-integrity through `writing`, then obtain separate visual and web-app interaction assessments. Keep their scopes distinct and verify concrete findings before changing the artifact. A host that cannot start separate reviewer agents runs the recorded single-agent review that reference describes, marks the independent-review gate pending and queues it. Follow the supported browser guidance and keep checks proportionate.
+- For material visual or interactive deliverables, follow [deliverable review](references/deliverable-review.md): apply writing-integrity through `writing`, then run the visual and interaction assessments in this session. Keep their scopes distinct and verify concrete findings before changing the artifact. Start a separate reviewer agent only when the user asks for one. Follow the supported browser guidance and keep checks proportionate.
 - Assess composition and meaningful states against supplied examples. Keep selected context visible, show the consequences of state changes, and preserve the reader’s task on narrow screens. Record the user’s design acceptance separately from agent checks.
 - Report explorer checks separately from real-world process/system validation. A functioning website does not prove implementation.
 - Confirm terminal private-deployment success and access before returning a URL. State material verification limits. Never broaden the audience as a workaround.
