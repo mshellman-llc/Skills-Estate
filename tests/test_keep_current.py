@@ -54,6 +54,18 @@ class KeepCurrent(unittest.TestCase):
                              [('estate-writing@skills-estate', '0.4.30')])
 
 
+    def test_codex_checks_only_the_estate_before_and_after_upgrade(self):
+        report = {'actions': [], 'errors': []}
+        current = CODEX_LIST.replace('0.4.30', '0.4.35')
+        with patch.object(keep_current, 'tool', return_value='codex'), patch.object(
+                keep_current, 'sh', side_effect=[(0, CODEX_LIST, ''), (0, '', ''), (0, current, '')]) as run:
+            keep_current.keep_codex('0.4.35', report, False)
+        listing = ['codex', 'plugin', 'list', '--marketplace', 'skills-estate']
+        self.assertEqual([c.args[0] for c in run.call_args_list], [
+            listing, ['codex', 'plugin', 'marketplace', 'upgrade', 'skills-estate'], listing])
+        self.assertFalse(report['codex']['behind'])
+        self.assertFalse(report['errors'])
+
     def test_inventory_failures_and_disappearing_plugins_are_visible(self):
         for response, parser in [((1, '', 'offline'), keep_current.codex_plugins),
                                  ((0, 'unknown', ''), keep_current.claude_plugins),

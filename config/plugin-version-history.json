@@ -480,6 +480,10 @@
     "0.4.120": {
       "content_sha256": "82469dd3499d135e114248b51e6e5c4cadbe4fb6d985b302c0062c618d9c8777",
       "note": "Reuse verified project context and saves, keep handoffs in one place and report only meaningful updater changes."
+    },
+    "0.4.121": {
+      "content_sha256": "816f93f74ddccca1c49102654ad53f941f0481168cf0c057660d8e31244dba7e",
+      "note": "Check only the Skills Estate marketplace during Codex updates."
     }
   },
   "source_conflicts": [
