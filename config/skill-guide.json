@@ -98,9 +98,9 @@
       "inputs": "The decision; what supports it; where it belongs.",
       "outputs": "The saved record; a proposed change that shows whether it was accepted.",
       "example": "The client told us in this meeting who approves the budget. Save that to the project.",
-      "reviewedEntrypointSha256": "99b494086af781e3e0f234b6f4a7337e94bb2f87518f53fd652c5360fd75889d",
+      "reviewedEntrypointSha256": "21d70805f698c893d2886c98536dc079683d817d49848f9a25261eb57072b80c",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It saves a decision or correction in the page that covers the subject, then opens the page again to check it saved. If the change makes another current answer wrong, it fixes that passage too. Looking something up changes nothing.",
+      "expect": "It corrects the passage that changed and checks that the save went through. If the same change affects another current answer, it fixes that passage too. Looking something up changes nothing.",
       "connectors": {
         "required": [
           "manage-consulting-knowledge"
@@ -108,7 +108,7 @@
         "optional": []
       },
       "requires": "A configured Hub with a supported save or proposal adapter and access to the existing subject records.",
-      "overview": "It saves a decision or correction in the page that covers the subject, then opens the page again to check it saved. If the change makes another current answer wrong, it fixes that passage too. Looking something up changes nothing.",
+      "overview": "It corrects the passage that changed and checks that the save went through. If the same change affects another current answer, it fixes that passage too. Looking something up changes nothing.",
       "value": "Keep a decision or correction retrievable in the project record, with its evidence and approval state. This prevents a later session from treating an old assumption as the current decision.",
       "preparation": {
         "where": "Identify the subject, the fact or decision to retain and its supporting source. The destination is your configured knowledge hub or named project record, not a service supplied automatically by this skill.",
@@ -122,7 +122,7 @@
       "inputs": "The project; what you want to do; access to its files or knowledge hub.",
       "outputs": "The notes that matter; anything that disagrees; the next step.",
       "example": "We have a new client interview. Pick up the requirements work from there.",
-      "reviewedEntrypointSha256": "849099cc04437caba20c6522f0bc4b2fb52232da98c4d096a64aa7d0988a2274",
+      "reviewedEntrypointSha256": "07ec32bbaac12ed362b60aebc95b1cb1b949b526037a0bef76bd9a0179427da6",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It reads the latest record for the project and gets on with what you asked, so you don’t have to explain everything again. If two sources disagree about something your answer depends on, you hear about it.",
       "connectors": {
@@ -144,11 +144,11 @@
       "what": "Check that your knowledge hub is up and saving properly.",
       "when": "Saves fail, context looks stale or missing, a connection drops, or a hub health check is requested.",
       "inputs": "Access to the hub; the problem you’ve noticed if there is one.",
-      "outputs": "The state of each part: working, needs attention or not checked; the next repair.",
+      "outputs": "The result of the check and any problem that still affects your work.",
       "example": "My hub is showing old notes. Find out why.",
-      "reviewedEntrypointSha256": "86789af6c5068ade95ae70a4e523f74f5e5e641c90e1158381f5a28b99212a59",
+      "reviewedEntrypointSha256": "e115b094e7ee2780001158c500a8279b9323f9d954b0e74cacbf08f09f9cd910",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It tests the hub’s connections and whether new files arrive. It also checks the scheduled jobs and backups, and what the hub has spent. Each result shows the time it was checked. It changes nothing unless you ask for a repair.",
+      "expect": "It checks the part of the Hub that gave you trouble. If you asked for a repair, it tries the original task again afterward. A full audit also covers scheduled jobs, backups and costs.",
       "connectors": {
         "required": [
           "manage-consulting-knowledge"
@@ -156,7 +156,7 @@
         "optional": []
       },
       "requires": "A configured knowledge hub connection with a health check, plus python3 and an owner-authorized evidence configuration file for the local maintenance script.",
-      "overview": "It tests the hub’s connections and whether new files arrive. It also checks the scheduled jobs and backups, and what the hub has spent. Each result shows the time it was checked. It changes nothing unless you ask for a repair.",
+      "overview": "It checks the part of the Hub that gave you trouble. If you asked for a repair, it tries the original task again afterward. A full audit also covers scheduled jobs, backups and costs.",
       "value": "Diagnose why context, saves or background maintenance are failing. Instead of a general healthy/unhealthy label, it identifies the affected connection, ingestion, job, backup or budget check and the evidence behind it.",
       "preparation": {
         "where": "Provide the hub connection and describe the symptom. For local script checks, the evidence configuration is a file mapping your installation's checks to their actual data sources; use the installation's documented configuration.",
@@ -170,7 +170,7 @@
       "inputs": "The folders; the notes you treat as correct; any earlier comparison.",
       "outputs": "A comparison; a tidy-up you can undo if you approve one.",
       "example": "Compare these two project folders and show me what’s only in one of them.",
-      "reviewedEntrypointSha256": "b2eb4818675a45a54de6616941add8ba23b17138b59f696891a85be83c694ecc",
+      "reviewedEntrypointSha256": "e53cde3af3dda256d17a57907dc18d71406027320bb7f7238f2ce26cda62d6e7",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It reads the folder next to your current notes and finds what exists in only one place. That material is added to the right page and the originals are kept. If you approve a clean-up, each move is written down so it can be reversed.",
       "connectors": {
@@ -695,7 +695,7 @@
       "inputs": "What you expected; where it should end up; a way to look.",
       "outputs": "The result; anything that limits how you can use it.",
       "example": "Is this release live, or only merged?",
-      "reviewedEntrypointSha256": "29d7021730b7687c5b6e7782e84899f48b6bad32a2a92158ec44759eac5358cb",
+      "reviewedEntrypointSha256": "1d13be96c7b27d1f739b8673c3161210e296c63887fa4c5212705a52763f5c25",
       "expect": "It checks the result in the place where people will use it. You hear whether the change is a saved draft or published, and anything about it you need to know before you rely on it.",
       "connectors": {
         "required": [],
@@ -1265,17 +1265,17 @@
     },
     "prepare-session-handoff": {
       "what": "Write a handoff so the next session can carry on.",
-      "when": "The current session is ending or needs a handoff.",
+      "when": "Someone needs to pick up unfinished work or you ask for a handoff.",
       "inputs": "What was decided; which files changed; what’s still running; what’s been checked.",
-      "outputs": "A handoff with where things stand; open questions and the exact next step.",
+      "outputs": "One handoff in chat or a link to the saved handoff.",
       "example": "Write a handoff so I can pick this up tomorrow.",
-      "reviewedEntrypointSha256": "7331f35669f57a62e23cb84b2f179ecc09fd2afb4b57af4390b9e8e1039fe56b",
-      "expect": "It writes down what happened in the session in a set format, with the time, the full file locations and the state of the code. You see the handoff in the chat. It’s also saved to a file if your project keeps a handoffs folder.",
-      "overview": "It writes down what happened in the session in a set format, with the time, the full file locations and the state of the code. You see the handoff in the chat. It’s also saved to a file if your project keeps a handoffs folder.",
+      "reviewedEntrypointSha256": "06255cd966327766ea4a4b2b4763e39160b98e65cff1b405307c684ba67eb2c3",
+      "expect": "The next person gets the current result and where to pick up the work. If they need a saved handoff, you get a link to it in chat. Routine completions leave no extra file.",
+      "overview": "The next person gets the current result and where to pick up the work. If they need a saved handoff, you get a link to it in chat. Routine completions leave no extra file.",
       "value": "Give a fresh session the decisions, current files, verification state and next action it needs to resume. It helps preserve working context without requiring the next agent to reconstruct the entire conversation.",
       "preparation": {
         "where": "Use it in the session that did the work, or supply a reliable session record. File paths, Git state, commands and unresolved questions come from that work; no separate handoff document is required beforehand.",
-        "missing": "It cannot reconstruct missing history by assumption. It prints the handoff in chat and saves only to an existing handoffs directory. This workflow does not perform an unrelated filesystem audit or update memory."
+        "missing": "If there is nowhere to save a requested handoff, you get it in chat. The handoff includes only what the session established."
       },
       "preparationSkills": []
     },
@@ -1837,7 +1837,7 @@
       "inputs": "Your draft or file; where it will appear; who will read it.",
       "outputs": "The finished text; the lines to rewrite, if you gave it a file.",
       "example": "Check this proposal before it goes to the client.",
-      "reviewedEntrypointSha256": "66609c56f04207ba14d06e3ad337552d518c63028ef6d9ab0fb9c0637d5737fe",
+      "reviewedEntrypointSha256": "53ead3806beb745adda3425fb031ae0c9656a0556f38dfbc6de7269780c5a5e6",
       "expect": "It writes in your voice or your brand’s, then checks the text for habits that give away machine writing, such as slogans for headings or a list of three in every sentence. Correct a line and it remembers the habit, so the next piece doesn’t repeat it.",
       "connectors": {
         "required": [],

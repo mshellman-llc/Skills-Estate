@@ -1,25 +1,16 @@
 ---
 name: prepare-session-handoff
-description: 'Produce a structured end-of-session handoff so a fresh agent can resume without re-explanation. Use when the user says session handoff, wrap up session, hand off, or summarize before I clear, or signals a /clear or new chat. Also use proactively under context pressure: an auto-compact warning, running low on context, or a long session about to be interrupted. Covers provenance, decisions, shipped changes, rejected approaches, user corrections, key files, running state, and open questions. Do not use for status reports written for humans, retrospectives, PR descriptions, commit messages, or memory consolidation.'
+description: 'Prepare a handoff when the user asks or someone needs to resume unfinished work across sessions. Keep corrections and decisions. Include any running work. Skip routine completions and automatic compaction when the current work can continue.'
 ---
 
 
 # Prepare session handoff
 
-> **Before writing: [`build-card.md`](../_shared/build-card.md) plus
-> [`email-slack.md`](../writing/references/registers/email-slack.md). Inputs, not a final pass.**
+If the task is complete and the user did not request a handoff, stop. Continue through automatic compaction when the work can resume in the same session.
 
-Produce a handoff so the user can clear context and start a fresh agent without losing continuity. The next agent should be able to resume by reading this alone.
+For a short handoff, give the next person the current result and where to find it. Tell them what to do next. Mention a running process or a constraint when it affects that step. Use chat unless the user asked for a saved handoff or a project requires one.
 
-This is a **context-handoff artifact**, not a status report. The audience is a future instance of you, not a stakeholder. Write it the way a competent engineer hands off at end of shift: paths, commands, decisions, and the things that will otherwise be rediscovered the hard way.
-
-## Two forms
-
-**Full form.** End of session, before `/clear`, or when context is nearly exhausted. Use the complete template below. This is the default.
-
-**Short form.** A mid-session pivot, where the user is moving to unrelated work in the same chat and just needs something pasteable. Five to eight lines: what was done, where it lives, what's left, pick up here. No file written unless asked. Offer this rather than the full template when the session is being *redirected* rather than *ended*.
-
-If it isn't obvious which is wanted, produce the full form. It's cheaper to have too much handoff than too little.
+Use the full form below when several threads of work must survive a transfer, or when requested. Include the provenance and only the sections that help the next person resume.
 
 ## Step 1. Stamp the provenance
 
@@ -50,7 +41,7 @@ Pull state from these, in order:
 
 ## Step 3. Output template
 
-Use this structure, every time:
+For a detailed handoff, select the relevant sections.
 
 ```
 # Session Handoff: <one-line title of what this session was about>
@@ -88,45 +79,8 @@ Written: <UTC timestamp> | <branch> @ <short SHA> | tree <clean|N files dirty> |
 <If any deferred item touches files, add: "Re-verify the deferred list against HEAD before acting. It was true at the stamp above, not necessarily now.">
 ```
 
-## Step 4. Deliver it
+## Where to leave it
 
-**Always print the full handoff in chat.** That is the primary channel and it is never skipped.
+Use one destination. When a saved handoff is needed, update the existing handoff or use the configured project location. Give the link in chat. If there is no persistent destination, give the handoff in chat and say so when a save was requested. Keep assistant memory separate.
 
-**Also write it to a file, by default.** The filename is always:
-
-```
-handoff-<YYYY-MM-DD-HHMM>-<short-kebab-topic>.md
-```
-
-The directory is whichever of these the environment actually provides, in order. Resolve it, do
-not assume it:
-
-1. A handoffs directory the user or the project has already named. If one exists, it wins.
-2. A persistent handoffs location explicitly supplied by the current harness or its configuration. Do not derive one from a host name, a conventional home directory, or another account's previous session.
-3. No persistent location. Then write nothing and say so in one line.
-
-Create the directory if it does not exist. Say the resolved path in one line after the chat
-output. Do not narrate the write.
-
-Skip the file if the user says "chat only", if this is the short form, or if the filesystem is absent or ephemeral. Ephemeral matters: some hosted environments give you a writable sandbox that disappears when the session ends, so a file written there is worse than no file, because it looks saved and is not. If you can't tell whether the path persists, say so in one line and rely on the chat output, which is the channel that always works.
-
-Never write the handoff anywhere other than the handoffs directory, and never update memory from this skill; memory is a separate concern with its own rules.
-
-## Hard rules
-
-1. **Never invent state.** If a section has nothing to report, write "none". Do not omit the section. Structure stability is the whole point: the next agent learns where to look and can trust that a missing item means nothing happened, not that you forgot.
-2. **Absolute paths always.** The next agent may have a different working directory.
-3. **If a plan or spec file drove the session, name it first** in Key files, so it gets read before anything else.
-4. **Background process IDs are critical.** Without them in Running state, with the kill command, the next agent cannot find those processes at all.
-5. **No emojis, no hype, no "great progress today".** Terse and concrete: paths, commands, IDs, decisions.
-6. **The handoff is a snapshot and should say so.** Deferred work especially. Never write the deferred list as if it were current truth.
-
-## Anti-patterns
-
-- Summarizing the last three turns and calling it a handoff. Review the whole session.
-- Relative paths.
-- Skipping "Running state" because nothing is running. Write "none".
-- Writing the file anywhere other than the handoffs directory, or quietly updating memory.
-- A retrospective. "What went well / what went poorly" is not wanted. **This is different from "Tried and rejected".** Recording a failed approach so it isn't repeated is essential; grading the session's vibe is noise. Keep the former, drop the latter.
-- Recommending next steps beyond the single "Pick up here" line. The next agent decides.
-- Padding thin sections to look thorough. A short honest handoff beats a long speculative one.
+Use absolute paths where available. Name the plan first if it drove the work. Include active process IDs and safe stop commands. Explain a rejected approach only if it could save the next person a failed attempt. Keep the next step specific and distinguish the state you observed from anything that could change later.

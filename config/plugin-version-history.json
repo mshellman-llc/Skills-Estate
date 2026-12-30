@@ -476,6 +476,10 @@
     "0.4.119": {
       "content_sha256": "a64c9e24db6df0999d53abc365f3a0a03f9a4751b81bf4000f4dc3516c8be4b6",
       "note": "Show each skill's results as whole items"
+    },
+    "0.4.120": {
+      "content_sha256": "82469dd3499d135e114248b51e6e5c4cadbe4fb6d985b302c0062c618d9c8777",
+      "note": "Reuse verified project context and saves, keep handoffs in one place and report only meaningful updater changes."
     }
   },
   "source_conflicts": [
