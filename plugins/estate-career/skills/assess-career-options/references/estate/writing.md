@@ -30,7 +30,7 @@ A requirement or ticket ID that the client's own process requires stays in the d
 
 ## Check every output
 
-Review every authored sentence before returning it. For saved text, run the owner's pattern engine through the writing skill, then read the finished result. The engine reports the habits its patterns name; a clean result does not replace reading.
+Review every authored sentence before returning it. For saved text, use the owner's pattern engine once per revision and read the finished result. Reuse a completed check of the same text under the same rules, including a check run by the writing hook or the Hub. The engine reports the habits its patterns name; a clean result does not replace reading.
 
 Fix a finding by rewriting the sentence and check again. Do not dismiss it because the file is internal, technical, AI-facing or temporary. Do not rename the file, reformat the same prose or mark your own text as quoted to get a clean result. When the engine cannot run, read the text against the rules and say the check did not run.
 

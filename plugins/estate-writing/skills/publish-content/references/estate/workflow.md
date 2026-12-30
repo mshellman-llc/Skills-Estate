@@ -18,7 +18,7 @@ Check the result where it will be used. Give the answer or link and mention only
 
 When a decision or correction changes what someone needs to know later, update the affected passage in the existing record through the configured writer. Check the save quietly. Keep the dated source where it belongs and link to it. Never infer that a proposal was approved.
 
-Skip the session note and refresh when the answer stays the same. Leave unrelated pending reviews in the background. Use the existing history for recovery. Create a handoff only when it helps someone resume unfinished work or the user requests one.
+Reuse a current project lookup across skills in the same task. One verified save is enough. Use the existing receipt instead of making another copy or opening a second review. Skip the session note and refresh when the answer stays the same. Leave unrelated pending reviews in the background. Use the existing history for recovery. Create a handoff only when it helps someone resume unfinished work or the user requests one.
 
 ## Choose visuals and interactions for the reader's task
 

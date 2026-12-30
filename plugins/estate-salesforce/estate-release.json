@@ -23,7 +23,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "b7abc5a1f605475e13b01ed7e3f627a2cebb63da1df4731d35465c469b3672f2",
+      "required_sha256": "fe036a87baca5882387c003a886fc2c47f82b15b5425effdd3354d41326638d1",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -158,7 +158,7 @@
       "subject": "capture-jtbd-entries"
     },
     {
-      "required_sha256": "1a9489e8993d318942f68a394757ef35f61859e92376ce71a5da121630f8fdcc",
+      "required_sha256": "543f3ae432ff0dff23d16c9a3a21f51cfb3ec5519d43441dff37ab538b23ed40",
       "status": "review required",
       "subject": "capture-knowledge"
     },
@@ -173,7 +173,7 @@
       "subject": "capture-salesforce-screens"
     },
     {
-      "required_sha256": "a0c1738ae1f5b72cf68a05a053d6bdbb82f01159fdb17c703ecc10bccb93e018",
+      "required_sha256": "71901166e4fa94b85e1ac7b1014ea1767c3117a78c51c1936c26ea1b80e84594",
       "status": "review required",
       "subject": "check-knowledge-hub"
     },
@@ -283,7 +283,7 @@
       "subject": "lay-out-sticker-sheets"
     },
     {
-      "required_sha256": "cc6e1d3037b647b5d7ace9413c9096d795e81793b5a1e86d5c7a8949d06775d0",
+      "required_sha256": "e1e7d74646aaa90446c4c357dbd96d32816632d1190b0cea77211f3f6aa35ef5",
       "status": "review required",
       "subject": "load-project-context"
     },
@@ -308,7 +308,7 @@
       "subject": "manage-color-system"
     },
     {
-      "required_sha256": "8585ee23b38254b0657f0bced75ade5a32da31dd8c2dd99b8c249ca3a3d6a5df",
+      "required_sha256": "98b54c28349e52c60316070c32ce4186cecc083108aff3f57e97e8dd3e0e96d5",
       "status": "review required",
       "subject": "manage-consulting-knowledge"
     },
@@ -393,7 +393,7 @@
       "subject": "prepare-sales-pursuit"
     },
     {
-      "required_sha256": "b9ef4b4ff3c9abef51247153ea2607a4c630d11fe4c77ccea48d76f6772c1422",
+      "required_sha256": "fed220a1a3b50429d52921bf61438f631014583414feae4355302c78422ccb3e",
       "status": "review required",
       "subject": "prepare-session-handoff"
     },
@@ -418,7 +418,7 @@
       "subject": "query-jtbd-base"
     },
     {
-      "required_sha256": "31b2796e6d9fb835fb703d71146accbc2fdb729c215d65f76a959d74e9168e6b",
+      "required_sha256": "6baffa4059825c321733f7558590e36a0a0c3fa5bfddae9926cc81c67ef759da",
       "status": "review required",
       "subject": "reconcile-knowledge"
     },
@@ -518,7 +518,7 @@
       "subject": "verify-salesforce-org"
     },
     {
-      "required_sha256": "ca0790a83939583b82bafb5917786bd32e729a2c5e92c604035dadb343618bba",
+      "required_sha256": "4da9d9fd99bfa22e4f557f204268a64708d8a2e781b9ff5abe89c551e2e93975",
       "status": "review required",
       "subject": "verify-work-state"
     },
@@ -558,11 +558,11 @@
       "subject": "write-statement-of-work"
     },
     {
-      "required_sha256": "c5408ef3948c9dae8cf4d15a683c43e4d79f26fa89e1a8a1b93f84830c64e2b0",
+      "required_sha256": "3d2ab5a88a280a1867bf9c4260106e72f677d54d0d6d2aab30131497e920dd13",
       "status": "review required",
       "subject": "writing"
     }
   ],
-  "source_sha256": "70ab2120d519b8fccd3a900941c0e22cd8e8eda27bf9c48b8aff229aa96ffd51",
+  "source_sha256": "80315cf7a163ab2f1a0bcc8b309d498d1127c9e482a5350f2dd261b6bc4d5020",
   "status": "owner-published"
 }

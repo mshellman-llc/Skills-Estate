@@ -15,7 +15,7 @@ The owner's pattern engine does the checking. It is a separate, private tool wit
 
 Before writing copy, read the habits the engine checks for. On the owner's workstation Claude Code gets the list when a session starts. Elsewhere, run `pattern_check.py habits`, or call the Knowledge Hub's `get_context` or `check_writing` with no text.
 
-Run the check in one of three ways:
+Check each revision once. Reuse the result from a hook or the Hub when it covered the same text under the same rules. Check any uncovered passages separately. Choose one of these routes:
 
 1. On the owner's workstation, a Claude Code hook runs the engine after each Markdown or text file Claude writes or edits. Rewrite the lines it reports and settle its questions before moving on.
 2. From a shell with the engine checked out, run `python3 pattern_check.py check FILE`. Exit 0 is clean, exit 1 lists lines to rewrite or questions to settle, and exit 2 means the check did not run.

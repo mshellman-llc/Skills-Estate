@@ -14,8 +14,7 @@ reported as a later state.
 
 At the start, identify the requested outcome, authoritative source, finish line,
 affected systems, and prohibited actions. Keep one independently reviewable
-objective in scope. Record adjacent findings as follow-ups unless they block the
-finish line.
+objective in scope. Leave unrelated findings alone unless the user asks to track them.
 
 Read only the adapter for the current work:
 

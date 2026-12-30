@@ -19,11 +19,6 @@ their declared file adapter; they must not become a bypass copy of a blocked
 formal record. Apply the owner's writing rules at the depth required for the
 reader. Owner-only context stays private.
 
-Read back each saved file and compare its meaning with the source. When the Hub
-provides complete_knowledge_refresh, submit every affected subject's disposition,
-current hash and reason using the discovered schema. An updated disposition
-requires a content change; metadata alone is insufficient. An unchanged
-disposition requires the original hash and the reason the source changes no
-claim. Confirm retrieval through the actual index after a content update.
+When the writer supports a combined save and review, confirm the sources you checked in that save. Verify its receipt and the confirmation separately. If the save succeeded and the review conflicted, refresh just the review. Never replay a successful edit.
 
-Use a combined review and save when the adapter supports it. Confirm only sources you checked. Leave unrelated work in the background. If a write fails, preserve the source and say what remains unsaved. Keep routine checks out of the reply.
+Use `complete_knowledge_refresh` only for an outstanding review. Supply the affected subject, current hash and reason. An updated answer needs a substantive change. An unchanged answer needs the original hash and an explanation. Check retrieval when the task depends on search. Leave unrelated work in the background.

@@ -4,19 +4,16 @@
 This skill ships no executable, but it ships two things that break silently.
 
 THE PROVENANCE COMMAND. Step 1 is a shell one-liner the skill runs verbatim at
-the top of every handoff. If someone edits it and breaks a flag, the failure
+the top of a detailed handoff. If someone edits it and breaks a flag, the failure
 shows up as a handoff with no timestamp, which is exactly the case the stamp
 exists to prevent. So the test extracts the real command from SKILL.md and runs
 it. It is read-only (date, pwd, git rev-parse, git status), so running it is safe.
 
-THE OUTPUT TEMPLATE. The skill's first hard rule is that a section with nothing
-to report says "none" rather than being dropped, because the next agent has to
-be able to trust that a missing item means nothing happened. That guarantee is
-only as good as the template, so every section the prose promises must exist in
-it.
+THE OUTPUT TEMPLATE. A detailed handoff can use any relevant sections.
+A short handoff needs one destination. A finished task needs no extra file.
 
 CANON. This file arrived carrying 36 em dashes, including inside the template,
-which would have written them into every handoff file. Zero is now asserted.
+which would have written them into a detailed handoff file. Zero is now asserted.
 
 Exit 0 when every case matches, 1 otherwise.
 """
@@ -120,10 +117,12 @@ if template:
 # --- the write path is resolved, not asserted --------------------------------
 expect("no bare hardcoded handoffs path in a fence",
        bool(re.search(r"```\n~/\.claude/handoffs/", text)), False)
-expect("the path is documented as resolved in order",
-       "Resolve it, do" in text or "whichever of these the environment" in text, True)
-expect("the ephemeral-filesystem case is handled",
-       "ephemeral" in text.lower(), True)
+expect("finished work skips the handoff by default",
+       "If the task is complete and the user did not request a handoff, stop." in text, True)
+expect("one destination with existing handoff preferred",
+       "Use one destination." in text and "update the existing handoff" in text, True)
+expect("chat fallback when there is no persistent storage",
+       "no persistent destination, give the handoff in chat" in text, True)
 
 # --- integrity ---------------------------------------------------------------
 promised = set(re.findall(r"`([A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:md|py|json))`", text))
