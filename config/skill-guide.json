@@ -120,9 +120,9 @@
       "what": "Pick up a project where you left off.",
       "when": "Start or resume client or project work, including new meeting notes, uploaded sources and implementation findings.",
       "inputs": "The project; what you want to do; access to its files or knowledge hub.",
-      "outputs": "The notes that matter; anything that disagrees; the next step.",
+      "outputs": "The folder you need or the current project notes and next step.",
       "example": "We have a new client interview. Pick up the requirements work from there.",
-      "reviewedEntrypointSha256": "07ec32bbaac12ed362b60aebc95b1cb1b949b526037a0bef76bd9a0179427da6",
+      "reviewedEntrypointSha256": "09231d88b2d3bb751845a280564aeb24e31a4c210cc2d6f0a9ca373b007a93ac",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
       "expect": "It reads the latest record for the project and gets on with what you asked, so you don’t have to explain everything again. If two sources disagree about something your answer depends on, you hear about it.",
       "connectors": {
@@ -253,7 +253,7 @@
       "inputs": "Your sources; the quote; figures from the client on what it’s worth; the dates that matter.",
       "outputs": "A business case with the figures and risks explained; a clear request; if the evidence is too thin, a memo on what to find first.",
       "example": "Write the business case for this project, using the quote and what we heard from the client.",
-      "reviewedEntrypointSha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
+      "reviewedEntrypointSha256": "841a7fee2c5f0cc1875883f9fd114bede6d7d301d654060f89cafad06a5d0eab",
       "expect": "It makes the argument a budget holder needs: what the project gives them, what it costs, the other options and what waiting would cost. It includes the case against, because someone will raise it. Figures show their source and the math.",
       "connectors": {
         "required": [],
