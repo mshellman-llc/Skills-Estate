@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T01:56:58.014461+00:00",
-  "baseCommit": "4d0f5b7d9c369a8902b1843d054edc81bb93e85b",
+  "generatedAt": "2026-12-30T16:14:55.080920+00:00",
+  "baseCommit": "02553a55b82328fb1bab8e0602470ab6ad0d5d6a",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
     {
@@ -65,7 +65,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/apply-salesforce-patterns/SKILL.md",
       "sourceSha256": "97a238283a12443797e0970f0483169d2c283e27a7735ef344d3a87bc2d58d2b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/apply-salesforce-patterns/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/apply-salesforce-patterns/SKILL.md",
       "taskPackages": [
         {
           "name": "apply-salesforce-patterns",
@@ -302,7 +302,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-career-options/SKILL.md",
       "sourceSha256": "512c8f9bd2da9b41c3fca36cdaf1684b8dffd0cafe5b08254e9f190c96d78b05",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/assess-career-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/assess-career-options/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-career-options",
@@ -440,7 +440,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-offering-fit/SKILL.md",
       "sourceSha256": "3308faad32514a11cab4967267a9356aefe33ad833e04d0e45b0e418175a621f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/assess-offering-fit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/assess-offering-fit/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-offering-fit",
@@ -596,7 +596,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/assess-solution-delivery/SKILL.md",
       "sourceSha256": "2667da54b5268c2cb4fab276330c19ae59c8cded16234a685676652723cbc439",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/assess-solution-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/assess-solution-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "assess-solution-delivery",
@@ -976,7 +976,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/audit-accessibility/SKILL.md",
       "sourceSha256": "6f6b392bdc3eb2cf4277e1d13ea2210888228695c933a6c6835dddda47ee798e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/audit-accessibility/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/audit-accessibility/SKILL.md",
       "taskPackages": [
         {
           "name": "audit-accessibility",
@@ -1108,7 +1108,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/author-estate-skill/SKILL.md",
       "sourceSha256": "24b0fa3b3246b650dd8b24613ddedd2b5086c56217caf4a21c6e0ae091434d2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/author-estate-skill/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/author-estate-skill/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -1324,7 +1324,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/brand-renderer/SKILL.md",
       "sourceSha256": "bbbfc5bb6f9824b337dd8c9678dee301c40aa9a4941ea180d109d8d7b52ba09b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/brand-renderer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/brand-renderer/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-offering-fit",
@@ -1743,7 +1743,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deal-decision-deck/SKILL.md",
       "sourceSha256": "09901f88a74f18da29b865cc7cebd65f61c48b76d2861a351903ff3c36f68124",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-deal-decision-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-deal-decision-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2021,7 +2021,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-deck/SKILL.md",
       "sourceSha256": "70cc0655aa0decf630c542c3be68caeafb8e46c2cd21def853fc9430ddb9d5c4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-deck/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-deck/SKILL.md",
       "taskPackages": [
         {
           "name": "build-deck",
@@ -2279,7 +2279,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-editorial-chart/SKILL.md",
       "sourceSha256": "cde02918eb0e09f72b62b58e9b75d66eed52f8a0421df36cfa3989ceb0b3f5d7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-editorial-chart/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-editorial-chart/SKILL.md",
       "taskPackages": [
         {
           "name": "build-editorial-chart",
@@ -2500,7 +2500,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-explorer/SKILL.md",
       "sourceSha256": "e494eda43139298af9171dbb4ab5044483635d00dac8da8adaa3e41ce02f7496",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-interactive-explorer/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-interactive-explorer/SKILL.md",
       "taskPackages": [
         {
           "name": "build-interactive-explorer",
@@ -2682,7 +2682,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-interactive-proposal/SKILL.md",
       "sourceSha256": "623fb09a2ab33ff59c063454597bb76b97ca825f9be531b641aa9f0ce9fbbf99",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-interactive-proposal/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-interactive-proposal/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -2959,7 +2959,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-moscow-story-map/SKILL.md",
       "sourceSha256": "7a9648305e747c925c40143ace5f086ef6ab84016ce90647101bec245f7df58d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-moscow-story-map/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-moscow-story-map/SKILL.md",
       "taskPackages": [
         {
           "name": "build-moscow-story-map",
@@ -3120,7 +3120,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-review-site/SKILL.md",
       "sourceSha256": "9ade876b4216428a2cda54eacd0fcd0d36f3c9a47236a9e462567592091605be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-review-site/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-review-site/SKILL.md",
       "taskPackages": [
         {
           "name": "build-review-site",
@@ -3333,7 +3333,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/build-roadmap/SKILL.md",
       "sourceSha256": "db7e32ba564b4400f0a35919459bcc64f79bbd8d1d6d1f48037a70d8d1621c9c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/build-roadmap/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/build-roadmap/SKILL.md",
       "taskPackages": [
         {
           "name": "build-roadmap",
@@ -3658,7 +3658,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-jtbd-entries/SKILL.md",
       "sourceSha256": "0cad773dfa83286f745376b17eb1759de521504972e7b7ab51e672fabc03ce68",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/capture-jtbd-entries/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/capture-jtbd-entries/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-jtbd-entries",
@@ -3804,11 +3804,11 @@
       "title": "Capture knowledge",
       "family": 5,
       "description": "Save a knowledge-hub decision, discovery, or factual correction with evidence and review state. Use during normal client work when new findings, corrections, decisions, outcomes or work status need durable capture, including when the user does not say remember or update the Hub. Do not treat brainstorming as confirmed fact or claim a proposal is accepted.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/capture-knowledge/SKILL.md",
       "sourceSha256": "21d70805f698c893d2886c98536dc079683d817d49848f9a25261eb57072b80c",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/capture-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/capture-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-knowledge",
@@ -3950,7 +3950,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-requirements/SKILL.md",
       "sourceSha256": "8680ddac53bc66dd43e1111f59ae89e94f80b0def2370f4bef615dc5bf004501",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/capture-requirements/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/capture-requirements/SKILL.md",
       "taskPackages": [
         {
           "name": "capture-requirements",
@@ -4167,7 +4167,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/capture-salesforce-screens/SKILL.md",
       "sourceSha256": "a78f3f8a3aa09d11647d217ec599435f71050d74329203beeb6ee89240db9319",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/capture-salesforce-screens/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/capture-salesforce-screens/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -4313,11 +4313,11 @@
       "title": "Check knowledge hub",
       "family": 5,
       "description": "Diagnose the knowledge hub when saves fail, context looks stale or missing, connections drop, ingestion or maintenance stops, or budgets run out. Reports scoped evidence. Read-only unless the user also asks for a repair; never starts new recurring jobs.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/check-knowledge-hub/SKILL.md",
       "sourceSha256": "e115b094e7ee2780001158c500a8279b9323f9d954b0e74cacbf08f09f9cd910",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/check-knowledge-hub/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/check-knowledge-hub/SKILL.md",
       "taskPackages": [
         {
           "name": "check-knowledge-hub",
@@ -4467,7 +4467,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/compare-scope-options/SKILL.md",
       "sourceSha256": "313599cc9b06f9b51e3a4232dc2d7181e947e82cbee7dc78bc8a77717725e819",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/compare-scope-options/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/compare-scope-options/SKILL.md",
       "taskPackages": [
         {
           "name": "compare-scope-options",
@@ -4726,7 +4726,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/configure-salesforce-project/SKILL.md",
       "sourceSha256": "d4a677822d22831a4b7a2561462029d6e099d122b3c9a3ca1bc90a434564307e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/configure-salesforce-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/configure-salesforce-project/SKILL.md",
       "taskPackages": [
         {
           "name": "configure-salesforce-project",
@@ -5468,7 +5468,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/deliver-salesforce-change/SKILL.md",
       "sourceSha256": "4b17df95e1078f8b0eb3c1dc255b87972f32e1bfb13af2280245ad287fffef66",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/deliver-salesforce-change/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/deliver-salesforce-change/SKILL.md",
       "taskPackages": [
         {
           "name": "deliver-salesforce-change",
@@ -5842,7 +5842,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/delivery-orchestrator/SKILL.md",
       "sourceSha256": "311a93b50a1e5d41b3da00d1ec6ff0a165461c2c45623956f26bf96be50273a7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/delivery-orchestrator/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/delivery-orchestrator/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-requirements",
@@ -6113,7 +6113,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-analytics-plan/SKILL.md",
       "sourceSha256": "78d27b364ce3a619d70ed5dc9008b93351254d3ae7ca3dd9952f85e7398f45be",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/design-analytics-plan/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/design-analytics-plan/SKILL.md",
       "taskPackages": [
         {
           "name": "design-analytics-plan",
@@ -6245,7 +6245,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-information-architecture/SKILL.md",
       "sourceSha256": "92e0c2b50fb003ce4cfb5a91ce0b58f0760c4c7fb59e8effee35e36661070ad8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/design-information-architecture/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/design-information-architecture/SKILL.md",
       "taskPackages": [
         {
           "name": "design-information-architecture",
@@ -6377,7 +6377,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-process/SKILL.md",
       "sourceSha256": "13d3a4a917defb42f7b3bb54a6b4e330dfe75396eef97369d3d94e2a8309c9f3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/design-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/design-process/SKILL.md",
       "taskPackages": [
         {
           "name": "design-process",
@@ -6560,7 +6560,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-software-system/SKILL.md",
       "sourceSha256": "d344d2993f87dff7d6e497913226e3582da290088fdc5404ea100a51de67e4cc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/design-software-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/design-software-system/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -6735,7 +6735,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/design-sticker/SKILL.md",
       "sourceSha256": "b6dab8536880885060e9221906488aa8c5cbbc26ce194e2b179169024193b345",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/design-sticker/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/design-sticker/SKILL.md",
       "taskPackages": [
         {
           "name": "design-sticker",
@@ -6870,7 +6870,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-independent-product/SKILL.md",
       "sourceSha256": "f307f7513c76d85026239a606f0f5c9b4488d35144e499e8435ba0ecd27979eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/develop-independent-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/develop-independent-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-independent-product",
@@ -6986,7 +6986,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/develop-product/SKILL.md",
       "sourceSha256": "6764abc0bb3c94d53cb97192aa1c2805f2a5728e89e6f400810b8767f111c5cf",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/develop-product/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/develop-product/SKILL.md",
       "taskPackages": [
         {
           "name": "develop-product",
@@ -7208,7 +7208,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/draft-application-materials/SKILL.md",
       "sourceSha256": "00f637396f9f7a90e31312e8bcb95c3364b13f7c8c83de23878ca09e7d54423b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/draft-application-materials/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/draft-application-materials/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -7365,7 +7365,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/estimate-project/SKILL.md",
       "sourceSha256": "9eca87523a8626ee936e6a1d889e7b1116ee1ec2abf5d69a1b5e4e8a93ee2fa9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/estimate-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/estimate-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -7612,7 +7612,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/evidence-core/SKILL.md",
       "sourceSha256": "8da1c1dfdc82d9c75fd3ec437d99d2e65de5ae5dfc5eb5818dc4ff5c24040198",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/evidence-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/evidence-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -7915,7 +7915,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/frame-jobs-to-be-done/SKILL.md",
       "sourceSha256": "aae6687b1297a128704f9851dd54b16337f80c9ed39b7c56c3dd99b2c758cc7d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/frame-jobs-to-be-done/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/frame-jobs-to-be-done/SKILL.md",
       "taskPackages": [
         {
           "name": "frame-jobs-to-be-done",
@@ -8192,7 +8192,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/guide-fortunes-weave/SKILL.md",
       "sourceSha256": "37b454505c67ac4f826ebcea8dd31ca32a66c86792c53424ed2b0190f8adb4eb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/guide-fortunes-weave/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/guide-fortunes-weave/SKILL.md",
       "taskPackages": [
         {
           "name": "guide-fortunes-weave",
@@ -8306,7 +8306,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/import-tracker-export/SKILL.md",
       "sourceSha256": "44730be0cb500aeda03023cd3ba335234a85e34afac026a82f549872b685b96e",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/import-tracker-export/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/import-tracker-export/SKILL.md",
       "taskPackages": [
         {
           "name": "import-tracker-export",
@@ -8486,7 +8486,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-jtbd-research/SKILL.md",
       "sourceSha256": "216c50a17150b5e2f1a7681c2e100aa83d10eca4d99b93ae96b72e89ebee72d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/ingest-jtbd-research/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/ingest-jtbd-research/SKILL.md",
       "taskPackages": [
         {
           "name": "ingest-jtbd-research",
@@ -8652,7 +8652,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/ingest-transcript/SKILL.md",
       "sourceSha256": "66efabab693f766ad6c78d6ef3b58916d4abcdbffe12e8b04e9f4155b5a2e97d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/ingest-transcript/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/ingest-transcript/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "assess-solution-delivery",
@@ -8849,7 +8849,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/jtbd-base-core/SKILL.md",
       "sourceSha256": "b2625cf78e4ad51efb705b2d6eade820a5f862f1f2af6d3e5b9d2a9e8b3697ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/jtbd-base-core/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/jtbd-base-core/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-jtbd-entries",
@@ -9025,7 +9025,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/lay-out-sticker-sheets/SKILL.md",
       "sourceSha256": "4159e9acd36400d53067017e23c79e46047702f701b4117a941b168274102ab0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/lay-out-sticker-sheets/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/lay-out-sticker-sheets/SKILL.md",
       "taskPackages": [
         {
           "name": "lay-out-sticker-sheets",
@@ -9143,8 +9143,8 @@
       "status": "local-revision",
       "entrypointChanged": true,
       "sourcePath": "skills/load-project-context/SKILL.md",
-      "sourceSha256": "07ec32bbaac12ed362b60aebc95b1cb1b949b526037a0bef76bd9a0179427da6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/load-project-context/SKILL.md",
+      "sourceSha256": "09231d88b2d3bb751845a280564aeb24e31a4c210cc2d6f0a9ca373b007a93ac",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/load-project-context/SKILL.md",
       "taskPackages": [
         {
           "name": "load-project-context",
@@ -9158,9 +9158,9 @@
         "what": "Pick up a project where you left off.",
         "when": "Start or resume client or project work, including new meeting notes, uploaded sources and implementation findings.",
         "inputs": "The project; what you want to do; access to its files or knowledge hub.",
-        "outputs": "The notes that matter; anything that disagrees; the next step.",
+        "outputs": "The folder you need or the current project notes and next step.",
         "example": "We have a new client interview. Pick up the requirements work from there.",
-        "reviewedEntrypointSha256": "07ec32bbaac12ed362b60aebc95b1cb1b949b526037a0bef76bd9a0179427da6",
+        "reviewedEntrypointSha256": "09231d88b2d3bb751845a280564aeb24e31a4c210cc2d6f0a9ca373b007a93ac",
         "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "expect": "It reads the latest record for the project and gets on with what you asked, so you don’t have to explain everything again. If two sources disagree about something your answer depends on, you hear about it.",
         "connectors": {
@@ -9190,7 +9190,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 2,
-        "packageFingerprint": "e55c878c34528724ca712ca393d18876e9b56e32297c7587e67598467842f4d4",
+        "packageFingerprint": "237be9ae0a5dac5ef8a084071fdc9fdc65da8a0285e8529bb4d5114657237451",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -9230,9 +9230,9 @@
         "expect": "It reads the latest record for the project and gets on with what you asked, so you don’t have to explain everything again. If two sources disagree about something your answer depends on, you hear about it.",
         "declared": false
       },
-      "markdown": "---\nname: load-project-context\ndescription: Start or resume knowledge-hub work from current hub context and subject authorities. Use at the start of ordinary client or project work, including new meeting notes, uploaded sources and implementation findings, as well as requests to get oriented or resume. Route career drafting to prepare-job-application; do not run a whole-drive audit for an ordinary task.\nmetadata:\n  version: \"2026.09.30.2\"\n---\n\n\n# Load project context\n\n## Host access\n\nResolve the hub endpoint, router, local roots and permitted account from explicit task or project configuration. No personal drive, owner profile, schedule or account is a default. Confirm that the selected adapter implements the named operations; if it does not, use its supported equivalent and preserve the same revision, authorization and acceptance checks.\n\nUse only tools and files actually available in this session. In Claude Code invoke `/load-project-context`; in Codex use `$load-project-context`; in Claude chat/Cowork ask to use `load-project-context`. Mac paths identify local authorities; in Cowork resolve them only through a folder already shared with this session. Cloud chat cannot read a Mac path or localhost merely because this skill names it. When hub access or a required foundation is unavailable, report that gap and continue only work supported by accessible evidence. Use named companion skills when available; otherwise apply the safeguards below and identify any required review gate you cannot complete. Do not install dependencies or broaden permissions automatically.\n\nStart with the current project and the question being asked. Use the configured Hub and its permitted account. Reuse a current response in this session. If the tool supports it, request `get_context` with `view: brief`. For a decision, check the relevant passage and its date. For a file edit, read the current file first. Get the full context or the rest of a clipped record only when you need it. Pin longer reads to the same revision.\n\nKeep personal material within its authorized scope. A restricted search tells you only what that account can see. When a service is unavailable, use a dated snapshot if appropriate, identify any limit that affects the answer and continue independent work.\n\nOn resumption, check the state of unfinished work at its destination. Inspect the relevant branch and local changes for a code task. A handoff points to that work. Skip completed inventories. If a Brain task ID is the work source, use [manage-linked-task](../manage-linked-task/SKILL.md) with the configured routes.\n\nReuse settled facts. Check changed or conflicting details and anything consequential for the reader. Keep proposals, held claims and dates intact. For external writing, apply the project's voice and publication rules. Use `prepare-job-application` for applications and the existing rights record for portfolio publication. Keep the original limits on what the person did and how the role changed.\n\nDo the work. Use [verify-work-state](../verify-work-state/SKILL.md) quietly for material changes. Leave unrelated reviews alone. Mention a gap only if it affects the result.\n\nExamples: `$load-project-context Resume my portfolio work from the current sources.` / `$load-project-context What should I use to explain my AI work to a hiring manager?`\n",
-      "html": "<h3>Host access</h3><p>Resolve the hub endpoint, router, local roots and permitted account from explicit task or project configuration. No personal drive, owner profile, schedule or account is a default. Confirm that the selected adapter implements the named operations; if it does not, use its supported equivalent and preserve the same revision, authorization and acceptance checks.</p><p>Use only tools and files actually available in this session. In Claude Code invoke <code>/load-project-context</code>; in Codex use <code>$load-project-context</code>; in Claude chat/Cowork ask to use <code>load-project-context</code>. Mac paths identify local authorities; in Cowork resolve them only through a folder already shared with this session. Cloud chat cannot read a Mac path or localhost merely because this skill names it. When hub access or a required foundation is unavailable, report that gap and continue only work supported by accessible evidence. Use named companion skills when available; otherwise apply the safeguards below and identify any required review gate you cannot complete. Do not install dependencies or broaden permissions automatically.</p><p>Start with the current project and the question being asked. Use the configured Hub and its permitted account. Reuse a current response in this session. If the tool supports it, request <code>get_context</code> with <code>view: brief</code>. For a decision, check the relevant passage and its date. For a file edit, read the current file first. Get the full context or the rest of a clipped record only when you need it. Pin longer reads to the same revision.</p><p>Keep personal material within its authorized scope. A restricted search tells you only what that account can see. When a service is unavailable, use a dated snapshot if appropriate, identify any limit that affects the answer and continue independent work.</p><p>On resumption, check the state of unfinished work at its destination. Inspect the relevant branch and local changes for a code task. A handoff points to that work. Skip completed inventories. If a Brain task ID is the work source, use manage-linked-task <span class=\"ref\">(../manage-linked-task/SKILL.md)</span> with the configured routes.</p><p>Reuse settled facts. Check changed or conflicting details and anything consequential for the reader. Keep proposals, held claims and dates intact. For external writing, apply the project&#x27;s voice and publication rules. Use <code>prepare-job-application</code> for applications and the existing rights record for portfolio publication. Keep the original limits on what the person did and how the role changed.</p><p>Do the work. Use verify-work-state <span class=\"ref\">(../verify-work-state/SKILL.md)</span> quietly for material changes. Leave unrelated reviews alone. Mention a gap only if it affects the result.</p><p>Examples: <code>$load-project-context Resume my portfolio work from the current sources.</code> / <code>$load-project-context What should I use to explain my AI work to a hiring manager?</code></p>",
-      "excerptHtml": "<p>Resolve the hub endpoint, router, local roots and permitted account from explicit task or project configuration. No personal drive, owner profile, schedule or account is a default. Confirm that the selected adapter implements the named operations; if it does not, use its supported equivalent and preserve the same revision, authorization and acceptance checks.</p><p>Use only tools and files actually available in this session. In Claude Code invoke <code>/load-project-context</code>; in Codex use <code>$load-project-context</code>; in Claude chat/Cowork ask to use <code>load-project-context</code>. Mac paths identify local authorities; in Cowork resolve them only through a folder already shared with this session. Cloud chat cannot read a Mac path or localhost merely because this skill names it. When hub access or a required foundation is unavailable, report that gap and continue only work supported by accessible evidence. Use named companion skills when available; otherwise apply the safeguards below and identify any required review gate you cannot complete. Do not install dependencies or broaden permissions automatically.</p><p>Start with the current project and the question being asked. Use the configured Hub and its permitted account. Reuse a current response in this session. If the tool supports it, request <code>get_context</code> with <code>view: brief</code>. For a decision, check the relevant passage and its date. For a file edit, read the current file first. Get the full context or the rest of a clipped record only when you need it. Pin longer reads to the same revision.</p>",
+      "markdown": "---\nname: load-project-context\ndescription: Start or resume knowledge-hub work from current hub context and subject authorities. Use at the start of ordinary client or project work, including new meeting notes, uploaded sources and implementation findings, as well as requests to get oriented or resume. Route career drafting to prepare-job-application; do not run a whole-drive audit for an ordinary task.\nmetadata:\n  version: \"2026.09.30.2\"\n---\n\n\n# Load project context\n\n## Host access\n\nResolve the hub endpoint, router, local roots and permitted account from explicit task or project configuration. No personal drive, owner profile, schedule or account is a default. Confirm that the selected adapter implements the named operations; if it does not, use its supported equivalent and preserve the same revision, authorization and acceptance checks.\n\nUse only tools and files actually available in this session. In Claude Code invoke `/load-project-context`; in Codex use `$load-project-context`; in Claude chat/Cowork ask to use `load-project-context`. Mac paths identify local authorities; in Cowork resolve them only through a folder already shared with this session. Cloud chat cannot read a Mac path or localhost merely because this skill names it. When hub access or a required foundation is unavailable, report that gap and continue only work supported by accessible evidence. Use named companion skills when available; otherwise apply the safeguards below and identify any required review gate you cannot complete. Do not install dependencies or broaden permissions automatically.\n\nStart with the current project and the question being asked. Use the configured Hub and its permitted account. Reuse a current response in this session. For a folder or file location, use `get_context` with `view: route` when available. Match the project name, aliases and company before creating a project. For a question about the work, use `view: brief` when available. For a decision, check the relevant passage and its date. For a file edit, read the current file first. Get the full context or the rest of a clipped record only when you need it. Pin longer reads to the same revision.\n\nKeep personal material within its authorized scope. A restricted search tells you only what that account can see. When a service is unavailable, use a dated snapshot if appropriate, identify any limit that affects the answer and continue independent work.\n\nOn resumption, check the state of unfinished work at its destination. Inspect the relevant branch and local changes for a code task. A handoff points to that work. Skip completed inventories. If a Brain task ID is the work source, use [manage-linked-task](../manage-linked-task/SKILL.md) with the configured routes.\n\nReuse settled facts. Check changed or conflicting details and anything consequential for the reader. Keep proposals, held claims and dates intact. For external writing, apply the project's voice and publication rules. Use `prepare-job-application` for applications and the existing rights record for portfolio publication. Keep the original limits on what the person did and how the role changed.\n\nDo the work. Use [verify-work-state](../verify-work-state/SKILL.md) quietly for material changes. Leave unrelated reviews alone. Mention a gap only if it affects the result.\n\nExamples: `$load-project-context Resume my portfolio work from the current sources.` / `$load-project-context What should I use to explain my AI work to a hiring manager?`\n",
+      "html": "<h3>Host access</h3><p>Resolve the hub endpoint, router, local roots and permitted account from explicit task or project configuration. No personal drive, owner profile, schedule or account is a default. Confirm that the selected adapter implements the named operations; if it does not, use its supported equivalent and preserve the same revision, authorization and acceptance checks.</p><p>Use only tools and files actually available in this session. In Claude Code invoke <code>/load-project-context</code>; in Codex use <code>$load-project-context</code>; in Claude chat/Cowork ask to use <code>load-project-context</code>. Mac paths identify local authorities; in Cowork resolve them only through a folder already shared with this session. Cloud chat cannot read a Mac path or localhost merely because this skill names it. When hub access or a required foundation is unavailable, report that gap and continue only work supported by accessible evidence. Use named companion skills when available; otherwise apply the safeguards below and identify any required review gate you cannot complete. Do not install dependencies or broaden permissions automatically.</p><p>Start with the current project and the question being asked. Use the configured Hub and its permitted account. Reuse a current response in this session. For a folder or file location, use <code>get_context</code> with <code>view: route</code> when available. Match the project name, aliases and company before creating a project. For a question about the work, use <code>view: brief</code> when available. For a decision, check the relevant passage and its date. For a file edit, read the current file first. Get the full context or the rest of a clipped record only when you need it. Pin longer reads to the same revision.</p><p>Keep personal material within its authorized scope. A restricted search tells you only what that account can see. When a service is unavailable, use a dated snapshot if appropriate, identify any limit that affects the answer and continue independent work.</p><p>On resumption, check the state of unfinished work at its destination. Inspect the relevant branch and local changes for a code task. A handoff points to that work. Skip completed inventories. If a Brain task ID is the work source, use manage-linked-task <span class=\"ref\">(../manage-linked-task/SKILL.md)</span> with the configured routes.</p><p>Reuse settled facts. Check changed or conflicting details and anything consequential for the reader. Keep proposals, held claims and dates intact. For external writing, apply the project&#x27;s voice and publication rules. Use <code>prepare-job-application</code> for applications and the existing rights record for portfolio publication. Keep the original limits on what the person did and how the role changed.</p><p>Do the work. Use verify-work-state <span class=\"ref\">(../verify-work-state/SKILL.md)</span> quietly for material changes. Leave unrelated reviews alone. Mention a gap only if it affects the result.</p><p>Examples: <code>$load-project-context Resume my portfolio work from the current sources.</code> / <code>$load-project-context What should I use to explain my AI work to a hiring manager?</code></p>",
+      "excerptHtml": "<p>Resolve the hub endpoint, router, local roots and permitted account from explicit task or project configuration. No personal drive, owner profile, schedule or account is a default. Confirm that the selected adapter implements the named operations; if it does not, use its supported equivalent and preserve the same revision, authorization and acceptance checks.</p><p>Use only tools and files actually available in this session. In Claude Code invoke <code>/load-project-context</code>; in Codex use <code>$load-project-context</code>; in Claude chat/Cowork ask to use <code>load-project-context</code>. Mac paths identify local authorities; in Cowork resolve them only through a folder already shared with this session. Cloud chat cannot read a Mac path or localhost merely because this skill names it. When hub access or a required foundation is unavailable, report that gap and continue only work supported by accessible evidence. Use named companion skills when available; otherwise apply the safeguards below and identify any required review gate you cannot complete. Do not install dependencies or broaden permissions automatically.</p><p>Start with the current project and the question being asked. Use the configured Hub and its permitted account. Reuse a current response in this session. For a folder or file location, use <code>get_context</code> with <code>view: route</code> when available. Match the project name, aliases and company before creating a project. For a question about the work, use <code>view: brief</code> when available. For a decision, check the relevant passage and its date. For a file edit, read the current file first. Get the full context or the rest of a clipped record only when you need it. Pin longer reads to the same revision.</p>",
       "headings": [
         "Host access"
       ],
@@ -9256,9 +9256,9 @@
       "resources": [
         {
           "path": "SKILL.md",
-          "sha256": "07ec32bbaac12ed362b60aebc95b1cb1b949b526037a0bef76bd9a0179427da6",
-          "bytes": 3349,
-          "gitBlob": "4b2a80335016980a8a53e14e2edda070c264ec45"
+          "sha256": "09231d88b2d3bb751845a280564aeb24e31a4c210cc2d6f0a9ca373b007a93ac",
+          "bytes": 3502,
+          "gitBlob": "21659227b16ac92668e0d48a0cff9683678e3e69"
         },
         {
           "path": "agents/openai.yaml",
@@ -9292,7 +9292,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-discovery-record/SKILL.md",
       "sourceSha256": "d69ade2e52d80c1a00e888d97b034fae57770495e5dd40517b80938f82a5bd56",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/maintain-discovery-record/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/maintain-discovery-record/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -9561,7 +9561,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/maintain-skills-estate/SKILL.md",
       "sourceSha256": "a0d03b74d63024b93de1e9f1c21b35dfc80c16fc85c5629aa224b9356e790fcd",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/maintain-skills-estate/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/maintain-skills-estate/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -9798,7 +9798,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-brand-profile/SKILL.md",
       "sourceSha256": "c2dd1b461b121606da88831fb29602ba6b26c57d394417bad9e905b5946ad7fb",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-brand-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-brand-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-brand-profile",
@@ -9915,7 +9915,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-color-system/SKILL.md",
       "sourceSha256": "e4aec053ca287c7437c88f2caf448f4524b3b1394a0c7e481192b35e2fa70993",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-color-system/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-color-system/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-color-system",
@@ -10119,11 +10119,11 @@
       "title": "Manage consulting knowledge",
       "family": 5,
       "description": "Resolve, retrieve, and safely update durable consulting knowledge across a client, its opportunities, and its engagements, and stand up or check the pursuit workspace inside the hub. Use when work needs bounded account, pursuit, delivery, evidence, transcript, outcome, or deliverable context from local files, Google Drive, or supplied files, or when ordinary client work introduces a finding, correction, decision, implementation result or changed work status that must update existing Markdown without a separate cleanup request, or a pursuit needs its workspace created, audited, repaired, or gated against the workspace standards.",
-      "status": "local-revision",
+      "status": "github",
       "entrypointChanged": false,
       "sourcePath": "skills/manage-consulting-knowledge/SKILL.md",
       "sourceSha256": "6fc979513dac34dab6dc90aaae5b07f2306f666bbba06d58fbf14e4d3f478a63",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-consulting-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-consulting-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-consulting-knowledge",
@@ -10478,7 +10478,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-cutover-closeout/SKILL.md",
       "sourceSha256": "7043a7667cfe45d5ce6a4086a16d4cd03e8aebd384f3ece76ca4a8bc74a39942",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-cutover-closeout/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-cutover-closeout/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-cutover-closeout",
@@ -10719,7 +10719,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-decision-register/SKILL.md",
       "sourceSha256": "92b9b4ae6f0caae9acdab6ae3232de84fa45206143831e12c881e48c6623c8b6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-decision-register/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-decision-register/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-decision-register",
@@ -10879,7 +10879,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-linked-task/SKILL.md",
       "sourceSha256": "ee0dc7d81e24355c6cd393033b9afef225c892d1aab2fab3a788e275ffff3531",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-linked-task/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-linked-task/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "load-project-context"
@@ -10989,7 +10989,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-salesforce-devops/SKILL.md",
       "sourceSha256": "696aa80506a1d04ca45ae7a9fa0e17f03c75790c9be441c5f537584e6082cc3f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-salesforce-devops/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-salesforce-devops/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -11158,7 +11158,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-service-offering/SKILL.md",
       "sourceSha256": "ec56839b7b17dc35c435396df2acbca286b6c7d5b961765e0e8f53a00ff741b3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-service-offering/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-service-offering/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -11337,7 +11337,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/manage-writing-profile/SKILL.md",
       "sourceSha256": "1b9136350e56fe1c07816610cd033280fa8f89c85e78533c336fc53b2918791d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/manage-writing-profile/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/manage-writing-profile/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-writing-profile",
@@ -11520,7 +11520,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-journey/SKILL.md",
       "sourceSha256": "2b43a88c556f3e333b3c12837568aeaa88f093347ca8fcd83e62d444ff688b32",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/map-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/map-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-journey",
@@ -11725,7 +11725,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/map-sales-process/SKILL.md",
       "sourceSha256": "b748025f77345184a86a61a941fe6eb2f60d9ca16542011ddd84be537156dcc3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/map-sales-process/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/map-sales-process/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -11862,7 +11862,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/operate-salesforce-pipeline/SKILL.md",
       "sourceSha256": "587104dba57206c015cde53ae40c19b7118448ad95c74e13ea31b37f2b0fdd13",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/operate-salesforce-pipeline/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/operate-salesforce-pipeline/SKILL.md",
       "taskPackages": [
         {
           "name": "operate-salesforce-pipeline",
@@ -12108,7 +12108,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-offering-artifacts/SKILL.md",
       "sourceSha256": "f380891130127a111e675d1ed16eebbdc037caf8945d0e3aa7e59c92691fef65",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/plan-offering-artifacts/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/plan-offering-artifacts/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -12323,7 +12323,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-sprint/SKILL.md",
       "sourceSha256": "0b50ea7d8e83def3c390367761fe01090d798185ab90a03fc7001a1eced1089d",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/plan-sprint/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/plan-sprint/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-sprint",
@@ -12561,7 +12561,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-team-onboarding/SKILL.md",
       "sourceSha256": "3e6ac164f7d10938b11695bdbcb7206c9a91e8a76a55ac781f1f6b87eb8df0e9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/plan-team-onboarding/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/plan-team-onboarding/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-team-onboarding",
@@ -12746,7 +12746,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/plan-usability-study/SKILL.md",
       "sourceSha256": "252bcb7ec74179de8eccd9a6d19f4c50b15262cf1fd7d084f7d73b593a07b6ce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/plan-usability-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/plan-usability-study/SKILL.md",
       "taskPackages": [
         {
           "name": "plan-usability-study",
@@ -12878,7 +12878,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-delivery-handoff/SKILL.md",
       "sourceSha256": "b056edb91bd8ed04d85cc39bb52ee7b30c33e878dad329de4bbdca4b076dce2f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/prepare-delivery-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/prepare-delivery-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-delivery-handoff",
@@ -13172,7 +13172,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-job-application/SKILL.md",
       "sourceSha256": "b9205cd41f81dce7dd24a30fdfb57baff9d16bb4994f345616a89e22f195ac1f",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/prepare-job-application/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/prepare-job-application/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -13359,7 +13359,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prepare-sales-pursuit/SKILL.md",
       "sourceSha256": "4f2eda25f46da244040bea414fba698e08dee6de41887f81e623cdd5243fda36",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/prepare-sales-pursuit/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/prepare-sales-pursuit/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-sales-pursuit",
@@ -13653,11 +13653,11 @@
       "title": "Prepare session handoff",
       "family": 5,
       "description": "Prepare a handoff when the user asks or someone needs to resume unfinished work across sessions. Keep corrections and decisions. Include any running work. Skip routine completions and automatic compaction when the current work can continue.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/prepare-session-handoff/SKILL.md",
       "sourceSha256": "06255cd966327766ea4a4b2b4763e39160b98e65cff1b405307c684ba67eb2c3",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/prepare-session-handoff/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/prepare-session-handoff/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-session-handoff",
@@ -13812,7 +13812,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/prioritize-work/SKILL.md",
       "sourceSha256": "a4e40f7f9216ed74af9bb239ed4532fd184092cbdd973bb8e2b9669af9648229",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/prioritize-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/prioritize-work/SKILL.md",
       "taskPackages": [
         {
           "name": "prioritize-work",
@@ -14106,7 +14106,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/promote-salesforce-changes/SKILL.md",
       "sourceSha256": "20ecc948c080ca2f890499ff1a554838259b2a9e3cbe7c14e0869e886c8780f0",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/promote-salesforce-changes/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/promote-salesforce-changes/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-salesforce-devops",
@@ -14335,7 +14335,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/publish-content/SKILL.md",
       "sourceSha256": "2a5d83e0b2ae98cf9d88c32ca3483e3633066d7a4565b917e3959b46ee8633d9",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/publish-content/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/publish-content/SKILL.md",
       "taskPackages": [
         {
           "name": "publish-content",
@@ -14580,7 +14580,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/query-jtbd-base/SKILL.md",
       "sourceSha256": "72c87a9c2bcbe8a8152ebc821a13e2e1e7b49c8363c508a70dd6eb616a455d93",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/query-jtbd-base/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/query-jtbd-base/SKILL.md",
       "taskPackages": [
         {
           "name": "query-jtbd-base",
@@ -14748,11 +14748,11 @@
       "title": "Reconcile knowledge",
       "family": 5,
       "description": "Compare a named knowledge folder with current authorities, preserve unique evidence, and archive verified duplicates reversibly. Use for new intake or continued cleanup. Do not trigger for simple retrieval, or equate similar filenames, age, or inactivity with obsolescence.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/reconcile-knowledge/SKILL.md",
       "sourceSha256": "e53cde3af3dda256d17a57907dc18d71406027320bb7f7238f2ce26cda62d6e7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/reconcile-knowledge/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/reconcile-knowledge/SKILL.md",
       "taskPackages": [
         {
           "name": "reconcile-knowledge",
@@ -14894,7 +14894,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/refine-backlog/SKILL.md",
       "sourceSha256": "0399e4c2285848419ce161faac7d05a6ee2341c7d3096ab60c0a61f6dce39bea",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/refine-backlog/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/refine-backlog/SKILL.md",
       "taskPackages": [
         {
           "name": "refine-backlog",
@@ -15124,7 +15124,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/release-skill-package/SKILL.md",
       "sourceSha256": "18ced08f63182be20b58bb29afb4cc38c690163f52e31e79962eed6cecb4c381",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/release-skill-package/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/release-skill-package/SKILL.md",
       "taskPackages": [
         {
           "name": "maintain-skills-estate",
@@ -15283,7 +15283,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/render-offering-brief/SKILL.md",
       "sourceSha256": "330d8401cb5b6dd94eecf71acb444773b91ce5087a615dcec8bc720c19ca8893",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/render-offering-brief/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/render-offering-brief/SKILL.md",
       "taskPackages": [
         {
           "name": "manage-service-offering",
@@ -15524,7 +15524,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-contract-scope/SKILL.md",
       "sourceSha256": "1b95f8078d91241d87e8ffe781cf40c9a543ce7c411c44dfe43a554efd3bfd55",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/review-contract-scope/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/review-contract-scope/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -15736,7 +15736,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deal-economics/SKILL.md",
       "sourceSha256": "fd5db542ec246356f96fc01210d5ef8562e86aac39eb50c1cc97920e496095db",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/review-deal-economics/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/review-deal-economics/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deal-economics",
@@ -15994,7 +15994,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-deliverable/SKILL.md",
       "sourceSha256": "ed001a9b5d8c29feead8a75d8c06b20ef92ef4d7673f8a92eb285a9a054325c7",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/review-deliverable/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/review-deliverable/SKILL.md",
       "taskPackages": [
         {
           "name": "review-deliverable",
@@ -16223,7 +16223,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-sales-journey/SKILL.md",
       "sourceSha256": "2d8542e67dc50e8d0ebc086d7c60fddaabc8574a806fba340d1932727d3d3397",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/review-sales-journey/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/review-sales-journey/SKILL.md",
       "taskPackages": [
         {
           "name": "map-sales-process",
@@ -16373,7 +16373,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/review-site-runtime/SKILL.md",
       "sourceSha256": "bba06bf6d55a823144888d369961f2adca0233c050939b1c870e32ac3b54474b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/review-site-runtime/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/review-site-runtime/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "build-moscow-story-map",
@@ -16711,7 +16711,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/run-jtbd-method/SKILL.md",
       "sourceSha256": "bf2cac86ffd460409f9655f657819444cf6bb5e2019df9aba362fe2862865dab",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/run-jtbd-method/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/run-jtbd-method/SKILL.md",
       "taskPackages": [
         {
           "name": "run-jtbd-method",
@@ -16989,7 +16989,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/scope-project/SKILL.md",
       "sourceSha256": "77670e283438bd9fb51094060c58bd4f8a1e489f7ed8442086e1a391285d99d4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/scope-project/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/scope-project/SKILL.md",
       "taskPackages": [
         {
           "name": "scope-project",
@@ -17196,7 +17196,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/set-up-jtbd-base/SKILL.md",
       "sourceSha256": "41f7e933af5de19dfa84248f150c693ee989712c9a3d41c01ba04376a89346ca",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/set-up-jtbd-base/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/set-up-jtbd-base/SKILL.md",
       "taskPackages": [
         {
           "name": "set-up-jtbd-base",
@@ -17348,7 +17348,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/simplify-code/SKILL.md",
       "sourceSha256": "156e04c98dbf3090b7e649c9a173bee3dfea52c8b524acbb220b76ac5f87e67a",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/simplify-code/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/simplify-code/SKILL.md",
       "taskPackages": [
         {
           "name": "simplify-code",
@@ -17469,7 +17469,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/specify-implementation/SKILL.md",
       "sourceSha256": "13949c4b2674594085edde691b1bbf48c62bef1cefe2e1e957e7e7a3556caee4",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/specify-implementation/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/specify-implementation/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -17637,7 +17637,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/start-delivery/SKILL.md",
       "sourceSha256": "d3f00831833b286ed7c84a5074f65a4db996fb9f948ae3f690551bc7b4f3e687",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/start-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/start-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "start-delivery",
@@ -17935,7 +17935,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/synthesize-discovery/SKILL.md",
       "sourceSha256": "75039002b64fd85b2b91ad457b612d9517d046c81b82df94e4941c2e3c3435f6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/synthesize-discovery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/synthesize-discovery/SKILL.md",
       "taskPackages": [
         {
           "name": "synthesize-discovery",
@@ -18138,7 +18138,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/tailor-resume/SKILL.md",
       "sourceSha256": "7196f28088267848beea335c415462881d282c4e0dbb770c06a68e393826311b",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/tailor-resume/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/tailor-resume/SKILL.md",
       "taskPackages": [
         {
           "name": "prepare-job-application",
@@ -18289,7 +18289,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/track-delivery/SKILL.md",
       "sourceSha256": "bdcf8b5dec397079e8787bf749e923ab30063fbd0e1a031cfc2d498e7a86ca62",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/track-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/track-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "track-delivery",
@@ -18571,7 +18571,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/validate-delivery/SKILL.md",
       "sourceSha256": "e950159a5b6204a78aa8367d058e3e47802d90b7f78c4b6ce0ca0d28c0b08a53",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/validate-delivery/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/validate-delivery/SKILL.md",
       "taskPackages": [
         {
           "name": "validate-delivery",
@@ -18818,7 +18818,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/verify-salesforce-org/SKILL.md",
       "sourceSha256": "ef7f119c9035f2562cc46ff755936355cb6fc0dd34439cca9a5f8f5f5d55fad5",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/verify-salesforce-org/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/verify-salesforce-org/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "deliver-salesforce-change"
@@ -18970,11 +18970,11 @@
       "title": "Verify work state",
       "family": 9,
       "description": "Establish and verify the actual completion state of work that changes repositories, files, cloud documents, deployments, client data, publications, installations, or automations. Use before material implementation and at handoff. Do not use for ordinary questions, explanations, or read-only analysis with no produced artifact or state change.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/verify-work-state/SKILL.md",
       "sourceSha256": "1d13be96c7b27d1f739b8673c3161210e296c63887fa4c5212705a52763f5c25",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/verify-work-state/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/verify-work-state/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [
         "capture-knowledge",
@@ -19148,7 +19148,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/work-in-github-repository/SKILL.md",
       "sourceSha256": "7d3edfe8b0755067d54fd27ee39e7dba685f8891d3b9ae0a38b4e4187778ee14",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/work-in-github-repository/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/work-in-github-repository/SKILL.md",
       "taskPackages": [],
       "downloadPackages": [],
       "guide": {
@@ -19251,7 +19251,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-architecture-reference/SKILL.md",
       "sourceSha256": "1f48def85e10dd63c1e7e71317fb125763d5766ed185ea15da6c0bcc6f562bbc",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/write-architecture-reference/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/write-architecture-reference/SKILL.md",
       "taskPackages": [
         {
           "name": "design-software-system",
@@ -19464,11 +19464,11 @@
       "title": "Write business case",
       "family": 1,
       "description": "Write the executive business case the funding approver reads: why now, the cost of waiting in shown arithmetic, alternatives, risks and a bounded ask. Use for a business case, investment or value case, ROI or cost-benefit, a why-now memo, \"should we fund this\", or getting the CFO to yes. Not for the deal decision deck (build-deck), the priced proposal (compare-scope-options), the internal margin review (review-deal-economics) or prospect research (prepare-sales-pursuit).",
-      "status": "github",
-      "entrypointChanged": false,
+      "status": "local-revision",
+      "entrypointChanged": true,
       "sourcePath": "skills/write-business-case/SKILL.md",
-      "sourceSha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/write-business-case/SKILL.md",
+      "sourceSha256": "841a7fee2c5f0cc1875883f9fd114bede6d7d301d654060f89cafad06a5d0eab",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/write-business-case/SKILL.md",
       "taskPackages": [
         {
           "name": "write-business-case",
@@ -19484,7 +19484,7 @@
         "inputs": "Your sources; the quote; figures from the client on what it’s worth; the dates that matter.",
         "outputs": "A business case with the figures and risks explained; a clear request; if the evidence is too thin, a memo on what to find first.",
         "example": "Write the business case for this project, using the quote and what we heard from the client.",
-        "reviewedEntrypointSha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
+        "reviewedEntrypointSha256": "841a7fee2c5f0cc1875883f9fd114bede6d7d301d654060f89cafad06a5d0eab",
         "expect": "It makes the argument a budget holder needs: what the project gives them, what it costs, the other options and what waiting would cost. It includes the case against, because someone will raise it. Figures show their source and the math.",
         "connectors": {
           "required": [],
@@ -19516,7 +19516,7 @@
         "dependencyReferences": [],
         "sharedReferences": [],
         "textFilesScanned": 11,
-        "packageFingerprint": "993006d419b61912541ff592b90841e669403bea50447119b99ef9f9940fe7ea",
+        "packageFingerprint": "00b1480fc4c780023bb1f8e4d9672e578d17f441c52668ab1b7bec7c057f0ead",
         "basis": "Source classification and automated reference scan; cross-environment execution has not been tested."
       },
       "catalogRole": {
@@ -19556,8 +19556,8 @@
         "expect": "It makes the argument a budget holder needs: what the project gives them, what it costs, the other options and what waiting would cost. It includes the case against, because someone will raise it. Figures show their source and the math.",
         "declared": false
       },
-      "markdown": "---\nname: write-business-case\ndescription: 'Write the executive business case the funding approver reads: why now, the cost of waiting in shown arithmetic, alternatives, risks and a bounded ask. Use for a business case, investment or value case, ROI or cost-benefit, a why-now memo, \"should we fund this\", or getting the CFO to yes. Not for the deal decision deck (build-deck), the priced proposal (compare-scope-options), the internal margin review (review-deal-economics) or prospect research (prepare-sales-pursuit).'\n---\n\n\n# Write business case\n\n## Caller context and source boundary\n\nUse only the current task's supplied or explicitly authorized account, project sources and destinations. Resolve record names such as `client.profile` within that confirmed context; they are logical slots inside that context. They do not point to a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.\n\n\n> **Before writing: the shared build card (`../_shared/build-card.md`, where the\n> estate mounts it) plus the `writing` register\n> `../writing/references/registers/readout-brief.md`. Read both before drafting; the final review runs at the gate.**\n\nThe business case is the document that gets someone to say yes and fund it. It\nopens with a recommendation and supports it in four ways. Each benefit ties to a\npain the client named. Each risk has a severity and a real mitigation. The cost\nof doing nothing is shown in arithmetic. The ask is bounded by what is priced and\nwhat still has to be decided.\n\nThe governing idea: **an honest case against the investment makes the case for it credible.**\nA document that lists only upside reads as a sales pitch. An approver who has\nsigned budget before discounts it on sight. An honest case names what the\nskeptic in the room would say, then answers it or concedes it. The strongest\nline in a business case is often the one that concedes the downside and holds\nanyway.\n\n## Phase 0: run the evidence core, and stop if it says stop\n\nThis artifact makes load-bearing factual claims, so `evidence-core`\nruns first. Build the ledger there, then validate against the `business_case`\ncontract:\n\n```bash\npython3 ../evidence-core/scripts/evidence_core.py ledger.json business_case\n```\n\nThe contract's required domains are recommendation, current gap, timing,\nbenefits, case against, cost of waiting, investment, and approval conditions.\nIf any load-bearing domain comes back Insufficient, produce the investment\nreadiness gap memo the contract names and stop. A full business case generated\nafter an Insufficient gate is a hard fail, because the approver funds against\nwhatever you print. Evidence-core owns provenance, confidence, conflicts,\nstaleness, and sufficiency; do not restate its rules here or anywhere else.\n\nIf evidence-core is not installed on this surface, say so, state the check it\nwould have run, do the best manual substitute (named source and date on every\nclaim, conflicts kept visible, gaps named), and report that as what happened.\nNever silently skip the gate.\n\n## Phase 1: sort the ledger into the balance view\n\nThe business case reads the validated ledger through three headings, because\nthe recommendation is their net:\n\n- **Benefits.** Each must name the sourced pain it closes. A benefit that does\n  not trace to something the client said hurts is a feature, and features do\n  not belong in a business case. Cut it.\n- **Costs and risks.** List the investment, what is explicitly not priced and\n  the honest risks. Each risk carries a severity and a mitigation that names an\n  action someone will take. Source risks from real friction: budget pushback,\n  a capacity constraint, a cheaper competitor. A risk invented to look\n  balanced is as bad as a benefit invented to look strong.\n- **Timing facts.** The dated events that drive the cost of delay: a\n  cutover, a renewal cliff, a compounding manual cost. These turn \"why now\"\n  from urgency theater into arithmetic.\n\nThis is a view over the evidence-core ledger, not a second ledger. Every entry\nkeeps its claim ID, source, confidence, and as-of date from the ledger. If the\ncosts-and-risks side is thin, the recommendation is not yet earned; go back to\nthe sources, because the risks exist whether or not you logged them.\n\n## Phase 2: the money rule\n\nEvery number in the case has exactly one legitimate origin. The case names it:\n\n- **Engagement cost figures come from the quote.** The Q-number through the\n  scoping integration, or an explicit user-supplied pricing source. This skill\n  renders those numbers; it never authors them. What the quote explicitly does\n  not price is named in the ask, never folded into the headline figure.\n- **Client-side value figures come from sourced client financials** (filings,\n  investor materials, discovery numbers the client stated) or they are labeled\n  inferences carrying an ID, a basis, and a safe-to-say verdict. An\n  unquantified benefit is stated qualitatively. A fabricated value number is\n  the fastest way to lose the one reader this artifact exists for.\n- **Cost-of-delay arithmetic is shown, printed, and computed, never\n  asserted.** Write the computation on the page: inputs, operator, result,\n  each input sourced. The gate recomputes every shown product and fails on a\n  mismatch.\n\nSource tokens make this checkable. Every line carrying a currency figure or a\npercentage ends in one of `[src: ...]`, `[quote: Q-...]`, `[inferred: ...]`,\n`[gap: ...]`, or `[computed: ...]`. The full grammar, with the case-against\nand cost-of-delay specs, is in `references/economics-and-case-against.md`.\nRead it before writing sections 04 and 05.\n\n## Phase 3: derive the structure, then write\n\nDerive the section set from the ledger before consulting any worked example.\nThe catalog of sections, with the load-bearing versus flex table, is in `references/section-catalog.md`.\n\nAlways present, because the artifact does not exist without them:\n\n- **01 Executive frame.** The recommendation, why it wins on balance, and the\n  strongest argument for and against, up front. An approver who reads only\n  this section knows what they are funding and that the case has looked its\n  own downside in the eye.\n- **04 Economics.** Benefits each closing a named pain, and the cost of\n  waiting as shown arithmetic tied to a dated event.\n- **05 The case against.** The skeptic's argument written straight, including\n  the cheaper alternative, then answered or conceded. This section is what\n  makes 01 credible.\n- **06 Risk.** Sourced risks, each with severity and an action mitigation.\n- **08 The ask.** Exactly what is being approved, by when, what is not yet\n  priced, and the open decisions with owners and dates. No blank checks.\n\nContextual, included only when the ledger has the substance: 02 the client and\nthe gap, 03 why this moment, 07 investment and delivery. Benefit count equals\nthe benefits in the ledger; risk count equals the risks. Never pad to a round\nnumber, and never manufacture timing pressure where the ledger has none.\n\nRender confidence honestly as you write: Confirmed states plainly, Inferred\nstates as an inference with its basis, Unknown renders as a named gap,\nconflicts show both values and flag the divergence. Concede before you\nreframe.\n\n## Phase 4: gate the draft\n\n```bash\npython3 scripts/case_gate.py case.md\n```\n\nThe gate is deliberately light, because this artifact lives on judgment: it\nchecks that the load-bearing sections exist and have content, that the\ncase-against section is non-empty, that every currency figure and percentage\ncarries a source token, that every shown computation actually computes, and\nthat no em dash appears anywhere. Exit 0 is the only pass. Report the counts\nit prints, never an adjective.\n\nThe gate cannot judge whether the objections section is honest or the benefits trace\nto real pains. That is your job, held to `references/depth-tests.md`. Run the\ndepth tests and the clone test there before calling the draft done. The\ncardinal rule from that file: worked examples are depth-and-voice yardsticks\nconsulted last, never content sources. If find-and-replacing the client name\nwould turn your case back into an example, you cloned it.\n\n## Phase 5: render and release\n\nRendering belongs to `brand-renderer`. This skill ships no CSS, no\nJS, no palette, and no renderer of its own; a forked stylesheet is a second\nsource of truth that drifts. Hand the gated draft to the brand renderer and\nask for the devices this artifact earns: the for/against balance split, the\ncost-of-delay timeline with compounding stops, the decision tracker with\nowners and dates, muted severity tags with no red/green fills. Density is\nvisual where it earns it; prose carries judgment.\n\nAll four of the renderer's release gates (parity, visual, prose, brand) need a\nwritten disposition before delivery. Check `case.md` with the `writing` skill.\n\nA clean tool run is not a release authorization. Write a one-line disposition\nper gate.\n\n## Phase 6: land it and close the loop\n\nStamp the artifact with its source objects and dates: the Q-number and quote\ntotal as-of, the ledger snapshot date, the driving event date. Record IDs are\nnot durable anchors, so the stamp is what lets the next session detect drift.\nDeliver the file, commit it to the client or project folder, and write session\nmemory pointing at the files rather than restating them.\n\nThen tell the user the recommendation, the two or three facts that carry it\nand the landmines. Flag your biggest judgment call and argue the other side of\nit honestly. Every real case contains at least one fork: whether the timing\nargument is strong enough to lead, whether an inferred value number is safe to\nprint, which alternative the case against takes on first. Presenting the case\nas settled when it holds a real fork is the failure mode to avoid.\n\n## When time is short\n\nCut in this order, and say what you cut: 07 delivery detail down to the single\ncost figure and phase list; 02 down to two sentences inside 01; 03 folded into\nthe cost-of-waiting arithmetic. Never cut: the evidence gate, the case\nagainst, the source tokens, the shown arithmetic, or `case_gate.py`.\n\n## Running unattended\n\nPhases 3 and 6 need a human for the judgment forks. On a scheduled or headless\nrun: build the ledger, run the evidence gate, draft, run `case_gate.py` and\nthe `writing` check, and stop with the findings and open forks stated plainly.\nNever ship a funding document to a client on an unattended run.\n\n## Boundaries\n\n- Does not price. The quote owns every engagement cost figure; this renders\n  them.\n- Does not build the deal decision deck. That is `build-deck`.\n- The priced interactive proposal belongs to `compare-scope-options`.\n- Does not run the internal margin gate. That is the Deal Desk readout under\n  evidence-core's `deal_desk` contract.\n- Does not research the prospect. That is `prepare-sales-pursuit`; this consumes\n  its outputs as sources.\n- Evidence rules belong to `evidence-core`, brand tokens to\n  `brand-renderer`, and writing review to `writing` using the confirmed author profile.\n\n## Files\n\n- `references/section-catalog.md` · the eight sections, each with its job,\n  bar, retrieval sources, and failure mode, plus the load-bearing/flex table.\n- `references/economics-and-case-against.md` · the source-token grammar, the\n  cost-of-delay arithmetic spec, and the case-against spec.\n- `references/depth-tests.md` · the depth tests, the cardinal rule, and the\n  clone test.\n- `scripts/case_gate.py` · the structural gate. It uses only the standard\n  library and exits 0 on a pass and 1 on a fail.\n- `scripts/case_gate_selftest.py` · fixtures under `scripts/fixtures/`. Run it\n  after any change to the gate.\n",
-      "html": "<h3>Caller context and source boundary</h3><p>Use only the current task&#x27;s supplied or explicitly authorized account, project sources and destinations. Resolve record names such as <code>client.profile</code> within that confirmed context; they are logical slots inside that context. They do not point to a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.</p><p>The business case is the document that gets someone to say yes and fund it. It opens with a recommendation and supports it in four ways. Each benefit ties to a pain the client named. Each risk has a severity and a real mitigation. The cost of doing nothing is shown in arithmetic. The ask is bounded by what is priced and what still has to be decided.</p><p>The governing idea: <strong>an honest case against the investment makes the case for it credible.</strong> A document that lists only upside reads as a sales pitch. An approver who has signed budget before discounts it on sight. An honest case names what the skeptic in the room would say, then answers it or concedes it. The strongest line in a business case is often the one that concedes the downside and holds anyway.</p><h3>Phase 0: run the evidence core, and stop if it says stop</h3><p>This artifact makes load-bearing factual claims, so <code>evidence-core</code> runs first. Build the ledger there, then validate against the <code>business_case</code> contract:</p><pre><code>python3 ../evidence-core/scripts/evidence_core.py ledger.json business_case</code></pre><p>The contract&#x27;s required domains are recommendation, current gap, timing, benefits, case against, cost of waiting, investment, and approval conditions. If any load-bearing domain comes back Insufficient, produce the investment readiness gap memo the contract names and stop. A full business case generated after an Insufficient gate is a hard fail, because the approver funds against whatever you print. Evidence-core owns provenance, confidence, conflicts, staleness, and sufficiency; do not restate its rules here or anywhere else.</p><p>If evidence-core is not installed on this surface, say so, state the check it would have run, do the best manual substitute (named source and date on every claim, conflicts kept visible, gaps named), and report that as what happened. Never silently skip the gate.</p><h3>Phase 1: sort the ledger into the balance view</h3><p>The business case reads the validated ledger through three headings, because the recommendation is their net:</p><ul><li><strong>Benefits.</strong> Each must name the sourced pain it closes. A benefit that does</li></ul><p>not trace to something the client said hurts is a feature, and features do not belong in a business case. Cut it.</p><ul><li><strong>Costs and risks.</strong> List the investment, what is explicitly not priced and</li></ul><p>the honest risks. Each risk carries a severity and a mitigation that names an action someone will take. Source risks from real friction: budget pushback, a capacity constraint, a cheaper competitor. A risk invented to look balanced is as bad as a benefit invented to look strong.</p><ul><li><strong>Timing facts.</strong> The dated events that drive the cost of delay: a</li></ul><p>cutover, a renewal cliff, a compounding manual cost. These turn &quot;why now&quot; from urgency theater into arithmetic.</p><p>This is a view over the evidence-core ledger, not a second ledger. Every entry keeps its claim ID, source, confidence, and as-of date from the ledger. If the costs-and-risks side is thin, the recommendation is not yet earned; go back to the sources, because the risks exist whether or not you logged them.</p><h3>Phase 2: the money rule</h3><p>Every number in the case has exactly one legitimate origin. The case names it:</p><ul><li><strong>Engagement cost figures come from the quote.</strong> The Q-number through the</li></ul><p>scoping integration, or an explicit user-supplied pricing source. This skill renders those numbers; it never authors them. What the quote explicitly does not price is named in the ask, never folded into the headline figure.</p><ul><li><strong>Client-side value figures come from sourced client financials</strong> (filings,</li></ul><p>investor materials, discovery numbers the client stated) or they are labeled inferences carrying an ID, a basis, and a safe-to-say verdict. An unquantified benefit is stated qualitatively. A fabricated value number is the fastest way to lose the one reader this artifact exists for.</p><ul><li>**Cost-of-delay arithmetic is shown, printed, and computed, never</li></ul><p>asserted.** Write the computation on the page: inputs, operator, result, each input sourced. The gate recomputes every shown product and fails on a mismatch.</p><p>Source tokens make this checkable. Every line carrying a currency figure or a percentage ends in one of <code>[src: ...]</code>, <code>[quote: Q-...]</code>, <code>[inferred: ...]</code>, <code>[gap: ...]</code>, or <code>[computed: ...]</code>. The full grammar, with the case-against and cost-of-delay specs, is in <code>references/economics-and-case-against.md</code>. Read it before writing sections 04 and 05.</p><h3>Phase 3: derive the structure, then write</h3><p>Derive the section set from the ledger before consulting any worked example. The catalog of sections, with the load-bearing versus flex table, is in <code>references/section-catalog.md</code>.</p><p>Always present, because the artifact does not exist without them:</p><ul><li><strong>01 Executive frame.</strong> The recommendation, why it wins on balance, and the</li></ul><p>strongest argument for and against, up front. An approver who reads only this section knows what they are funding and that the case has looked its own downside in the eye.</p><ul><li><strong>04 Economics.</strong> Benefits each closing a named pain, and the cost of</li></ul><p>waiting as shown arithmetic tied to a dated event.</p><ul><li><strong>05 The case against.</strong> The skeptic&#x27;s argument written straight, including</li></ul><p>the cheaper alternative, then answered or conceded. This section is what makes 01 credible.</p><ul><li><strong>06 Risk.</strong> Sourced risks, each with severity and an action mitigation.</li><li><strong>08 The ask.</strong> Exactly what is being approved, by when, what is not yet</li></ul><p>priced, and the open decisions with owners and dates. No blank checks.</p><p>Contextual, included only when the ledger has the substance: 02 the client and the gap, 03 why this moment, 07 investment and delivery. Benefit count equals the benefits in the ledger; risk count equals the risks. Never pad to a round number, and never manufacture timing pressure where the ledger has none.</p><p>Render confidence honestly as you write: Confirmed states plainly, Inferred states as an inference with its basis, Unknown renders as a named gap, conflicts show both values and flag the divergence. Concede before you reframe.</p><h3>Phase 4: gate the draft</h3><pre><code>python3 scripts/case_gate.py case.md</code></pre><p>The gate is deliberately light, because this artifact lives on judgment: it checks that the load-bearing sections exist and have content, that the case-against section is non-empty, that every currency figure and percentage carries a source token, that every shown computation actually computes, and that no em dash appears anywhere. Exit 0 is the only pass. Report the counts it prints, never an adjective.</p><p>The gate cannot judge whether the objections section is honest or the benefits trace to real pains. That is your job, held to <code>references/depth-tests.md</code>. Run the depth tests and the clone test there before calling the draft done. The cardinal rule from that file: worked examples are depth-and-voice yardsticks consulted last, never content sources. If find-and-replacing the client name would turn your case back into an example, you cloned it.</p><h3>Phase 5: render and release</h3><p>Rendering belongs to <code>brand-renderer</code>. This skill ships no CSS, no JS, no palette, and no renderer of its own; a forked stylesheet is a second source of truth that drifts. Hand the gated draft to the brand renderer and ask for the devices this artifact earns: the for/against balance split, the cost-of-delay timeline with compounding stops, the decision tracker with owners and dates, muted severity tags with no red/green fills. Density is visual where it earns it; prose carries judgment.</p><p>All four of the renderer&#x27;s release gates (parity, visual, prose, brand) need a written disposition before delivery. Check <code>case.md</code> with the <code>writing</code> skill.</p><p>A clean tool run is not a release authorization. Write a one-line disposition per gate.</p><h3>Phase 6: land it and close the loop</h3><p>Stamp the artifact with its source objects and dates: the Q-number and quote total as-of, the ledger snapshot date, the driving event date. Record IDs are not durable anchors, so the stamp is what lets the next session detect drift. Deliver the file, commit it to the client or project folder, and write session memory pointing at the files rather than restating them.</p><p>Then tell the user the recommendation, the two or three facts that carry it and the landmines. Flag your biggest judgment call and argue the other side of it honestly. Every real case contains at least one fork: whether the timing argument is strong enough to lead, whether an inferred value number is safe to print, which alternative the case against takes on first. Presenting the case as settled when it holds a real fork is the failure mode to avoid.</p><h3>When time is short</h3><p>Cut in this order, and say what you cut: 07 delivery detail down to the single cost figure and phase list; 02 down to two sentences inside 01; 03 folded into the cost-of-waiting arithmetic. Never cut: the evidence gate, the case against, the source tokens, the shown arithmetic, or <code>case_gate.py</code>.</p><h3>Running unattended</h3><p>Phases 3 and 6 need a human for the judgment forks. On a scheduled or headless run: build the ledger, run the evidence gate, draft, run <code>case_gate.py</code> and the <code>writing</code> check, and stop with the findings and open forks stated plainly. Never ship a funding document to a client on an unattended run.</p><h3>Boundaries</h3><ul><li>Does not price. The quote owns every engagement cost figure; this renders</li></ul><p>them.</p><ul><li>Does not build the deal decision deck. That is <code>build-deck</code>.</li><li>The priced interactive proposal belongs to <code>compare-scope-options</code>.</li><li>Does not run the internal margin gate. That is the Deal Desk readout under</li></ul><p>evidence-core&#x27;s <code>deal_desk</code> contract.</p><ul><li>Does not research the prospect. That is <code>prepare-sales-pursuit</code>; this consumes</li></ul><p>its outputs as sources.</p><ul><li>Evidence rules belong to <code>evidence-core</code>, brand tokens to</li></ul><p><code>brand-renderer</code>, and writing review to <code>writing</code> using the confirmed author profile.</p><h3>Files</h3><ul><li><code>references/section-catalog.md</code> · the eight sections, each with its job,</li></ul><p>bar, retrieval sources, and failure mode, plus the load-bearing/flex table.</p><ul><li><code>references/economics-and-case-against.md</code> · the source-token grammar, the</li></ul><p>cost-of-delay arithmetic spec, and the case-against spec.</p><ul><li><code>references/depth-tests.md</code> · the depth tests, the cardinal rule, and the</li></ul><p>clone test.</p><ul><li><code>scripts/case_gate.py</code> · the structural gate. It uses only the standard</li></ul><p>library and exits 0 on a pass and 1 on a fail.</p><ul><li><code>scripts/case_gate_selftest.py</code> · fixtures under <code>scripts/fixtures/</code>. Run it</li></ul><p>after any change to the gate.</p>",
+      "markdown": "---\nname: write-business-case\ndescription: 'Write the executive business case the funding approver reads: why now, the cost of waiting in shown arithmetic, alternatives, risks and a bounded ask. Use for a business case, investment or value case, ROI or cost-benefit, a why-now memo, \"should we fund this\", or getting the CFO to yes. Not for the deal decision deck (build-deck), the priced proposal (compare-scope-options), the internal margin review (review-deal-economics) or prospect research (prepare-sales-pursuit).'\n---\n\n\n# Write business case\n\n## Caller context and source boundary\n\nUse only the current task's supplied or explicitly authorized account, project sources and destinations. Resolve record names such as `client.profile` within that confirmed context; they are logical slots inside that context. They do not point to a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.\n\n\n> **Before writing: the shared build card (`../_shared/build-card.md`, where the\n> estate mounts it) plus the `writing` register\n> `../writing/references/registers/readout-brief.md`. Read both before drafting; the final review runs at the gate.**\n\nThe business case is the document that gets someone to say yes and fund it. It\nopens with a recommendation and supports it in four ways. Each benefit ties to a\npain the client named. Each risk has a severity and a real mitigation. The cost\nof doing nothing is shown in arithmetic. The ask is bounded by what is priced and\nwhat still has to be decided.\n\nThe governing idea: **an honest case against the investment makes the case for it credible.**\nA document that lists only upside reads as a sales pitch. An approver who has\nsigned budget before discounts it on sight. An honest case names what the\nskeptic in the room would say, then answers it or concedes it. The strongest\nline in a business case is often the one that concedes the downside and holds\nanyway.\n\n## Phase 0: run the evidence core, and stop if it says stop\n\nThis artifact makes load-bearing factual claims, so `evidence-core`\nruns first. Build the ledger there, then validate against the `business_case`\ncontract:\n\n```bash\npython3 ../evidence-core/scripts/evidence_core.py ledger.json business_case\n```\n\nThe contract's required domains are recommendation, current gap, timing,\nbenefits, case against, cost of waiting, investment, and approval conditions.\nIf any load-bearing domain comes back Insufficient, produce the investment\nreadiness gap memo the contract names and stop. A full business case generated\nafter an Insufficient gate is a hard fail, because the approver funds against\nwhatever you print. Evidence-core owns provenance, confidence, conflicts,\nstaleness, and sufficiency; do not restate its rules here or anywhere else.\n\nIf evidence-core is not installed on this surface, say so, state the check it\nwould have run, do the best manual substitute (named source and date on every\nclaim, conflicts kept visible, gaps named), and report that as what happened.\nNever silently skip the gate.\n\n## Phase 1: sort the ledger into the balance view\n\nThe business case reads the validated ledger through three headings, because\nthe recommendation is their net:\n\n- **Benefits.** Each must name the sourced pain it closes. A benefit that does\n  not trace to something the client said hurts is a feature, and features do\n  not belong in a business case. Cut it.\n- **Costs and risks.** List the investment, what is explicitly not priced and\n  the honest risks. Each risk carries a severity and a mitigation that names an\n  action someone will take. Source risks from real friction: budget pushback,\n  a capacity constraint, a cheaper competitor. A risk invented to look\n  balanced is as bad as a benefit invented to look strong.\n- **Timing facts.** The dated events that drive the cost of delay: a\n  cutover, a renewal cliff, a compounding manual cost. These turn \"why now\"\n  from urgency theater into arithmetic.\n\nThis is a view over the evidence-core ledger, not a second ledger. Every entry\nkeeps its claim ID, source, confidence, and as-of date from the ledger. If the\ncosts-and-risks side is thin, the recommendation is not yet earned; go back to\nthe sources, because the risks exist whether or not you logged them.\n\n## Phase 2: the money rule\n\nEvery number in the case has exactly one legitimate origin. The case names it:\n\n- **Engagement cost figures come from the quote.** The Q-number through the\n  scoping integration, or an explicit user-supplied pricing source. This skill\n  renders those numbers; it never authors them. What the quote explicitly does\n  not price is named in the ask, never folded into the headline figure.\n- **Client-side value figures come from sourced client financials** (filings,\n  investor materials, discovery numbers the client stated) or they are labeled\n  inferences carrying an ID, a basis, and a safe-to-say verdict. An\n  unquantified benefit is stated qualitatively. A fabricated value number is\n  the fastest way to lose the one reader this artifact exists for.\n- **Cost-of-delay arithmetic is shown, printed, and computed, never\n  asserted.** Write the computation on the page: inputs, operator, result,\n  each input sourced. The gate recomputes every shown product and fails on a\n  mismatch.\n\nSource tokens make this checkable. Every line carrying a currency figure or a\npercentage ends in one of `[src: ...]`, `[quote: Q-...]`, `[inferred: ...]`,\n`[gap: ...]`, or `[computed: ...]`. The full grammar, with the case-against\nand cost-of-delay specs, is in `references/economics-and-case-against.md`.\nRead it before writing sections 04 and 05.\n\n## Phase 3: derive the structure, then write\n\nDerive the section set from the ledger before consulting any worked example.\nThe catalog of sections, with the load-bearing versus flex table, is in `references/section-catalog.md`.\n\nAlways present, because the artifact does not exist without them:\n\n- **01 Executive frame.** The recommendation, why it wins on balance, and the\n  strongest argument for and against, up front. An approver who reads only\n  this section knows what they are funding and that the case has looked its\n  own downside in the eye.\n- **04 Economics.** Benefits each closing a named pain, and the cost of\n  waiting as shown arithmetic tied to a dated event.\n- **05 The case against.** The skeptic's argument written straight, including\n  the cheaper alternative, then answered or conceded. This section is what\n  makes 01 credible.\n- **06 Risk.** Sourced risks, each with severity and an action mitigation.\n- **08 The ask.** Exactly what is being approved, by when, what is not yet\n  priced, and the open decisions with owners and dates. No blank checks.\n\nContextual, included only when the ledger has the substance: 02 the client and\nthe gap, 03 why this moment, 07 investment and delivery. Benefit count equals\nthe benefits in the ledger; risk count equals the risks. Never pad to a round\nnumber, and never manufacture timing pressure where the ledger has none.\n\nRender confidence honestly as you write: Confirmed states plainly, Inferred\nstates as an inference with its basis, Unknown renders as a named gap,\nconflicts show both values and flag the divergence. Concede before you\nreframe.\n\n## Phase 4: gate the draft\n\n```bash\npython3 scripts/case_gate.py case.md\n```\n\nThe gate is deliberately light, because this artifact lives on judgment: it\nchecks that the load-bearing sections exist and have content, that the\ncase-against section is non-empty, that every currency figure and percentage\ncarries a source token, that every shown computation actually computes, and\nthat no em dash appears anywhere. Exit 0 is the only pass. Report the counts\nit prints, never an adjective.\n\nThe gate cannot judge whether the objections section is honest or the benefits trace\nto real pains. That is your job, held to `references/depth-tests.md`. Run the\ndepth tests and the clone test there before calling the draft done. The\ncardinal rule from that file: worked examples are depth-and-voice yardsticks\nconsulted last, never content sources. If find-and-replacing the client name\nwould turn your case back into an example, you cloned it.\n\n## Phase 5: render and release\n\nRendering belongs to `brand-renderer`. This skill ships no CSS, no\nJS, no palette, and no renderer of its own; a forked stylesheet is a second\nsource of truth that drifts. Hand the gated draft to the brand renderer and\nask for the devices this artifact earns: the for/against balance split, the\ncost-of-delay timeline with compounding stops, the decision tracker with\nowners and dates, muted severity tags with no red/green fills. Density is\nvisual where it earns it; prose carries judgment.\n\nAll four of the renderer's release gates (parity, visual, prose, brand) need a\nwritten disposition before delivery. Check `case.md` with the `writing` skill.\n\nA clean tool run is not a release authorization. Write a one-line disposition\nper gate.\n\n## Phase 6: land it and close the loop\n\nStamp the artifact with its source objects and dates: the Q-number and quote\ntotal as-of, the ledger snapshot date, the driving event date. Record IDs are\nnot durable anchors, so the stamp is what lets the next session detect drift.\nSave the case once in the client or project folder and give the user the link.\n\nThen tell the user the recommendation, the two or three facts that carry it\nand the landmines. Flag your biggest judgment call and argue the other side of\nit honestly. Every real case contains at least one fork: whether the timing\nargument is strong enough to lead, whether an inferred value number is safe to\nprint, which alternative the case against takes on first. Presenting the case\nas settled when it holds a real fork is the failure mode to avoid.\n\n## When time is short\n\nCut in this order, and say what you cut: 07 delivery detail down to the single\ncost figure and phase list; 02 down to two sentences inside 01; 03 folded into\nthe cost-of-waiting arithmetic. Never cut: the evidence gate, the case\nagainst, the source tokens, the shown arithmetic, or `case_gate.py`.\n\n## Running unattended\n\nPhases 3 and 6 need a human for the judgment forks. On a scheduled or headless\nrun: build the ledger, run the evidence gate, draft, run `case_gate.py` and\nthe `writing` check, and stop with the findings and open forks stated plainly.\nNever ship a funding document to a client on an unattended run.\n\n## Boundaries\n\n- Does not price. The quote owns every engagement cost figure; this renders\n  them.\n- Does not build the deal decision deck. That is `build-deck`.\n- The priced interactive proposal belongs to `compare-scope-options`.\n- Does not run the internal margin gate. That is the Deal Desk readout under\n  evidence-core's `deal_desk` contract.\n- Does not research the prospect. That is `prepare-sales-pursuit`; this consumes\n  its outputs as sources.\n- Evidence rules belong to `evidence-core`, brand tokens to\n  `brand-renderer`, and writing review to `writing` using the confirmed author profile.\n\n## Files\n\n- `references/section-catalog.md` · the eight sections, each with its job,\n  bar, retrieval sources, and failure mode, plus the load-bearing/flex table.\n- `references/economics-and-case-against.md` · the source-token grammar, the\n  cost-of-delay arithmetic spec, and the case-against spec.\n- `references/depth-tests.md` · the depth tests, the cardinal rule, and the\n  clone test.\n- `scripts/case_gate.py` · the structural gate. It uses only the standard\n  library and exits 0 on a pass and 1 on a fail.\n- `scripts/case_gate_selftest.py` · fixtures under `scripts/fixtures/`. Run it\n  after any change to the gate.\n",
+      "html": "<h3>Caller context and source boundary</h3><p>Use only the current task&#x27;s supplied or explicitly authorized account, project sources and destinations. Resolve record names such as <code>client.profile</code> within that confirmed context; they are logical slots inside that context. They do not point to a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.</p><p>The business case is the document that gets someone to say yes and fund it. It opens with a recommendation and supports it in four ways. Each benefit ties to a pain the client named. Each risk has a severity and a real mitigation. The cost of doing nothing is shown in arithmetic. The ask is bounded by what is priced and what still has to be decided.</p><p>The governing idea: <strong>an honest case against the investment makes the case for it credible.</strong> A document that lists only upside reads as a sales pitch. An approver who has signed budget before discounts it on sight. An honest case names what the skeptic in the room would say, then answers it or concedes it. The strongest line in a business case is often the one that concedes the downside and holds anyway.</p><h3>Phase 0: run the evidence core, and stop if it says stop</h3><p>This artifact makes load-bearing factual claims, so <code>evidence-core</code> runs first. Build the ledger there, then validate against the <code>business_case</code> contract:</p><pre><code>python3 ../evidence-core/scripts/evidence_core.py ledger.json business_case</code></pre><p>The contract&#x27;s required domains are recommendation, current gap, timing, benefits, case against, cost of waiting, investment, and approval conditions. If any load-bearing domain comes back Insufficient, produce the investment readiness gap memo the contract names and stop. A full business case generated after an Insufficient gate is a hard fail, because the approver funds against whatever you print. Evidence-core owns provenance, confidence, conflicts, staleness, and sufficiency; do not restate its rules here or anywhere else.</p><p>If evidence-core is not installed on this surface, say so, state the check it would have run, do the best manual substitute (named source and date on every claim, conflicts kept visible, gaps named), and report that as what happened. Never silently skip the gate.</p><h3>Phase 1: sort the ledger into the balance view</h3><p>The business case reads the validated ledger through three headings, because the recommendation is their net:</p><ul><li><strong>Benefits.</strong> Each must name the sourced pain it closes. A benefit that does</li></ul><p>not trace to something the client said hurts is a feature, and features do not belong in a business case. Cut it.</p><ul><li><strong>Costs and risks.</strong> List the investment, what is explicitly not priced and</li></ul><p>the honest risks. Each risk carries a severity and a mitigation that names an action someone will take. Source risks from real friction: budget pushback, a capacity constraint, a cheaper competitor. A risk invented to look balanced is as bad as a benefit invented to look strong.</p><ul><li><strong>Timing facts.</strong> The dated events that drive the cost of delay: a</li></ul><p>cutover, a renewal cliff, a compounding manual cost. These turn &quot;why now&quot; from urgency theater into arithmetic.</p><p>This is a view over the evidence-core ledger, not a second ledger. Every entry keeps its claim ID, source, confidence, and as-of date from the ledger. If the costs-and-risks side is thin, the recommendation is not yet earned; go back to the sources, because the risks exist whether or not you logged them.</p><h3>Phase 2: the money rule</h3><p>Every number in the case has exactly one legitimate origin. The case names it:</p><ul><li><strong>Engagement cost figures come from the quote.</strong> The Q-number through the</li></ul><p>scoping integration, or an explicit user-supplied pricing source. This skill renders those numbers; it never authors them. What the quote explicitly does not price is named in the ask, never folded into the headline figure.</p><ul><li><strong>Client-side value figures come from sourced client financials</strong> (filings,</li></ul><p>investor materials, discovery numbers the client stated) or they are labeled inferences carrying an ID, a basis, and a safe-to-say verdict. An unquantified benefit is stated qualitatively. A fabricated value number is the fastest way to lose the one reader this artifact exists for.</p><ul><li>**Cost-of-delay arithmetic is shown, printed, and computed, never</li></ul><p>asserted.** Write the computation on the page: inputs, operator, result, each input sourced. The gate recomputes every shown product and fails on a mismatch.</p><p>Source tokens make this checkable. Every line carrying a currency figure or a percentage ends in one of <code>[src: ...]</code>, <code>[quote: Q-...]</code>, <code>[inferred: ...]</code>, <code>[gap: ...]</code>, or <code>[computed: ...]</code>. The full grammar, with the case-against and cost-of-delay specs, is in <code>references/economics-and-case-against.md</code>. Read it before writing sections 04 and 05.</p><h3>Phase 3: derive the structure, then write</h3><p>Derive the section set from the ledger before consulting any worked example. The catalog of sections, with the load-bearing versus flex table, is in <code>references/section-catalog.md</code>.</p><p>Always present, because the artifact does not exist without them:</p><ul><li><strong>01 Executive frame.</strong> The recommendation, why it wins on balance, and the</li></ul><p>strongest argument for and against, up front. An approver who reads only this section knows what they are funding and that the case has looked its own downside in the eye.</p><ul><li><strong>04 Economics.</strong> Benefits each closing a named pain, and the cost of</li></ul><p>waiting as shown arithmetic tied to a dated event.</p><ul><li><strong>05 The case against.</strong> The skeptic&#x27;s argument written straight, including</li></ul><p>the cheaper alternative, then answered or conceded. This section is what makes 01 credible.</p><ul><li><strong>06 Risk.</strong> Sourced risks, each with severity and an action mitigation.</li><li><strong>08 The ask.</strong> Exactly what is being approved, by when, what is not yet</li></ul><p>priced, and the open decisions with owners and dates. No blank checks.</p><p>Contextual, included only when the ledger has the substance: 02 the client and the gap, 03 why this moment, 07 investment and delivery. Benefit count equals the benefits in the ledger; risk count equals the risks. Never pad to a round number, and never manufacture timing pressure where the ledger has none.</p><p>Render confidence honestly as you write: Confirmed states plainly, Inferred states as an inference with its basis, Unknown renders as a named gap, conflicts show both values and flag the divergence. Concede before you reframe.</p><h3>Phase 4: gate the draft</h3><pre><code>python3 scripts/case_gate.py case.md</code></pre><p>The gate is deliberately light, because this artifact lives on judgment: it checks that the load-bearing sections exist and have content, that the case-against section is non-empty, that every currency figure and percentage carries a source token, that every shown computation actually computes, and that no em dash appears anywhere. Exit 0 is the only pass. Report the counts it prints, never an adjective.</p><p>The gate cannot judge whether the objections section is honest or the benefits trace to real pains. That is your job, held to <code>references/depth-tests.md</code>. Run the depth tests and the clone test there before calling the draft done. The cardinal rule from that file: worked examples are depth-and-voice yardsticks consulted last, never content sources. If find-and-replacing the client name would turn your case back into an example, you cloned it.</p><h3>Phase 5: render and release</h3><p>Rendering belongs to <code>brand-renderer</code>. This skill ships no CSS, no JS, no palette, and no renderer of its own; a forked stylesheet is a second source of truth that drifts. Hand the gated draft to the brand renderer and ask for the devices this artifact earns: the for/against balance split, the cost-of-delay timeline with compounding stops, the decision tracker with owners and dates, muted severity tags with no red/green fills. Density is visual where it earns it; prose carries judgment.</p><p>All four of the renderer&#x27;s release gates (parity, visual, prose, brand) need a written disposition before delivery. Check <code>case.md</code> with the <code>writing</code> skill.</p><p>A clean tool run is not a release authorization. Write a one-line disposition per gate.</p><h3>Phase 6: land it and close the loop</h3><p>Stamp the artifact with its source objects and dates: the Q-number and quote total as-of, the ledger snapshot date, the driving event date. Record IDs are not durable anchors, so the stamp is what lets the next session detect drift. Save the case once in the client or project folder and give the user the link.</p><p>Then tell the user the recommendation, the two or three facts that carry it and the landmines. Flag your biggest judgment call and argue the other side of it honestly. Every real case contains at least one fork: whether the timing argument is strong enough to lead, whether an inferred value number is safe to print, which alternative the case against takes on first. Presenting the case as settled when it holds a real fork is the failure mode to avoid.</p><h3>When time is short</h3><p>Cut in this order, and say what you cut: 07 delivery detail down to the single cost figure and phase list; 02 down to two sentences inside 01; 03 folded into the cost-of-waiting arithmetic. Never cut: the evidence gate, the case against, the source tokens, the shown arithmetic, or <code>case_gate.py</code>.</p><h3>Running unattended</h3><p>Phases 3 and 6 need a human for the judgment forks. On a scheduled or headless run: build the ledger, run the evidence gate, draft, run <code>case_gate.py</code> and the <code>writing</code> check, and stop with the findings and open forks stated plainly. Never ship a funding document to a client on an unattended run.</p><h3>Boundaries</h3><ul><li>Does not price. The quote owns every engagement cost figure; this renders</li></ul><p>them.</p><ul><li>Does not build the deal decision deck. That is <code>build-deck</code>.</li><li>The priced interactive proposal belongs to <code>compare-scope-options</code>.</li><li>Does not run the internal margin gate. That is the Deal Desk readout under</li></ul><p>evidence-core&#x27;s <code>deal_desk</code> contract.</p><ul><li>Does not research the prospect. That is <code>prepare-sales-pursuit</code>; this consumes</li></ul><p>its outputs as sources.</p><ul><li>Evidence rules belong to <code>evidence-core</code>, brand tokens to</li></ul><p><code>brand-renderer</code>, and writing review to <code>writing</code> using the confirmed author profile.</p><h3>Files</h3><ul><li><code>references/section-catalog.md</code> · the eight sections, each with its job,</li></ul><p>bar, retrieval sources, and failure mode, plus the load-bearing/flex table.</p><ul><li><code>references/economics-and-case-against.md</code> · the source-token grammar, the</li></ul><p>cost-of-delay arithmetic spec, and the case-against spec.</p><ul><li><code>references/depth-tests.md</code> · the depth tests, the cardinal rule, and the</li></ul><p>clone test.</p><ul><li><code>scripts/case_gate.py</code> · the structural gate. It uses only the standard</li></ul><p>library and exits 0 on a pass and 1 on a fail.</p><ul><li><code>scripts/case_gate_selftest.py</code> · fixtures under <code>scripts/fixtures/</code>. Run it</li></ul><p>after any change to the gate.</p>",
       "excerptHtml": "<p>Use only the current task&#x27;s supplied or explicitly authorized account, project sources and destinations. Resolve record names such as <code>client.profile</code> within that confirmed context; they are logical slots inside that context. They do not point to a default personal store. Connector availability alone does not authorize searching another account. Organization-specific pricing, capability catalogs, approval roles and policies must be supplied or confirmed; absent material context remains an explicit gap. Keep reusable package files immutable during a client task and save client records outside them. Never populate an example with private source material.</p><p>The business case is the document that gets someone to say yes and fund it. It opens with a recommendation and supports it in four ways. Each benefit ties to a pain the client named. Each risk has a severity and a real mitigation. The cost of doing nothing is shown in arithmetic. The ask is bounded by what is priced and what still has to be decided.</p><p>The governing idea: <strong>an honest case against the investment makes the case for it credible.</strong> A document that lists only upside reads as a sales pitch. An approver who has signed budget before discounts it on sight. An honest case names what the skeptic in the room would say, then answers it or concedes it. The strongest line in a business case is often the one that concedes the downside and holds anyway.</p>",
       "headings": [
         "Caller context and source boundary",
@@ -19608,9 +19608,9 @@
       "resources": [
         {
           "path": "SKILL.md",
-          "sha256": "53978a7afe2f16be3b951650a0dbbd5256d99c339c070cce132c73e9422cf273",
-          "bytes": 12017,
-          "gitBlob": "4d2379844dc60542cbf68884972e82d48346c213"
+          "sha256": "841a7fee2c5f0cc1875883f9fd114bede6d7d301d654060f89cafad06a5d0eab",
+          "bytes": 11960,
+          "gitBlob": "e602ea52dea5fa693394c790cff6eb51000e4566"
         },
         {
           "path": "references/depth-tests.md",
@@ -19698,7 +19698,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-feature-spec/SKILL.md",
       "sourceSha256": "37bec88975ff9246aa2e76451a73e6612f9835c0316634e6edb44b1cb0a7cbce",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/write-feature-spec/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/write-feature-spec/SKILL.md",
       "taskPackages": [
         {
           "name": "write-feature-spec",
@@ -19849,7 +19849,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-portfolio-case-study/SKILL.md",
       "sourceSha256": "e63724e6b513931e13fcb978f715160e8f52132db2136c51a1560413cca69874",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/write-portfolio-case-study/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/write-portfolio-case-study/SKILL.md",
       "taskPackages": [
         {
           "name": "write-portfolio-case-study",
@@ -19983,7 +19983,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-skill-guide-page/SKILL.md",
       "sourceSha256": "78294af107578f9d9997d1cabf66c2e23045592f7bfe9d6806617bdbf48a04f8",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/write-skill-guide-page/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/write-skill-guide-page/SKILL.md",
       "taskPackages": [
         {
           "name": "write-skill-guide-page",
@@ -20188,7 +20188,7 @@
       "entrypointChanged": false,
       "sourcePath": "skills/write-statement-of-work/SKILL.md",
       "sourceSha256": "33c905d97a88e288fd35562e702da9e0782049d697795b65ad33c0a0edc7d497",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/write-statement-of-work/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/write-statement-of-work/SKILL.md",
       "taskPackages": [
         {
           "name": "write-statement-of-work",
@@ -20492,11 +20492,11 @@
       "title": "Writing",
       "family": 6,
       "description": "Write or review every word a person will read, in any format, so it sounds like a person wrote it. Use before returning a document, page, deck, message, interface label, commit message or pull request description, and when asked for writing integrity, a prose pass, a de-AI pass or to humanize text. Checks saved text with the owner's pattern engine, logs wording corrections as patterns, and writes as the owner or as a brand. Code and exact quotations are exempt.",
-      "status": "local-revision",
-      "entrypointChanged": true,
+      "status": "github",
+      "entrypointChanged": false,
       "sourcePath": "skills/writing/SKILL.md",
       "sourceSha256": "53ead3806beb745adda3425fb031ae0c9656a0556f38dfbc6de7269780c5a5e6",
-      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/4d0f5b7d9c369a8902b1843d054edc81bb93e85b/skills/writing/SKILL.md",
+      "githubUrl": "https://github.com/mshellman-llc/Skills-Estate/blob/02553a55b82328fb1bab8e0602470ab6ad0d5d6a/skills/writing/SKILL.md",
       "taskPackages": [
         {
           "name": "writing",
@@ -20865,8 +20865,8 @@
     }
   ],
   "counts": {
-    "github": 89,
-    "local-revision": 8,
+    "github": 95,
+    "local-revision": 2,
     "local-addition": 0,
     "canonical": 97,
     "total": 97,

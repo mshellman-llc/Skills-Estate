@@ -484,6 +484,10 @@
     "0.4.121": {
       "content_sha256": "816f93f74ddccca1c49102654ad53f941f0481168cf0c057660d8e31244dba7e",
       "note": "Check only the Skills Estate marketplace during Codex updates."
+    },
+    "0.4.122": {
+      "content_sha256": "7fe3f41e22189fb291bcdcfed277a03717174bc6fa8a5e4cee87a613f0b4fce5",
+      "note": "Reuse project folders and keep routine checks out of saved work."
     }
   },
   "source_conflicts": [
