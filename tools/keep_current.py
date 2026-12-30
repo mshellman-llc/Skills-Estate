@@ -164,7 +164,9 @@ def keep_codex(version, report, dry):
     if not codex:
         report['codex'] = {'missing': True}
         return
-    found = inventory([codex, 'plugin', 'list'], codex_plugins, report)
+    # An unscoped list also waits on unrelated remote marketplaces.
+    listing = [codex, 'plugin', 'list', '--marketplace', MARKETPLACE]
+    found = inventory(listing, codex_plugins, report)
     if found is None:
         return
     entry = report['codex'] = {'before': dict(found)}
@@ -177,7 +179,7 @@ def keep_codex(version, report, dry):
             report['errors'].append('codex marketplace upgrade: ' + (err or out))
         else:
             report['actions'].append('Codex: upgraded the skills-estate marketplace')
-        found = inventory([codex, 'plugin', 'list'], codex_plugins, report, entry['before'])
+        found = inventory(listing, codex_plugins, report, entry['before'])
         if found is None:
             return
     entry['after'] = dict(found)
