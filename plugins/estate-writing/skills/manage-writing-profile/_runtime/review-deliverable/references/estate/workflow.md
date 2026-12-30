@@ -18,6 +18,8 @@ Check the result where it will be used. Give the answer or link and mention only
 
 Use the existing project and its filing guide. Link to the original from other projects. Create a folder only when the work needs one. A new topic rarely needs a new project. Keep temporary checks and scratch files out of project folders. Reuse the existing record for a required review.
 
+Edit the current file in place. When a new edition replaces it, register the result once with the project. If the Hub already returned an output ID, reuse it. Otherwise use `save_update` with kind `output` and the previous output ID in `supersedes_id`, even when the name changes. Keep alternatives and separate formats independent. Never mark a draft as a replacement for approved work without a decision.
+
 Update a README when the starting point changes. Change agent instructions only when a working rule changes. Leave a handoff when someone needs to resume unfinished work or asks for one.
 
 ## Keep client knowledge current during normal work
