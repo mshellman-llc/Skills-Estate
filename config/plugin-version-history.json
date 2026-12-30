@@ -488,6 +488,10 @@
     "0.4.122": {
       "content_sha256": "7fe3f41e22189fb291bcdcfed277a03717174bc6fa8a5e4cee87a613f0b4fce5",
       "note": "Reuse project folders and keep routine checks out of saved work."
+    },
+    "0.4.123": {
+      "content_sha256": "d680f45c26cc134bcdadd8db30d8ec3cb32d597d5efc0a9f9f422e4fe7fac23e",
+      "note": "Register a replacement once and keep its link to the previous edition."
     }
   },
   "source_conflicts": [
