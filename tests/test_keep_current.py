@@ -54,6 +54,33 @@ class KeepCurrent(unittest.TestCase):
                              [('estate-writing@skills-estate', '0.4.30')])
 
 
+    def test_inventory_failures_and_disappearing_plugins_are_visible(self):
+        for response, parser in [((1, '', 'offline'), keep_current.codex_plugins),
+                                 ((0, 'unknown', ''), keep_current.claude_plugins),
+                                 ((0, '[]', ''), keep_current.claude_plugins)]:
+            report = {'errors': []}
+            with patch.object(keep_current, 'sh', return_value=response):
+                self.assertIsNone(keep_current.inventory(['cli'], parser, report, ['previous']))
+                self.assertTrue(report['errors'])
+
+    def test_quiet_runs_keep_one_state_and_dry_run_leaves_it_intact(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(keep_current, 'tool', return_value=None), \
+                patch.object(keep_current, 'refresh_source', return_value=('sha', 'v')), \
+                patch.object(keep_current, 'published', return_value='v') as target, \
+                patch.object(keep_current, 'keep_managed') as managed, patch('builtins.print') as output:
+            state = Path(tmp) / 'state.json'
+            self.assertEqual(keep_current.run_once(Path(tmp), state), 0)
+            output.assert_not_called()
+            saved = state.read_bytes()
+            self.assertTrue(json.loads(saved)['current'])
+            target.return_value = 'older'
+            managed.reset_mock()
+            self.assertEqual(keep_current.run_once(Path(tmp), state, True), 1)
+            output.assert_called_once()
+            managed.assert_not_called()
+            self.assertEqual(saved, state.read_bytes())
+
+
 class ManagedUpdateTests(unittest.TestCase):
     def setUp(self):
         root = tempfile.TemporaryDirectory()

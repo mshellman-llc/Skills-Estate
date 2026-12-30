@@ -14,7 +14,8 @@ and brings installed tools up to that version, touching only what lags:
 
 The standalone updater uses uv with Python 3.12 and the checked-in test dependencies.
 It writes what it found and did to ~/.agents/estate/keep-current.json and exits 1
-when anything is still behind or a step failed. --dry reports without changing anything.
+when anything is still behind or a step failed. Only changes and failures go to the log.
+--dry refreshes the source clone and prints the full report without installing or replacing state.
 
 install writes a LaunchAgent that runs `run` from the clone at login and every hour, so the
 job itself stays on main. Claude Code and Codex apply an updated plugin when a session restarts.
@@ -24,7 +25,9 @@ Standard library only.
 """
 import argparse
 import datetime as dt
+from functools import lru_cache
 import json
+import tempfile
 import os
 import plistlib
 import re
@@ -104,11 +107,29 @@ def lagging(found, version):
     """Plugins whose installed version differs from the target. version is one string, or a
     function from plugin id to the published version (None means not published; skipped)."""
     target = version if callable(version) else (lambda _id: version)
-    return [p for p in found if target(p[0]) is not None and p[1] != target(p[0])]
+    return [p for p in found if (wanted := target(p[0])) is not None and p[1] != wanted]
 
 
 def tool(name):
     return shutil.which(name, path=os.pathsep.join(PATH_DIRS + [os.environ.get('PATH', '')]))
+
+
+def inventory(command, parser, report, previous=None):
+    code, out, err = sh(command)
+    try:
+        if code or not out:
+            raise ValueError(err or 'empty response')
+        if parser is claude_plugins and not isinstance(json.loads(out), list):
+            raise ValueError('expected a plugin list')
+        found = parser(out)
+        if parser is codex_plugins and not found and 'Marketplace' not in out:
+            raise ValueError('unexpected plugin list')
+        if previous and set(previous) - {row[0] for row in found}:
+            raise ValueError('updated plugins missing from verification')
+        return found
+    except ValueError as exc:
+        report['errors'].append(f'{Path(command[0]).name} plugin list failed: {exc}')
+        return None
 
 
 def keep_claude(version, report, dry):
@@ -116,7 +137,9 @@ def keep_claude(version, report, dry):
     if not claude:
         report['claude_code'] = {'missing': True}
         return
-    found = claude_plugins(sh([claude, 'plugin', 'list', '--json'])[1])
+    found = inventory([claude, 'plugin', 'list', '--json'], claude_plugins, report)
+    if found is None:
+        return
     entry = report['claude_code'] = {'before': {p: v for p, v, _ in found}}
     lag = lagging(found, version)
     if lag and not dry:
@@ -127,7 +150,9 @@ def keep_claude(version, report, dry):
             code, out, err = sh([claude, 'plugin', 'update', pid, '-s', scope, '--json'], timeout=300)
             if code:
                 report['errors'].append(f'claude plugin update {pid}: {err or out}')
-        found = claude_plugins(sh([claude, 'plugin', 'list', '--json'])[1])
+        found = inventory([claude, 'plugin', 'list', '--json'], claude_plugins, report, entry['before'])
+        if found is None:
+            return
         before = entry['before']
         report['actions'] += [f'Claude Code: {p} {before.get(p)} to {v}' for p, v, _ in found if before.get(p) != v]
     entry['after'] = {p: v for p, v, _ in found}
@@ -139,7 +164,9 @@ def keep_codex(version, report, dry):
     if not codex:
         report['codex'] = {'missing': True}
         return
-    found = codex_plugins(sh([codex, 'plugin', 'list'])[1])
+    found = inventory([codex, 'plugin', 'list'], codex_plugins, report)
+    if found is None:
+        return
     entry = report['codex'] = {'before': dict(found)}
     if lagging(found, version) and not dry:
         for _ in range(2):  # Codex's own clone gives up after 30 seconds; one retry covers a slow fetch
@@ -150,7 +177,9 @@ def keep_codex(version, report, dry):
             report['errors'].append('codex marketplace upgrade: ' + (err or out))
         else:
             report['actions'].append('Codex: upgraded the skills-estate marketplace')
-        found = codex_plugins(sh([codex, 'plugin', 'list'])[1])
+        found = inventory([codex, 'plugin', 'list'], codex_plugins, report, entry['before'])
+        if found is None:
+            return
     entry['after'] = dict(found)
     entry['behind'] = [p for p, _ in lagging(found, version)]
 
@@ -193,7 +222,10 @@ def keep_managed(source, commit, report, dry):
 
 def write_state(state, report):
     state.parent.mkdir(parents=True, exist_ok=True)
-    state.write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
+    with tempfile.NamedTemporaryFile(mode='w', dir=state.parent, delete=False, encoding='utf-8') as tmp:
+        json.dump(report, tmp, indent=1)
+        tmp.write('\n')
+    os.replace(tmp.name, state)
 
 
 def run_once(source, state, dry=False):
@@ -204,19 +236,29 @@ def run_once(source, state, dry=False):
     except (RuntimeError, OSError, ValueError, KeyError) as exc:
         report['errors'].append(str(exc))
         report['current'] = False
-        write_state(state, report)
+    else:
+        @lru_cache(maxsize=None)
+        def target(plugin_id):
+            return published(source, plugin_id)
+
+        deployed = target('estate-writing@' + MARKETPLACE)
+        report.update(main_commit=commit, main_version=version, published_version=deployed)
+        keep_claude(target, report, dry)
+        keep_codex(target, report, dry)
+        if deployed == version:
+            keep_managed(source, commit, report, dry)
+        else:
+            report['waiting_for_publication'] = True
+        report['current'] = (not report['errors'] and deployed == version
+                             and not any(report.get(host, {}).get('behind')
+                                         for host in ('managed', 'claude_code', 'codex')))
+    if dry:
         print(json.dumps(report, indent=1))
-        return 1
-    report.update(main_commit=commit, main_version=version,
-                  published_version=published(source, 'estate-writing@' + MARKETPLACE))
-    target = lambda plugin_id: published(source, plugin_id)  # noqa: E731
-    keep_claude(target, report, dry)
-    keep_codex(target, report, dry)
-    keep_managed(source, commit, report, dry)
-    report['current'] = (not report['errors'] and not report.get('managed', {}).get('behind')
-                         and not report['claude_code'].get('behind') and not report['codex'].get('behind'))
-    write_state(state, report)
-    print(json.dumps(report, indent=1))
+    else:
+        write_state(state, report)
+        if report['actions'] or not report['current']:
+            print(json.dumps({key: report.get(key) for key in
+                              ('checked_at', 'main_version', 'current', 'actions', 'errors', 'waiting_for_publication')}))
     return 0 if report['current'] else 1
 
 
