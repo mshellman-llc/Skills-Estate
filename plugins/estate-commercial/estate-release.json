@@ -21,7 +21,7 @@
   ],
   "review_gaps": [
     {
-      "required_sha256": "f7577fa1c6019cfadebff6617eee17c8243f3340fed5e97895d3d94179b0f280",
+      "required_sha256": "4e47e14898a91adda25d17c40c988ec5d0220388ca5cf36f2e2acecc03a542ab",
       "status": "review required",
       "subject": "shared assembly"
     },
@@ -281,7 +281,7 @@
       "subject": "lay-out-sticker-sheets"
     },
     {
-      "required_sha256": "e1e7d74646aaa90446c4c357dbd96d32816632d1190b0cea77211f3f6aa35ef5",
+      "required_sha256": "20517c358fdf2b91b017664989b5be3f21580e2e6a00e0042927c1064051832e",
       "status": "review required",
       "subject": "load-project-context"
     },
@@ -531,7 +531,7 @@
       "subject": "write-architecture-reference"
     },
     {
-      "required_sha256": "7fe4efb916379487baff542135edaffb3a5d3961ac99de67e6b343b2eb617e67",
+      "required_sha256": "2ebbad4986a9e34a55cbb4afa55308d5f0c8504da00908fd4726a7905f34214c",
       "status": "review required",
       "subject": "write-business-case"
     },
@@ -561,6 +561,6 @@
       "subject": "writing"
     }
   ],
-  "source_sha256": "30472224edc33db636aabddaf0baad45c8875dbe3d2ccdcea98f270a5050d3b4",
+  "source_sha256": "aef4246ae5c2643afbfb2ccce113c4afc21a7d092cbb8259978514bccb85631f",
   "status": "owner-published"
 }

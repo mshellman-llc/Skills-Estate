@@ -168,8 +168,7 @@ per gate.
 Stamp the artifact with its source objects and dates: the Q-number and quote
 total as-of, the ledger snapshot date, the driving event date. Record IDs are
 not durable anchors, so the stamp is what lets the next session detect drift.
-Deliver the file, commit it to the client or project folder, and write session
-memory pointing at the files rather than restating them.
+Save the case once in the client or project folder and give the user the link.
 
 Then tell the user the recommendation, the two or three facts that carry it
 and the landmines. Flag your biggest judgment call and argue the other side of

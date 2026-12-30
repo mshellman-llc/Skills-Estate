@@ -14,6 +14,12 @@ Restore the audience’s actual purpose across copy, titles, diagrams, UI and in
 
 Check the result where it will be used. Give the answer or link and mention only a limitation that matters to the user.
 
+## Where to save work
+
+Use the existing project and its filing guide. Link to the original from other projects. Create a folder only when the work needs one. A new topic rarely needs a new project. Keep temporary checks and scratch files out of project folders. Reuse the existing record for a required review.
+
+Update a README when the starting point changes. Change agent instructions only when a working rule changes. Leave a handoff when someone needs to resume unfinished work or asks for one.
+
 ## Keep client knowledge current during normal work
 
 When a decision or correction changes what someone needs to know later, update the affected passage in the existing record through the configured writer. Check the save quietly. Keep the dated source where it belongs and link to it. Never infer that a proposal was approved.
