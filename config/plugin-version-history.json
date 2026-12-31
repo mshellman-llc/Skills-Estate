@@ -496,6 +496,10 @@
     "0.4.124": {
       "content_sha256": "750b6686df65cdd4f770b92314b417052848806d7154a037f85b495ca47136fd",
       "note": "Save settled decisions through the Hub so overnight maintenance can compare them across tools."
+    },
+    "0.4.125": {
+      "content_sha256": "231925db844b13bd81198b225d899292b0516471d3e01a85379a26f2787ce004",
+      "note": "Update the capture guide to explain how the Hub compares decisions from different tools."
     }
   },
   "source_conflicts": [

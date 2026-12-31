@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T16:57:45.727890+00:00",
+  "generatedAt": "2026-12-31T16:59:40.835772+00:00",
   "baseCommit": "15ac48e3a4d7fbc5fa6eb006b3fd70f37b51c5d3",
   "repository": "mshellman-llc/Skills-Estate",
   "families": [
@@ -3818,15 +3818,38 @@
       "downloadPackages": [
         "capture-knowledge"
       ],
-      "guide": null,
-      "guideStatus": "needs-review",
+      "guide": {
+        "what": "Save a decision or correction where the next person will find it.",
+        "when": "Normal client work adds a supported finding, correction, decision, outcome or changed work status, including without an explicit save request.",
+        "inputs": "The decision; what supports it; where it belongs.",
+        "outputs": "The saved record; a proposed change that shows whether it was accepted.",
+        "example": "The client told us in this meeting who approves the budget. Save that to the project.",
+        "reviewedEntrypointSha256": "cb59d63b86f8db5adf69a9d44eb44c9bfc41d770969772670868b7d0e580d69e",
+        "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
+        "expect": "The skill saves a settled decision once so the Hub can compare it with decisions from other tools. For other corrections it updates the passage that changed and checks the save. Looking something up changes nothing.",
+        "connectors": {
+          "required": [
+            "manage-consulting-knowledge"
+          ],
+          "optional": []
+        },
+        "requires": "A configured Hub with a supported save or proposal adapter and access to the existing subject records.",
+        "overview": "The skill saves a settled decision once so the Hub can compare it with decisions from other tools. For other corrections it updates the passage that changed and checks the save. Looking something up changes nothing.",
+        "value": "Keep a decision or correction retrievable in the project record, with its evidence and approval state. This prevents a later session from treating an old assumption as the current decision.",
+        "preparation": {
+          "where": "Identify the subject, the fact or decision to retain and its supporting source. The destination is your configured knowledge hub or named project record, not a service supplied automatically by this skill.",
+          "missing": "Without the configured hub or access to the current record, a saved update cannot be verified. Supply the destination and connection; a prepared proposal must remain distinguishable from an accepted record."
+        },
+        "preparationSkills": []
+      },
+      "guideStatus": "current",
       "reuse": {
-        "audience": "review",
-        "label": "Needs review",
-        "reason": "The entrypoint changed after its intended audience was reviewed. Reassess the current source before sharing.",
+        "audience": "general",
+        "label": "General use",
+        "reason": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
         "setup": "",
         "cleanup": [],
-        "readiness": "review",
+        "readiness": "reusable",
         "references": [],
         "dependencyReferences": [],
         "sharedReferences": [],
@@ -3843,7 +3866,13 @@
       },
       "profile": {
         "tools": [],
-        "connectors": null,
+        "connectors": {
+          "required": [
+            "manage-consulting-knowledge"
+          ],
+          "optional": [],
+          "source": "guide"
+        },
         "outputs": [],
         "modes": [],
         "agents": [
@@ -3860,8 +3889,8 @@
         "calls": [],
         "dependsOn": [],
         "runtimes": [],
-        "setup": "",
-        "expect": "",
+        "setup": "A configured Hub with a supported save or proposal adapter and access to the existing subject records.",
+        "expect": "The skill saves a settled decision once so the Hub can compare it with decisions from other tools. For other corrections it updates the passage that changed and checks the save. Looking something up changes nothing.",
         "declared": false
       },
       "markdown": "---\nname: capture-knowledge\ndescription: Save a knowledge-hub decision, discovery, or factual correction with evidence and review state. Use during normal client work when new findings, corrections, decisions, outcomes or work status need durable capture, including when the user does not say remember or update the Hub. Do not treat brainstorming as confirmed fact or claim a proposal is accepted.\nmetadata:\n  version: \"2026.09.30.2\"\n---\n\n\n# Capture knowledge\n\n## Host access\n\nResolve the hub endpoint, router, local roots and permitted account from explicit task or project configuration. No personal drive, owner profile, schedule or account is a default. Confirm that the selected adapter implements the named operations; if it does not, use its supported equivalent and preserve the same revision, authorization and acceptance checks.\n\nUse only tools and files actually available in this session. In Claude Code invoke `/capture-knowledge`; in Codex use `$capture-knowledge`; in Claude chat/Cowork ask to use `capture-knowledge`. Mac paths identify local authorities; in Cowork resolve them only through a folder already shared with this session. Cloud chat cannot read a Mac path or localhost merely because this skill names it. When hub access or a required foundation is unavailable, report that gap and continue only work supported by accessible evidence. Use named companion skills when available; otherwise apply the safeguards below and identify any required review gate you cannot complete. Do not install dependencies or broaden permissions automatically.\n\nUse the current project context or request `get_context` with `view: brief` when supported. Find the answer that changed. If it already says the same thing, stop there. A routine lookup needs no note or new file.\n\nFor a settled project decision, use the shared workflow’s decision save even when a guide already covers the subject. A guide edit alone skips the comparison.\n\nFor other changes, read the target at its current revision. Correct the relevant passage in place through the authorized writer. If there is no existing home, use the Hub save operation for the outcome or fact. Keep the source and its access limits. Mention a conflict if it affects the answer. Keep proposals separate from approvals. Follow the destination's approval rules for changes to contracts and confirmed facts. Check sharing permissions before expanding access.\n\nCheck the returned receipt with `get_save_receipt` where required. Reuse the same key after an interrupted save. If the response already verifies the change, skip a second search. On a revision conflict, read the new version and preserve both edits. If a proposal is required, wait for acceptance before treating it as current. Never borrow owner credentials. If writing is unavailable, give the user the proposed edit in chat unless they requested a saved draft or the project requires a private intake.\n\nUpdate other current answers only when the change affects them. Use `manage-consulting-knowledge` for affected consulting records. Keep submitted and published history intact. Use [verify-work-state](../verify-work-state/SKILL.md) quietly for material changes. Save a handoff only for unfinished work someone needs to resume.\n\nExamples: `$capture-knowledge Hold the sales-pursuit number until we have supporting evidence.` / `$capture-knowledge Save this as a proposed product idea, not a committed plan.`\n",
