@@ -98,9 +98,9 @@
       "inputs": "The decision; what supports it; where it belongs.",
       "outputs": "The saved record; a proposed change that shows whether it was accepted.",
       "example": "The client told us in this meeting who approves the budget. Save that to the project.",
-      "reviewedEntrypointSha256": "21d70805f698c893d2886c98536dc079683d817d49848f9a25261eb57072b80c",
+      "reviewedEntrypointSha256": "cb59d63b86f8db5adf69a9d44eb44c9bfc41d770969772670868b7d0e580d69e",
       "reuseNote": "Use the caller’s explicitly supplied or authorized sources, configuration, profile and destination. No personal identity or standing permissions transfer with the workflow.",
-      "expect": "It corrects the passage that changed and checks that the save went through. If the same change affects another current answer, it fixes that passage too. Looking something up changes nothing.",
+      "expect": "The skill saves a settled decision once so the Hub can compare it with decisions from other tools. For other corrections it updates the passage that changed and checks the save. Looking something up changes nothing.",
       "connectors": {
         "required": [
           "manage-consulting-knowledge"
@@ -108,7 +108,7 @@
         "optional": []
       },
       "requires": "A configured Hub with a supported save or proposal adapter and access to the existing subject records.",
-      "overview": "It corrects the passage that changed and checks that the save went through. If the same change affects another current answer, it fixes that passage too. Looking something up changes nothing.",
+      "overview": "The skill saves a settled decision once so the Hub can compare it with decisions from other tools. For other corrections it updates the passage that changed and checks the save. Looking something up changes nothing.",
       "value": "Keep a decision or correction retrievable in the project record, with its evidence and approval state. This prevents a later session from treating an old assumption as the current decision.",
       "preparation": {
         "where": "Identify the subject, the fact or decision to retain and its supporting source. The destination is your configured knowledge hub or named project record, not a service supplied automatically by this skill.",
