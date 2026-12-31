@@ -1,6 +1,6 @@
 # Skill reuse review
 
-97 general-use methods, 0 Context-specific workflows, and 0 awaiting source review.
+96 general-use methods, 0 Context-specific workflows, and 1 awaiting source review.
 
 Audience describes the intended user. It does not certify execution in every environment. This review combines workflow classification with an automated scan of UTF-8 source files, supporting resources, declared runtime dependencies, and shared policies. Binary assets and private sources outside this repository were not inspected.
 
@@ -28,7 +28,7 @@ Functional workflows accept explicit task context. Private originals remain outs
 | `build-review-site` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `build-roadmap` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `capture-jtbd-entries` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
-| `capture-knowledge` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
+| `capture-knowledge` | Needs review | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `capture-requirements` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |
 | `capture-salesforce-screens` | General use | Requires sfqa, a supported browser runtime, and an authorized Salesforce connection. | No local path or configured private term detected in workflow text. |
 | `check-knowledge-hub` | General use | Supply the task inputs and its supported runtime. | No local path or configured private term detected in workflow text. |

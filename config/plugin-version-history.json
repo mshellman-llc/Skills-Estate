@@ -492,6 +492,10 @@
     "0.4.123": {
       "content_sha256": "d680f45c26cc134bcdadd8db30d8ec3cb32d597d5efc0a9f9f422e4fe7fac23e",
       "note": "Register a replacement once and keep its link to the previous edition."
+    },
+    "0.4.124": {
+      "content_sha256": "750b6686df65cdd4f770b92314b417052848806d7154a037f85b495ca47136fd",
+      "note": "Save settled decisions through the Hub so overnight maintenance can compare them across tools."
     }
   },
   "source_conflicts": [
