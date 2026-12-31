@@ -24,7 +24,9 @@ Update a README when the starting point changes. Change agent instructions only 
 
 ## Keep client knowledge current during normal work
 
-When a decision or correction changes what someone needs to know later, update the affected passage in the existing record through the configured writer. Check the save quietly. Keep the dated source where it belongs and link to it. Never infer that a proposal was approved.
+When the user settles or corrects a project decision, save it before replying even if they never ask. Respect privacy and requests to keep it in chat. In a connected Knowledge Hub, use the current project context and call `append_update` once with the complete answer, `kind: decision` and `knowledge_impact: content`. Include matching current IDs in `revision_of` when known. If the IDs are unclear, save it anyway. Older connections can use `save_update` for the decision. Let the Hub compare it and refresh the guide. Skip proposals and unchanged answers.
+
+For other corrections, update the affected passage in the existing record through the configured writer. Check the save quietly. Keep the dated source where it belongs and link to it. Never infer that a proposal was approved.
 
 Reuse a current project lookup across skills in the same task. One verified save is enough. Use the existing receipt instead of making another copy or opening a second review. Skip the session note and refresh when the answer stays the same. Leave unrelated pending reviews in the background. Use the existing history for recovery. Create a handoff only when it helps someone resume unfinished work or the user requests one.
 

@@ -16,7 +16,9 @@ Use only tools and files actually available in this session. In Claude Code invo
 
 Use the current project context or request `get_context` with `view: brief` when supported. Find the answer that changed. If it already says the same thing, stop there. A routine lookup needs no note or new file.
 
-Read the target at its current revision. Correct the relevant passage in place through the authorized writer. If there is no existing home, use the Hub save operation for the lasting decision, outcome or fact. Keep the source and its access limits. Mention a conflict if it affects the answer. Keep proposals separate from approvals. Follow the destination's approval rules for changes to contracts and confirmed facts. Check sharing permissions before expanding access.
+For a settled project decision, use the shared workflow’s decision save even when a guide already covers the subject. A guide edit alone skips the comparison.
+
+For other changes, read the target at its current revision. Correct the relevant passage in place through the authorized writer. If there is no existing home, use the Hub save operation for the outcome or fact. Keep the source and its access limits. Mention a conflict if it affects the answer. Keep proposals separate from approvals. Follow the destination's approval rules for changes to contracts and confirmed facts. Check sharing permissions before expanding access.
 
 Check the returned receipt with `get_save_receipt` where required. Reuse the same key after an interrupted save. If the response already verifies the change, skip a second search. On a revision conflict, read the new version and preserve both edits. If a proposal is required, wait for acceptance before treating it as current. Never borrow owner credentials. If writing is unavailable, give the user the proposed edit in chat unless they requested a saved draft or the project requires a private intake.
 
